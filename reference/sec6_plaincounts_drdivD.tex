@@ -1,0 +1,101 @@
+We return to the plane counts at fundamental discriminants. When $d$ and $r$ both divide $D$, the changes made in the proofs of Propositions~\ref{prop:plaincountsr} and~\ref{prop:plaincountsd} occur at different places, and they combine.
+
+\begin{prop}[plane counts when $dr$ divides $D$]\label{prop:plaincountsdr}
+Let $-D<0$ be a fundamental discriminant with $dr\mid D$, and put $D'=D/d$. Then $-D'$ is a fundamental discriminant with $r\mid D'$ and $d\nmid D'$. Let $g$ be a newform of weight $2$, level $dr$ and character $\chi$. Define $\eta$, $\delta=\chi(D')$, $w_\delta$ and $X_g(D)=\Lfun g1\,\Lfun{\bar g\otimes\chiq{-D'}}{1}$ as in Proposition~\ref{prop:plaincountsd}, with $\Lfun{\bar g\otimes\chiq{-D'}}{s}=\sum_na_n(\bar g)\chiq{-D'}(n)n^{-s}$, and put $\alpha=a_d(g)$.
+\begin{enumerate}
+\item The counts on the line of $\BC(g)$ satisfy
+\begin{gather*}
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle\theta_{L_i},g\rangle_{dr}=\frac{1+a_r(g)}2\cdot\frac{\sqrt{D'}}{32\,\pi^2}\,\alpha\bigl(2\,\mathrm{Re}\,\alpha-\delta\bigr)\,\mathrm{Re}\,X_g(D),\\
+B_g(D)=\frac{1+a_r(g)}2\cdot\frac{\pi\sqrt D}{4\,r\sqrt d}\cdot\frac{\alpha\bigl(2\,\mathrm{Re}\,\alpha-\delta\bigr)}{d}\cdot\frac{\mathrm{Re}\,X_g(D)}{\Lfun{\Ad g}{1}} .
+\end{gather*}
+In particular $B_g(D)=0$ if $a_r(g)=-1$.
+\item $X_g(D)=a_r(g)\,\overline{X_g(D)}$. Hence, if $a_r(g)=1$, then $X_g(D)$ is real, and the two formulas of Proposition~\ref{prop:plaincountsd}(2) hold for this $D$ as well.
+\item For every positive definite binary lattice $T$ of discriminant $-D$, with $U$ running over the sublattices of rank $2$,
+\[
+\sum_i\frac{\#\{U\subseteq L_i:\ U\cong T\}}{|\Aut L_i|}=w_\delta(\eta(T))\,\frac{h(-D')}{2\,\varrho_{D'}\,|\mathrm O(T)|}.
+\]
+Hence
+\[
+B_1(D)=(d+1-\delta)\,\frac{h(-D)\,h(-D')}{8\,\varrho_D\,\varrho_{D'}} .
+\]
+\end{enumerate}
+\end{prop}
+
+Parts~(1) and~(3) of Proposition~\ref{prop:plaincountsdr} use the results used for Proposition~\ref{prop:plaincountsd}(2) and~(3) and for Proposition~\ref{prop:plaincountsr}(1), and Lemma~\ref{lem:rootnumber}(3). Part~(2) also uses the facts listed for Proposition~\ref{prop:plaincountsr}(2); the unramified-twist identity among them is derived there from the local functional equation of \cite[p.~52]{JacquetLanglands1970}. Part~(1) does not use~(2): the formula holds with $\mathrm{Re}\,X_g(D)$, and~(2) is used only to drop the real part. As in Proposition~\ref{prop:plaincountsr}, for $\bar g$ and $-D'$, the series $\Lfun{\bar g\otimes\chiq{-D'}}{s}$ is the $L$-function of a newform, and its Euler factor at $r$ is $1$; part~(1) uses only its continuation to $s=1$. Proposition~\ref{prop:plaincountsdr} agrees with the description for $dr\mid D$ in Computation~\ref{comp:plaincounts}(4) and with the two values of $B_1(D)$ with $dr\mid D$ in Computation~\ref{comp:plaincountsd}(1); these were found before the proof.
+
+\begin{proof}
+The first statements are proved as in Proposition~\ref{prop:plaincountsd}. We follow the proof of that proposition and give the changes, which all come from the place $r$. Here $t$ is the number of primes dividing $D$, so $D'$ has $t-1$ prime divisors, $r$ among them.
+
+\emph{Steps~1 to~3.} Step~1 at $d$ holds as it stands, since it is local at $d$: it gives the two kinds at $d$, the numbers $\iota$ and the planes that occur at $d$. At $r$, Step~1 at $r$ of the proof of Proposition~\ref{prop:plaincountsr} holds: $L_r=U_r\perp N_r$, and the stabiliser of $L_r$ in $\mathrm O(U_r)\times\mathrm O(N_r)$ is the whole group. The case $p\mid D$ of Step~1 of the proof of Theorem~\ref{thm:plaincounts} applies to the $t-2$ other primes dividing $D$. So $K_L$ has index $2^{t-2}\iota$ in $\prod_p\mathrm O(U_p)\times\prod_p\mathrm O(N_p)$, and $\mathrm{vol}(K_{j,\kappa})=(2^{t-2}\iota_\kappa)^{-1}\mathrm{vol}(K_{j,1})\,\mathrm{vol}(K_{j,2})$ in Step~2. In Step~3 every plane occurs at $r$, by Step~3 of the proof of Proposition~\ref{prop:plaincountsr}, and the planes occur at $d$ as in Proposition~\ref{prop:plaincountsd}. For the complements, $L/(U\perp N)$ has order $D'/r$ at the primes other than $d$ and $r$, order $1$ at $r$, and order $1$ or $d$ at $d$. So the Gram determinant of $N^{(j)}$ is $D'$ if $L^{(j)}$ is unglued at $d$ and $d^2D'$ if it is glued, and the form $q$, respectively $q/d$, on $N^{(j)}$ is integral with the fundamental discriminant $-D'$, which has $t-1$ prime divisors. So the mass $h(-D')/(2^{t-1}\varrho_{D'})$ of the complements is that of the proof of Proposition~\ref{prop:plaincountsd}, and the factor of Steps~2 and~3 is half the factor there. With $2^{t-2}$ in the place of $2^{t-1}$, the proof of Proposition~\ref{prop:plaincountsd}(3) gives~(3).
+
+\emph{Step~4.} If $L$ is glued at $d$, only the $z$ with $z\in U_d$ occur at $d$, and the cosets at $d$ replace $g_\A$ by $g_\A+\epsilon_g\bar g_\A$, as in the proof of Proposition~\ref{prop:plaincountsd}; then Step~4 at $r$ of the proof of Proposition~\ref{prop:plaincountsr} holds as it stands. Let $L$ be unglued at $d$, and write $U^{(d)}$ and $U'=(U^{(d)},dq)$ as in Step~4 of the proof of Proposition~\ref{prop:plaincountsd}, and $V^\natural$ for the lattice attached to a binary lattice $V$ in Step~4 at $r$ of the proof of Proposition~\ref{prop:plaincountsr}. For a function $G$ on $\SL_2(\Q)\backslash\SL_2(\A)$, $\xi\in\Q$, $b\in\Z_d$ and $b'\in\Z_r$,
+\[
+G_\xi\bigl(x_{iy}\,(n(b)w)_d\,(n(b')w)_r\bigr)=\psi_d(\xi b)\,\psi_r(\xi b')\,G_\xi\bigl(x_{iy}\,w_dw_r\bigr),
+\]
+as in Step~4 at $r$ of the proof of Proposition~\ref{prop:plaincountsr}, and these phases cancel against those of~\eqref{eq:weillattice}. So at the cosets whose components at $d$ and at $r$ are both of the form $n(b)w$, only the coefficients of $x\mapsto g_\A(x\,w_dw_r)$ are new. By the proof of Lemma~\ref{lem:rootnumber}(3), with $b''=0$, $g_\A(x_\tau w_dw_r)=y\,g^\sharp(\tau)$ with $g^\sharp(\tau)=-(w_g/dr)\,\bar g(\tau/dr)$; so, by the argument of the claim in Step~4 at $d$ of the proof of Proposition~\ref{prop:plaincountsd}, applied at $d$ and at $r$, the coefficient at $\xi>0$ and $x_{iy}$ is $-(w_g/dr)\,\overline{a_{dr\xi}(g)}\,y\,e^{-2\pi\xi y}$. With the weights $d^{-1/2}$ and $-r^{-1}$ of~\eqref{eq:weillattice} at $d$ and at $r$, and $\overline{w_g}=a_r(g)\,\alpha/\sqrt d$ (the definition of $w_g$ in Lemma~\ref{lem:rootnumber}), these $dr$ cosets give, for $z$ in the lattice that is $U^\#_p$ at $p\in\{d,r\}$ and $U_p$ elsewhere,
+\[
+-\sqrt d\;\overline{\bigl(-w_g/dr\bigr)}\;a_{dr\,q(z)}(g)=\frac\alpha d\cdot\frac{a_r(g)}r\cdot a_{dr\,q(z)}(g),
+\]
+times $y\,e^{-2\pi q(z)y}$; this is the product of the factor $\alpha/d=1/\bar\alpha$ of the cosets $n(b)w$ at $d$ and the factor $a_r(g)/r$ of the cosets $n(b')w$ at $r$. Hence the cosets with the component $1$ at $d$ give the bracket of Step~4 at $r$ of the proof of Proposition~\ref{prop:plaincountsr} for $U$ and the coefficients $\overline{a_n(g)}$, and those with a component $n(b)w$ at $d$ give $d^{1+s/2}/\bar\alpha$ times the same bracket for $U'$ and the coefficients $a_m(g)$. With
+\begin{gather*}
+S_V(s;c)=\Bigl(1+\frac1r\Bigr)\sum_{n\ge1}\frac{r_V(n)\,c_n}{n^{1+s/2}}+a_r(g)\,r^{s/2}\sum_{r\nmid n}\frac{r_{V^\natural}(n)\,c_n}{n^{1+s/2}},\\
+C'(s)=\frac{c_\infty}{2(d+1)(r+1)}\cdot\frac{\Gamma(1+\frac s2)}{(4\pi)^{1+s/2}},
+\end{gather*}
+we get $\mathcal I_U(s)=C'(s)\bigl(S_U(s;\overline{a(g)})+d^{1+s/2}\,\bar\alpha^{-1}S_{U'}(s;a(g))\bigr)$ if $L$ is unglued at $d$, and $\mathcal I_U(s)=C'(s)\,S_U(s;\overline{a(h)})$ with $h=g+\epsilon_g\bar g$ if it is glued. The map $V\mapsto V^\natural$ is a bijection on the proper classes of discriminant $-D$, and $\eta(V^\natural)=\eta(V)$: a vector $z$ with $q(z)=n$ prime to $d$ has the value $rn$ in $V^\natural$, and $\leg rd=\chi(r)=1$.
+
+\emph{Step~5.} Since $r\mid D'$, $\chiq{-D}(r)=\chiq{-D'}(r)=0$ and $\chi(r)=1$, we have $R(r^k)=R_\eta(r^k)=1$ for all $k\ge0$. So the factors at $r$ of both series of Step~5 of the proof of Proposition~\ref{prop:plaincountsd} are $(1-a_r(g)r^{-s})^{-1}$, the factor of $\Lfun{g'}s$ and of $\Lfun{\bar g'}s$, while those of the twists by $\chiq{-D'}$ and of $\Lfun{\chiq{-D'}}{2s-1}$ are $1$. So the two formulas of that step hold without the factor $1+r^{1-2s}$; and, as in Step~5 of the proof of Proposition~\ref{prop:plaincountsr}, the sums over $r\nmid n$ are $1-a_r(g)r^{-s}$ times the full sums, for $R$ and for $R_\eta$. The formula there for the sums over the proper classes with $\eta(U)=e$ holds as it stands, and by Step~4 also for the lattices $U^\natural$.
+
+\emph{Step~6.} By Steps~2 and~3 and Lemma~\ref{lem:globalplain}(1), the left side of the first formula of~(1), times $c_\infty/(2(d+1)(r+1))$, is $h(-D')\,C'(0)\,\mathcal T'/(8\varrho_{D'})$, where $\mathcal T'$ is the value at $s=0$ of $\sum_\kappa\iota_\kappa\sum_{[U]^+}\mathcal I^\kappa_U(s)/(C'(s)\,\varrho_D)$, the sums over the classes being taken for $\mathrm{Re}\,s>1$ first. By Steps~4 and~5, each bracket $S$ gives $(1+\frac1r)+a_r(g)(1-\frac{a_r(g)}r)=1+a_r(g)$ times the value at $s=1$ of the corresponding series of Step~5, as in Step~6 of the proof of Proposition~\ref{prop:plaincountsr}. So $\mathcal T'=(1+a_r(g))\,\mathcal T_0$, where $\mathcal T_0$ is the expression for $\mathcal T$ in Step~6 of the proof of Proposition~\ref{prop:plaincountsd} with $\rho$ replaced by $1$, and with $\overline{X_g(D)}$ in the place of $X_g(D)$ in $A_\eta(g)$ and $A(\bar g)$, since we do not use that $X_g(D)$ is real. Expanding $\mathcal T_0$ with $d/\bar\alpha=\alpha$ and $\bar\epsilon_g=\alpha^2/d$, for $\delta=1$ and for $\delta=-1$, the coefficients of $X_g(D)$ and of $\overline{X_g(D)}$ are both $\alpha(\alpha+\bar\alpha-\delta)/(2\Lambda)$. So
+\[
+\mathcal T'=\bigl(1+a_r(g)\bigr)\,\frac{\alpha(\alpha+\bar\alpha-\delta)\,\mathrm{Re}\,X_g(D)}{\Lambda},
+\]
+and with $\Lambda=2\pi h(-D')/(\varrho_{D'}\sqrt{D'})$ and $C'(0)=c_\infty/(8\pi(d+1)(r+1))$ this gives the first formula of~(1). The second follows from it by Proposition~\ref{prop:plaincounts}(1) and Lemma~\ref{lem:petersson}.
+
+\emph{(2).} By Lemma~\ref{lem:rootnumber}(4), $\Lfun g1=w_g\,\overline{\Lfun g1}$. The proof of Proposition~\ref{prop:plaincountsr}(2), for the newform $\bar g$ and the discriminant $-D'$, which is divisible by $r$ and not by $d$, gives $\Lfun{\bar g\otimes\chiq{-D'}}1=a_r(\bar g)\,w_{\bar g}\,\overline{\Lfun{\bar g\otimes\chiq{-D'}}1}$. So $X_g(D)=a_r(g)\,w_g\,w_{\bar g}\,\overline{X_g(D)}=a_r(g)\,\overline{X_g(D)}$, since $a_r(\bar g)=a_r(g)$ and $w_gw_{\bar g}=1$ (proof of Proposition~\ref{prop:plaincountsd}(1)). If $a_r(g)=1$, then $\mathrm{Re}\,X_g(D)=X_g(D)$, and~(1) becomes Proposition~\ref{prop:plaincountsd}(2).
+\end{proof}
+
+\begin{cor}\label{cor:countshiftr}
+Corollary~\ref{cor:countshift}(1) holds also when $r\mid D'$. That is, let $-D'<0$ be a fundamental discriminant with $d\nmid D'$ and $r\mid D'$, and put $\delta=\chi(D')$. Then for every newform $g$ of weight $2$, level $dr$ and character $\chi$,
+\[
+B_g(dD')=a_r(g)\,\bigl(a_d(g)+\overline{a_d(g)}-\delta\bigr)\,B_g(D'),\qquad B_1(dD')=(d+1-\delta)\,B_1(D').
+\]
+\end{cor}
+
+The proof of Corollary~\ref{cor:countshiftr} uses Proposition~\ref{prop:plaincountsdr}(1) and~(3), Proposition~\ref{prop:plaincountsr}(1), Lemma~\ref{lem:rootnumber}(4), and the value of $B_1(D)$ for $r\mid D$ given after Proposition~\ref{prop:plaincountsr}. It uses neither Proposition~\ref{prop:plaincountsr}(2) nor Proposition~\ref{prop:plaincountsdr}(2), and so none of the facts on local root numbers listed for them.
+
+\begin{proof}
+Since $d\equiv1\pmod4$ and $d\nmid D'$, $-dD'$ is a fundamental discriminant, and $dr\mid dD'$. Let $Y=\Lfun g1\,\Lfun{g\otimes\chiq{-D'}}1$ be the number $X_g(D')$ of Proposition~\ref{prop:plaincountsr} for the discriminant $-D'$, and put $\alpha=a_d(g)$. By Lemma~\ref{lem:rootnumber}(4), $X_g(dD')=w_g\,\overline{\Lfun g1}\,\Lfun{\bar g\otimes\chiq{-D'}}1=w_g\,\overline Y$. Since $|w_g|=1$ and $w_g^2=\epsilon_g$,
+\[
+2\,\mathrm{Re}\,X_g(dD')=w_g\,\overline Y+\overline{w_g}\,Y=w_g\bigl(\overline Y+\bar\epsilon_g\,Y\bigr).
+\]
+So, by Proposition~\ref{prop:plaincountsdr}(1), the left side of its first formula at $dD'$ is
+\[
+\frac{1+a_r(g)}2\cdot\frac{\sqrt{D'}}{32\,\pi^2}\cdot\frac{\alpha(2\,\mathrm{Re}\,\alpha-\delta)\,w_g}2\,\bigl(\overline Y+\bar\epsilon_gY\bigr)=\frac{\alpha\,w_g}{\sqrt d}\,(2\,\mathrm{Re}\,\alpha-\delta)\cdot\frac{1+a_r(g)}2\cdot\frac{\sqrt{dD'}}{64\,\pi^2}\bigl(\overline Y+\bar\epsilon_gY\bigr),
+\]
+and by Proposition~\ref{prop:plaincountsr}(1) this is $\alpha w_g(2\,\mathrm{Re}\,\alpha-\delta)/\sqrt d$ times the same sum at $D'$. Here $\alpha w_g/\sqrt d=a_r(g)\,\alpha\bar\alpha/d=a_r(g)$, and by Proposition~\ref{prop:plaincounts}(1) the two sums are $B_g(dD')\langle g,g\rangle_{dr}$ and $B_g(D')\langle g,g\rangle_{dr}$. For $B_1$, Proposition~\ref{prop:plaincountsdr}(3) at $dD'$, where $\varrho_{dD'}=2$, and $B_1(D')=h(-D')\,h(-dD')/(16\varrho_{D'})$ give the second formula.
+\end{proof}
+
+\begin{rem}\label{rem:plaincountsdr}
+Theorem~\ref{thm:plaincounts} and Propositions~\ref{prop:plaincountsr}, \ref{prop:plaincountsd} and~\ref{prop:plaincountsdr} give the counts on the line of $\BC(g)$ at every fundamental $-D$ with $\chiq{-D}(r)\neq1$; at the others all the counts vanish (Remark~\ref{rem:plaincounts}(4)). For $g=1$, with $D'=D/d$ and $\delta=\chi(D')$ when $d\mid D$, the four cases give
+\begin{align*}
+\gcd(D,dr)=1:&\quad B_1(D)=\frac{h(-D)\,h(-dD)}{8\,\varrho_D},\\
+r\mid D,\ d\nmid D:&\quad B_1(D)=\frac{h(-D)\,h(-dD)}{16\,\varrho_D},\\
+d\mid D,\ r\nmid D:&\quad B_1(D)=(d+1-\delta)\,\frac{h(-D)\,h(-D')}{4\,\varrho_D\,\varrho_{D'}},\\
+dr\mid D:&\quad B_1(D)=(d+1-\delta)\,\frac{h(-D)\,h(-D')}{8\,\varrho_D\,\varrho_{D'}} .
+\end{align*}
+Corollaries~\ref{cor:countshift} and~\ref{cor:countshiftr} give the counts at $dD'$ on the lines of $\BC(g)$ and $\BC(f)$ and on the constants from those at $D'$, with no central values, for every fundamental $-D'$ with $d\nmid D'$. For maximal lattices of odd squarefree determinant, Schulze-Pillot \cite{SchulzePillot2017} (Theorem~7 and Proposition~10 of the arXiv version) relates the average over the binary forms of a given discriminant of the numbers of representations by the genus to a ternary lattice over the integers of a real quadratic field. Our genus, with $r$ ramified in $B$ and split in $\Kf$, is outside his hypotheses.
+\end{rem}
+
+\begin{comp}\label{comp:plaincountsdr}
+Proposition~\ref{prop:plaincountsdr}(3) and Corollary~\ref{cor:countshiftr} were checked in exact arithmetic, with the statements fixed before the program was written, at the six genera $(d,r)=(5,11)$, $(5,19)$, $(13,3)$, $(37,3)$, $(29,7)$ and $(61,3)$. The program counts the planes of each class by isometry class. It takes the class representatives, the orders $|\Aut L_i|$, the matrices $A_p$ and the lattice routines from the package (Section~\ref{sec:package}), and builds the matrices of $\mathcal M_d$ and of $\mathcal M_p$, for two split primes $p$, and the map $i\mapsto i^\dagger$ class by class from their definitions, with routines written for the earlier exact checks at $d^2D_0$, $p^2D_0$ and $r^2D_0$.
+\begin{itemize}
+\item Part~(3): every fundamental $-D$ with $dr\mid D$ and $D\le1600$, $31$ determinants, and at each of them every isometry class $T$ of discriminant $-D$, $230$ classes in all, $39$ of them with the value $0$. All agree, and so do the $31$ values of $B_1(D)$.
+\item The shift relations: every fundamental $-D'$ with $d\nmid D'$, $\chiq{-D'}(r)\neq1$ and $dD'\le1200$, $97$ cases, $22$ of them with $r\mid D'$, all with $B_1(D')\neq0$. In each case the function $\ND{dD'}-\bigl((\mathcal M_d-\delta)\ND{D'}\bigr)^\dagger$ on the classes is orthogonal to the intersection of the kernels of $\mathcal M_p^2-4A_p$ for the two primes $p$. That intersection contains the constants and the lines of the base changes (Remark~\ref{rem:mlines}(1)), which span a space of dimension $h_{\mathrm a}$ (Computation~\ref{comp:mlines}); at each of the six genera its dimension was $h_{\mathrm a}$, so it is that span. Since $v^\dagger=a_r(g)v$ and $\mathcal M_dv=2\,\mathrm{Re}\,a_d(g)\,v$ on the line of $\BC(g)$ (Corollaries~\ref{cor:rpart}(2) and~\ref{cor:dpart}(2)), and $v^\dagger=a_r(f)v$ and $\mathcal M_dv=a_d(f)v$ on that of $\BC(f)$ (Corollary~\ref{cor:mlines}), this is the relation of Corollaries~\ref{cor:countshift}(1) and~\ref{cor:countshiftr} on the lines of $\BC(g)$ and on the constants, and that of Corollary~\ref{cor:countshift}(2) on the line of $\BC(f)$, where $a_r(f)=1$ at these genera. All $97$ cases hold. At five of the six genera that intersection is the whole space, and at $(5,19)$ it has codimension $1$; the function vanished in all $97$ cases.
+\end{itemize}
+Earlier computations with $dr\mid D$, made before the proof, are in Computations~\ref{comp:plaincounts}(4) and~\ref{comp:plaincountsd}(1) and~(2). A second program, written separately and with its prediction fixed before the program was written, found the same numbers $31$, $230$, $39$, $97$ and $22$, and repeated both tests with its own plane counts, its own $\mathcal M_d$ and its own map $i\mapsto i^\dagger$: at the six genera above for $D\le3000$ and $dD'\le3000$; at $(17,19)$, $(37,11)$, $(53,7)$, $(53,11)$, $(5,29)$, $(13,17)$ and $(5,61)$ for $D\le2000$ and $dD'\le2000$; and at $(13,43)$, $(5,79)$ and $(17,67)$ for $D\le1600$ and $dD'\le1600$. At $(5,29)$, $(13,17)$ and $(5,61)$, where $r\equiv1\pmod4$, the seed was the Gram matrix of Lemma~\ref{lem:space}(4) for a maximal order of $B$. Part~(3) held at the $651$ isometry classes $T$ of $70$ determinants, $135$ of them with the value $0$. The four values of $B_1(D)$ in Remark~\ref{rem:plaincountsdr} held at all $2579$ fundamental $-D$ with $\chiq{-D}(r)\neq1$ and $D\le1000$ ($D\le600$ at $(17,67)$), and all the counts vanished at the $2180$ others. The function $\ND{dD'}-\bigl((\mathcal M_d-\delta)\ND{D'}\bigr)^\dagger$ vanished in all $487$ cases, $70$ of them with $r\mid D'$. At $(5,19)$, $(5,29)$, $(13,17)$, $(17,19)$, $(5,61)$, $(5,79)$ and $(13,43)$ the functions $\ND{D'}$ and $\ND{dD'}$ of these cases span a space of dimension larger than $h_{\mathrm a}$, so there the relation holds beyond the lines of the base changes and the constants. Given Proposition~\ref{prop:plaincountsr}(1) and Lemma~\ref{lem:rootnumber}(4), Corollary~\ref{cor:countshiftr} at $D'$ is equivalent to part~(1) at $dD'$, so these runs also test part~(1). A third program, independent of the package, with its prediction also fixed first, confirmed part~(3) at the seven genera $(5,11)$, $(5,31)$, $(5,29)$, $(13,17)$, $(17,13)$, $(5,41)$ and $(29,5)$ for every fundamental $-D$ with $dr\mid D$ and $D\le2400$: $356$ isometry classes $T$ of $38$ determinants, $66$ of them with the value $0$, together with the $38$ values of $B_1(D)$ and the second formula of Corollary~\ref{cor:countshiftr} at these determinants. Not tested: part~(2), which the counts do not see, and determinants beyond these bounds. These runs are not part of the package.
+\end{comp}
+
+\begin{question}\label{q:shiftclasses}
+Let $-D'<0$ be a fundamental discriminant with $d\nmid D'$, and put $\delta=\chi(D')$. Is $\ND{dD'}=\bigl((\mathcal M_d-\delta)\ND{D'}\bigr)^\dagger$ as functions on the classes of $\Gen$?
+\end{question}
+On the lines of $\BC(g)$ and $\BC(f)$ and on the constants this is Corollaries~\ref{cor:countshift} and~\ref{cor:countshiftr}. Computation~\ref{comp:plaincountsdr} found it in every case tested, also at genera where the functions $\ND{D'}$ are not in the span of these lines. Since $d$ is a square in $\Kf$, $\Kf(\sqrt{-dD'})=\Kf(\sqrt{-D'})$, and one may expect the counts at $D'$ and at $dD'$ to differ only by factors at $d$ and at $r$ on every line. Theorem~\ref{thm:dtowerodd} answers the question: yes, for every $D'\ge3$ with $d\nmid D'$, fundamental or not.

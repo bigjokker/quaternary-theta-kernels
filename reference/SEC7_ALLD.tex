@@ -1,0 +1,444 @@
+\subsection{The orbit identity at every discriminant}\label{sec:alldorbit}
+
+Keep the prime-discriminant setting of Section~\ref{sec:orbits}. Write $D=D_0 f^2$ with $-D_0<0$ fundamental, and define $\ell_D$ and $R_D$ by the sums of that section, using all binary sublattices of determinant $D$ on the left and the norms $D,d^2D$ on the right. Write $\chi=\chiq d$ and set
+\[
+ L_D(A)=\ell_D(A)+\ell_D(2dD-A),\qquad
+ \Lambda_D(A)=\sum_{\substack{k\mid f\\ k^2\mid A}}
+      \mu(k)\,k\,\chi(k)\,\ell_{D/k^2}(A/k^2).
+\]
+Use $\lambda_r(a)=1$ for $r\mid a$ and $0$ otherwise, and use $\epsilon_r(D)$ as in Section~\ref{sec:squared}.
+
+\begin{thm}[the orbit identity at every determinant]\label{thm:alldorbit}
+Let $D=D_0 f^2$ with $-D_0<0$ fundamental.
+\begin{enumerate}
+\item For every integer $A$,
+\[
+ \sum_{\substack{k\mid f\\k^2\mid A}}\mu(k)\,k\,\chiq d(k)
+     L_{D/k^2}(A/k^2)=\epsilon_r(D)\,R_D(2A-2dD).
+\]
+\item The sum $\Lambda_D(A)$ vanishes unless $A=2A_0$ with $0<A_0<dD$ and $r\mid A_1$, where $A_1=dD-A_0$. At those arguments
+\[
+ \Lambda_D(2A_0)=R_D(2A_0-2A_1).
+\]
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:alldorbit} uses Theorem~\ref{thm:signrule}, the orbit reduction in Lemmas~\ref{lem:orbitsum}, \ref{lem:localgenus}, \ref{lem:localproduct}, \ref{lem:wedge} and~\ref{lem:brauer}, and the local transfers below. For $d\equiv5\pmod8$ the weights use \cite[Thm.~9.5, p.~397]{OMearaPollak1965}. For $f=1$ the theorem is Theorem~\ref{thm:orbits}.
+
+\providecommand{\Fix}{\mathrm{Fix}}
+\providecommand{\Tu}{T_1}
+
+\subsubsection{Reduction to contents}\label{alld-s:global}
+
+For $n\ge1$ put
+\[
+G(n)=\sum_{k\mid n}\mu(k)\,k\,\chi(k)\,\sigma(n/k),\qquad\sigma(m)=\sum_{a\mid m}a,
+\]
+and $G(0)=\sigma(0)=0$. As a Dirichlet convolution of multiplicative functions $G$ is multiplicative, and $G(p^e)=\sigma(p^e)-p\,\chi(p)\,\sigma(p^{e-1})$ for $e\ge1$. So $G(p^e)=1$ if $\chi(p)=1$; $G(p^e)=2\sigma(p^e)-1$ if $\chi(p)=-1$; and $G(d^e)=\sigma(d^e)$. For $\chi(p)=-1$ the increments are
+\begin{equation}\label{alld-e:cj}
+\begin{aligned}
+G(p^j)-G(p^{j-1})&=2p^j\quad(j\ge1),\qquad G(1)=1,\\
+\sum_{j=0}^{\tau}\bigl(G(p^j)-G(p^{j-1})\bigr)(-p)^{-j}&=(-1)^{\tau},
+\end{aligned}
+\end{equation}
+with $G(p^{-1})=0$: the sum is $1+2\sum_{j=1}^{\tau}(-1)^j$.
+
+Fix $0<A_0<dD$ and $A_1=dD-A_0$. Suppose $B$ contains orthogonal elements $u,v$ of trace $0$ with $\nrd u=A_1/d$ and $\nrd v=A_0/d^2$, and put $P=P(u,v)$ (Lemma~\ref{lem:orbitsum}(2)). Then $\nrd u+d\,\nrd v=D$. For a lattice $L$ of the genus with $1\in L$ let $X',Y'$ be a basis of $L\cap P$. Then $X'\wedge Y'=c^{-1}(u+\sqrt d\,v)$ with $c\in\Q^\times$. The map $\wedge$ is an isomorphism of $\wedge^2V$ onto $B^0\otimes\Kf$ over $\Q$ (Section~\ref{sec:reduction}, before Lemma~\ref{lem:wedge}): for $X,Y\in B^0$ it maps $1\wedge X$ to $2\sqrt d\,X$ and $X\wedge Y$ to $[X,Y]$. We write $\wedge^2L$ for the image of $\wedge^2_\Z L$. Since $L\cap P$ is primitive in $L$, $X'\wedge Y'$ is part of a basis of $\wedge^2L$, so the multiples of $u+\sqrt d\,v$ in $\wedge^2L$ are the $\Z$-multiples of $X'\wedge Y'$. Put $n(L)=|c|$ if $c\in\Z$, and $n(L)=0$ otherwise. So $n(L)\ge1$ exactly when $u+\sqrt d\,v\in\wedge^2L$, and then $n(L)$ is the largest integer $n$ with $n^{-1}(u+\sqrt d\,v)\in\wedge^2L$.
+
+\begin{lem}\label{alld-l:global}
+If $B$ has no such $u,v$, then $\Lambda_D(2A_0)=0$. Otherwise
+\[
+4\,\ell_D(2A_0)=\sum_L\psi_L(1)\,\sigma(n(L)),\qquad 4\,\Lambda_D(2A_0)=\sum_L\psi_L(1)\,G(n(L)),
+\]
+the sums over the lattices $L$ of the genus, as subsets of $V$, with $1\in L$ and $n(L)\ge1$. There are finitely many (paragraph ``Finiteness'' below).
+\end{lem}
+
+The proof of Lemma~\ref{alld-l:global} uses Theorem~\ref{thm:signrule}, through \eqref{eq:weightinv}.
+
+\begin{proof}
+\emph{The first formula.} The first paragraph of the proof of Lemma~\ref{lem:orbitsum}, from ``By Witt's theorem'' on, applies to every sublattice $\Lambda\subset L$ of rank two and determinant $D$: we may take $x=1$; a basis of $\Lambda$ gives elements $u_\Lambda,v_\Lambda$ of trace $0$, orthogonal, with $\nrd u_\Lambda+d\,\nrd v_\Lambda=D$ and $A(1,\Lambda)=2d^2\nrd v_\Lambda$; and $\Lambda\otimes\Q=P(u_\Lambda,v_\Lambda)$. So for $A(1,\Lambda)=2A_0$ the pair $(1,\Lambda\otimes\Q)$ lies in the orbit of $(1,P)$, and the argument of part~(2) of that proof, with the stabiliser $\Gamma$ of $(1,P)$ of order $4$, acting on the pairs $(L,\Lambda)$ with $\Lambda\subset L\cap P$ of determinant $D$, gives
+\[
+\ell_D(2A_0)=\frac14\sum_L\psi_L(1)\,N(L),
+\]
+where $N(L)$ is the number of sublattices $\Lambda\subset L\cap P$ of determinant $D$; the weight $\psi_L(1)$ does not depend on $\Lambda$, and the function $L\mapsto\psi_L(1)N(L)$ is invariant under $\Gamma$ by \eqref{eq:weightinv}. A lattice $\Lambda\subset P$ with basis $X,Y$ has $X\wedge Y=a(u+\sqrt d\,v)$ with $a\in\Q^\times$ and determinant $a^2D$, since the Gram determinant is $\nrd u_\Lambda+d\,\nrd v_\Lambda$ and $(u_\Lambda,v_\Lambda)=a(u,v)$. So $\det\Lambda=D$ exactly when $X\wedge Y=\pm(u+\sqrt d\,v)$. For $\Lambda\subset L\cap P$ the index of $\Lambda$ in $L\cap P$ is the index of $\Z\,(X\wedge Y)$ in $\Z\,(X'\wedge Y')$. Hence the $\Lambda$ counted by $N(L)$ are the sublattices of index $n(L)$ of $L\cap P\cong\Z^2$ when $n(L)\ge1$, and there are none when $n(L)=0$. A lattice of rank two has $\sigma(n)$ sublattices of index $n$.
+
+\emph{The sum over $k$.} Let $k\mid f$ with $k^2\mid2A_0$. If $2A_0/k^2$ is odd, then $\ell_{D/k^2}(2A_0/k^2)=0$ by the first assertion of Lemma~\ref{lem:orbitsum}(1), the parity, which holds for every $D$ (proof of Theorem~\ref{thm:alldorbit} below, paragraph \emph{The trivial values of $A$}). If $2A_0/k^2$ is even, then $k^2\mid A_0$; if there are no $u,v$, there are none for $(A_0/k^2,A_1/k^2)$ either (multiply by $k$), and $\ell_{D/k^2}(2A_0/k^2)=0$ by Lemma~\ref{lem:orbitsum}(2), whose first assertion holds for every $D$. So $\Lambda_D(2A_0)=0$ when there are no $u,v$. Otherwise let $k\ge1$. The elements $u/k,v/k$ are those for the pair $(D/k^2,2A_0/k^2)$, with the same plane $P$, and their $n(L)$ is $n(L)/k$ if $n(L)\ge1$ and $k\mid n(L)$, and $0$ otherwise. So, when $k\mid f$ and $k^2\mid A_0$, the first formula for $(D/k^2,2A_0/k^2)$ gives $4\,\ell_{D/k^2}(2A_0/k^2)=\sum_{L:\ n(L)\ge1,\ k\mid n(L)}\psi_L(1)\,\sigma\bigl(n(L)/k\bigr)$. If $n(L)\ge1$ and $k\mid n(L)$ for some $L$, then $L\cap P$ has a sublattice $\Lambda'$ of determinant $D/k^2$ with $A(1,\Lambda')=2A_0/k^2$. Then $2A_0/k^2$ is an even integer, so $k^2\mid A_0$. Also $D/k^2$ is the determinant of an even binary lattice, so it is an integer and $D/k^2\equiv0,3\pmod4$, and this forces $k\mid f$. At an odd prime $p$ this holds because $v_p(D_0)\le1$. At $2$, suppose $v_2(k)>v_2(f)$. As $D/k^2$ is an integer, $v_2(D_0)\ge2$; since $-D_0$ is fundamental, $D_0=4m$ with $m\equiv1,2\pmod4$, and $v_2(k)=v_2(f)+1$, as a larger $v_2(k)$ would make $v_2(D/k^2)$ negative. Then $D/k^2=m\,(2f/k)^2$ with $2f/k$ a $2$-adic unit, so $D/k^2\equiv m\equiv1,2\pmod4$, which is impossible. So the inner sum below is empty unless $k\mid f$ and $k^2\mid A_0$, and the terms of $\Lambda_D(2A_0)$ with $2A_0/k^2$ odd vanish. Hence
+\[
+4\,\Lambda_D(2A_0)=\sum_{k\ge1}\mu(k)k\chi(k)\sum_{L:\ n(L)\ge1,\ k\mid n(L)}\psi_L(1)\,\sigma\bigl(n(L)/k\bigr)=\sum_L\psi_L(1)\,G(n(L)).\qedhere
+\]
+\end{proof}
+
+\emph{Local data.} Let $p\neq r$ be a prime. A \emph{general left pair} at $p$ is a pair $u,v\in B_p$ of orthogonal elements of trace $0$ such that $A_1=d\,\nrd u$ and $A_0=d^2\nrd v$ are nonzero elements of $\Z_p$ with $A_0+A_1\neq0$ and $A_0+dA_1\neq0$; we put $D'=(A_0+A_1)/d=\nrd u+d\,\nrd v$, and we do not ask that $D'$ is fundamental at $p$. The elements $u,v$ of Lemma~\ref{alld-l:global} form a general left pair at every $p$, as $A_0,A_1>0$. A \emph{general right pair} is a pair $u,w\in B_p$ of orthogonal elements of trace $0$ such that $A_1=d\,\nrd u$ and $A_0=d\,\nrd w$ are nonzero elements of $\Z_p$ with $A_0+A_1\neq0$. For $p\neq d,r$ and a maximal order $\OO'$ of $B_p$ let $S(\OO')$ be the set of elements of trace $0$ of $\Z_p+2\OO'$, and for $j\ge0$ put $u_j=p^{-j}u$, $v_j=p^{-j}v$ and
+\[
+X^L_j=X^L_j(u,v)=\{\OO':\ p^{-j}(u+\sqrt d\,v)\in\wedge^2\OO'\}=\{\OO':\ v_j\in\OO',\ u_j-v_j\in S(\OO')\}.
+\]
+The second description is Lemma~\ref{lem:wedge}(2) for $p=2$ and the six products of its proof for odd $p$, applied to $(u_j,v_j)$; neither uses a hypothesis on $D'$. For odd $p$ it is the set $X(u_j,v_j)$ of the maximal orders that contain $u_j$ and $v_j$. The sets decrease with $j$, and they are finite (paragraph ``Finiteness'' below). For $\OO'\in X^L_0$ let the \emph{content} $e_p(\OO')$ be the largest $j$ with $\OO'\in X^L_j$, and put
+\[
+S^{L,G}_p(u,v)=\sum_{\OO'\in X^L_0}s(\OO')\,G\bigl(p^{e_p(\OO')}\bigr)=\sum_{j\ge0}\bigl(G(p^j)-G(p^{j-1})\bigr)\,\Sigma(X^L_j),
+\]
+with $s$ and $\Sigma$ as in Section~\ref{sec:localsets}, for $e=\chiq d(p)$ and the vertex $M_2(\Z_p)$. For a general left pair we write $S^L_p(u,v)=\Sigma(X^L_0)$; when $D'$ is fundamental at $p$, this is the sum of Section~\ref{sec:localsets}. For a general right pair let $X^R_0=X^R_0(u,w)=\{\OO':\ u+w,\ u-w\in S(\OO')\}$, so that $S^R_p(u,w)=\Sigma(X^R_0)$ as in Section~\ref{sec:localsets}.
+
+\emph{Finiteness.} Let $p$ be a prime and $a,b\in B_p$ orthogonal elements of trace $0$ with nonzero norms. They are invertible and anticommute, so $1,a,b,ab$ is a basis of $B_p$, and $R=\Z_p+\Z_pa+\Z_pb+\Z_pab$ is a lattice of rank four. An order that contains $a$ and $b$ contains $R$, and it lies in the dual lattice $R^\#=\{x\in B_p:\ \trd(xR)\subset\Z_p\}$, because the elements of an order have integral traces. There are only finitely many lattices between $R$ and $R^\#$; so only finitely many orders contain $a$ and $b$. In the basis $1,a,b,ab$ the form $\trd(xy)$ is diagonal, with entries $2$, $-2\nrd a$, $-2\nrd b$ and $-2\nrd a\,\nrd b$. So if $p$ is odd and $\nrd a$, $\nrd b$ are units, then $R^\#=R$, and $R$ is the only order that contains $a$ and $b$.
+\begin{enumerate}
+\item[(i)] Let $p\neq d,r$. Every $\OO'\in X^L_j$ contains $v_j$ and $u_j$, as $S(\OO')\subset\OO'$, and every $\OO'\in X^R_0$ contains $2u$ and $2w$. So these sets are finite.
+\item[(ii)] Let $p=d$, and $(u,v)$ a general left pair at $d$. By Lemma~\ref{lem:localgenus}(2) a lattice $L$ of the local genus with $1\in L$ is a maximal order or an $L(E,z)$. A maximal order is $L=\Z_d\oplus L^0$, as $2$ is a unit, and $[L^0,L^0]=L^0$ (for $L=M_2(\Z_d)$: $[h,e_{12}]=2e_{12}$, $[h,e_{21}]=-2e_{21}$ and $[e_{12},e_{21}]=h$); so $\wedge^2L=L^0+\sqrt d\,L^0$, and $u+\sqrt d\,v\in\wedge^2L$ exactly when $u,v\in L$. For $L=L(E,z)$, the proof of Lemma~\ref{lem:wedge}(3), which uses only that $u$ and $v$ have trace $0$, shows that $u+\sqrt d\,v\in\wedge^2L$ exactly when $d\,v\in E$ and $u-\frac12[z,v]\in\mathfrak r(E)$. Then $\frac12[z,d\,v]\in\mathfrak r(E)$, as $z\in\mathfrak r(E)$, so $d\,u\in\mathfrak r(E)$, as in the proof of Lemma~\ref{lem:localproduct}; thus $E$ contains $d\,u$ and $d\,v$. Each $E$ has $d-1$ lattices $L(E,z)$ (Lemma~\ref{lem:localgenus}(2)). So only finitely many $L$ with $1\in L$ have $u+\sqrt d\,v\in\wedge^2L$.
+\item[(iii)] In the situation of Lemma~\ref{alld-l:global}, for almost all $p$ we have $p\nmid2dr$, $u,v\in M_2(\Z_p)$ under the fixed identification $B_p=M_2(\Q_p)$, and $\nrd u,\nrd v\in\Z_p^\times$. There $M_2(\Z_p)$ is the only lattice $L_p$ with $1\in L_p$ and $u+\sqrt d\,v\in\wedge^2L_p$ (Lemma~\ref{lem:localgenus}(1) and the description of $X^L_0$ above); its content is $0$, as $p^{-1}u\notin M_2(\Z_p)$, and its sign is $1$. At $r$ the only lattice is $\OO_r$ (Lemma~\ref{lem:localgenus}(1)).
+\end{enumerate}
+A lattice of the genus is determined by its completions, which equal those of the base lattice at almost all $p$ (proof of Lemma~\ref{lem:localproduct}). So the lattices of Lemma~\ref{alld-l:global} are finite in number, and in Lemma~\ref{alld-l:product} almost all factors are~$1$.
+
+\subsubsection{The local transfer at \texorpdfstring{$d$}{d}}\label{alldd-s:statement}
+Use the matrix units, the alternating form $\omega$, the lattices $\Lambda_k=\Z_de_1+d^k\Z_de_2$, and the edge lattices $L(E,z)$ of Section~\ref{sec:Td}. Write $\chi^*(x)=\chi(d^{-v_d(x)}x)=(d,x)_d$. For a general pair at $d$ with $D'\in\Z_d$, put $a_i=v_d(A_i)$ and $m=v_d(D')$. Then $d\mid A_0$ exactly when $d\mid A_1$. A general left pair with $m\le1$ is a left pair at $d$ in the sense of Section~\ref{sec:reduction}.
+
+\emph{The sums.} For trace-zero elements $u',v'\in B_d$ let $X^L(u',v')$ be the set of lattices $L(E,z)$ with $u'+\sqrt d\,v'\in\wedge^2L(E,z)$, with $\wedge$ as in Section~\ref{sec:reduction}, and put $S^L_d(u',v')=\sum\kappa_\Lambda(z)$, the sum over $L(E,z)\in X^L(u',v')$, where $\Lambda$ is an end of $E$ as in Section~\ref{sec:Td}. By Lemma~\ref{lem:wedge}(3) (item (W) of Section~\ref{alldd-s:used}) this is the sum $S^L_d$ of Section~\ref{sec:Td}: its lattices are the $L(E,z)$ with $d\,v'\in E$ and $u'-\tfrac12[z,v']\in\mathfrak r(E)$. For a general left pair $(u,v)$ and $j\ge0$ put
+\[
+\begin{gathered}
+u_j=d^{-j}u,\qquad v_j=d^{-j}v,\\
+X^L_j(u,v)=X^L(u_j,v_j)=\{L(E,z):\ d^{-j}(u+\sqrt d\,v)\in\wedge^2L(E,z)\}.
+\end{gathered}
+\]
+For $L\in X^L_0(u,v)$ let the \emph{content} $e(L)$ be the largest $j$ with $L\in X^L_j(u,v)$; it exists by Lemma~\ref{alldd-l:levels}. Put
+\begin{equation}\label{alldd-e:SLG}
+S^{L,G}_d(u,v)=\sum_{L(E,z)\in X^L_0(u,v)}\kappa_\Lambda(z)\,\sigma\bigl(d^{e(L)}\bigr)=\sum_{j\ge0}d^j\,S^L_d(u_j,v_j);
+\end{equation}
+the two sums agree because $\sigma(d^e)=\sum_{j=0}^ed^j$ and the sets $X^L_j(u,v)$ decrease (Lemma~\ref{alldd-l:levels}(3)). For a general right pair, as in Section~\ref{sec:Td},
+\[
+S^R_d(u,w)=\sum_\Lambda\kappa_\Lambda\bigl(d(w-u)\bigr),
+\]
+the sum over the vertices $\Lambda$ with $u+w$ and $d(w-u)$ in $\operatorname{End}(\Lambda)$. For the pairs used below, the sets of lattices and of vertices in these sums are finite (Remark~\ref{alldd-r:finite}). For $\rho\in\Q_d[u]$ let $\mathfrak q(\rho)=-\trd(\rho u)$. If $\rho$ has norm $d$, then $\mathfrak q(\rho)\neq0$, because $d$ is not a square in $\Q_d$.
+
+\begin{lem}[Transfer at $d$]\label{alldd-t:Td}
+For every general left pair $(u,v)$ at $d$ and every $\rho\in\Q_d[u]$ of norm $d$,
+\[
+S^R_d(u,v\rho)=(d,\mathfrak q(\rho))_d\,S^{L,G}_d(u,v).
+\]
+Moreover, if $D'\in\Z_d$ and $a_0,a_1,m\ge2$, then $S^L_d(u,v)=0$ and $S^R_d(u,v\rho)=d\,S^R_d(u_1,v_1\rho)$.
+\end{lem}
+
+Lemma~\ref{alldd-t:Td} follows from the local calculations below, using the stated identities for the matrix, tree and edge models. Its two sides are the sums before multiplication by the common local constant $\chi(2)$.
+
+\subsubsection{Local inputs at \texorpdfstring{$d$}{d}}\label{alldd-s:used}
+
+\begin{itemize}
+\item[(W)] Lemma~\ref{lem:wedge}(3): $u+\sqrt d\,v\in\wedge^2L(E,z)$ exactly when $d\,v\in E$ and $u-\frac12[z,v]\in\mathfrak r(E)$. The lemma assumes that $D'$ is fundamental, but the proof of~(3) does not use it. That proof conjugates to $E=E_0$, $z=z_b$, notes that $L$ is spanned by $y=(1+z)/d$ and $E^0$, uses $Y_1\wedge Y_2=[Y_1,Y_2]$ and $y\wedge Y=[z,Y]/d+(2/\sqrt d)\,Y$, and concludes that $u+\sqrt d\,v\in\wedge^2L$ exactly when $v=(2/d)Y$ with $Y\in E^0$ and $u-[z,Y]/d\in\mathfrak r$. The elements $u,v$ enter only as elements of trace $0$; conjugation is compatible with $\wedge$, because $c_h(X)\wedge c_h(Y)=h(X\wedge Y)h^{-1}$ (Section~\ref{sec:reduction}, before Lemma~\ref{lem:wedge}). So (W) holds for every pair of trace-zero elements, in particular for $(u_j,v_j)$.
+\item[(D)] The first paragraph of the proof of Lemma~\ref{lem:wedge}(1), up to ``So $u+\sqrt d\,v\in\wedge^2L$ exactly when $c^{-1}\in\Z_p$'', and the sentence ``The lattice $L\cap P$ is even, so its determinant $c^2D'$ lies in $\Z_p$'', which stands after the words ``Suppose $c^{-1}\in p\Z_p$'' but does not use that supposition. For a basis $X',Y'$ of $L\cap P$ we have $X'\wedge Y'=c\,(u+\sqrt d\,v)$ with $c\in\Q_d^\times$, the multiples of $u+\sqrt d\,v$ in $\wedge^2L$ are the $\Z_d$-multiples of $X'\wedge Y'$, and $\det(L\cap P)=c^2D'\in\Z_d$. No hypothesis on $D'$ is used before the words ``For odd $p$ this contradicts''.
+\item[(O)] The proof of Lemma~\ref{lem:localproduct}, its sentences on $d$. At $d$ the lattices $L$ with $1\in L$ and $\omega_d(L;1)\neq0$ are the $L(E,z)$, with $\omega_d=\chi(2)\kappa_\Lambda(z)$. On the right, $\omega_d((\operatorname{End}\Lambda,q);y_2/2)=\chi(2)\kappa_\Lambda(y_2)$. Every $E$ that occurs on the left contains $d\,u$ and $d\,v$: ``$d\,v\in E$ and $z\in\mathfrak r(E)$ give $\frac12[z,d\,v]\in\mathfrak r(E)$ and hence $d\,u\in\mathfrak r(E)$''. None of this uses $D'$.
+\item[(K)] The definition of $\kappa_\Lambda$; the facts $\kappa_{c\Lambda}=\kappa_\Lambda$ and $\kappa_\Lambda(ta)=\chi(t)\kappa_\Lambda(a)$ for $t\in\Z_d^\times$; \eqref{eq:kappaconj} and \eqref{eq:kappaline}. They involve no pair. By the definition, $\kappa_\Lambda(a)$ depends only on $a$ modulo $d\operatorname{End}(\Lambda)$.
+\item[(LD)] Lemma~\ref{lem:leftd}, parts (1) and (2). $D'$ enters in two places. In the Notation paragraph of Section~\ref{sec:Td} (``$d$ divides $A_0$ exactly when it divides $A_1$''), which needs only $D'\in\Z_d$. And in the proof of~(1): ``$z_a^2\in d(1+d\Z_d)$ exactly when \dots\ $a^2+D'\in A_0\Z_d$. As $D'\in\Z_d$ and $a_0\ge0$, this means $a\in\Z_d$ and $a^2\equiv-D'\pmod{d^{a_0}}$'', which again needs only $D'\in\Z_d$. The proof of~(2) uses~(1), the computation \eqref{eq:bracketimage} in $E_0$ for an element $V\in E^0\smallsetminus dE^0$, Lemma~\ref{lem:localgenus}(2) and \eqref{eq:kappaconj}; none of them involves $m$. So Lemma~\ref{lem:leftd} holds for every general left pair with $D'\in\Z_d$.
+\item[(RD)] Lemma~\ref{lem:rightd}. $D'$ enters only in the first paragraph of the proof: ``The element $d\,y'$ has trace $0$ and norm $d^2D'$; so its reduction on $\Lambda/d\Lambda$ is nilpotent'', which holds for $D'\in\Z_d$. The rest of the proof uses $d\mid A_1$ (through $U^2=-dA_1$) and $uw=-wu$. So Lemma~\ref{lem:rightd} holds for every general right pair with $D'\in\Z_d$ and $d\mid A_1$.
+\item[(G)] Proposition~\ref{prop:Tdgeneric} ($d\nmid A_0A_1$). $D'$ enters in four steps of the proof, each of which needs only $D'\in\Z_d$: (i)~$A_1\equiv-A_0\pmod d$, which gives $s_0\equiv s_1$ and $A_1+cs_0\equiv A_1+A_0\equiv0\pmod d$; (ii)~``both of reduced norm $D'$'' for $y_1$ and $y'$; (iii)~``$\Lambda''=\Lambda+y'\Lambda$ is stable under $y'$, because $y'^2=-D'$''; (iv)~``The element $d\,y'$ has trace $0$ and norm $d^2D'$, so it is nilpotent and not zero on $\Lambda/d\Lambda$'' (not zero because $y'\notin\operatorname{End}(\Lambda)$). The other steps use the units $s_0,s_1$ and $\nrd u\notin\Z_d$. So for every general left pair with $d\nmid A_0A_1$ and $D'\in\Z_d$: $S^R_d(u,v\rho)=(d,\mathfrak q(\rho))_d\,S^L_d(u,v)$.
+\item[(C)] Lemma~\ref{lem:rhochoice}. Its proof uses Hilbert's Theorem~90 in $\Q_d[u]$, conjugation by $\kappa\in\Q_d[u]^\times$ (which fixes $u$ and maps $v\rho$ to $v\rho'$), \eqref{eq:kappaconj} and an identity in $\Q_d[u]$; it uses no hypothesis on $D'$. So it holds for general pairs: if the identity of Lemma~\ref{alldd-t:Td} holds for one $\rho$, it holds for all. (The left side $S^{L,G}_d$ does not involve $\rho$.)
+\item[(R)] The paragraph ``Reductions'' of the proof of Proposition~\ref{prop:Td}, its first two sentences. Two general left pairs with the same $A_0,A_1$ are conjugate (as in the proof of Lemma~\ref{lem:orbitsum}; no $D'$ is used). Conjugation by $g$ multiplies $S^R_d$ by $\chi^*(\det g)$, by \eqref{eq:kappaconj}, and does not change $\mathfrak q(\rho)$. For $S^{L,G}_d$: conjugation by $g$ maps $X^L_j(u,v)$ onto $X^L_j(gug^{-1},gvg^{-1})$, because $gL(E,z)g^{-1}=L(gEg^{-1},gzg^{-1})$ and $\wedge$ is compatible with conjugation. So it keeps the contents and multiplies $S^{L,G}_d$ by $\chi^*(\det g)$. The second sentence of the paragraph after it (``Since $v_d(D')\le1$, this leaves the following cases'') is the only place in these two paragraphs where $m\le1$ is used, and we do not use it.
+\item[(II)] Proposition~\ref{prop:Td}, Case~II, for $a_0=a_1=1$. (In Cases~II and~III Proposition~\ref{prop:Td} uses the letter $m$ for $v_d(s)=(a_1-1)/2$ and for $a_1/2-1$; here $m$ is always $v_d(D')$.) With $a_1=1$ the normal form of Case~II is $u=s\,h$ with $s\in\Z_d^\times$, $v=e_{12}-(A_0/d^2)e_{21}$, $\rho=d\,e_{11}+e_{22}$ and $w=e_{12}-(A_0/d)e_{21}$, with $\mathfrak q(\rho)=-(d-1)s$, $(d,\mathfrak q(\rho))_d=\chi(s)$ and $D'=A_0/d-s^2$. These steps use only that $a_1$ is odd. The paragraph ``The left sum'', which proves \eqref{eq:Lsum}, uses no hypothesis on $m$. For $a_0=1$ and $d\mid D'$, that is $m\ge1$, the proof says: ``If $d\mid D'$, there is one class, $a\equiv0$, and $S^L_d(u,v)=\chi(s)$''; this holds for every $m\ge1$, since $v_d(0-s)=0$. In the paragraph ``The right sum for $a_1=1$'', the vertices $\Lambda_0,\dots,\Lambda_{a_0-1}$ and the line equation $c_1t^2+2st-c_2=0$ are found without $m$. For $a_0=1$ the equation is $(t+s)^2\equiv-D'\equiv0\pmod d$, with the one root $t=-s\neq0$, and the proof gives $S^R_d(u,w)=\chi(s)\,S^L_d(u,v)$, again for every $m\ge1$.
+\item[(I)] Proposition~\ref{prop:Td}, Case~I, the right sum, up to the words ``that is, $u+w\in d\operatorname{End}(\Lambda')$''. This part uses only that $\bar u$, $\bar w$ and $\bar u+\bar w$ are nilpotent and that $uw=-wu$. The words that follow, ``and $D'=\nrd(u+w)\in d^2\Z_d$, a contradiction'', are where $m=1$ is used; we do not use them. The argument is repeated in the proof of Lemma~\ref{alldd-l:R1}.
+\item[(T)] Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td} as stated, for the left pairs of Section~\ref{sec:reduction}. Every general left pair with $D'\in\Z_d$ and $m\le1$ is one.
+\end{itemize}
+
+\subsubsection{Levels and contents}\label{alldd-s:levels}
+
+\begin{lem}\label{alldd-l:levels}
+Let $(u,v)$ be a general left pair at $d$.
+\begin{enumerate}
+\item If $D'\notin\Z_d$, then $X^L_0(u,v)=\emptyset$, and $S^R_d(u,w)=0$ for every general right pair $(u,w)$ with the same $A_0,A_1$.
+\item Let $D'\in\Z_d$ and $L\in X^L_j(u,v)$. Then $d^{2j}$ divides $A_0$, $A_1$ and $D'$ in $\Z_d$. So $e(L)\le\frac12\min(a_0,a_1,m)$; in particular all contents are $0$ when $d\nmid A_0A_1$ or $m\le1$.
+\item $X^L_{j}(u,v)\subseteq X^L_{j-1}(u,v)$ and $X^L_j(u,v)=X^L_{j-1}(u_1,v_1)$ for $j\ge1$. If $D'\in\Z_d$ and $a_0,a_1,m\ge2$, then $(u_1,v_1)$ is a general left pair with $D'_1=D'/d^2\in\Z_d$, and
+\[
+S^{L,G}_d(u,v)=S^L_d(u,v)+d\,S^{L,G}_d(u_1,v_1).
+\]
+\end{enumerate}
+\end{lem}
+
+Lemma~\ref{alldd-l:levels} follows by the wedge criterion and the determinant comparison in (W) and (D).
+
+\begin{proof}
+Let $L=L(E,z)\in X^L_j(u,v)$. By (W) for $(u_j,v_j)$ we have $d\,v_j\in E$ and $u_j-\frac12[z,v_j]\in\mathfrak r(E)$. As $\mathfrak r(E)$ is a two-sided ideal of $E$, also $\frac12[z,d\,v_j]\in\mathfrak r(E)$, so $d\,u_j=d\bigl(u_j-\frac12[z,v_j]\bigr)+\frac12[z,d\,v_j]\in\mathfrak r(E)$, as in (O). The elements of $E$ have reduced norms in $\Z_d$, and those of $\mathfrak r(E)$ in $d\Z_d$. So $d^{-2j}A_0=\nrd(d\,v_j)\in\Z_d$ and $d^{-2j}A_1=d^{-1}\nrd(d\,u_j)\in\Z_d$. By (D), $X'\wedge Y'=c\,(u+\sqrt d\,v)$ for a basis $X',Y'$ of $L\cap P$, and $d^{-j}(u+\sqrt d\,v)\in\wedge^2L$ means $d^{-j}c^{-1}\in\Z_d$, that is $v_d(c)\le-j$. Since $c^2D'=\det(L\cap P)\in\Z_d$, we get $v_d(D')\ge-2v_d(c)\ge2j$.
+
+(1) By the last argument with $j=0$, $X^L_0(u,v)\neq\emptyset$ forces $D'\in\Z_d$. On the right, a vertex of the sum has $u+w\in\operatorname{End}(\Lambda)$, while $\nrd(u+w)=D'\notin\Z_d$.
+
+(2) This was shown above. If $d\nmid A_0A_1$, then $a_0=0$.
+
+(3) The first claim holds because $\wedge^2L$ is a $\Z_d$-module, and the second because $d^{-j}(u+\sqrt d\,v)=d^{-(j-1)}(u_1+\sqrt d\,v_1)$. If $a_0,a_1,m\ge2$, then $A_0/d^2$ and $A_1/d^2$ are nonzero elements of $\Z_d$, $(A_0+A_1)/d^2\neq0$, $(A_0+dA_1)/d^2\neq0$ and $D'/d^2\in\Z_d$; these are the data of $(u_1,v_1)$. By \eqref{alldd-e:SLG} for $(u,v)$ and for $(u_1,v_1)$,
+$S^{L,G}_d(u,v)=S^L_d(u,v)+\sum_{j\ge1}d^jS^L_d(u_j,v_j)=S^L_d(u,v)+d\,S^{L,G}_d(u_1,v_1)$.
+\end{proof}
+
+\subsubsection{Two facts about an edge}\label{alldd-s:edge}
+
+\begin{lem}\label{alldd-l:edge}
+Let $E$ be the order of an edge.
+\begin{enumerate}
+\item An element $x\in E$ with $\trd x=0$ and $\nrd x\in d\Z_d$ lies in $\mathfrak r(E)$.
+\item The elements $z\in\mathfrak r(E)$ with $\trd z=0$ and $z^2\in d(1+d\Z_d)$ lie in exactly $d-1$ classes modulo $dE$.
+\end{enumerate}
+\end{lem}
+
+Lemma~\ref{alldd-l:edge} follows by the matrix calculation below.
+
+\begin{proof}
+Every edge is conjugate to $\Lambda_0\supset\Lambda_0'=d\Z_de_1\oplus\Z_de_2$ (Section~\ref{sec:Td}, ``Edges''). Its order is $E_0=\{x\in M_2(\Z_d):\ x_{12}\in d\Z_d\}$, and $\mathfrak r(E_0)=\bigl(\begin{smallmatrix}d\Z_d&d\Z_d\\ \Z_d&d\Z_d\end{smallmatrix}\bigr)$.
+(1) Write $x=\bigl(\begin{smallmatrix}p&dq\\ s&-p\end{smallmatrix}\bigr)$ with $p,q,s\in\Z_d$. Then $\nrd x=-p^2-dqs$, so $p\in d\Z_d$ and $x\in\mathfrak r(E_0)$.
+(2) Write $z=\bigl(\begin{smallmatrix}d\alpha&d\beta\\ \gamma&-d\alpha\end{smallmatrix}\bigr)$ with $\alpha,\beta,\gamma\in\Z_d$. Then $z^2=d^2\alpha^2+d\beta\gamma$, which lies in $d(1+d\Z_d)$ exactly when $\beta\gamma\equiv1\pmod d$. Since $dE_0=\bigl(\begin{smallmatrix}d\Z_d&d^2\Z_d\\ d\Z_d&d\Z_d\end{smallmatrix}\bigr)$, the class of $z$ modulo $dE_0$ is given by $(\beta\bmod d,\ \gamma\bmod d)$. There are $d-1$ pairs in $\F_d^2$ with $\beta\gamma=1$.
+\end{proof}
+
+Part~(2) is the count ``for each $E$ there are $d-1$ lattices $L(E,z)$'' at the end of the proof of Lemma~\ref{lem:localproduct}, because $L(E,z)$ determines $z$ modulo $dE$ (proof of Lemma~\ref{lem:leftd}(2)) and depends only on that class (Lemma~\ref{lem:localgenus}(2)).
+
+\begin{rem}[finiteness]\label{alldd-r:finite}
+\leavevmode
+\begin{enumerate}
+\item Let $u',v'\in B_d$ be orthogonal elements of trace~$0$ with nonzero norms, for example $u_j,v_j$ for a general left pair. Then $X^L(u',v')$ is finite. Indeed, let $L(E,z)\in X^L(u',v')$. By (W), $d\,v'\in E$ and $u'-\frac12[z,v']\in\mathfrak r(E)$, and then $d\,u'\in\mathfrak r(E)\subseteq E$, as in the proof of Lemma~\ref{alldd-l:levels}. As $u'$ and $v'$ anticommute and are invertible, $1,u',v',u'v'$ is a basis of $B_d$; so $R=\Z_d+\Z_d\,du'+\Z_d\,dv'+\Z_d\,d^2u'v'$ is a lattice of rank four, and $R\subseteq E$. An order that contains $R$ lies in the dual lattice $R^\#=\{x\in B_d:\ \trd(xR)\subseteq\Z_d\}$, because its elements have traces in $\Z_d$, and only finitely many lattices lie between $R$ and $R^\#$. So only finitely many $E$ occur. For a fixed $E$, the lattice $L(E,z)=E^0+\Z_d\,\frac{1+z}d$ depends only on $z$ modulo $dE$: if $z'=z+dx$ with $x\in E$ and $\trd z'=\trd z=0$, then $x\in E^0$ and $\frac{1+z'}d=\frac{1+z}d+x$. As $\mathfrak r(E)/dE$ is finite, each $E$ carries only finitely many $L(E,z)$.
+\item Let $(u,w)$ be a general right pair, and $\Lambda$ a vertex with $u+w$ and $d(w-u)$ in $\operatorname{End}(\Lambda)$. Then $\operatorname{End}(\Lambda)$ contains $2du=d(u+w)-d(w-u)$ and $2dw=d(u+w)+d(w-u)$, hence $du$ and $dw$, as $2$ is a unit. The argument of~(1), with $R=\Z_d+\Z_d\,du+\Z_d\,dw+\Z_d\,d^2uw$, gives only finitely many maximal orders $\operatorname{End}(\Lambda)$, and a maximal order determines its vertex.
+\item A maximal order $\OO$ of $B_d$ is $\Z_d\oplus\OO^0$, as $2$ is a unit, and $[\OO^0,\OO^0]=\OO^0$ (for $\OO=M_2(\Z_d)$: $[h,e_{12}]=2e_{12}$, $[h,e_{21}]=-2e_{21}$ and $[e_{12},e_{21}]=h$). So $\wedge^2\OO=\OO^0+\sqrt d\,\OO^0$, and for $u',v'$ as in~(1), $u'+\sqrt d\,v'\in\wedge^2\OO$ exactly when $u',v'\in\OO$. By the argument of~(1), with $R=\Z_d+\Z_d\,u'+\Z_d\,v'+\Z_d\,u'v'$, only finitely many maximal orders have this property.
+\end{enumerate}
+\end{rem}
+
+\subsubsection{Cancellation and descent at \texorpdfstring{$d$}{d}}\label{alldd-s:lemmas}
+
+\begin{lem}\label{alldd-l:L0}
+Let $(u,v)$ be a general left pair at $d$ with $D'\in\Z_d$, $a_0\ge2$ and $m\ge2$. Then every lattice of $X^L_0(u,v)$ lies on an edge $E$ with $v\in E$, and $S^L_d(u,v)=0$.
+\end{lem}
+
+Lemma~\ref{alldd-l:L0} follows from the edge calculation and the left classes of Lemma~\ref{lem:leftd}.
+
+\begin{proof}
+By Lemma~\ref{lem:leftd}(2), which holds here by (LD), $S^L_d(u,v)=\sum_a\kappa_\Lambda(z_a)$. The sum is over the classes $a$ modulo $d^{a_0}$ with $a^2\equiv-D'\pmod{d^{a_0}}$, $d\,v\in E_a$ and $v\notin E_a$, where $z_a=(u+a)v^{-1}$ and $E_a$ is the order of the edge whose radical contains $z_a$. The lattices of $X^L_0(u,v)$ on edges with $v\notin E$ correspond to these classes, and those on edges with $v\in E$ contribute $0$. We show that there is no such class.
+
+Suppose $a\in\Z_d$ is one. Since $a_0\ge2$ and $m\ge2$, $a^2\in-D'+d^{a_0}\Z_d\subseteq d^2\Z_d$, so $v_d(a)\ge1$. The element $V=d\,v$ lies in $E_a$, has trace $0$, and $\nrd V=A_0\in d\Z_d$; so $V\in\mathfrak r(E_a)$ by Lemma~\ref{alldd-l:edge}(1). Since $v^{-1}=-v/\nrd v=-d^2v/A_0$, for $t\in\Z_d$ the number $b_t=a+d^{a_0-1}t$ has
+\[
+z_{b_t}=z_a+d^{a_0-1}t\,v^{-1}=z_a-t\,\varepsilon\,V,\qquad\varepsilon=d^{a_0}/A_0\in\Z_d^\times .
+\]
+So $z_{b_t}\in\mathfrak r(E_a)$ and $\trd z_{b_t}=0$. Next, $b_t^2=a^2+2at\,d^{a_0-1}+t^2d^{2a_0-2}\equiv a^2\pmod{d^{a_0}}$, because $v_d(a)\ge1$ and $2a_0-2\ge a_0$. So $b_t^2\equiv-D'\pmod{d^{a_0}}$, and $z_{b_t}^2\in d(1+d\Z_d)$ by Lemma~\ref{lem:leftd}(1). For $t\not\equiv t'\pmod d$ the difference $z_{b_t}-z_{b_{t'}}=-(t-t')\varepsilon V$ is not in $dE_a$, because $V\notin dE_a$ (as $v\notin E_a$). Hence $z_{b_0},\dots,z_{b_{d-1}}$ are $d$ elements of $\mathfrak r(E_a)$ of trace $0$ with square in $d(1+d\Z_d)$, in $d$ different classes modulo $dE_a$. This contradicts Lemma~\ref{alldd-l:edge}(2).
+\end{proof}
+
+\begin{lem}\label{alldd-l:R1}
+Let $(u,w)$ be a general right pair at $d$ with $D'\in\Z_d$ and $a_0,a_1\ge2$. Let $Y$ be the set of vertices $\Lambda$ with $u,w\in\operatorname{End}(\Lambda)$ and $u+w\in d\operatorname{End}(\Lambda)$. Then
+\[
+S^R_d(u,w)=\chi(2)\,d\sum_{\Lambda\in Y}\kappa_\Lambda(u).
+\]
+If $m=1$, then $Y=\emptyset$ and $S^R_d(u,w)=0$. If $m\ge2$, then $(u_1,w_1)=(d^{-1}u,d^{-1}w)$ is a general right pair with $D'_1=D'/d^2\in\Z_d$, and $S^R_d(u,w)=d\,S^R_d(u_1,w_1)$.
+\end{lem}
+
+Lemma~\ref{alldd-l:R1} follows from the edge calculation and the right sets of Lemma~\ref{lem:rightd}.
+
+Since $v_d(A_0+A_1)\ge2$, here $m\ge1$.
+
+\begin{proof}
+As $d\mid A_1$, Lemma~\ref{lem:rightd} applies, by (RD):
+\[
+S^R_d(u,w)=\chi(2)\sum_{\Lambda'}\sum_l\chi\bigl(\bar\omega(\bar u\,\xi,\xi)\bigr),
+\]
+where $\Lambda'$ runs over the vertices with $u,w\in\operatorname{End}(\Lambda')$, and $l=\F_d\xi$ over the lines of $\Lambda'/d\Lambda'$ that are stable under $N=\bar u+\bar w$ and not under $\bar u$. On such a $\Lambda'$ the maps $\bar u$, $\bar w$ and $N$ have trace $0$ and determinants $A_1/d$, $A_0/d$ and $D'$ modulo $d$, which are $0$; so they are nilpotent, and $\bar u^2=0$.
+
+Let $l=\F_d\xi$ be a line of the sum. A nilpotent map annihilates every line that it stabilises, so $N\xi=0$ and $\bar w\xi=-\bar u\xi$. The vector $\eta=\bar u\xi$ is not in $l$, so $\xi,\eta$ is a basis. We have $\bar u\eta=\bar u^2\xi=0$, and $\bar w\eta=\bar w\bar u\xi=-\bar u\bar w\xi=\bar u^2\xi=0$, because $uw=-wu$. So $N=0$ on both basis vectors, that is, $u+w\in d\operatorname{End}(\Lambda')$ and $\Lambda'\in Y$. (This is (I).) Conversely let $\Lambda'\in Y$. Then $N=0$, so every line is stable under $N$. If $\bar u=0$ there is no line in the sum, and $\kappa_{\Lambda'}(u)=0$. If $\bar u\neq0$, then $\ker\bar u$ is the only line stable under $\bar u$, so the lines of the sum are the $d$ other lines, each spanned by some $\xi\notin\ker\bar u$. For each of them $\chi(\bar\omega(\bar u\,\xi,\xi))=\kappa_{\Lambda'}(u)$, by the definition of $\kappa$ with a lift $x$ of $\xi$, for which $ux\notin d\Lambda'$. This proves the formula.
+
+If $\Lambda\in Y$, then $D'=\nrd(u+w)\in d^2\Z_d$; so $Y=\emptyset$ when $m=1$. Let $m\ge2$. Then $A_1/d^2=d\,\nrd u_1$ and $A_0/d^2=d\,\nrd w_1$ are nonzero elements of $\Z_d$, their sum is $D'/d\neq0$, and $D'_1=D'/d^2\in\Z_d$. By definition,
+\[
+S^R_d(u_1,w_1)=\sum_\Lambda\kappa_\Lambda(w-u),
+\]
+the sum over the vertices $\Lambda$ with $d^{-1}(u+w)$ and $w-u$ in $\operatorname{End}(\Lambda)$. These are the vertices of $Y$: if $d^{-1}(u+w)$ and $w-u$ lie in $\operatorname{End}(\Lambda)$, then so do $2u=(u+w)-(w-u)$ and $2w$, hence $u$ and $w$, and $u+w\in d\operatorname{End}(\Lambda)$; the converse is clear. For $\Lambda\in Y$ we have $w-u=(u+w)-2u\equiv-2u\pmod{d\operatorname{End}(\Lambda)}$, so by (K) $\kappa_\Lambda(w-u)=\kappa_\Lambda(-2u)=\chi(-2)\kappa_\Lambda(u)=\chi(2)\kappa_\Lambda(u)$. Hence $S^R_d(u_1,w_1)=\chi(2)\sum_{\Lambda\in Y}\kappa_\Lambda(u)$, and $S^R_d(u,w)=d\,S^R_d(u_1,w_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{alldd-t:Td}]
+
+Let $(u,v)$ be a general left pair at $d$, $\rho\in\Q_d[u]$ of norm $d$, and $w=v\rho$. If $D'\notin\Z_d$, both sides are $0$ by Lemma~\ref{alldd-l:levels}(1). Let $D'\in\Z_d$. We use induction on $m$.
+
+\emph{(a) $d\nmid A_0A_1$.} All contents are $0$ (Lemma~\ref{alldd-l:levels}(2)), so $S^{L,G}_d=S^L_d$, and the claim is (G).
+
+\emph{(b) $m\le1$.} Then $(u,v)$ is a left pair of Section~\ref{sec:reduction}, all contents are $0$, and the claim is (T).
+
+\emph{(c) $m\ge2$ and $d\mid A_0A_1$.} Then $a_0,a_1\ge1$. If $a_0\neq a_1$, then $m+1=v_d(A_0+A_1)=\min(a_0,a_1)$, so $a_0,a_1\ge3$. If $a_0=a_1$, then either $a_0=a_1=1$ or $a_0=a_1\ge2$. So there are two cases.
+
+\emph{(c1) $a_0=a_1=1$.} All contents are $0$ (Lemma~\ref{alldd-l:levels}(2)). By (R) and (C) we may take the normal form of Case~II of Proposition~\ref{prop:Td}, and by (II), $S^R_d(u,w)=\chi(s)\,S^L_d(u,v)=(d,\mathfrak q(\rho))_d\,S^{L,G}_d(u,v)$.
+
+\emph{(c2) $a_0,a_1\ge2$.} By Lemma~\ref{alldd-l:levels}(3), $(u_1,v_1)$ is a general left pair with $m_1=m-2$, and $S^{L,G}_d(u,v)=S^L_d(u,v)+d\,S^{L,G}_d(u_1,v_1)$. By Lemma~\ref{alldd-l:L0}, $S^L_d(u,v)=0$. Also $\rho\in\Q_d[u_1]=\Q_d[u]$ has norm $d$, $v_1\rho=d^{-1}w=w_1$, and by Lemma~\ref{alldd-l:R1}, $S^R_d(u,w)=d\,S^R_d(u_1,w_1)$. For the pair $(u_1,v_1)$ the number $\mathfrak q$ is $-\trd(\rho u_1)=\mathfrak q(\rho)/d$, and $(d,d)_d=(d,-1)_d=\chi(-1)=1$; so $(d,\mathfrak q(\rho)/d)_d=(d,\mathfrak q(\rho))_d$. By induction, $S^R_d(u_1,w_1)=(d,\mathfrak q(\rho))_d\,S^{L,G}_d(u_1,v_1)$. Hence
+\[
+S^R_d(u,w)=d\,(d,\mathfrak q(\rho))_d\,S^{L,G}_d(u_1,v_1)=(d,\mathfrak q(\rho))_d\,S^{L,G}_d(u,v).
+\]
+The last assertion follows from Lemmas~\ref{alldd-l:L0} and~\ref{alldd-l:R1}.
+\end{proof}
+
+\begin{rem}\label{alldd-r:sizes}
+Let $D'\in\Z_d$, let $w=v\rho$ be as in Lemma~\ref{alldd-t:Td}, and let $\mu=\min(a_0,a_1,m)$ and $J=\lfloor\mu/2\rfloor$. Case~(c2) applies to $(u_j,v_j)$ exactly when $\mu-2j\ge2$, that is, for $j<J$. So
+\[
+S^{L,G}_d(u,v)=d^J\,S^L_d(u_J,v_J),\qquad S^R_d(u,w)=d^J\,S^R_d(u_J,w_J),
+\]
+where $(u_J,v_J)$ falls under (a), (b) or (c1): only the deepest level contributes. Its sums have the sizes given by Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td} and by (II).
+\end{rem}
+
+\subsubsection{Local products and the primes outside \texorpdfstring{$d$}{d}}
+
+\begin{lem}\label{alld-l:product}
+In the situation of Lemma~\ref{alld-l:global}, with $u,v\in B$,
+\[
+4\,\Lambda_D(2A_0)=\chi(2)\,\lambda_r(A_1)\prod_{p\neq r}S^{L,G}_p(u,v),
+\]
+where the factor $S^{L,G}_d$ is defined in Section~\ref{alldd-s:statement}. Almost all factors are $1$.
+\end{lem}
+
+The proof of Lemma~\ref{alld-l:product} uses Theorem~\ref{thm:signrule}, Lemma~\ref{alld-l:global}, Lemma~\ref{alld-l:atr} and the paragraph ``Finiteness'', and, from the earlier sections, Lemma~\ref{lem:localgenus}, \eqref{eq:weightproduct}, \eqref{eq:signorder}, Lemma~\ref{lem:wedge} and the proof of Lemma~\ref{lem:localproduct}(1).
+
+\begin{proof}
+This is the proof of Lemma~\ref{lem:localproduct}(1), with the condition $\det(L\cap P)=D$ replaced by $u+\sqrt d\,v\in\wedge^2L$ and the weight $G(n(L))$ added. Both are local: $\wedge^2L\otimes\Z_p=\wedge^2L_p$, so $u+\sqrt d\,v\in\wedge^2L$ exactly when it lies in every $\wedge^2L_p$, and then $n(L)=\prod_pp^{e_p(L_p)}$, where $e_p(L_p)$ is the largest $j$ with $p^{-j}(u+\sqrt d\,v)\in\wedge^2L_p$. Since $G$ is multiplicative and $\psi_L(1)$ is the product \eqref{eq:weightproduct}, the sum of Lemma~\ref{alld-l:global} is the product of the local sums. At $p\neq d,r$ the lattices with $1\in L_p$ are the maximal orders, with the signs \eqref{eq:signorder} (Lemma~\ref{lem:localgenus}), and the local sum is $S^{L,G}_p$. At $d$ the maximal orders have weight zero and the edge lattices have weight $\chi(2)\kappa_\Lambda(z)$. Their membership and contents are those of $X^L_j$ in Section~\ref{alldd-s:statement}, and $G(d^e)=\sigma(d^e)$. Thus the local factor at $d$ is $\chi(2)S^{L,G}_d(u,v)$. Let $p\nmid fd$, so that $D$ is fundamental at $p$. For a basis $X',Y'$ of $L_p\cap P$ write $u+\sqrt d\,v=c_pX'\wedge Y'$; then $\det(L_p\cap P)=c_p^{-2}D$, as in the proof of Lemma~\ref{alld-l:global}. If $c_p\in\Z_p$, then $D/c_p^2$ is the determinant of an even binary lattice over $\Z_p$; so it lies in $\Z_p$, and for $p=2$ it is $\equiv0,3\pmod4$. Since $D$ is fundamental at $p$, this forces $c_p\in\Z_p^\times$. So $e_p=0$, the condition is $\det(L_p\cap P)\in D\Z_p^\times$, and the local factor is the one of Lemma~\ref{lem:localproduct}. At $r$ the only lattice is $\OO_r$, with sign $1$ and $G(r^e)=1$ because $\chi(r)=1$; it counts exactly when $u+\sqrt d\,v\in\wedge^2\OO_r$, that is, when $r\mid A_1$ (Lemma~\ref{alld-l:atr}). Almost all factors are $1$ by the paragraph ``Finiteness''.
+\end{proof}
+
+\begin{lem}\label{alld-l:atr}
+Let $A_0,A_1$ be nonzero elements of $\Z_r$, and $u,v\in B\otimes\Q_r$ orthogonal of trace $0$ with $\nrd u=A_1/d$ and $\nrd v=A_0/d^2$. Then $u+\sqrt d\,v\in\wedge^2\OO_r$ exactly when $v_r(A_1)\ge1$. This holds without any hypothesis on $D'=\nrd u+d\,\nrd v$.
+\end{lem}
+
+\begin{proof}
+Here $D'\neq0$: as $r$ splits in $\Kf$, $d=s^2$ with $s\in\Z_r^\times$, and $D'=\nrd(u+s\,v)\neq0$, since $B\otimes\Q_r$ is a division algebra and $u+s\,v\neq0$. By the proof of Lemma~\ref{lem:wedge}(1) up to the words ``Suppose $c^{-1}\in p\Z_p$'', which needs only $D'\neq0$, $u+\sqrt d\,v\in\wedge^2\OO_r$ exactly when $v_r(\det(P\cap\OO_r))\le v_r(D')$. The proof of Lemma~\ref{lem:atr} computes $P\cap\OO_r$ without fact~(i): with $n_0=v_r(A_0)$, $n_1=v_r(A_1)$, $i=\lfloor n_0/2\rfloor$ and $j=\lfloor(n_0+\min(n_0,n_1))/2\rfloor$, the determinant is $4(\nrd v)^2D'r^{-2i-2j}$, so the condition is $i+j\ge n_0$. By fact~(iii), which uses that $r$ is odd, $n_0$ and $n_1$ are not both even. If $n_0\le n_1$, then $i+j-n_0=\lfloor n_0/2\rfloor\ge0$. If $1\le n_1<n_0$, then $i+j\ge\lfloor n_0/2\rfloor+\lfloor(n_0+1)/2\rfloor=n_0$. If $n_1=0$, then $n_0$ is odd and $i+j-n_0=-1$.
+\end{proof}
+
+\subsubsection{The local statements}\label{alld-s:local}
+
+For $p\neq r$ consider:
+\begin{itemize}
+\item[$(\mathrm T^G_p)$] For every general left pair $(u,v)$ at $p$ and every $\rho\in\Q_p[u]$ of norm $d$: $S^R_p(u,v\rho)=(d,\mathfrak q(\rho))_p\,S^{L,G}_p(u,v)$.
+\item[$(\mathrm V^G_p)$] Let $\chiq d(p)=-1$. For every general left pair with $v_p(A_1)$ odd, $S^{L,G}_p(u,v)=0$; and for every general right pair with $v_p(A_1)$ odd, $S^R_p(u,w)=0$.
+\end{itemize}
+Here $\mathfrak q(\rho)=-\trd(\rho u)$, and the symbol is read as $1$ when $\mathfrak q(\rho)=0$, as in Section~\ref{sec:reduction}. For a general pair with $D'$ fundamental at $p$ all contents are $0$ (proof of Lemma~\ref{alld-l:product} outside $d$, and Lemma~\ref{alldd-l:levels} at $d$), so $(\mathrm T^G_p)$ and $(\mathrm V^G_p)$ are $(\mathrm T_p)$ and $(\mathrm V_p)$ of Section~\ref{sec:reduction} for these pairs.
+
+\begin{prop}\label{alld-p:split}
+Let $p\neq d,r$ with $\chiq d(p)=1$; this includes $p=2$ when $d\equiv1\pmod8$. Then $(\mathrm T^G_p)$ holds.
+\end{prop}
+
+The proof of Proposition~\ref{alld-p:split} uses Lemma~\ref{lem:rhochoice} and two paragraphs of the proof of Proposition~\ref{prop:Tp}: the opening paragraph (the set $S(\OO')$) and ``First case: $\chiq d(p)=1$''.
+
+\begin{proof}
+Here $G(p^e)=1$ for all $e$, so $S^{L,G}_p(u,v)=\Sigma(X^L_0)=S^L_p(u,v)$. The first case of the proof of Proposition~\ref{prop:Tp} (``First case: $\chiq d(p)=1$'') shows $S^R_p(u,sv)=S^L_p(u,v)$ for $s^2=d$; it uses the description of $X^L_0$ above; the facts on $S(\OO')$ in the opening paragraph of that proof (for $p=2$, $S(\OO')$ contains $2\OO'^0$, and an element $x\in S(\OO')$ lies in $2\OO'^0$ exactly when $\nrd x$ is even); and, for $p=2$, that $\nrd(2v)=4A_0/d^2$ is even, which holds for $A_0\in\Z_2$. Neither paragraph uses that $D'$ is fundamental. Lemma~\ref{lem:rhochoice}, whose proof does not use it either, gives every $\rho$.
+\end{proof}
+
+\subsubsection{The primes with \texorpdfstring{$\chiq d(p)=-1$}{chi d(p)=-1}}\label{alld-s:inert}
+
+In this section $p\neq d,r$ is a prime with $\chiq d(p)=-1$; it may be $2$, when $d\equiv5\pmod8$. So $e=-1$ and $s(\OO')=(-1)^{\delta(M_2(\Z_p),\OO')}$; adjacent vertices have opposite signs. For a vertex set $Z$ let $\Tu(Z)$ be the set of vertices at distance at most $1$ from $Z$. For $z\in B_p$ let $X(z)$ be the set of maximal orders that contain $z$, and for $y\in B_p$ of trace $0$ let $\Fix(y)=\{\OO':\ y\in S(\OO')\}$. For odd $p$, $\Fix(y)=X(y)$. A set of vertices is \emph{convex} if it contains the geodesic between any two of its vertices.
+
+\begin{lem}\label{alld-l:tree}
+Let $\mathcal T$ be a tree in which every vertex has $q+1$ neighbours, and $s$ a function on its vertices with values $\pm1$ and $s(y')=-s(y)$ for adjacent $y,y'$.
+\begin{enumerate}
+\item For a finite nonempty convex set $Z$, $\sum_{y\in\Tu(Z)}s(y)=-q\sum_{y\in Z}s(y)$.
+\item For convex sets $Z_1,Z_2$ with $Z_1\cap Z_2\neq\emptyset$, $\Tu(Z_1)\cap\Tu(Z_2)=\Tu(Z_1\cap Z_2)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) $Z$ spans a subtree with $|Z|-1$ edges. A vertex $x\notin Z$ adjacent to $Z$ has exactly one neighbour in $Z$, since two would close a cycle with the path between them in $Z$. A vertex $y\in Z$ has $q+1-\deg_Z(y)$ neighbours outside $Z$, each with the sign $-s(y)$. So the sum over $\Tu(Z)$ is $\sum_Zs(y)\bigl(1-(q+1)+\deg_Z(y)\bigr)$, and $\sum_Zs(y)\deg_Z(y)$ is the sum over the edges of $Z$ of $s(y)+s(y')=0$.
+
+(2) The inclusion $\supset$ is clear. Let $z\in\Tu(Z_1)\cap\Tu(Z_2)$ and $c\in Z_1\cap Z_2$. If $z\in Z_1\cap Z_2$ we are done. If $z\in Z_1\smallsetminus Z_2$, let $b\in Z_2$ be adjacent to $z$. Since $z\notin Z_2$, $z$ is not on the geodesic $[b,c]\subset Z_2$, so $b$ is on $[z,c]\subset Z_1$; hence $b\in Z_1\cap Z_2$. The case $z\in Z_2\smallsetminus Z_1$ is the same. If $z$ lies in neither, let $a\in Z_1$ and $b\in Z_2$ be adjacent to $z$. The geodesic $[a,c]$ lies in $Z_1$ and avoids $z$, so $z,a,\dots,c$ is the geodesic from $z$ to $c$; likewise $z,b,\dots,c$. So $a=b\in Z_1\cap Z_2$.
+\end{proof}
+
+\begin{lem}\label{alld-l:order}
+Let $a,b\in M_2(\Q_p)$ have $\trd a,\nrd a,\trd b,\nrd b,\trd(ab)\in\Z_p$. Then some maximal order contains $a$ and $b$.
+\end{lem}
+
+\begin{proof}
+For all $x,y$ we have $xy+yx=\trd(x)y+\trd(y)x+\trd(xy)-\trd(x)\trd(y)$, by the Cayley--Hamilton identity for $x$, $y$ and $x+y$. With $a^2=\trd(a)a-\nrd(a)$ and $b^2=\trd(b)b-\nrd(b)$ this shows that $R=\Z_p+\Z_pa+\Z_pb+\Z_pab$ is closed under multiplication. Then $\Lambda=R\,\Z_p^2$ is a lattice, and $R\subset\operatorname{End}(\Lambda)$.
+\end{proof}
+
+\begin{lem}\label{alld-l:tube}
+Let $z\in M_2(\Q_p)$ with $(\trd z)^2\neq4\nrd z$ and $X(z)\neq\emptyset$. Then $X(z)$ is convex and $X(pz)=\Tu(X(z))$. For $y\in B_p$ of trace $0$ with $\nrd y\neq0$ and $\Fix(y)\neq\emptyset$, also $\Fix(y)$ is convex and $\Fix(py)=\Tu(\Fix(y))$.
+\end{lem}
+
+\begin{proof}
+Let $K=\Q_p[z]$, a quadratic \'etale algebra, with maximal order $\OO_K$. The module $\Q_p^2$ is free of rank one over $K$; fix an identification with $K$. The orders of $K$ are the $R_a=\Z_p+p^a\OO_K$, $a\ge0$, since an order $R$ has $R/\Z_p$ a nonzero submodule of $\OO_K/\Z_p\cong\Z_p$. For a lattice $\Lambda$ let $a(\Lambda)$ be defined by $\operatorname{End}(\Lambda)\cap K=R_{a(\Lambda)}$; it depends only on the vertex. Since $z$ lies in a maximal order, it is integral, so $z\in\OO_K$ and $\Z_p[z]=R_c$ for some $c\ge0$, and $\Z_p[pz]=\Z_p+pR_c=R_{c+1}$. So $X(z)=\{a\le c\}$ and $X(pz)=\{a\le c+1\}$.
+
+We show that $a(\Lambda)$ is the distance from $[\Lambda]$ to $Y_0=\{a=0\}$, which is not empty, as it contains the class of $\OO_K$; then $X(z)$ and $X(pz)$ are the sets at distance $\le c$ and $\le c+1$ from $Y_0$, and $X(pz)=\Tu(X(z))$. If $\Lambda\supset\Lambda'\supset p\Lambda$, then $p\,(\operatorname{End}\Lambda\cap K)$ maps $\Lambda'$ into $p\Lambda\subset\Lambda'$, so $R_{a(\Lambda)+1}\subset R_{a(\Lambda')}$; by symmetry $|a(\Lambda)-a(\Lambda')|\le1$ for adjacent vertices, and $a(\Lambda)$ is at most the distance. Conversely, if $a=a(\Lambda)\ge1$, then $\Lambda''=R_{a-1}\Lambda$ satisfies $\Lambda\subsetneq\Lambda''$, because $R_{a-1}\not\subset R_a$, and $p\Lambda''\subset\Lambda$, because $pR_{a-1}\subset R_a$; and $\Lambda''\neq p^{-1}\Lambda$, because $\operatorname{End}(\Lambda'')\supset R_{a-1}$. So $[\Lambda'']$ is adjacent to $[\Lambda]$ with $a(\Lambda'')=a-1$, and by induction the distance is at most $a$.
+
+$X(z)$ is convex: if $\Lambda\supset\Lambda''$ are stable under $z$, with $\Lambda''\not\subset p\Lambda$, the vertices of the geodesic between them are the classes of the lattices $\Lambda''+p^i\Lambda$, which are stable under $z$.
+
+For odd $p$ the statement on $\Fix$ is the one on $X$. Let $p=2$. An element $y\in S(\OO')$ is $2m-\trd(m)$ with $m\in\OO'$, and $\nrd y=4\nrd m-\trd(m)^2$; so $\Fix(y)\neq\emptyset$ forces $\nrd y\equiv0,3\pmod4$, and then $\trd(m)\equiv t\pmod 2$, where $t\in\{0,1\}$ and $t\equiv\nrd y\pmod2$. Hence $\Fix(y)=X(z)$ with $z=(t+y)/2$. Also $\nrd(2y)\equiv0\pmod4$, so $\Fix(2y)=X(y)$; it contains $\Fix(y)$, so it is not empty. Since $X(y)=X(2z-t)=X(2z)$, we get $\Fix(2y)=X(2z)=\Tu(X(z))=\Tu(\Fix(y))$, and $\Fix(y)=X(z)$ is convex. Here $(\trd z)^2-4\nrd z=-\nrd y\neq0$.
+\end{proof}
+
+Now let $(u,v)$ be a general left pair at $p$ and $\rho\in\Q_p[u]$ of norm $d$, and put $w=v\rho$. Then $w$ has trace $0$, $uw=-wu$ and $\nrd w=d\,\nrd v$ (first two sentences of the proof of Proposition~\ref{prop:goodprime}, which hold for every such pair), and $(u,w)$ is a general right pair. For $j\ge0$ put $w_j=p^{-j}w$ and
+\[
+X^R_j=X^R_0(u_j,w_j)=\Fix(u_j+w_j)\cap\Fix(u_j-w_j),\qquad X^L_j=X(v_j)\cap\Fix(u_j-v_j).
+\]
+Write $n_0=v_p(A_0)$, $n_1=v_p(A_1)$ and $D_j=D'/p^{2j}$. Recall from Section~\ref{sec:reduction} that $n_1$ is even when $\rho$ exists, since $(d,A_1)_p=(d,-dA_1)_p=1$.
+
+\begin{lem}\label{alld-l:levels}
+Let $j\ge0$. The following are equivalent: (a) $X^L_j\neq\emptyset$; (b) $X^R_j\neq\emptyset$; (c) $n_0\ge2j$, $n_1\ge2j$, and, if $p=2$, $D_j$ lies in $\Z_2$ and $D_j\equiv0,3\pmod4$.
+\end{lem}
+
+\begin{proof}
+Put $A'_i=A_i/p^{2j}$, so that $\nrd u_j=A'_1/d$, $\nrd v_j=A'_0/d^2$, $\nrd w_j=A'_0/d$ and $A'_0+A'_1=dD_j$. Since $u_j$ is orthogonal to $v_j$ and to $w_j$, $\trd(u_jv_j)=\trd(u_jw_j)=0$.
+
+\emph{Odd $p$.} Here $X^L_j=X(u_j)\cap X(v_j)$ and $X^R_j=X(u_j)\cap X(w_j)$. Elements of a maximal order have integral norms. Conversely, if the norms are integral, Lemma~\ref{alld-l:order} gives a common maximal order. Since $d$ is a unit, both conditions are (c).
+
+\emph{$p=2$, left.} If $\OO'\in X^L_j$, then $v_j\in\OO'$ and $y=u_j-v_j\in S(\OO')\subset\OO'$, so $u_j\in\OO'$, and $n_0,n_1\ge2j$. Then
+\begin{equation}\label{alld-e:nrdy}
+d^2\nrd y=dA'_1+A'_0=d\,D_j+(d-1)A'_1\equiv d\,D_j\pmod4,
+\end{equation}
+so $\nrd y\equiv D_j\pmod4$, and $\nrd y\equiv0,3\pmod4$ since $y\in S(\OO')$. Conversely assume~(c). By~\eqref{alld-e:nrdy}, $\nrd y\equiv0,3\pmod4$. Let $t\in\{0,1\}$ with $t\equiv\nrd y\pmod2$ and $z=(t+y)/2$; then $\trd z=t$ and $\nrd z=(t^2+\nrd y)/4\in\Z_2$. Moreover $\trd(v_jz)=\trd(v_jy)/2=\nrd v_j\in\Z_2$. By Lemma~\ref{alld-l:order} some $\OO'$ contains $v_j$ and $z$, and then $y=2z-t\in S(\OO')$.
+
+\emph{$p=2$, right.} Let $y_\pm=u_j\pm w_j$; then $\nrd y_\pm=D_j$ and $\trd(y_+y_-)=2(\nrd w_j-\nrd u_j)=2(A'_0-A'_1)/d$. If $\OO'\in X^R_j$, then $D_j\in\Z_2$ and $D_j\equiv0,3\pmod4$. Write $y_\pm=2m_\pm-t_\pm$ with $m_\pm\in\OO'$ and $t_\pm=\trd m_\pm$; then $\trd(y_+y_-)=4\trd(m_+m_-)-2t_+t_-$, and $t_\pm\equiv D_j\pmod2$. If $D_j$ is odd, $\trd(y_+y_-)\equiv2\pmod4$, so $A'_0-A'_1$ is a unit; as $A'_0+A'_1=dD_j$ is a unit as well, $A'_0$ and $A'_1$ lie in $\Z_2$. If $4\mid D_j$, then $\trd(y_+y_-)\equiv0\pmod4$, so $A'_0-A'_1\in2\Z_2$, and with $A'_0+A'_1\in4\Z_2$ again $A'_0,A'_1\in\Z_2$. This gives~(c). Conversely assume~(c), and let $t\in\{0,1\}$ with $t\equiv D_j\pmod2$ and $z_\pm=(t+y_\pm)/2$. These are integral, and $\trd(z_+z_-)=\bigl(t^2+(A'_0-A'_1)/d\bigr)/2$. For odd $D_j$, $t=1$ and $A'_0-A'_1=dD_j-2A'_1$ is a unit; for $4\mid D_j$, $t=0$ and $A'_0-A'_1=2A'_0-dD_j\in2\Z_2$. In both cases $\trd(z_+z_-)\in\Z_2$, and Lemma~\ref{alld-l:order} gives $\OO'$ with $y_\pm=2z_\pm-t\in S(\OO')$.
+\end{proof}
+
+\begin{lem}\label{alld-l:recursion}
+Let $j\ge1$. If $X^L_j\neq\emptyset$, then $X^L_{j-1}=\Tu(X^L_j)$ and $\Sigma(X^L_{j-1})=-p\,\Sigma(X^L_j)$. If $X^R_j\neq\emptyset$, then $X^R_{j-1}=\Tu(X^R_j)$ and $\Sigma(X^R_{j-1})=-p\,\Sigma(X^R_j)$.
+\end{lem}
+
+\begin{proof}
+We have $v_{j-1}=pv_j$, and $u_{j-1}\pm v_{j-1}$, $u_{j-1}\pm w_{j-1}$ are $p$ times the corresponding elements of level $j$. The elements $v_j$, $u_j-v_j$ and $u_j\pm w_j$ have trace $0$ and the nonzero norms $A'_0/d^2$, $(A'_0+dA'_1)/d^2$ and $D_j$, where $A'_i=A_i/p^{2j}$. So Lemma~\ref{alld-l:tube} applies to each of the two sets that make up $X^L_j$, resp.\ $X^R_j$, and Lemma~\ref{alld-l:tree}(2) gives the first assertions. The sets are finite (paragraph ``Finiteness''), and Lemma~\ref{alld-l:tree}(1), with $q=p$ and the sign $s$, gives the second.
+\end{proof}
+
+Lemma~\ref{alld-l:levels} and the first assertions of Lemma~\ref{alld-l:recursion}, the equalities of sets, do not use $\chiq d(p)=-1$; only the sums $\Sigma$ do, through the sign $s$. The local tests of Computation~\ref{comp:alldorbit} use them at $e=1$.
+
+\begin{lem}\label{alld-l:base}
+Suppose $X^L_1=\emptyset$. Then $S^R_p(u,w)=(d,\mathfrak q(\rho))_p\,\Sigma(X^L_0)$.
+\end{lem}
+
+The proof of Lemma~\ref{alld-l:base} uses Proposition~\ref{prop:Tp} and five paragraphs of its proof: the opening paragraph (the set $S(\OO')$), ``Second case: $\chiq d(p)=-1$'', ``The left set'' (up to the sentence ``$\iota(\tilde\theta)=\sigma\tilde\theta$''), ``The right set'' and ``The symbol'', with the identity \eqref{eq:twoinvolutions}.
+
+\begin{proof}
+If $X^L_0=\emptyset$, then $X^R_0=\emptyset$ by Lemma~\ref{alld-l:levels}, and both sides are $0$. Let $X^L_0\neq\emptyset$. Then $n_0,n_1\ge0$ by Lemma~\ref{alld-l:levels} with $j=0$. Recall that $n_1$ is even. So the four cases below ($n_0$ odd; $n_0=0$ and $n_1\ge2$; $n_0,n_1\ge2$ both even; $n_1=0$) cover all pairs.
+
+\emph{$n_0$ odd.} Conjugation by $v$ maps $X^L_0$ onto itself: it fixes $v$ and maps $u-v$ to $-u-v$; and if $v\in\OO''$ and $-u-v\in S(\OO'')$, then $u-v=-(-u-v)-2v\in S(\OO'')$, since $2v\in S(\OO'')$. By (T1) and (T2) it multiplies $s$ by $(-1)^{n_0}=-1$; so $\Sigma(X^L_0)=0$. In the same way conjugation by $w$, with $v_p(\nrd w)=n_0$, maps $X^R_0$ onto itself, since $u\pm w\mapsto-(u\mp w)$; so $S^R_p(u,w)=0$.
+
+\emph{$n_0=0$, $n_1\ge2$.} Then $D'=\nrd u+d\,\nrd v$ is a unit, and for $p=2$, $D'\equiv3\pmod4$ by Lemma~\ref{alld-l:levels}(c) with $j=0$. So $D'$ is fundamental at $p$, $(u,v)$ is a left pair of Section~\ref{sec:reduction}, and the claim is $(\mathrm T_p)$ of Proposition~\ref{prop:Tp}.
+
+\emph{$n_0\ge2$, $n_1\ge2$, both even.} For odd $p$ this contradicts $X^L_1=\emptyset$ (Lemma~\ref{alld-l:levels}). For $p=2$, $A_0,A_1\in4\Z_2$, so $D'\in4\Z_2$, and Lemma~\ref{alld-l:levels} with $j=1$ gives $D'/4\equiv1,2\pmod4$. So $D'$ is fundamental at $2$, and Proposition~\ref{prop:Tp} applies.
+
+\emph{$n_1=0$.} We use the paragraph ``Second case: $\chiq d(p)=-1$'' of the proof of Proposition~\ref{prop:Tp} and its notation: $F$ is the unramified quadratic extension of $\Q_p$ with automorphism $\sigma$, $\mathcal T_F$ the tree of $M_2(F)$, $s_F$ the sign on it, $\tilde\theta=u+\sqrt d\,v$, $C=\Fix_F(\tilde\theta)\cap\Fix_F(\sigma\tilde\theta)$, and $\iota$ the conjugation by $u$. That paragraph, the opening paragraph of the proof, and the paragraphs ``The left set'' (up to the sentence ``$\iota(\tilde\theta)=\sigma\tilde\theta$''), ``The right set'' and ``The symbol'' do not use that $D'$ is fundamental, nor Lemma~\ref{lem:overlap}. Hilbert's Theorem~90, which ``The right set'' uses, holds in $F[u]$, a quadratic \'etale algebra over $F$ (a field, or $F\times F$). For $p=2$ they use that $\nrd(2v)=4A_0/d^2$ is even, which holds as $A_0\in\Z_2$. They show that $X^L_0=C^\sigma$, that $S^R_p(u,w)=(-1)^{v(\mu\bar\mu)}\sum_{C^{\iota\sigma}}s_F$, and that the claim is the identity \eqref{eq:twoinvolutions}, $\sum_{C^{\iota\sigma}}s_F=(-1)^k\sum_{C^\sigma}s_F$, with $2k=n_1$. The sums are finite, as $C^\sigma=X^L_0$ and $\mu\,C^{\iota\sigma}=X^R_0$ (paragraph ``Finiteness''). Here $k=0$, and we show that $\iota$ fixes every vertex of $C$; then $\iota\sigma$ and $\sigma$ agree on the $\sigma$-stable set $C$, so $C^{\iota\sigma}=C^\sigma$ and the identity holds.
+
+Let $[\Lambda]\in C$, and let $S_F(\Lambda)$ be the set of elements of trace $0$ of $\OO_F+2\operatorname{End}(\Lambda)$. Then $\tilde\theta,\sigma\tilde\theta\in S_F(\Lambda)$, so $2u=\tilde\theta+\sigma\tilde\theta\in S_F(\Lambda)$. In a basis of $\Lambda$ the elements of $S_F(\Lambda)$ are the matrices $\bigl(\begin{smallmatrix}a&2b\\ 2c&-a\end{smallmatrix}\bigr)$ with $a,b,c\in\OO_F$, of norm $-a^2-4bc$. For odd $p$ this gives $2u\in\operatorname{End}(\Lambda)$ directly. For $p=2$, $\nrd(2u)=4\nrd u\in2\OO_F$ gives $a\in2\OO_F$, as $2$ is prime in $\OO_F$; so $2u\in2\operatorname{End}(\Lambda)$. In both cases $u\in\operatorname{End}(\Lambda)$, and since $\nrd u$ is a unit, $u\Lambda=\Lambda$. So $\iota$ fixes $[\Lambda]$.
+\end{proof}
+
+\begin{prop}\label{alld-p:inert}
+Let $p\neq d,r$ with $\chiq d(p)=-1$. Then $(\mathrm T^G_p)$ and $(\mathrm V^G_p)$ hold. Moreover $S^{L,G}_p(u,v)=(-1)^\tau S^L_p(u,v)$ for every general left pair with $X^L_0\neq\emptyset$, where $\tau$ is the largest $j$ with $X^L_j\neq\emptyset$ (and $S^L_p=\Sigma(X^L_0)$); if $X^L_0=\emptyset$, both sums are $0$.
+\end{prop}
+
+The proof of Proposition~\ref{alld-p:inert} uses Proposition~\ref{prop:Tp} and the parts of its proof named in Lemma~\ref{alld-l:base}.
+
+\begin{proof}
+\emph{$(\mathrm V^G_p)$.} Let $n_1$ be odd. For a general left pair, conjugation by $u$ maps every $X^L_j$ onto itself: $v_j\mapsto-v_j$, and $u_j-v_j\mapsto u_j+v_j=(u_j-v_j)+2v_j$. It multiplies $s$ by $(-1)^{n_1}=-1$. So $\Sigma(X^L_j)=0$ for all $j$, and $S^{L,G}_p(u,v)=0$. For a general right pair, conjugation by $u$ maps $\{\OO':u\pm w\in S(\OO')\}$ onto itself and changes the sign; so $S^R_p(u,w)=0$.
+
+\emph{$(\mathrm T^G_p)$.} If $X^L_0=\emptyset$, both sides are $0$ (Lemma~\ref{alld-l:levels}). Otherwise let $\tau$ be as in the statement; it is finite, as $n_0\ge2\tau$. By Lemma~\ref{alld-l:levels}, $\tau$ is also the largest $j$ with $X^R_j\neq\emptyset$. The pair $(u_\tau,v_\tau)$ is a general left pair, since $n_0,n_1\ge2\tau$; its sets of level $j$ are $X^L_{\tau+j}$ and $X^R_{\tau+j}$; $\rho$ has norm $d$ in $\Q_p[u_\tau]=\Q_p[u]$, and $w_\tau=v_\tau\rho$. Its number $\mathfrak q$ is $-\trd(\rho u_\tau)=p^{-\tau}\mathfrak q(\rho)$, and $(d,p)_p=\chiq d(p)=-1$. Since $d$ is not a square in $\Q_p$, $\rho\notin\Q_p$, so $\mathfrak q(\rho)=2\rho_1\nrd u\neq0$ for $\rho=\rho_0+\rho_1u$. By Lemma~\ref{alld-l:base} for $(u_\tau,v_\tau)$,
+\[
+\Sigma(X^R_\tau)=(d,p^{-\tau}\mathfrak q(\rho))_p\,\Sigma(X^L_\tau)=(-1)^\tau(d,\mathfrak q(\rho))_p\,\Sigma(X^L_\tau).
+\]
+By Lemma~\ref{alld-l:recursion}, $\Sigma(X^R_0)=(-p)^\tau\Sigma(X^R_\tau)$ and $\Sigma(X^L_j)=(-p)^{\tau-j}\Sigma(X^L_\tau)$ for $0\le j\le\tau$, while $X^L_j=\emptyset$ for $j>\tau$. With~\eqref{alld-e:cj},
+\[
+S^{L,G}_p(u,v)=(-p)^\tau\,\Sigma(X^L_\tau)\sum_{j=0}^{\tau}\bigl(G(p^j)-G(p^{j-1})\bigr)(-p)^{-j}=p^\tau\,\Sigma(X^L_\tau),
+\]
+and
+\[
+S^R_p(u,w)=(-p)^\tau(-1)^\tau(d,\mathfrak q(\rho))_p\,\Sigma(X^L_\tau)=(d,\mathfrak q(\rho))_p\,S^{L,G}_p(u,v).
+\]
+Finally $S^L_p(u,v)=\Sigma(X^L_0)=(-p)^\tau\Sigma(X^L_\tau)=(-1)^\tau S^{L,G}_p(u,v)$. This identity, and $S^{L,G}_p(u,v)=p^\tau\Sigma(X^L_\tau)$, use only Lemmas~\ref{alld-l:levels} and~\ref{alld-l:recursion} on the left and~\eqref{alld-e:cj}, not $\rho$; so they hold for every general left pair with $X^L_0\neq\emptyset$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alldorbit}]
+
+We follow the proof of Theorem~\ref{thm:reduction}.
+
+\emph{The trivial values of $A$.} The values $A(x,\Lambda)$ are even and lie in $[0,2dD']$ for $\det\Lambda=D'$, and both assertions of Lemma~\ref{lem:orbitsum}(1) and their proofs hold for every $D'$: the parity, with the parity argument for $R(c)$, and the vanishing of $\ell(0)$, $\ell(2dD')$ and $R(\pm2dD')$ (in that proof the condition $\det(gM\cap P_0)=D$ is replaced by the number of sublattices of $gM\cap P_0$ of determinant $D'$, which is also invariant under $H(\A_f)$). Applied to the $D/k^2$, this gives both sides of~(1) and of~(2) as $0$ unless $A=2A_0$ with $0<A_0<dD$; in particular a term with $k\mid f$, $k^2\mid A$ and $A/k^2$ odd vanishes by the parity. Fix such $A_0$ and put $R=R_D(2A_0-2A_1)$; recall $R_D(c)=R_D(-c)$.
+
+\emph{The right side.} Lemma~\ref{lem:orbitsum}(3) and Lemma~\ref{lem:localproduct}(2), with their proofs, hold for $R_D$ and every $D$: neither proof uses that $D$ is fundamental. Lemma~\ref{lem:orbitsum}(3) is used at $c=2A_0-2A_1$, so $|c|<2dD$. At $r$, $y_1=u+w$ and $y_2=d(w-u)$ lie in $\OO_r^0$ also when $r\mid f$, because their norms $D$ and $d^2D$ lie in $\Z_r$ and $B\otimes\Q_r$ is a division algebra; at $2$, $y_2\in(\Z_2+2\OO')^0$ exactly when $u-w\in S(\OO')$, as $d$ is odd. So $4R=\chi(2)\prod_{p\ne r}S^R_p(u,w)$ when $u,w$ as in Lemma~\ref{lem:orbitsum}(3) exist, and $R=0$ otherwise.
+
+\emph{The local identities.} Let $u,v$ be as in Lemma~\ref{alld-l:global}, $p\neq r$ a prime and $\rho\in\Q_p[u]$ of norm $d$. Then $S^R_p(u,v\rho)=(d,\mathfrak q(\rho))_p\,S^{L,G}_p(u,v)$: at $p\nmid fd$, $(u,v)$ is a left pair of Section~\ref{sec:reduction}, all contents are $0$ (proof of Lemma~\ref{alld-l:product}), and this is $(\mathrm T_p)$ of Proposition~\ref{prop:Tp}; at $d$ it is Lemma~\ref{alldd-t:Td}, for the general pair with $D'=D\in\Z_d$; at $p\mid f$ with $p\ne d,r$ it is Proposition~\ref{alld-p:split} or~\ref{alld-p:inert}. And $(\mathrm V^G_p)$ holds at every $p\neq d,r$ with $\chiq d(p)=-1$ (Proposition~\ref{alld-p:inert}).
+
+\emph{(a)} If $(d,A_1)$ is trivial at all places and $u,v$ exist, then by Lemma~\ref{lem:brauer}(3) there is $\rho\in\Q(u)$ of norm $d$, and $u$, $w=v\rho$ are elements for the right side. By $(\mathrm T^G_p)$ and Hilbert's reciprocity law, exactly as in part~(a) of the proof of Theorem~\ref{thm:reduction}, $4R=\chi(2)\prod_{p\neq r}S^{L,G}_p(u,v)$; by Lemma~\ref{alld-l:product}, $\Lambda_D(2A_0)=\lambda_r(A_1)\,R$.
+\emph{(b)} If $(d,A_1)_{p_0}=-1$ for some place $p_0$, we may take $p_0\neq d$, so $\chiq d(p_0)=-1$, $v_{p_0}(A_1)$ is odd and $p_0\neq r$. By $(\mathrm V^G_{p_0})$ and Lemma~\ref{alld-l:product}, $\Lambda_D(2A_0)=0$ (also when there are no $u,v$, by Lemma~\ref{alld-l:global}); and $R=0$ when $u,w$ exist, by $(\mathrm V^G_{p_0})$ on the right.
+
+\emph{(c)} If no $u,w$ exist, then $R=0$, and whenever $u,v$ exist, $(d,A_1)$ is not trivial by Lemma~\ref{lem:brauer}, so $\Lambda_D(2A_0)=0$ by~(b); the same holds with $A_0$ and $A_1$ exchanged. Let $u,w$ exist. By (a), (b) and Lemma~\ref{lem:brauer}(3), $\Lambda_D(2A_0)=\lambda_r(A_1)R$ and $\Lambda_D(2A_1)=\lambda_r(A_0)R$. Together with the case where no $u,w$ exist and the trivial values of $A$, this is~(2). Since $B\otimes\Q_r\cong(-A_1/d,-A_0/d)$ is a division algebra, $v_r(A_0)$ and $v_r(A_1)$ are not both even. If $r\nmid D$, they are not both positive, as $r\nmid A_0+A_1=dD$; so exactly one of $A_0,A_1$ is divisible by $r$. If $r\mid D$, then $r\nmid A_0$ would give $r\nmid A_1$ and two even valuations; so both are divisible by $r$. Hence $\lambda_r(A_0)+\lambda_r(A_1)=\epsilon_r(D)$. The left side of~(1) at $A=2A_0$ is $\Lambda_D(2A_0)+\Lambda_D(2A_1)$, and its right side is $\epsilon_r(D)R$, since $2A-2dD=2A_0-2A_1$. So~(1) holds when $u,w$ exist, and also when they do not, as both sides are then $0$.
+\end{proof}
+
+\begin{comp}\label{comp:alldorbit}
+Computation~\ref{comp:after}(3) tests Theorem~\ref{thm:alldorbit}(1) at $26{,}482$ pairs $(D,A)$, with $1{,}135$ nonfundamental discriminants and with $d\mid f$ included. Local tree enumeration tested the transfers away from $d$ at $p=2,3,5,7,11,13$ in $18{,}000$ instances, of which $10{,}604$ had determinant valuation at least two. A second enumeration tested the level sets, their recursion and the top-level comparison at another $18{,}000$ instances, including $7{,}223$ of positive top level. The transfer at $d$ was checked at $969$ instances with $d=5,13,17$ and $v_d(D')\le3$, including $400$ instances with content one. All these tests agreed. These runs are not part of the package.
+\end{comp}

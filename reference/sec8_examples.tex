@@ -1,0 +1,109 @@
+\section{Examples}\label{sec:examples}
+
+\subsection{The genus of determinant \texorpdfstring{$605$}{605}}\label{sec:ex605}
+
+Take $d=5$ and $r=11$. Then $K=\Q(\sqrt5)$, and $r$ splits in $K$ because $\leg{5}{11}=1$. The algebra $B=(-1,-11)_\Q$ is ramified exactly at $11$ and $\infty$. With $i^2=-1$, $j^2=-11$ and $ij=-ji$, the order
+\[
+\OO=\Z\oplus\Z\tfrac{1+j}{2}\oplus\Z i\oplus\Z\tfrac{i+ij}{2}
+\]
+is maximal, and $\OO^\times=\{\pm1,\pm i\}$. Here $\frac{d-1}4=1$, so $q=\nrd+\trd^2$. In the basis above, $L_0=(\OO,q)$ has the Gram matrix
+\[
+\begin{pmatrix}10&5\\5&8\end{pmatrix}\oplus\begin{pmatrix}2&1\\1&6\end{pmatrix},\qquad \det=55\cdot11=605=dr^2 .
+\]
+
+\begin{example}\label{ex:605}
+The genus $\Gen(5,11)$ has four classes. Table~\ref{tab:605} gives them with their automorphism groups.
+\begin{itemize}
+\item \emph{Mass.} The masses add up to $\frac1{16}+\frac1{16}+\frac1{24}+\frac1{24}=\frac5{24}$, and $\frac{(r-1)^2}{16}\,\zeta_K(-1)=\frac{100}{16}\cdot\frac1{30}=\frac5{24}$. By the mass formula (Proposition~\ref{prop:mass}), the list is complete.
+\item \emph{The neighbour operator at $2$.} The prime $2$ is inert in $K$. Each class has five $2$-neighbours, and the neighbour matrix is
+\[
+A_2=\begin{pmatrix}1&2&2&0\\2&1&0&2\\3&0&2&0\\0&3&0&2\end{pmatrix}.
+\]
+Its eigenvalues are $5$, $0$ and $\frac{1\pm\sqrt{33}}2$.
+\item \emph{The line of $11a$.} The kernel of $A_2$ is spanned by
+\[
+v=(2,\,2,\,-3,\,-3).
+\]
+This is the line of the base change of the curve $11a$. Indeed $a_2=-2$ and $a_3=-1$, so by Corollary~\ref{cor:eigen}(1) the base change has the eigenvalues $\mu_2=a_2^2-4=0$ for $A_2$ and $\mu_3=a_3^2-6=-5$ for $A_3$ ($2$ and $3$ are inert in $K$). Since $0$ is a simple eigenvalue of $A_2$, its line is the kernel of $A_2$. One checks $A_3v=-5v$.
+\item \emph{A theta relation.} By Theorem~\ref{thm:forms}, $v$ is a relation among the theta series:
+\[
+\sum_i v(i)\,\theta_{L_i}/|\Aut L_i|=0 .
+\]
+\item \emph{Seed classes.} Exactly two classes, $L_0$ and $L_2$, contain a vector $z$ with $q(z)=5$ and $z\in 5L^\#$; each contains exactly two, $\pm z$, and in $L_0$ they are $\pm1$. The algebra $B$ has two types of maximal orders. So by Corollary~\ref{cor:seedcount}, $L_0$ and $L_2$ are the two seed classes. The Gross form of $L_2$ below represents $3$, so $L_2=(\OO',q)$ for the type whose unit group has order $6$.
+\end{itemize}
+\end{example}
+
+\begin{table}[!htbp]
+\centering
+\caption{The four classes of $\Gen(5,11)$, the line $v$ of $11a$, and the counts $\ND{D}$ at small fundamental $-D$.}\label{tab:605}
+\begin{tabular}{@{}c c c c c c c c@{}}
+\toprule
+class & Gram matrix & $|\Aut|$ & $v$ & $\ND{3}$ & $\ND{4}$ & $\ND{23}$ & $\ND{31}$\\
+\midrule
+$L_0$ & $\begin{pmatrix}10&5\\5&8\end{pmatrix}\oplus\begin{pmatrix}2&1\\1&6\end{pmatrix}$ & $16$ & $2$ & $0$ & $0$ & $0$ & $2$\\[10pt]
+$L_1$ & $\begin{pmatrix}2&1\\1&6\end{pmatrix}\oplus\begin{pmatrix}2&1\\1&28\end{pmatrix}$ & $16$ & $2$ & $0$ & $1$ & $4$ & $4$\\[10pt]
+$L_2$ & $\begin{pmatrix}4&-1&1&1\\-1&4&1&1\\1&1&8&-3\\1&1&-3&8\end{pmatrix}$ & $24$ & $-3$ & $0$ & $0$ & $0$ & $6$\\[22pt]
+$L_3$ & $\begin{pmatrix}2&-1&1&-1\\-1&2&0&1\\1&0&8&-4\\-1&1&-4&30\end{pmatrix}$ & $24$ & $-3$ & $1$ & $0$ & $3$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Gross's form.} For a seed class $M$ with its vector $z$, the form $N(x)=4q(x)-\bil(x,z)^2/d$ is a positive ternary form on $M/\Z z$. The two seed classes give
+\begin{align*}
+N_0&=4x^2+11y^2+12z^2+4xz=(2x+z)^2+11y^2+11z^2,\\
+N_2&=3x^2+15y^2+15z^2-2xy-2xz-14yz=3x^2-2xw+4w^2+11u^2,
+\end{align*}
+where $w=y+z$ and $u=y-z$, so that $w\equiv u\pmod 2$. These are the ternary forms of Gross~\cite{Gross1987} for the two types of maximal orders. The vector $e_f=(-2,3)$ on $(L_0,L_2)$ makes $c=4\bigl(-2\theta_{N_0}/16+3\theta_{N_2}/24\bigr)=\frac12(\theta_{N_2}-\theta_{N_0})$ a cusp form. With this sign, $2c(4)+4c(3)=2>0$, and
+\[
+c=q^3-q^4-q^{11}-q^{12}+q^{15}+2q^{16}+q^{20}-q^{23}-q^{27}-q^{31}+\cdots.
+\]
+The seed coordinate of $v$ is $m_f(v)=\ipS{v|_S}{e_f}/\ipS{e_f}{e_f}=-5/5=-1$. So Theorem~\ref{conj:product} gives
+\begin{equation}\label{eq:605law}
+\Bv{v}{D}=-\frac{\epsilon_{11}(D)}{8}\,c(D)\,c(5D),\qquad \epsilon_{11}(D)=\begin{cases}2,&11\mid D,\\1,&\text{otherwise}.\end{cases}
+\end{equation}
+
+\paragraph{A check by hand at $D=3$ and $D=4$.}
+\begin{itemize}
+\item \emph{The counts.} A positive even binary lattice of determinant $3$ or $4$ is isometric to $\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$ or $\bigl(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\bigr)$. So $\ND{3}$ and $\ND{4}$ only see the vectors with $q(x)=1$.
+  \begin{itemize}
+  \item In $L_0$ these are $\pm i$ only, because $5x^2+5xy+4y^2$ does not represent $1$.
+  \item In $L_1$ they are $\pm e,\pm e'$, the first basis vectors of the two blocks, which are orthogonal.
+  \item $L_2$ has none; its minimum is $q=2$.
+  \item In $L_3$ they are the six vectors $\pm e_1,\pm e_2,\pm(e_1+e_2)$ of a root system $A_2$.
+  \end{itemize}
+  Hence $\ND{3}=(0,0,0,1)$ and $\ND{4}=(0,1,0,0)$. Then $\Bv{v}{3}=-3/24=-\frac18$ and $\Bv{v}{4}=2/16=\frac18$.
+\item \emph{The coefficients.} From the two expressions for $N_0$ and $N_2$, a short count gives the following representation numbers:
+  \begin{center}
+  \begin{tabular}{@{}lcccc@{}}
+  \toprule
+  $n$ & $3$ & $4$ & $15$ & $20$\\
+  \midrule
+  $\theta_{N_0}(n)$ & $0$ & $2$ & $4$ & $4$\\
+  $\theta_{N_2}(n)$ & $2$ & $0$ & $6$ & $6$\\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  For example, $N_2=15$ has the solutions $u=0$, $(x,w)=\pm(1,2)$, and $u=\pm1$, $(x,w)=(0,\pm1)$. So $c(3)=1$, $c(4)=-1$, $c(15)=1$ and $c(20)=1$.
+\item \emph{The comparison.} Formula~\eqref{eq:605law} gives $-\frac18c(3)c(15)=-\frac18$ and $-\frac18c(4)c(20)=\frac18$, in agreement with the counts.
+\end{itemize}
+
+\begin{comp}\label{comp:605}
+The program \file{example_5_11.py} uses the initial Gram matrix and the values $a_2=-2$ and $a_3=-1$ of $11a$ as inputs. It checks
+\begin{itemize}
+\item the mass, the eigenline at $2$ and its eigenvalue at $3$, and the seed-class test in Example~\ref{ex:605};
+\item the theta relation up to $q^{60}$;
+\item the integrality of the computed coefficients of Gross's form, constructed from the two seed classes;
+\item formula~\eqref{eq:605law} at every fundamental discriminant $-D$ with $D\le400$. These are $102$ discriminants with $5\nmid D$, $46$ of them with both sides nonzero, and $20$ with $5\mid D$, of which $3$ are nonzero ($D=15,115,335$).
+\end{itemize}
+The $20$ multiples of $5$ enter a separate assertion. The independent enumeration in \file{check_605.py} starts with Table~\ref{tab:605} and the two ternary forms printed above. It checks the identity including the conductor sum for all $1{,}000$ discriminants $-D$ with $3\le D\le2000$ and $D\equiv0,3\pmod4$. Of these, $611$ are fundamental and $389$ have conductor greater than one.
+\end{comp}
+
+Among the smaller values, $D=11$ shows the factor $\epsilon_{11}$: $\ND{11}=(1,1,0,0)$, so $\Bv{v}{11}=\frac14=2\cdot(-\frac18)c(11)c(55)$, with $c(11)=-1$ and $c(55)=1$. At $D=47$, the counts are $\ND{47}=(0,6,0,6)$. So $\Bv{v}{47}=0$, although $\Bv{1}{47}=\frac58=h(-47)h(-235)/16$ is not zero. Here $\Lfun{F}{1/2}\ne0$ by Theorem~\ref{thm:vanish}, because $\Bv{v}{3}\ne0$, and $47$ is admissible. So by Theorem~\ref{thm:admissible} one of $\Lfun{f\otimes\chiq{-47}}{1}$ and $\Lfun{f\otimes\chiq{-235}}{1}$ vanishes, and indeed $c(47)=0$.
+
+For $D=12$ the four counts are $(0,2,0,3)$, and $c(12)=-1$, $c(60)=-3$. In Theorem~\ref{thm:countall}(2) the conductor is $2$ and the coefficient of the term at $D/4$ is $\mu(2)\,2\chi_5(2)=2$. With the normalization of~\eqref{eq:605law} this gives
+\[
+ B_v(12)+2B_v(3)=-\tfrac38=-\tfrac18 c(12)c(60).
+\]
+
+\input{sec8_2_curves.tex}
+\input{sec8_3_zerolines.tex}

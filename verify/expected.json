@@ -1,0 +1,2546 @@
+[
+ {
+  "id": "example",
+  "args": [
+   "example_5_11.py",
+   "400"
+  ]
+ },
+ {
+  "id": "law_5_11",
+  "args": [
+   "law_check.py",
+   "5",
+   "11",
+   "400"
+  ],
+  "expected": {
+   "d": 5,
+   "r": 11,
+   "f": "11a",
+   "DMAX": 400,
+   "classes": 4,
+   "mass": "5/24",
+   "v": [
+    2,
+    2,
+    -3,
+    -3
+   ],
+   "seed_classes": [
+    0,
+    2
+   ],
+   "w_t": [
+    2,
+    3
+   ],
+   "aut_seeds": [
+    16,
+    24
+   ],
+   "e_f": [
+    "-2",
+    "3"
+   ],
+   "v_seeds": [
+    2,
+    -3
+   ],
+   "m": "-1",
+   "D_checked": 102,
+   "D_nonzero": 46,
+   "failures": [],
+   "d_divides_D": {
+    "count": 20,
+    "formula_holds": 20
+   },
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "law_37_11",
+  "args": [
+   "law_check.py",
+   "37",
+   "11",
+   "400"
+  ],
+  "expected": {
+   "d": 37,
+   "r": 11,
+   "f": "11a",
+   "DMAX": 400,
+   "classes": 25,
+   "mass": "125/24",
+   "v": [
+    2,
+    2,
+    -3,
+    12,
+    -3,
+    -8,
+    -3,
+    -3,
+    2,
+    2,
+    -3,
+    2,
+    12,
+    -3,
+    -3,
+    -3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    -3,
+    -3,
+    2,
+    -3
+   ],
+   "seed_classes": [
+    0,
+    2
+   ],
+   "w_t": [
+    2,
+    3
+   ],
+   "aut_seeds": [
+    16,
+    24
+   ],
+   "e_f": [
+    "-2",
+    "3"
+   ],
+   "v_seeds": [
+    2,
+    -3
+   ],
+   "m": "-1",
+   "D_checked": 118,
+   "D_nonzero": 54,
+   "failures": [],
+   "d_divides_D": {
+    "count": 4,
+    "formula_holds": 4
+   },
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "law_53_11",
+  "args": [
+   "law_check.py",
+   "53",
+   "11",
+   "400"
+  ],
+  "expected": {
+   "d": 53,
+   "r": 11,
+   "f": "11a",
+   "DMAX": 400,
+   "classes": 31,
+   "mass": "175/24",
+   "v": [
+    4,
+    -6,
+    4,
+    -6,
+    4,
+    -16,
+    4,
+    -1,
+    9,
+    -6,
+    -1,
+    -1,
+    -1,
+    -1,
+    4,
+    -1,
+    -6,
+    -1,
+    9,
+    9,
+    -1,
+    9,
+    -1,
+    -6,
+    4,
+    -1,
+    -1,
+    -6,
+    -6,
+    -1,
+    4
+   ],
+   "seed_classes": [
+    0,
+    1
+   ],
+   "w_t": [
+    2,
+    3
+   ],
+   "aut_seeds": [
+    16,
+    24
+   ],
+   "e_f": [
+    "-2",
+    "3"
+   ],
+   "v_seeds": [
+    4,
+    -6
+   ],
+   "m": "-2",
+   "D_checked": 119,
+   "D_nonzero": 50,
+   "failures": [],
+   "d_divides_D": {
+    "count": 3,
+    "formula_holds": 3
+   },
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "law_5_19",
+  "args": [
+   "law_check.py",
+   "5",
+   "19",
+   "400"
+  ],
+  "expected": {
+   "d": 5,
+   "r": 19,
+   "f": "19a",
+   "DMAX": 400,
+   "classes": 7,
+   "mass": "27/40",
+   "v": [
+    2,
+    -4,
+    -1,
+    2,
+    2,
+    5,
+    -1
+   ],
+   "seed_classes": [
+    0,
+    2
+   ],
+   "w_t": [
+    2,
+    1
+   ],
+   "aut_seeds": [
+    16,
+    8
+   ],
+   "e_f": [
+    "2",
+    "-1"
+   ],
+   "v_seeds": [
+    2,
+    -1
+   ],
+   "m": "1",
+   "D_checked": 102,
+   "D_nonzero": 40,
+   "failures": [],
+   "d_divides_D": {
+    "count": 20,
+    "formula_holds": 20
+   },
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "law_17_19",
+  "args": [
+   "law_check.py",
+   "17",
+   "19",
+   "400"
+  ],
+  "expected": {
+   "d": 17,
+   "r": 19,
+   "f": "19a",
+   "DMAX": 400,
+   "classes": 26,
+   "mass": "27/4",
+   "v": [
+    2,
+    2,
+    -1,
+    -1,
+    2,
+    -1,
+    -1,
+    -1,
+    2,
+    2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    2,
+    -1,
+    -4,
+    2,
+    2,
+    -1,
+    2,
+    -1,
+    2,
+    -4
+   ],
+   "seed_classes": [
+    0,
+    3
+   ],
+   "w_t": [
+    2,
+    1
+   ],
+   "aut_seeds": [
+    16,
+    8
+   ],
+   "e_f": [
+    "2",
+    "-1"
+   ],
+   "v_seeds": [
+    2,
+    -1
+   ],
+   "m": "1",
+   "D_checked": 113,
+   "D_nonzero": 46,
+   "failures": [],
+   "d_divides_D": {
+    "count": 9,
+    "formula_holds": 9
+   },
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_17_67a",
+  "args": [
+   "law_check_types.py",
+   "17",
+   "data/BRANDT_67a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 17,
+   "r": 67,
+   "f": "67a1",
+   "DMAX": 300,
+   "classes": 226,
+   "mass": "363/4",
+   "T": 4,
+   "seeds": [
+    0,
+    2,
+    8,
+    27
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    4
+   ],
+   "e_f": [
+    2,
+    1,
+    0,
+    -1
+   ],
+   "v_seeds": [
+    6,
+    3,
+    0,
+    -3
+   ],
+   "m": "3",
+   "ee_S": "5",
+   "ve_S": "15",
+   "e3_S": "3",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 88,
+   "D_nonzero": 32,
+   "failures": [],
+   "m_form_failures": 32,
+   "hecke_checks": [
+    [
+     3,
+     566,
+     true
+    ],
+    [
+     5,
+     204,
+     true
+    ],
+    [
+     7,
+     104,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    6,
+    2,
+    6
+   ],
+   "kappa_ratios": {
+    "5/8": 32
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_29_67a",
+  "args": [
+   "law_check_types.py",
+   "29",
+   "data/BRANDT_67a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 29,
+   "r": 67,
+   "f": "67a1",
+   "DMAX": 300,
+   "classes": 325,
+   "mass": "1089/8",
+   "T": 4,
+   "seeds": [
+    0,
+    2,
+    7,
+    19
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    4
+   ],
+   "e_f": [
+    2,
+    1,
+    0,
+    -1
+   ],
+   "v_seeds": [
+    2,
+    1,
+    2,
+    -3
+   ],
+   "m": "9/5",
+   "ee_S": "5",
+   "ve_S": "9",
+   "e3_S": "3",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 90,
+   "D_nonzero": 32,
+   "failures": [],
+   "m_form_failures": 32,
+   "hecke_checks": [
+    [
+     3,
+     966,
+     true
+    ],
+    [
+     5,
+     348,
+     true
+    ],
+    [
+     7,
+     177,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    4,
+    1,
+    4
+   ],
+   "kappa_ratios": {
+    "3/8": 32
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_37_67a",
+  "args": [
+   "law_check_types.py",
+   "37",
+   "data/BRANDT_67a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 37,
+   "r": 67,
+   "f": "67a1",
+   "DMAX": 300,
+   "classes": 515,
+   "mass": "1815/8",
+   "T": 4,
+   "seeds": [
+    0,
+    2,
+    7,
+    19
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    4
+   ],
+   "e_f": [
+    2,
+    1,
+    0,
+    -1
+   ],
+   "v_seeds": [
+    6,
+    -1,
+    -2,
+    1
+   ],
+   "m": "3/5",
+   "ee_S": "5",
+   "ve_S": "3",
+   "e3_S": "3",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 90,
+   "D_nonzero": 33,
+   "failures": [],
+   "m_form_failures": 33,
+   "hecke_checks": [
+    [
+     3,
+     1233,
+     true
+    ],
+    [
+     5,
+     444,
+     true
+    ],
+    [
+     7,
+     226,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    4,
+    1,
+    4
+   ],
+   "kappa_ratios": {
+    "1/8": 33
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_5_139a",
+  "args": [
+   "law_check_types.py",
+   "5",
+   "data/BRANDT_139a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 5,
+   "r": 139,
+   "f": "139a1",
+   "DMAX": 300,
+   "classes": 121,
+   "mass": "1587/40",
+   "T": 9,
+   "seeds": [
+    0,
+    2,
+    7,
+    19,
+    20,
+    42,
+    49,
+    51,
+    99
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    6,
+    5,
+    7
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    8,
+    4,
+    8,
+    8,
+    4,
+    8
+   ],
+   "e_f": [
+    0,
+    0,
+    0,
+    1,
+    -1,
+    1,
+    1,
+    0,
+    -1
+   ],
+   "v_seeds": [
+    0,
+    -2,
+    2,
+    -1,
+    -1,
+    1,
+    -1,
+    0,
+    1
+   ],
+   "m": "0",
+   "ee_S": "6",
+   "ve_S": "0",
+   "e3_S": "0",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 78,
+   "D_nonzero": 29,
+   "failures": [],
+   "m_form_failures": 29,
+   "hecke_checks": [
+    [
+     3,
+     166,
+     true
+    ],
+    [
+     5,
+     60,
+     true
+    ],
+    [
+     7,
+     30,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    16,
+    3,
+    16
+   ],
+   "kappa_ratios": {
+    "-1/8": 29
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_13_139a",
+  "args": [
+   "law_check_types.py",
+   "13",
+   "data/BRANDT_139a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 13,
+   "r": 139,
+   "f": "139a1",
+   "DMAX": 300,
+   "classes": 452,
+   "mass": "1587/8",
+   "T": 9,
+   "seeds": [
+    0,
+    2,
+    7,
+    19,
+    20,
+    55,
+    57,
+    163,
+    164
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    5,
+    8,
+    7
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    8,
+    4,
+    8,
+    4,
+    8,
+    8
+   ],
+   "e_f": [
+    0,
+    0,
+    0,
+    1,
+    -1,
+    1,
+    0,
+    1,
+    -1
+   ],
+   "v_seeds": [
+    0,
+    -2,
+    2,
+    -3,
+    -1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "m": "0",
+   "ee_S": "6",
+   "ve_S": "0",
+   "e3_S": "0",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 85,
+   "D_nonzero": 33,
+   "failures": [],
+   "m_form_failures": 33,
+   "hecke_checks": [
+    [
+     3,
+     433,
+     true
+    ],
+    [
+     5,
+     156,
+     true
+    ],
+    [
+     7,
+     79,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    9,
+    3,
+    9
+   ],
+   "kappa_ratios": {
+    "1/8": 33
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_5_179a",
+  "args": [
+   "law_check_types.py",
+   "5",
+   "data/BRANDT_179a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 5,
+   "r": 179,
+   "f": "179a1",
+   "DMAX": 300,
+   "classes": 183,
+   "mass": "7921/120",
+   "T": 13,
+   "seeds": [
+    0,
+    2,
+    7,
+    19,
+    20,
+    32,
+    42,
+    53,
+    55,
+    56,
+    79,
+    105,
+    148
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    12,
+    9,
+    6,
+    5,
+    7,
+    11,
+    10
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    4,
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    24
+   ],
+   "e_f": [
+    2,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    1,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "v_seeds": [
+    2,
+    -1,
+    0,
+    1,
+    0,
+    1,
+    -1,
+    3,
+    -1,
+    -2,
+    0,
+    -2,
+    0
+   ],
+   "m": "-1/3",
+   "ee_S": "9",
+   "ve_S": "-3",
+   "e3_S": "3",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 78,
+   "D_nonzero": 28,
+   "failures": [],
+   "m_form_failures": 28,
+   "hecke_checks": [
+    [
+     3,
+     166,
+     true
+    ],
+    [
+     5,
+     60,
+     true
+    ],
+    [
+     7,
+     30,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    16,
+    9,
+    16
+   ],
+   "kappa_ratios": {
+    "-1/8": 28
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_13_179a",
+  "args": [
+   "law_check_types.py",
+   "13",
+   "data/BRANDT_179a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 13,
+   "r": 179,
+   "f": "179a1",
+   "DMAX": 300,
+   "classes": 781,
+   "mass": "7921/24",
+   "T": 13,
+   "seeds": [
+    0,
+    2,
+    7,
+    19,
+    20,
+    54,
+    56,
+    58,
+    164,
+    169,
+    446,
+    447,
+    459
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    5,
+    7,
+    11,
+    10,
+    8,
+    12
+   ],
+   "w_t": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "aut_seeds": [
+    16,
+    8,
+    4,
+    4,
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    24,
+    8,
+    8
+   ],
+   "e_f": [
+    2,
+    1,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "v_seeds": [
+    2,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -2,
+    0,
+    1,
+    1
+   ],
+   "m": "1/3",
+   "ee_S": "9",
+   "ve_S": "3",
+   "e3_S": "3",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 85,
+   "D_nonzero": 33,
+   "failures": [],
+   "m_form_failures": 33,
+   "hecke_checks": [
+    [
+     3,
+     433,
+     true
+    ],
+    [
+     5,
+     156,
+     true
+    ],
+    [
+     7,
+     79,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    9,
+    1,
+    9
+   ],
+   "kappa_ratios": {
+    "1/8": 33
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_13_17a",
+  "args": [
+   "law_check_types.py",
+   "13",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 13,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 16,
+   "mass": "8/3",
+   "T": 2,
+   "seeds": [
+    0,
+    2
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 85,
+   "D_nonzero": 29,
+   "failures": [],
+   "m_form_failures": 29,
+   "hecke_checks": [
+    [
+     3,
+     433,
+     true
+    ],
+    [
+     5,
+     156,
+     true
+    ],
+    [
+     7,
+     79,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    9,
+    3,
+    9
+   ],
+   "kappa_ratios": {
+    "1/16": 29
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_53_17a",
+  "args": [
+   "law_check_types.py",
+   "53",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 53,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 64,
+   "mass": "56/3",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 92,
+   "D_nonzero": 30,
+   "failures": [],
+   "m_form_failures": 30,
+   "hecke_checks": [
+    [
+     3,
+     1766,
+     true
+    ],
+    [
+     5,
+     636,
+     true
+    ],
+    [
+     7,
+     324,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    2,
+    1,
+    2
+   ],
+   "kappa_ratios": {
+    "1/16": 30
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_89_17a",
+  "args": [
+   "law_check_types.py",
+   "89",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 89,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 174,
+   "mass": "208/3",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 93,
+   "D_nonzero": 31,
+   "failures": [],
+   "m_form_failures": 31,
+   "hecke_checks": [
+    [
+     3,
+     2966,
+     true
+    ],
+    [
+     5,
+     1068,
+     true
+    ],
+    [
+     7,
+     544,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    1,
+    1,
+    1
+   ],
+   "kappa_ratios": {
+    "1/16": 31
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_101_17a",
+  "args": [
+   "law_check_types.py",
+   "101",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 101,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 142,
+   "mass": "152/3",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 34,
+   "failures": [],
+   "m_form_failures": 34,
+   "hecke_checks": [
+    [
+     3,
+     3366,
+     true
+    ],
+    [
+     5,
+     1212,
+     true
+    ],
+    [
+     7,
+     618,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "1/16": 34
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_137_17a",
+  "args": [
+   "law_check_types.py",
+   "137",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 137,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 312,
+   "mass": "128",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 34,
+   "failures": [],
+   "m_form_failures": 34,
+   "hecke_checks": [
+    [
+     3,
+     4566,
+     true
+    ],
+    [
+     5,
+     1644,
+     true
+    ],
+    [
+     7,
+     838,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "1/16": 34
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_149_17a",
+  "args": [
+   "law_check_types.py",
+   "149",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 149,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 244,
+   "mass": "280/3",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 36,
+   "failures": [],
+   "m_form_failures": 36,
+   "hecke_checks": [
+    [
+     3,
+     4966,
+     true
+    ],
+    [
+     5,
+     1788,
+     true
+    ],
+    [
+     7,
+     912,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "1/16": 36
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_157_17a",
+  "args": [
+   "law_check_types.py",
+   "157",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 157,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 302,
+   "mass": "344/3",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    0,
+    0
+   ],
+   "m": "0",
+   "ee_S": "4",
+   "ve_S": "0",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 0,
+   "failures": [],
+   "m_form_failures": 0,
+   "hecke_checks": [
+    [
+     3,
+     5233,
+     true
+    ],
+    [
+     5,
+     1884,
+     true
+    ],
+    [
+     7,
+     961,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "0": 31
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_229_17a",
+  "args": [
+   "law_check_types.py",
+   "229",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 229,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 522,
+   "mass": "216",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 33,
+   "failures": [],
+   "m_form_failures": 33,
+   "hecke_checks": [
+    [
+     3,
+     7633,
+     true
+    ],
+    [
+     5,
+     2748,
+     true
+    ],
+    [
+     7,
+     1402,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "1/16": 33
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_257_17a",
+  "args": [
+   "law_check_types.py",
+   "257",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 257,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 740,
+   "mass": "320",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 31,
+   "failures": [],
+   "m_form_failures": 31,
+   "hecke_checks": [
+    [
+     3,
+     8566,
+     true
+    ],
+    [
+     5,
+     3084,
+     true
+    ],
+    [
+     7,
+     1573,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "1/16": 31
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_281_17a",
+  "args": [
+   "law_check_types.py",
+   "281",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 281,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 904,
+   "mass": "400",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    3,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "4",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 34,
+   "failures": [],
+   "m_form_failures": 34,
+   "hecke_checks": [
+    [
+     3,
+     9366,
+     true
+    ],
+    [
+     5,
+     3372,
+     true
+    ],
+    [
+     7,
+     1720,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "1/16": 34
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_293_17a",
+  "args": [
+   "law_check_types.py",
+   "293",
+   "data/BRANDT_17a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 293,
+   "r": 17,
+   "f": "17a1",
+   "DMAX": 300,
+   "classes": 564,
+   "mass": "680/3",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    3,
+    1
+   ],
+   "n_t": [
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8
+   ],
+   "e_f": [
+    3,
+    -1
+   ],
+   "v_seeds": [
+    0,
+    0
+   ],
+   "m": "0",
+   "ee_S": "4",
+   "ve_S": "0",
+   "e3_S": "8",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 94,
+   "D_nonzero": 0,
+   "failures": [],
+   "m_form_failures": 0,
+   "hecke_checks": [
+    [
+     3,
+     9766,
+     true
+    ],
+    [
+     5,
+     3516,
+     true
+    ],
+    [
+     7,
+     1793,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    0,
+    0,
+    0
+   ],
+   "kappa_ratios": {
+    "0": 34
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_41_37b",
+  "args": [
+   "law_check_types.py",
+   "41",
+   "data/BRANDT_37b.json",
+   "300"
+  ],
+  "expected": {
+   "d": 41,
+   "r": 37,
+   "f": "37b1",
+   "DMAX": 300,
+   "classes": 255,
+   "mass": "108",
+   "T": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "types_matched": [
+    0,
+    1
+   ],
+   "w_t": [
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    2
+   ],
+   "aut_seeds": [
+    8,
+    4
+   ],
+   "e_f": [
+    2,
+    -1
+   ],
+   "v_seeds": [
+    2,
+    -1
+   ],
+   "m": "1",
+   "ee_S": "6",
+   "ve_S": "6",
+   "e3_S": "6",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 91,
+   "D_nonzero": 37,
+   "failures": [],
+   "m_form_failures": 0,
+   "hecke_checks": [
+    [
+     3,
+     1366,
+     true
+    ],
+    [
+     5,
+     492,
+     true
+    ],
+    [
+     7,
+     251,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    3,
+    0,
+    3
+   ],
+   "kappa_ratios": {
+    "1/8": 37
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_37_73a",
+  "args": [
+   "law_check_types.py",
+   "37",
+   "data/BRANDT_73a.json",
+   "300"
+  ],
+  "expected": {
+   "d": 37,
+   "r": 73,
+   "f": "73a1",
+   "DMAX": 300,
+   "classes": 612,
+   "mass": "270",
+   "T": 4,
+   "seeds": [
+    0,
+    1,
+    4,
+    12
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "w_t": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "aut_seeds": [
+    8,
+    8,
+    4,
+    4
+   ],
+   "e_f": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "v_seeds": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "m": "0",
+   "ee_S": "6",
+   "ve_S": "0",
+   "e3_S": "0",
+   "v_on_e_line": true,
+   "c_integral": true,
+   "D_checked": 90,
+   "D_nonzero": 28,
+   "failures": [],
+   "m_form_failures": 28,
+   "hecke_checks": [
+    [
+     3,
+     1233,
+     true
+    ],
+    [
+     5,
+     444,
+     true
+    ],
+    [
+     7,
+     226,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    4,
+    1,
+    4
+   ],
+   "kappa_ratios": {
+    "-1/16": 28
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_5_89b",
+  "args": [
+   "law_check_types.py",
+   "5",
+   "data/BRANDT_89b.json",
+   "300"
+  ],
+  "expected": {
+   "d": 5,
+   "r": 89,
+   "f": "89b1",
+   "DMAX": 300,
+   "classes": 54,
+   "mass": "242/15",
+   "T": 7,
+   "seeds": [
+    0,
+    1,
+    3,
+    8,
+    10,
+    12,
+    24
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    4,
+    5
+   ],
+   "w_t": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8,
+    4,
+    8,
+    8,
+    8,
+    8
+   ],
+   "e_f": [
+    3,
+    1,
+    -1,
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "v_seeds": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    -2
+   ],
+   "m": "0",
+   "ee_S": "10",
+   "ve_S": "0",
+   "e3_S": "8",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 78,
+   "D_nonzero": 0,
+   "failures": [],
+   "m_form_failures": 0,
+   "hecke_checks": [
+    [
+     3,
+     166,
+     true
+    ],
+    [
+     5,
+     60,
+     true
+    ],
+    [
+     7,
+     30,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    16,
+    0,
+    16
+   ],
+   "kappa_ratios": {
+    "0": 25
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ },
+ {
+  "id": "types_17_89b",
+  "args": [
+   "law_check_types.py",
+   "17",
+   "data/BRANDT_89b.json",
+   "300"
+  ],
+  "expected": {
+   "d": 17,
+   "r": 89,
+   "f": "89b1",
+   "DMAX": 300,
+   "classes": 372,
+   "mass": "484/3",
+   "T": 7,
+   "seeds": [
+    0,
+    1,
+    5,
+    19,
+    70,
+    217,
+    236
+   ],
+   "types_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "w_t": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "n_t": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "aut_seeds": [
+    24,
+    8,
+    4,
+    8,
+    8,
+    8,
+    8
+   ],
+   "e_f": [
+    3,
+    1,
+    -1,
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "v_seeds": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    -2
+   ],
+   "m": "2/5",
+   "ee_S": "10",
+   "ve_S": "4",
+   "e3_S": "8",
+   "v_on_e_line": false,
+   "c_integral": true,
+   "D_checked": 88,
+   "D_nonzero": 28,
+   "failures": [],
+   "m_form_failures": 28,
+   "hecke_checks": [
+    [
+     3,
+     566,
+     true
+    ],
+    [
+     5,
+     204,
+     true
+    ],
+    [
+     7,
+     104,
+     true
+    ]
+   ],
+   "d_divides_D": [
+    6,
+    2,
+    6
+   ],
+   "kappa_ratios": {
+    "1/16": 28
+   },
+   "B_nonzero_where_cc_zero": [],
+   "checks_failed": []
+  }
+ }
+]

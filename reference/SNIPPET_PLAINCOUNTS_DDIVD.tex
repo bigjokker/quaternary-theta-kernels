@@ -1,0 +1,178 @@
+\medskip
+When $d$ divides $D$, Step~1 of the proof of Theorem~\ref{thm:plaincounts} changes at $d$: a plane can be glued to its complement there, and which planes occur depends on a genus character. The other steps change accordingly.
+
+\begin{prop}[plane counts when $d$ divides $D$]\label{prop:plaincountsd}
+Let $-D<0$ be a fundamental discriminant with $d\mid D$, $r\nmid D$ and $\chiq{-D}(r)=-1$, and put $D'=D/d$. Then $-D'$ is a fundamental discriminant prime to $dr$, $\chi(D')=\chiq{-D'}(d)$, and $\chiq{-D'}(r)=-1$. For a binary lattice $T$ of discriminant $-D$ let $\eta(T)=\leg nd$, for any $n$ prime to $d$ represented by $T$. Let $g$ be a newform of weight $2$, level $dr$ and character $\chi$, and put
+\[
+X_g(D)=\Lfun g1\,\Lfun{\bar g\otimes\chiq{-D'}}{1},\qquad \delta=\chi(D') .
+\]
+\begin{enumerate}
+\item $X_g(D)$ is real.
+\item The counts on the line of $\BC(g)$ satisfy
+\begin{gather*}
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle\theta_{L_i},g\rangle_{dr}=\frac{\sqrt{D'}}{32\,\pi^2}\,a_d(g)\bigl(2\,\mathrm{Re}\,a_d(g)-\delta\bigr)\,X_g(D),\\
+B_g(D)=\frac{\pi\sqrt D}{4\,r\sqrt d}\cdot\frac{a_d(g)\bigl(2\,\mathrm{Re}\,a_d(g)-\delta\bigr)}{d}\cdot\frac{X_g(D)}{\Lfun{\Ad g}{1}} .
+\end{gather*}
+\item For every positive definite binary lattice $T$ of discriminant $-D$,
+\[
+\sum_i\frac{\#\{U\subseteq L_i:\ U\cong T\}}{|\Aut L_i|}=w_\delta(\eta(T))\,\frac{h(-D')}{\varrho_{D'}\,|\mathrm O(T)|},
+\]
+where $U$ runs over the sublattices of rank $2$, and $w_{-1}(-1)=1$, $w_{-1}(1)=d+1$, $w_1(1)=d$, $w_1(-1)=0$. Hence
+\[
+B_1(D)=(d+1-\delta)\,\frac{h(-D)\,h(-D')}{4\,\varrho_D\,\varrho_{D'}} .
+\]
+\end{enumerate}
+\end{prop}
+
+The form $\bar g\otimes\chiq{-D'}=\sum_n\overline{a_n(g)}\,\chiq{-D'}(n)\,e(n\tau)$ is a newform of level $drD'^2$, by \cite[p.~228]{AtkinLi1978} as in the proof of Lemma~\ref{lem:rootnumber}(5). It is the newform that belongs to the twist $g\otimes\chiq{-D}$: since $\bar g$ is the newform of $g\otimes\chi$, $\chi(n)a_n(g)=\overline{a_n(g)}$ for $n$ prime to $d$, and $\chiq{-D}=\chi\,\chiq{-D'}$. So $X_g(D)=\Lfun g1\,L_{\mathrm{prim}}(g\otimes\chiq{-D},1)$, where $L_{\mathrm{prim}}$ is the $L$-function of the newform that belongs to the twist. When $d\nmid D$ that newform is the twist itself, so the same definition gives the number $X_g(D)$ of Theorem~\ref{thm:plaincounts}. Since $\overline{X_g(D)}=X_g(D)$, the formula for $B_g(D)$ in~(2) is the formula of Theorem~\ref{thm:plaincounts}(2) multiplied by $a_d(g)\bigl(2\,\mathrm{Re}\,a_d(g)-\chi(D/d)\bigr)/d$.
+
+The proof of Proposition~\ref{prop:plaincountsd} uses the results and citations on which Theorem~\ref{thm:plaincounts} rests, and the following genus-character identity. The class-group character and the factorisation of its ideal $L$-series are recalled in \cite[Ch.~IV, \S0, p.~268]{GrossZagier1986}. The norm-form correspondence in the proof of Theorem~\ref{thm:plaincounts} identifies the weighted representation counts with the coefficients of that ideal $L$-series multiplied by $\varrho_\Delta$.
+\begin{itemize}
+\item[(iv)] Let $-\Delta<0$ be a fundamental discriminant, and $-\Delta=\Delta_1\Delta_2$ with fundamental discriminants $\Delta_1\neq1$ and $\Delta_2\neq1$, and for a form $T$ of discriminant $-\Delta$ let $\eta(T)=\chiq{\Delta_1}(n)$ for $n$ prime to $\Delta_1$ represented by $T$. Then $\eta$ is a nontrivial character of the group of proper classes, and the number of representations of $n\ge1$ by the proper classes, each class weighted by $\eta$, is $\varrho_\Delta\sum_{m\mid n}\chiq{\Delta_1}(m)\,\chiq{\Delta_2}(n/m)$.
+\end{itemize}
+Part~(1) uses only Lemma~\ref{lem:rootnumber}.
+
+\begin{proof}
+We follow the proof of Theorem~\ref{thm:plaincounts} and use its notation; $t$ is the number of primes dividing $D$, so $t\ge2$ and $D'$ has $t-1$ prime divisors. Put $\alpha=a_d(g)$. So $|\alpha|^2=d$ and $\epsilon_g=\bar\alpha/\alpha$ (Lemma~\ref{lem:rootnumber}(1)).
+
+\emph{The first statements.} If $D$ is odd, then $D\equiv3\pmod4$ is squarefree, and so is $D'\equiv D\pmod4$. If $D=4m$ with $m\equiv1,2\pmod4$ squarefree, then $D'=4m/d$ and $m/d\equiv m\pmod4$. In both cases $-D'$ is a fundamental discriminant, and it is prime to $dr$. Since $d\equiv1\pmod4$, $\chiq{-D'}(d)=\leg{-D'}d=\leg{D'}d=\chi(D')$. The characters $\chiq{-D}$ and $\chi\,\chiq{-D'}$ agree, because $d$ and $-D'$ are coprime fundamental discriminants; so $\chiq{-D'}(r)=\chiq{-D}(r)\,\chi(r)=-1$.
+
+\emph{(1).} By Lemma~\ref{lem:rootnumber}(4), $\Lfun g1=w_g\overline{\Lfun g1}$. Lemma~\ref{lem:rootnumber}(5), for the newform $\bar g$ and the discriminant $-D'$, with $\chiq{-D'}(r)=-1$, gives $\Lfun{\bar g\otimes\chiq{-D'}}1=w_{\bar g}\,\overline{\Lfun{\bar g\otimes\chiq{-D'}}1}$. So $X_g(D)=w_g\,w_{\bar g}\,\overline{X_g(D)}$, and $w_gw_{\bar g}=a_r(g)^2\,\bar\alpha\,\alpha/d=1$, since $a_r(\bar g)=a_r(g)=\pm1$ and $a_d(\bar g)=\bar\alpha$.
+
+\emph{Step 1 at $d$.} Let $L$ be a lattice of $\Gen$ in $V'$ and $W\subset V'$ a plane such that $U=L\cap W$ has discriminant $-D$, and $N=L\cap W^\perp$. At the primes $p\neq d$ Step~1 holds as it stands: for $p\mid D'$ the numbers $-D$ and $-dD=-d^2D'$ are not squares in $\Q_p$, and $-dD$ is $-D'$ times the square of a unit. In the rest of Step~1 we write $U$, $N$, $L$, $W$ and $W^\perp$ for the localisations at $d$, and $\delta=\chi(D')=\leg{D'}d$.
+\begin{itemize}
+\item \emph{The plane.} Since $d$ divides $D$ exactly once, $W$ is anisotropic, $U$ is its maximal lattice by~(M), and $\mathrm O(W)=\mathrm O(U)$. If $q$ took only values in $d\Z_d$ on $U$, so would $\bil$, and the Gram determinant of $U$ would lie in $d^2\Z_d$. So there is $e_1\in U$ with $q(e_1)=u_1\in\Z_d^\times$, and since $d$ is odd, $U=\Z_de_1\perp\Z_de_2$ with $q(e_2)=u_2d$, $u_2\in\Z_d^\times$. Here $4u_1u_2d$ is $D$ times the square of a unit, so $\leg{u_1u_2}d=\delta$; and $\eta(U)=\leg{u_1}d$, because $q(x_1e_1+x_2e_2)\equiv u_1x_1^2\pmod d$. The dual is $U^\#=\Z_de_1+\Z_dd^{-1}e_2$, so $U^\#/U$ is cyclic of order $d$, generated by $y_0=d^{-1}e_2$, with $q(y_0)=u_2/d$.
+\item \emph{The gluing.} As in Step~1 for $p\mid D$, $L/(U\perp N)$ is the graph of an isomorphism $\psi$ from a subgroup $G_U$ of $U^\#/U$ onto a subgroup of $N^\#/N$, with $q(y)+q(\psi(y))\in\Z_d$ for $y\in G_U$. Since $[L^\#:L]=d$ and $[(U\perp N)^\#:U\perp N]=[L^\#:L]\,|G_U|^2$, we have $[N^\#:N]=|G_U|^2$, and $|G_U|$ is $1$ or $d$. We call $L$ \emph{unglued at $d$} if $G_U=0$; then $N$ is unimodular and $L=U\perp N$. We call $L$ \emph{glued at $d$} if $G_U=U^\#/U$. Then $\psi(y_0)$ has order $d$, and $q(\psi(y_0))\equiv-u_2/d$ is not in $\Z_d$. If $q$ took a unit value on $N$, then, as for $U$, $N=\Z_df_1\perp\Z_df_2$ with $q(f_1)$ a unit and $q(f_2)\in d^2\Z_d^\times$; the elements of order $d$ of the cyclic group $N^\#/N$ would be the multiples of $d^{-1}f_2$, on which $q$ takes values in $\Z_d$. So $Q=q/d$ is integral on $N$, and unimodular, since $[N^\#:N]=d^2$; and $N^\#=d^{-1}N$. For $x\in N$ we have $q(d^{-1}x)=Q(x)/d$. So $\psi$ is given by $\psi(y_0)=d^{-1}x$ for a vector $x\in N$ whose image $\bar x\in N/dN$ satisfies $\bar Q(\bar x)=-u_2$, where $\bar Q$ is the reduction of $Q$. Conversely, for every such $\bar x$ the lattice $U+N+\Z_d(y_0+d^{-1}x)$ is integral for $q$ and has index $d$ in its dual; and it meets $W$ in $U$ and $W^\perp$ in $N$. To identify its isometry class, an integral lattice whose Gram determinant has valuation one splits over $\Z_d$ as a unimodular ternary lattice and a rank-one lattice with coefficient $d$ times a unit. In the form $\langle v_1,v_2,v_3,du\rangle$ the Hasse symbol is $(v_1v_2v_3,d)_d$. Thus the Hasse symbol fixes the determinant square class of the unimodular summand and the total determinant fixes the class of $u$. The odd-prime unimodular classification identifies the summands with those of $L_{0,d}$. The discriminant of $V'_d$ is $d$ modulo squares (proof of Lemma~\ref{lem:localplain}), so $\det\bar Q$ is $u_1u_2$ times a nonzero square. A nondegenerate binary form over $\F_d$ takes a given nonzero value at $d-\leg{-\det\bar Q}d$ vectors, and $\leg{-u_1u_2}d=\delta$. So for a given $N$ there are exactly $d-\delta$ lattices glued at $d$.
+\item \emph{Which kinds occur.} For diagonal forms put $s(\langle\beta_1,\dots,\beta_n\rangle)=\prod_{i<j}(\beta_i,\beta_j)_d$. Since $-1$ is a square in $\Q_d$, the product over $i\le j$ gives the same number; so $s$ is the Hasse symbol, which together with the dimension and the discriminant determines a quadratic space over $\Q_d$ \cite[63:20]{OMeara1963}. Here $(u,d)_d=\leg ud$ for a unit $u$, two units have symbol $1$, and $(d,d)_d=(d,-1)_d=1$. In the proof of Lemma~\ref{lem:localplain}, $L_{0,d}=\Z_dz\perp N_0$ with $q(z)=d$ and $N_0$ self-dual of discriminant $1$ modulo squares; so $N_0\cong\langle1,1,1\rangle$ \cite[92:1]{OMeara1963}, $V'_d\cong\langle1,1,1,d\rangle$, and $s(V'_d)=1$. If $L$ is unglued at $d$, then $W^\perp\cong\langle v_1,v_2\rangle$ with units $v_1,v_2$ and $v_1v_2\equiv u_1u_2$ modulo squares, and
+\[
+s(\langle u_1,u_2d,v_1,v_2\rangle)=\leg{u_1}d\leg{v_1v_2}d=\leg{u_2}d .
+\]
+If $L$ is glued at $d$, then $W^\perp\cong\langle ad,bd\rangle$ with units $a,b$ and $ab\equiv u_1u_2$, and $s(\langle u_1,u_2d,ad,bd\rangle)=\leg{u_1}d$. Conversely, if the symbol on the right is $1$, the space on the left is isometric to $V'_d$ by~\cite[63:20]{OMeara1963}, so $W^\perp$ is isometric to $\langle v_1,v_2\rangle$, respectively $\langle ad,bd\rangle$, by Witt's theorem, and it contains a lattice $N$ of the corresponding kind. Hence $L$ can be unglued at $d$ if and only if $\eta(U)=\delta$, and glued at $d$ if and only if $\eta(U)=1$. In particular, if $\delta=1$ then $\eta(U)=1$.
+\item \emph{Orbits.} Let $\delta=-1$. Then $\leg{-u_1u_2}d=-1$, and $W^\perp$ is anisotropic. If $\eta(U)=-1$, $L$ is unglued at $d$, $N$ is the unique maximal lattice of $W^\perp$ \cite[91:1]{OMeara1963}, and $L=U\perp N$ is the only lattice of its kind. If $\eta(U)=1$, $L$ is glued at $d$, and $N$ is again the unique maximal lattice of $W^\perp$, because $\bar Q$ is anisotropic. Then $(N,Q)$ is isometric to the ring of integers $\OO_E$ of the unramified quadratic extension $E$ of $\Q_d$ with its norm form \cite[92:1]{OMeara1963}. The multiplications by the elements of norm $1$ of $E$ lie in $\SO(W^\perp)$ and preserve $N$. By Hensel's lemma their reductions are all the elements of norm $1$ of $\F_{d^2}=\OO_E/d\OO_E$; this group has order $d+1$, and it acts simply transitively on the $d+1$ vectors $\bar x$ with $\bar Q(\bar x)=-u_2$. Now let $\delta=1$. Then $W^\perp$ is a hyperbolic plane, with a basis $e,f$ such that $q(e)=q(f)=0$ and $\bil(e,f)=1$, and both kinds occur. The lattices $N$ of unglued $L$ are the $\Z_dd^ke+\Z_dd^{-k}f$, and those of glued $L$ are the $\Z_dd^ke+\Z_dd^{1-k}f$, $k\in\Z$: these are the unimodular lattices of $(W^\perp,q)$ and of $(W^\perp,Q)$, the second with the basis $e,df$. The maps $e\mapsto ue$, $f\mapsto u^{-1}f$, $u\in\Q_d^\times$, lie in $\SO(W^\perp)$. With $u=d$ they permute the lattices $N$ of each kind transitively. With $u\in\Z_d^\times$ they fix each $N$; for glued $L$, $\bar Q(x,y)=xy$ in the coordinates of $N/dN\cong\F_d^2$, and they act simply transitively on the $d-1$ solutions of $xy=-u_2$.
+\end{itemize}
+So in all cases the lattices $L'$ isometric to $L_{0,d}$ with $L'\cap W=U$ and of a given kind form one orbit of $\SO(W)\times\SO(W^\perp)$, and the stabiliser of $L$ in $\mathrm O(U)\times\mathrm O(N)$ has index $\iota=1$ if $L$ is unglued at $d$ and $\iota=d-\delta$ if $L$ is glued at $d$. Hence the lattices $L'$ of $\Gen$ in $V'$ for which $L'\cap W$ has discriminant $-D$ and which have the same kind at $d$ as $L$ form one orbit of $H(\A_f)$, and the stabiliser $K_L$ of $L$ in $H(\A_f)$ has index $2^{t-1}\iota$ in $\prod_p\mathrm O(U_p)\times\prod_p\mathrm O(N_p)$.
+
+\emph{Steps~2 and~3.} Step~2 holds with the pairs $(W_j,\kappa)$ of an orbit of planes and a kind $\kappa$ that occurs for it in place of the $W_j$, and with $\mathrm{vol}(K_{j,\kappa})=(2^{t-1}\iota_\kappa)^{-1}\,\mathrm{vol}(K_{j,1})\,\mathrm{vol}(K_{j,2})$, where $K_{j,2}$ belongs to the complement for the kind $\kappa$. The same counting applies to every function of the pairs $(L,U)$ that is invariant under $\mathrm O(V')(\Q)$. In Step~3 the argument for the planes holds with the bullet for $p=d$ replaced by Step~1 at $d$: if $\eta(U')=\delta$ or $\eta(U')=1$, then $\Q_dU'_d\perp P\cong V'_d$ for $P=\langle v_1,v_2\rangle$, respectively $\langle ad,bd\rangle$, and the lattices of Step~1 contain $U'_d$ as the intersection with $\Q_dU'_d$; otherwise no lattice isometric to $L_{0,d}$ contains $U'_d$ in this way. So the planes that occur are all $U'$ if $\delta=-1$, and those with $\eta(U')=1$ if $\delta=1$. For a kind $\kappa$ and a function $f$ on the isometry classes of the $U'$ for which $\kappa$ occurs,
+\[
+\sum_j\frac1{\mathrm{vol}(K_{j,1})}\int_{\mathrm O(W_j)(\Q)\backslash\mathrm O(W_j)(\A_f)}f(h_1U^{(j)})\,dh_1=\frac12\sum_{[U']^+}\frac{f(U')}{\varrho_D},
+\]
+where $j$ runs over the orbits for which $\kappa$ occurs and $[U']^+$ over the proper classes for which $\kappa$ occurs. For the complements, $L/(U\perp N)$ has order $D'$ at the primes $p\neq d$, by Step~1, and order $1$ or $d$ at $d$. So the Gram determinant of $N^{(j)}$ is $r^2D'$ if $L^{(j)}$ is unglued at $d$ and $r^2d^2D'$ if it is glued. With Step~1 at $r$ and at $d$, the form $q/r$, respectively $q/(rd)$, on $N^{(j)}$ is integral with discriminant $-D'$, a fundamental discriminant with $t-1$ prime divisors. As in Step~3,
+\[
+\frac{\mathrm{vol}\bigl(\mathrm O(W_j^\perp)(\Q)\backslash\mathrm O(W_j^\perp)(\A_f)\bigr)}{\mathrm{vol}(K_{j,2})}=\frac12\cdot\frac{h(-D')}{2^{t-2}}\cdot\frac1{\varrho_{D'}}=\frac{h(-D')}{2^{t-1}\varrho_{D'}} .
+\]
+
+\emph{(3).} Apply Steps~2 and~3 to the function of the pairs that is $1$ if $U\cong T$ and $0$ otherwise. The left side of~(3) is the sum, over the kinds $\kappa$ that occur for $T$, of $2^{t-1}\iota_\kappa\cdot h(-D')/(2^{t-1}\varrho_{D'})\cdot|\mathrm O(T)|^{-1}$. By Step~1 the kinds are: unglued, $\iota=1$, if $\delta=-1$ and $\eta(T)=-1$; glued, $\iota=d+1$, if $\delta=-1$ and $\eta(T)=1$; unglued and glued, $\iota=1$ and $d-1$, if $\delta=1$ and $\eta(T)=1$; none if $\delta=1$ and $\eta(T)=-1$. This is~(3). By~(iv), $\eta$ is a nontrivial character of the group of proper classes, so it takes each value at $h(-D)/2$ proper classes; and the sum of $1/|\mathrm O(T)|$ over the isometry classes $T$ with $\eta(T)=e$ is $\frac12\cdot\frac{h(-D)}2\cdot\frac1{\varrho_D}$. Since $w_\delta(1)+w_\delta(-1)=d+1-\delta$, this gives $B_1(D)$.
+
+\emph{Step 4 at $d$.} Fix $j$, a kind and $h_1$, and write $W$, $L$ and $U$ as in Step~4. By~\eqref{eq:weillattice}, with $\gamma_d=1$ and $[L_d^\#:L_d]=d$,
+\[
+(\omega_d(n(b)w)\mathbf 1_{L_d})(z,0)=d^{-1/2}\,\psi_d(b\,q(z))\,\mathbf 1_{L_d^\#}(z,0)\qquad(z\in W_d).
+\]
+The $z\in W_d$ with $(z,0)\in L_d^\#$ form the dual of the projection of $L_d$ to $W_d$. If $L$ is glued at $d$, the projection is $U_d^\#$, the dual is $U_d$, and the computation of Step~4 holds as it stands. If $L$ is unglued at $d$, the dual is $U_d^\#$. Let $U^{(d)}\subset W$ be the lattice with $U^{(d)}_d=U^\#_d$ and $U^{(d)}_p=U_p$ for $p\neq d$. Then at the cosets $n(b)w$ of $I$ at $d$ the sum over $z$ in Step~4 runs over $U^{(d)}$, and at the coset of $1$ over $U$; and $q(z)\in d^{-1}\Z$ for $z\in U^{(d)}$. We need the Fourier coefficients of the right translates of $g_\A$ at such indices. For $b\in\Z_d$ let $R_b$ be the right translation by $(n(b)w)_d$, and let $k_\xi$ be the coefficient of $e(\xi\tau)$ in
+\[
+g|\beta_0^{-1}=\frac1{\sqrt d\,\alpha}\,\bar g\Bigl(\frac\tau d\Bigr),\qquad\text{so}\quad k_\xi=\frac{\overline{a_{d\xi}(g)}}{\sqrt d\,\alpha}\quad(\xi\in d^{-1}\Z,\ \xi>0),
+\]
+by the proof of Lemma~\ref{lem:rootnumber}(1).
+We claim that for $\xi\in d^{-1}\Z$, $\xi>0$,
+\[
+(R_bg_\A)_\xi(x_{iy})=y\,k_\xi\,e^{-2\pi\xi y}\,\psi_d(\xi b).
+\]
+Indeed, choose $b_0\in\Z$ with $b_0\equiv b\pmod d$ and $b_0\equiv0\pmod r$. As in the proofs of Lemmas~\ref{lem:globalplain}(3) and~\ref{lem:rootnumber}(1), we may take $\beta_b=n(b_0)\beta_0$, so $R_bg_\A(x_\tau)=y\,(g|\beta_0^{-1})(\tau-b_0)$; and $R_bg_\A$ depends only on $b$ modulo $d$, since $w^{-1}n(dc)w\in I$ for $c\in\Z_d$ and $\chi_I$ is trivial on it. The character $\psi$ is trivial on $\Q$, $\psi_\infty(x)=e(x)$, and $\psi_p$ is trivial on $\Z_p$; so $\psi_d(x)=e(-x)$ for $x\in\Z[1/d]$, and $e(-\xi b_0)=\psi_d(\xi b)$. For $u=u_\infty+u_f$ with $u_\infty\in\R$ and $u_f\in\widehat\Z$, the components $n(u_p)$, $p\neq d$, lie in $K_{0,p}$, where $\chi_I$ is trivial on them, and commute with $x_{iy}$; and $n(u_d)\,n(b)w=n(u_d+b)w$. So
+\[
+R_bg_\A\bigl(n(u)x_{iy}\bigr)=R_{b+u_d}g_\A\bigl(x_{u_\infty+iy}\bigr)=y\sum_\xi k_\xi\,e^{-2\pi\xi y}\,\psi_d(\xi b)\,\psi(\xi u),
+\]
+and integration against $\psi(-\xi u)$ over $\Q\backslash\A=(\R\times\widehat\Z)/\Z$ gives the claim. Hence the cosets $n(b)w$ at $d$ give, for $z\in U^{(d)}$,
+\[
+d^{-1/2}\sum_{b\bmod d}\psi_d(b\,q(z))\,\overline{\psi_d(q(z)\,b)}\;y\,\overline{k_{q(z)}}\,e^{-2\pi q(z)y}=y\,\frac{a_{dq(z)}(g)}{\bar\alpha}\,e^{-2\pi q(z)y}:
+\]
+the two phases cancel. For $z\in U$ this is $\bar\epsilon_g\,a_{q(z)}(g)\,ye^{-2\pi q(z)y}$, because $a_{dn}(g)=\alpha a_n(g)$ and $\alpha/\bar\alpha=\bar\epsilon_g$; this is the value that Step~4 uses. At $r$ nothing changes: $q(z)\in\Z_r$ for $z\in U^{(d)}$, and $E_w^{(r)}$ commutes with $R_b$, so the cosets at $r$ give the factor $1+r^{-1}$ by Lemma~\ref{lem:rootnumber}(2). Let $U'$ be the lattice $U^{(d)}$ with the form $dq$. Put $C(s)=\frac{c_\infty}{2(d+1)(r+1)}\bigl(1+\frac1r\bigr)\frac{\Gamma(1+s/2)}{(4\pi)^{1+s/2}}$. Then
+\begin{gather*}
+\mathcal I_U(s)=C(s)\Bigl(\sum_{n\ge1}\frac{r_U(n)\,\overline{a_n(g)}}{n^{1+s/2}}+\frac{d^{1+s/2}}{\bar\alpha}\sum_{m\ge1}\frac{r_{U'}(m)\,a_m(g)}{m^{1+s/2}}\Bigr)\qquad\text{($L$ unglued at $d$)},\\
+\mathcal I_U(s)=C(s)\sum_{n\ge1}\frac{r_U(n)\,\overline{a_n(g)+\epsilon_g\,a_n(\bar g)}}{n^{1+s/2}}\qquad\text{($L$ glued at $d$)}.
+\end{gather*}
+The lattice $U'$ is integral of discriminant $-D$: in the basis $e_1,d^{-1}e_2$ of $U^\#_d$ the form $dq$ is $du_1x_1^2+u_2x_2^2$, and $[U^{(d)}:U]=d$. So $\eta(U')=\leg{u_2}d=\delta\,\eta(U)$. The lattice $U'$ depends on $U$ alone, so $U\mapsto U'$ respects proper isometries. Applied twice it gives $d^{-1}U$ with the form $d^2q$, which $z\mapsto dz$ maps isometrically onto $U$. So $U\mapsto U'$ is a permutation of the proper classes of discriminant $-D$ that multiplies $\eta$ by $\delta$.
+
+\emph{Step 5.} Let $R(n)=\sum_{m\mid n}\chiq{-D}(m)$ and $R_\eta(n)=\sum_{m\mid n}\chi(m)\,\chiq{-D'}(n/m)$. By the first fact on binary forms listed after Theorem~\ref{thm:plaincounts} and by~(iv), for $e=\pm1$,
+\[
+\sum_{[U]^+:\ \eta(U)=e}\frac{r_U(n)}{\varrho_D}=\frac{R(n)+e\,R_\eta(n)}2 .
+\]
+For $g'\in\{g,\bar g\}$, comparing Euler factors gives
+\begin{gather*}
+\sum_{n\ge1}\frac{R(n)\,a_n(g')}{n^s}=\frac{\Lfun{g'}{s}\,\Lfun{\bar g'\otimes\chiq{-D'}}{s}}{\Lfun{\chiq{-D'}}{2s-1}\,(1+r^{1-2s})}\cdot\frac{1-\delta\,\overline{a_d(g')}\,d^{-s}}{1-\delta\,d^{1-2s}},\\
+\sum_{n\ge1}\frac{R_\eta(n)\,a_n(g')}{n^s}=\frac{\Lfun{\bar g'}{s}\,\Lfun{g'\otimes\chiq{-D'}}{s}}{\Lfun{\chiq{-D'}}{2s-1}\,(1+r^{1-2s})}\cdot\frac{1-\overline{a_d(g')}\,d^{-s}}{1-\delta\,d^{1-2s}} .
+\end{gather*}
+At $p\nmid dD'r$ these are the usual identities, because $a_p(g')\chiq{-D}(p)=\overline{a_p(g')}\chiq{-D'}(p)$ and $a_p(g')\chi(p)=\overline{a_p(g')}$; the factor is $1-\chiq{-D'}(p)p^{1-2s}$. At $p\mid D'$, $R(p^k)=1$ and $R_\eta(p^k)=\chi(p)^k$, the factors of the twists by $\chiq{-D'}$ are $1$, and the factor of $\Lfun{g'\otimes\chi}{s}$ is that of $\Lfun{\bar g'}{s}$. At $r$, $R(r^k)=R_\eta(r^k)$ is $1$ for even $k$ and $0$ for odd $k$, since $\chiq{-D}(r)=\chiq{-D'}(r)=-1$ and $\chi(r)=1$; the left factor is $(1-r^{-2s})^{-1}$, the product of the factors of the two $L$-functions in the numerator, and $1+r^{1-2s}$ removes the factor of $\Lfun{\chiq{-D'}}{2s-1}$. At $d$, $R(d^k)=1$ and $R_\eta(d^k)=\delta^k$, so the left factors are $(1-a_d(g')d^{-s})^{-1}$ and $(1-\delta a_d(g')d^{-s})^{-1}$, while the quotients of $L$-functions have the factors $(1-\delta d^{1-2s})(1-a_d(g')d^{-s})^{-1}(1-\delta\overline{a_d(g')}d^{-s})^{-1}$ and $(1-\delta d^{1-2s})(1-\overline{a_d(g')}d^{-s})^{-1}(1-\delta a_d(g')d^{-s})^{-1}$.
+
+\emph{Step 6.} By Steps~2 and~3, then Step~4,
+\[
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle(\theta_{L_i})_\A,g_\A\rangle=\sum_\kappa2^{t-1}\iota_\kappa\cdot\frac{h(-D')}{2^{t-1}\varrho_{D'}}\cdot\frac12\cdot\frac12\sum_{[U]^+}\frac{\mathcal I^\kappa_U(0)}{\varrho_D}=\frac{h(-D')}{4\,\varrho_{D'}}\,C(0)\,\mathcal T,
+\]
+where $[U]^+$ runs over the proper classes for which $\kappa$ occurs, $\mathcal I^\kappa_U$ is $\mathcal I_U$ for the kind $\kappa$, and $\mathcal T$ is the value at $s=0$ of $\sum_\kappa\iota_\kappa\sum_{[U]^+}\mathcal I^\kappa_U(s)/(C(s)\varrho_D)$. As in Step~6 of the proof of Theorem~\ref{thm:plaincounts}, the formulas of Step~4 are summed over the classes for $\mathrm{Re}\,s>1$ before $s$ is set to $0$. Let $A(g')$ and $A_\eta(g')$ be the two series of Step~5 at $s=1$. By Step~1, the formula of Step~5 for the sums over $\eta(U)=e$, and the permutation $U\mapsto U'$, for both values of $\delta$
+\[
+\mathcal T=\frac{A(\bar g)+\delta A_\eta(\bar g)}2+\frac d{2\bar\alpha}\bigl(A(g)+A_\eta(g)\bigr)+\frac{d-\delta}2\Bigl(A(\bar g)+A_\eta(\bar g)+\bar\epsilon_g\bigl(A(g)+A_\eta(g)\bigr)\Bigr).
+\]
+The first two terms come from the unglued kind, with $\eta(U)=-1$ if $\delta=-1$ and $\eta(U)=1$ if $\delta=1$, and then $\eta(U')=1$; the third comes from the glued kind, with $\eta(U)=1$. Put $\rho=(1+r^{-1})^{-1}$, $\Lambda=\Lfun{\chiq{-D'}}1$ and $\mu=\rho\,X_g(D)/(\Lambda\,(1-\delta/d))$. The products of central values in Step~5 are $X_g(D)$ for $A(g)$ and $A_\eta(\bar g)$, and $\overline{X_g(D)}=X_g(D)$ for $A_\eta(g)$ and $A(\bar g)$. So
+\[
+A(g)=\mu\Bigl(1-\frac{\delta\bar\alpha}d\Bigr),\qquad A_\eta(g)=\mu\Bigl(1-\frac{\bar\alpha}d\Bigr),\qquad A(\bar g)=\mu\Bigl(1-\frac{\delta\alpha}d\Bigr),\qquad A_\eta(\bar g)=\mu\Bigl(1-\frac\alpha d\Bigr).
+\]
+With $d/\bar\alpha=\alpha$ and $\bar\epsilon_g=\alpha^2/d$ this gives, for $\delta=-1$ and for $\delta=1$,
+\[
+\mathcal T=\mu\Bigl(1-\frac\delta d\Bigr)\bigl(\alpha^2-\delta\alpha+d\bigr)=\frac{\rho\,X_g(D)}{\Lambda}\;\alpha\,(\alpha+\bar\alpha-\delta).
+\]
+With $\Lambda=2\pi h(-D')/(\varrho_{D'}\sqrt{D'})$ \cite[(25.2.17), p.~419]{Voight2021} and $C(0)\rho=\frac{c_\infty}{2(d+1)(r+1)}\cdot\frac1{4\pi}$, the right side of the first display is $c_\infty/(2(d+1)(r+1))$ times
+\[
+\frac{h(-D')}{4\,\varrho_{D'}}\cdot\frac1{4\pi}\cdot\frac{\varrho_{D'}\sqrt{D'}}{2\pi\,h(-D')}\;\alpha\,(\alpha+\bar\alpha-\delta)\,X_g(D)=\frac{\sqrt{D'}}{32\,\pi^2}\,\alpha\,(2\,\mathrm{Re}\,\alpha-\delta)\,X_g(D).
+\]
+By Lemma~\ref{lem:globalplain}(1) this is the first formula of~(2). The second follows by Proposition~\ref{prop:plaincounts}(1) and Lemma~\ref{lem:petersson}.
+\end{proof}
+
+\begin{cor}\label{cor:countshift}
+Let $-D'<0$ be a fundamental discriminant with $d\nmid D'$, and put $\delta=\chi(D')$.
+\begin{enumerate}
+\item If $r\nmid D'$, then for every newform $g$ of weight $2$, level $dr$ and character $\chi$,
+\[
+B_g(dD')=a_r(g)\,\bigl(a_d(g)+\overline{a_d(g)}-\delta\bigr)\,B_g(D'),\qquad B_1(dD')=(d+1-\delta)\,B_1(D').
+\]
+\item Let $f\in S_2(\Gamma_0(r))$ be a newform of root number $+1$, and let $v$ be a function on the classes of $\Gen$ that lies on the line of $\BC(f)$. Then
+\[
+\Bv v{dD'}=\bigl(a_d(f)-\delta\bigr)\,\Bv v{D'} .
+\]
+\end{enumerate}
+\end{cor}
+
+Part~(1) of Corollary~\ref{cor:countshift} uses Proposition~\ref{prop:plaincountsd}, Theorem~\ref{thm:plaincounts} and Remark~\ref{rem:plaincounts}(2) and~(4). Part~(2) uses Theorem~\ref{thm:productlaw}(3) and Lemma~\ref{lem:twistedhecke}, whose second relation holds at $p=d$.
+
+\begin{proof}
+Since $d\equiv1\pmod4$ and $d\nmid D'$, $-dD'$ is a fundamental discriminant, and $\chiq{-D'}(d)=\leg{-D'}d=\delta$.
+
+(1) If $\chiq{-D'}(r)=1$, then also $\chiq{-dD'}(r)=\chi(r)\chiq{-D'}(r)=1$, and all the counts vanish (Remark~\ref{rem:plaincounts}(4)). Let $\chiq{-D'}(r)=-1$. Then Proposition~\ref{prop:plaincountsd} applies to $D=dD'$, and Theorem~\ref{thm:plaincounts}(2) to $D'$. By Lemma~\ref{lem:rootnumber}(4),
+\[
+X_g(dD')=\Lfun g1\,\Lfun{\bar g\otimes\chiq{-D'}}1=w_g\,\overline{\Lfun g1}\,\Lfun{\bar g\otimes\chiq{-D'}}1=w_g\,\overline{X_g(D')}.
+\]
+So $B_g(dD')=\sqrt d\,\alpha(\alpha+\bar\alpha-\delta)\,w_g\,B_g(D')/d$ with $\alpha=a_d(g)$, and $\sqrt d\,\alpha\,w_g/d=a_r(g)\,\alpha\bar\alpha/d=a_r(g)$. For $B_1$, Proposition~\ref{prop:plaincountsd}(3) at $dD'$, where $\varrho_{dD'}=2$, and the value $B_1(D')=h(-D')\,h(-dD')/(8\varrho_{D'})$ of Remark~\ref{rem:plaincounts}(2) give the second formula.
+
+(2) We first show
+\[
+c_f(d^2D')=\bigl(a_d(f)-\delta\bigr)\,c_f(D').
+\]
+The function $e_f$ satisfies $K_de_f=a_d(f)e_f$ (Section~\ref{sec:grossform}), and the second relation of Lemma~\ref{lem:twistedhecke} holds at $p=d$. So the argument of Corollary~\ref{cor:twistedeigen} gives $c_f\,|\,T(d^2)=a_d(f)\,c_f$. By the definition of $T(d^2)$ in Section~\ref{sec:twisted}, the coefficient at $D'$ of $c_f\,|\,T(d^2)$ is $c_f(d^2D')+\leg{-D'}d\,c_f(D')$, because $d^2\nmid D'$. If $\Lfun f1=0$, both sides of~(2) vanish by Theorem~\ref{thm:productlaw}(3). Otherwise Theorem~\ref{thm:productlaw}(3) at $-D'$ and at $-dD'$, with $\epsilon_r(dD')=\epsilon_r(D')$, gives
+\begin{align*}
+\Bv v{dD'}&=\epsilon_r(D')\,\kappa_d(v)\,c_f(dD')\,c_f(d^2D')\\
+&=\bigl(a_d(f)-\delta\bigr)\,\epsilon_r(D')\,\kappa_d(v)\,c_f(D')\,c_f(dD')=\bigl(a_d(f)-\delta\bigr)\,\Bv v{D'} .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{comp}\label{comp:plaincountsd}\leavevmode
+\begin{enumerate}
+\item \emph{An exact check of Steps~1 to~3 at $d$.} The counts of Proposition~\ref{prop:plaincountsd}(3) were checked in exact arithmetic, with the prediction fixed before the run, using counts made by the programs of Section~\ref{sec:package}. At $(d,r)=(5,11)$, $(5,19)$, $(13,43)$ and $(17,43)$, for every fundamental $-D$ with $D\le200$ odd, $d\mid D$, $r\nmid D$ and $\chiq{-D}(r)=-1$, all $10$ values of $B_1(D)$ agree, and so do the counts of all $26$ single classes $T$ with a nonzero prediction. Where $\chi(D/d)=1$, no plane $U$ with $\eta(U)=-1$ occurs, as predicted for the other $4$ classes. At the nine genera of Computation~\ref{comp:plaincounts}(5), for every fundamental $-D$ with $D\le220$, $d\mid D$, $r\nmid D$ and $\chiq{-D}(r)=-1$, all $23$ values of $B_1(D)$ agree; $D$ is even in $8$ of them, and $D/d\in\{3,4\}$ in $10$. The same run found $B_1(D)=(d+1-\chi(D/d))\,h(-D)\,h(-D/d)/(8\varrho_D\varrho_{D/d})$ at the two cases with $dr\mid D$, $D=55$ at $(5,11)$ and $D=95$ at $(5,19)$, as Proposition~\ref{prop:plaincountsdr}(3) gives. These checks are not independent of the programs of Section~\ref{sec:package}, as in Computation~\ref{comp:plaincounts}(5). The third program of Computation~\ref{comp:plaincounts}(5), written separately from them, agrees at its eleven genera with $D\le300$, with the prediction fixed before its counts were opened: all $18$ values of $B_1(D)$ with $d\mid D$, $r\nmid D$ and $\chiq{-D}(r)=-1$ agree, and $B_1(D)=0$ at the $19$ such $D$ with $\chiq{-D}(r)=1$.
+\item \emph{An exact test of Corollary~\ref{cor:countshift}(1).} The independent implementation of Computation~\ref{comp:plaincounts} computed $B_g(D)$ exactly in the field of coefficients of each Galois orbit of newforms. On its values at the seven genera of Computation~\ref{comp:plaincounts}(1), for every fundamental $-D$ with $D\le200$, $d\mid D$, $r\nmid D$ and $\chiq{-D}(r)=-1$, and every orbit, the relation of Corollary~\ref{cor:countshift}(1) holds as an identity in that field, with $\overline{a_d(g)}=d/a_d(g)$. These are $82$ cases (orbit, $D$), which cover $212$ pairs $\{g,\bar g\}$, $210$ of them with $B_g(D)\neq0$; $\chi(D/d)=1$ in $41$ cases, and $D$ is even in $23$. The relation was fixed before the comparison was run. In the $62$ cases with $\chiq{-D}(r)=1$ both sides vanish. In the $3$ cases with $dr\mid D$ the relation holds as well; there it is Corollary~\ref{cor:countshiftr}.
+\item \emph{The formula of Proposition~\ref{prop:plaincountsd}(2), numerically.} Since $X_g(D)$ is real, this formula is the description for $d\mid D$ in Computation~\ref{comp:plaincounts}(4). It was fitted there to $377$ cases at seven genera, and then tested, with the description fixed before the run, at $240$ cases at ten genera, with a relative error of at most $1.2\cdot10^{-12}$ in the $125$ cases with $B_g(D)\neq0$. In those runs the twisted central value is that of the newform that belongs to the twist, as in the definition of $X_g(D)$.
+\end{enumerate}
+Not tested: $D>300$ in~(1), and $D>220$ outside the eleven genera of the third program; $D>200$ in~(2). These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:plaincountsd}\leavevmode
+\begin{enumerate}
+\item \emph{One factor on all lines.} In Corollary~\ref{cor:countshift} the factor is $\lambda-\chi(D')$, with $\lambda=a_d(g)+\overline{a_d(g)}$ on the line of $\BC(g)$, $\lambda=a_d(f)$ on the line of $\BC(f)$, and $\lambda=d+1$ for the constant function; on the line of $\BC(g)$ it is multiplied by $a_r(g)=\pm1$. These $\lambda$ are the Hecke eigenvalues at the prime of $\Kf$ above $d$ of $\BC(g)$, of $\BC(f)$ and of the Eisenstein series. For $\BC(g)$: the component $\sigma_d=\pi(\nu,\nu^{-1}\chi_d)$ of Section~\ref{sec:plainnorm} becomes unramified over the ramified extension $\Kf_d$ of $\Q_d$, since $\chi_d$ is trivial on its norms, with the eigenvalue $\sqrt d\,(\nu(d)+\nu(d)^{-1})=a_d(g)+\overline{a_d(g)}$, as $|\nu(d)|=1$. This is the norm pullback of the two principal-series characters in \cite[Ch.~2, local definition~(i), p.~9 of the IAS edition]{Langlands1980}. Nothing above uses this remark.
+\item \emph{A test without central values.} By Corollary~\ref{cor:countshift}(1), Theorem~\ref{thm:plaincounts} and Proposition~\ref{prop:plaincountsd} together determine the counts at $dD'$ from those at $D'$ with no $L$-values. Computation~\ref{comp:plaincountsd}(2) is this test.
+\end{enumerate}
+\end{rem}

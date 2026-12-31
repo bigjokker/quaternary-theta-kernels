@@ -1,0 +1,186 @@
+\subsection{The constant of the norm law}\label{sec:normconstant}
+
+Theorem~\ref{thm:norm} leaves the number $C_f$ open. Its proof ends with
+\[
+C_f=\frac{(r-1)^2\,G(\frac12)}{64\pi^4\,(1-r^{-2})\,\ip ff},\qquad G(s)=Z_r(s)\,Z_\infty(s),
+\]
+and the function $G$ is built from the lattice $(O_r,\nrd)$, from a positive definite quadratic space of rank $4$, and from $f$. The prime $d$ does not enter. The same local data occur for the lattice $(\OO,\nrd)$ itself. For that lattice the class side of the inner product formula is known, because the theta series of its genus are the theta series of the ideals of $\OO$. So the proof of Theorem~\ref{thm:norm}, run for $(\OO,\nrd)$, gives the value of $G(\frac12)/\ip ff$, and with it $C_f$.
+
+\emph{Notation.} Let $V_1=(B,\nrd)$, a positive definite quadratic space of dimension $4$. Let $\Gen_1$ be the genus of the lattice $(\OO,\nrd)$ in $V_1$; its classes are the orbits of $\mathrm O(V_1)(\Q)$, and $M_1=\sum_{L\in\Gen_1}1/|\Aut L|$. Let $\widehat B^\times$ be the group of finite ideles of $B$, let $\widehat\OO=\OO\otimes\widehat\Z$, and put
+\[
+\mathrm{Cl}=B^\times\backslash\widehat B^\times/\widehat\OO^\times .
+\]
+For $a\in\widehat B^\times$ let $I_a=B\cap\widehat\OO a^{-1}$, a left ideal of $\OO$; let $\OO_a=B\cap a\widehat\OO a^{-1}$, its right order; and let $w_a=|\OO_a^\times|/2$. The class of $I_a$ and the number $w_a$ depend only on the class of $a$ in $\mathrm{Cl}$, and $a\mapsto I_a$ identifies $\mathrm{Cl}$ with the set of left ideal classes of $\OO$. On functions on $\mathrm{Cl}$ put
+\[
+\langle x,y\rangle_{\mathrm{Cl}}=\sum_{a\in\mathrm{Cl}}\frac{x(a)\,y(a)}{w_a};
+\]
+for functions that are constant on types this is $\ipS xy$ of Section~\ref{sec:grossform}. For a prime $p\neq r$ and a function $x$ on $\mathrm{Cl}$ let
+\[
+(T_px)(b)=\sum_{J}x([J]),
+\]
+where $J$ runs over the $p+1$ left ideals $J\subset I_b$ of index $p^2$. Let $\widetilde G$ be the algebraic group of the pairs $(a,b)\in B^\times\times B^\times$ with $\nrd a=\nrd b$. It acts on $V_1$ by $\rho(a,b)x=axb^{-1}$. For $(a,b)\in\widetilde G(\A_f)$ put
+\[
+L_{a,b}=B\cap a\,\widehat\OO\,b^{-1},\qquad \Theta_{a,b}=\sum_{x\in L_{a,b}}q^{\nrd x}.
+\]
+The lattice $L_{a,b}$ is $I_a^{-1}I_b$, with the form $\nrd$.
+
+\begin{lem}\label{lem:genusone}\leavevmode
+\begin{enumerate}
+\item The lattices of $\Gen_1$ are the $L_{a,b}$ with $(a,b)\in\widetilde G(\A_f)$. Every pair of classes in $\mathrm{Cl}\times\mathrm{Cl}$ has a representative $(a,b)\in\widetilde G(\A_f)$, and the class of $L_{a,b}$ in $\Gen_1$ depends only on the classes of $a$ and $b$ in $\mathrm{Cl}$. For every function $F$ on the classes of $\Gen_1$,
+\[
+\sum_{L\in\Gen_1}\frac{F(L)}{|\Aut L|}=\frac18\sum_{(a,b)\in\mathrm{Cl}\times\mathrm{Cl}}\frac{F(L_{a,b})}{w_a\,w_b}.
+\]
+In particular $M_1=(r-1)^2/1152$.
+\item The space of functions on $\mathrm{Cl}$ is $\C\cdot1\oplus\bigoplus_g\C\,e_g$, where $g$ runs over the newforms in $S_2(\Gamma_0(r))$, of both root numbers, and $T_pe_g=a_p(g)\,e_g$ for every prime $p\neq r$. The operators $T_p$ are self-adjoint for $\langle\cdot,\cdot\rangle_{\mathrm{Cl}}$. The functions $e_g$ can be chosen real; they are orthogonal to each other and to the constants.
+\item $\Theta_{a,b}\in M_2(\Gamma_0(r))$, and
+\[
+\Theta_{a,b}=E+\sum_g\frac{2\,e_g(a)\,e_g(b)}{\langle e_g,e_g\rangle_{\mathrm{Cl}}}\;g,
+\]
+where $E=1+\frac{24}{r-1}\sum_{n\ge1}\bigl(\sum_{t\mid n,\ r\nmid t}t\bigr)q^n$ is the Eisenstein series of $M_2(\Gamma_0(r))$ with constant term $1$.
+\item For $L\in\Gen_1$ and a newform $g$ let $\beta_L(g)$ be the coefficient of $g$ in $\Theta_L=\sum_{x\in L}q^{\nrd x}$. Then
+\[
+\sum_{L\in\Gen_1}\frac{\beta_L(g)^2}{|\Aut L|}=\frac12
+\]
+for every newform $g\in S_2(\Gamma_0(r))$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:genusone} uses the description of $\SO(\nrd)$ in \cite[Prop.~4.5.17, p.~58]{Voight2021}, the local maximal orders and their normalisers \cite[(13.3.1), 13.3.3 and Prop.~13.3.4, p.~205, and (23.2.4), (23.2.8), pp.~377--378]{Voight2021}, the local-global dictionary for lattices \cite[Thm.~9.4.9, p.~145]{Voight2021}, the norm theorem \cite[Main Thm.~14.7.4, p.~234]{Voight2021}, Eichler's mass formula \cite[Thm.~25.1.1, p.~415]{Voight2021}, the Jacquet--Langlands correspondence as cited for Theorem~\ref{thm:forms}(1), the modularity of theta series \cite[(16), p.~519]{Schoeneberg1939}, the theorem of Atkin and Lehner \cite[Lemma~24, p.~148]{AtkinLehner1970} and the bound $|a_p(g)|\le2\sqrt p$ \cite[Thm.~8.2, p.~302]{Deligne1974}. The formula in~(3) is known. In \cite[Section~10, (10.3)--(10.11), pp.~193--194]{GrossKudla1992} the series $\frac12\Theta_{a,b}$ are the values, on pairs of ideal classes, of a bilinear pairing $\phi$ with values in $M_2(\Gamma_0(r))$, and \cite[Cor.~10.4, p.~195]{GrossKudla1992} is the identity $\phi(a_g,b)=\langle a_g,b\rangle\,g$ for an eigenvector $a_g$ that belongs to $g$; expanded in a basis of eigenvectors, this is~(3). We give the proof because we use the expansion in this exact normalisation.
+
+\begin{proof}
+\emph{(1), the stabilisers.} By \cite[Prop.~4.5.17]{Voight2021}, $\rho$ maps $\widetilde G(F)$ onto $\SO(V_1)(F)$, with kernel the scalars $F^\times$, for $F=\Q$ and for $F=\Q_p$. Write $\OO_p=\OO\otimes\Z_p$ for every prime $p$, so that $\OO_r=O_r$. Let $\widetilde K_p$ be the stabiliser of $\OO_p$ in $\widetilde G(\Q_p)$, and $\widetilde K_p^\circ$ the group of the pairs $(a,b)\in\OO_p^\times\times\OO_p^\times$ with $\nrd a=\nrd b$.
+\begin{itemize}
+\item Let $p\neq r$ and $a\OO_pb^{-1}=\OO_p$. Then $u=ab^{-1}$ lies in $\OO_p$ and has $\nrd u=1$, so $u\in\OO_p^\times$, and $a\OO_pa^{-1}=\OO_pu^{-1}=\OO_p$. By \cite[(23.2.4)]{Voight2021}, $a\in\Q_p^\times\OO_p^\times$. So $\widetilde K_p=\Q_p^\times\widetilde K_p^\circ$.
+\item At $r$, the maximal order $O_r$ is the valuation ring of $B_r$, that is, the set of the $x\in B_r$ with $\nrd x\in\Z_r$ \cite[(13.3.1), 13.3.3 and Prop.~13.3.4]{Voight2021}. So $\widetilde K_r=\widetilde G(\Q_r)$. Every element of $B_r^\times$ is a power of the uniformiser $\varpi$ times a unit, so $\widetilde K_r=\langle\widetilde\varpi\rangle\widetilde K_r^\circ$ with $\widetilde\varpi=(\varpi,\varpi)$; this element normalises $\widetilde K_r^\circ$, and $\widetilde\varpi^2\in r\,\widetilde K_r^\circ$.
+\end{itemize}
+Let $\widetilde K=\prod_p\widetilde K_p\cap\widetilde G(\A_f)$ and $\widetilde K^\circ=\prod_p\widetilde K_p^\circ$, and view $\widetilde\varpi$ as the element of $\widetilde G(\A_f)$ that is $(\varpi,\varpi)$ at $r$ and $1$ elsewhere. Since $\A_f^\times=\Q^\times\widehat\Z^\times$ and $\widehat\Z^\times\subset\widetilde K^\circ$,
+\[
+\widetilde K=\Q^\times\,\widetilde K^\circ\,\langle\widetilde\varpi\rangle .
+\]
+Every $\OO_p$ has the improper automorphism $x\mapsto\bar x$. So, by \cite[Thm.~9.4.9]{Voight2021}, the lattices of $\Gen_1$ are the $B\cap h\widehat\OO$ with $h\in\SO(V_1)(\A_f)$. Such an $h$ is $\rho(a,b)$ with $(a,b)\in\widetilde G(\A_f)$: lift every component, and at the primes $p\neq r$ where $h_p$ fixes $\OO_p$ take the lift in $\widetilde K_p^\circ$. So the lattices of $\Gen_1$ are the $L_{a,b}$; we write $L_h=L_{a,b}$ for $h=(a,b)\in\widetilde G(\A_f)$. Two of them, $L_h$ and $L_{h'}$, are properly isometric if and only if $h'\in\widetilde G(\Q)\,h\,\widetilde K$.
+
+\emph{(1), pairs of ideal classes.} Let $Y=\widetilde G(\Q)\backslash\widetilde G(\A_f)/\widetilde K^\circ$. We claim that $(a,b)\mapsto([a],[b])$ is a bijection $Y\to\mathrm{Cl}\times\mathrm{Cl}$, and that $\Gamma^\circ_{(a,b)}=\widetilde G(\Q)\cap(a,b)\widetilde K^\circ(a,b)^{-1}$ equals $\OO_a^\times\times\OO_b^\times$, of order $4w_aw_b$. We use $\nrd(B^\times)=\Q_{>0}$ \cite[Main Thm.~14.7.4]{Voight2021}, $\nrd(\widehat\OO^\times)=\widehat\Z^\times$, $\A_f^\times=\Q_{>0}\widehat\Z^\times$ and $\Q_{>0}\cap\widehat\Z^\times=1$.
+\begin{itemize}
+\item \emph{Onto.} For $a,b\in\widehat B^\times$ write $\nrd(a)/\nrd(b)=q\,u$ with $q\in\Q_{>0}$ and $u\in\widehat\Z^\times$. Replace $b$ by $\beta b\,v$ with $\nrd\beta=q$ and $\nrd v=u$.
+\item \emph{One to one, and the stabilisers.} Let $(\alpha au,\beta bu')\in\widetilde G(\A_f)$ with $\alpha,\beta\in B^\times$ and $u,u'\in\widehat\OO^\times$. Then $\nrd(\alpha)/\nrd(\beta)=\nrd(u')/\nrd(u)$ lies in $\Q_{>0}\cap\widehat\Z^\times$, so $(\alpha,\beta)\in\widetilde G(\Q)$ and $(u,u')\in\widetilde K^\circ$. For $\alpha au=a$ and $\beta bu'=b$ this gives $\Gamma^\circ_{(a,b)}=\OO_a^\times\times\OO_b^\times$.
+\end{itemize}
+In particular the class of $L_{a,b}$ depends only on $([a],[b])$.
+
+\emph{(1), the classes.} The element $\widetilde\varpi$ normalises $\widetilde K^\circ$, so it acts on $Y$ from the right. Its square lies in $\Q^\times\widetilde K^\circ$ and acts trivially. By the above, the proper classes of $\Gen_1$ are the orbits of $\langle\widetilde\varpi\rangle$ on $Y$. Let $h\in\widetilde G(\A_f)$, with image $y\in Y$, and $L=L_h$. The group of proper automorphisms of $L$ is the image of $\widetilde G(\Q)\cap h\widetilde Kh^{-1}=\Q^\times\Gamma'_h$, where $\Gamma'_h=\widetilde G(\Q)\cap h\widetilde K^\circ\langle\widetilde\varpi\rangle h^{-1}$, and $\Q^\times\cap\Gamma'_h=\{\pm r^k\}$. The parity of the exponent of $\widetilde\varpi$ is a homomorphism $\Gamma'_h\to\Z/2$. Its kernel is $r^\Z\,\Gamma^\circ_h$, and it is onto exactly when $y\widetilde\varpi=y$. Hence
+\[
+|\SO(L)|=\frac{|\Gamma^\circ_h|}{2}\cdot\#\{\text{stabiliser of }y\text{ in }\langle\widetilde\varpi\rangle/\langle\widetilde\varpi^2\rangle\},
+\]
+and $1/|\SO(L)|$ is the sum of $1/|\Gamma^\circ_{y'}|$ over the points $y'$ of the orbit of $y$. So, for every function $F$ on the proper classes,
+\[
+\sum_{\text{proper classes}}\frac{F(L)}{|\SO(L)|}=\sum_{y\in Y}\frac{F(L_y)}{|\Gamma^\circ_y|}=\sum_{(a,b)\in\mathrm{Cl}\times\mathrm{Cl}}\frac{F(L_{a,b})}{4\,w_aw_b}.
+\]
+The conjugation $x\mapsto\bar x$ is an improper isometry of $V_1$ that preserves $\Gen_1$. A class $L$ of $\Gen_1$ is one proper class with $|\Aut L|=2|\SO(L)|$, or the union of two proper classes with $|\Aut L|=|\SO(L)|$. In both cases $F(L)/|\Aut L|$ is half the sum of $F/|\SO|$ over the proper classes in $L$. This gives the formula of~(1). For $F=1$ it gives $M_1=\frac18\bigl(\sum_a1/w_a\bigr)^2$, and $\sum_a1/w_a=(r-1)/12$ by \cite[Thm.~25.1.1]{Voight2021}. That theorem is stated for the right ideal classes of $\OO$, with the unit groups of their left orders. The conjugation $I\mapsto\bar I$ maps the left ideal classes of $\OO$ onto the right ideal classes, and the left order of $\bar I$ is the right order of $I$; so the sum is the same.
+
+\emph{(2).} The functions on $\mathrm{Cl}$ are the automorphic forms on $B^\times$ that are invariant under $\widehat\OO^\times$ and under $B^\times(\R)$; the centre acts trivially, because $\A_f^\times=\Q^\times\widehat\Z^\times$. We argue as in the proof of Theorem~\ref{thm:forms}(1), with $B$, $\Q$ and $\widehat\OO^\times$ in place of $\DK$, $\Kf$ and $\widetilde U$.
+\begin{itemize}
+\item A one-dimensional constituent is $\eta\circ\nrd$ with $\eta$ trivial on $\Q^\times$, on $\widehat\Z^\times$ and on the positive reals. So $\eta=1$, and this gives the constants.
+\item Let $\pi'$ be another constituent and $\pi$ the cuspidal representation of $\GL_2(\A)$ that corresponds to it. Then $\pi$ has the discrete series of weight $2$ at $\infty$ and is unramified at every $p\neq r$. At $r$, the subgroup $O_r^\times$ is normal in $B_r^\times$, so the space of its fixed vectors in $\pi'_r$ is stable under $B_r^\times$; it is not zero, so it is all of $\pi'_r$. Hence $\pi'_r$ is a character of $B_r^\times/\Q_r^\times O_r^\times$, a group of order $2$: $\pi'_r=\mu\circ\nrd$ with $\mu$ unramified and $\mu^2=1$, and $\pi_r=\mathrm{St}\otimes\mu$. So $\pi$ belongs to a newform $g\in S_2(\Gamma_0(r))$. Conversely every such newform occurs, the multiplicity of $\pi'$ is one, and the space of $\widehat\OO^\times$-invariants in $\pi'_f$ is a line. On this line $T_p$ acts by $a_p(g)$.
+\end{itemize}
+The self-adjointness of $T_p$ is proved with~(3) below. The eigenvalues $a_p(g)$ are real, so $e_g$ can be chosen real. Two different newforms differ in some $a_p$ with $p\neq r$ \cite[Lemma~24, p.~148]{AtkinLehner1970}, and $a_p(g)\neq p+1=T_p1/1$ by \cite[Thm.~8.2]{Deligne1974}. So the lines are pairwise orthogonal.
+
+\emph{(3).} The lattice $(L_{a,b},\nrd)$ is even, of rank $4$ and determinant $r^2$; it is self-dual at every $p\neq r$, and at $r$ the dual of $O_r$ is $\varpi^{-1}O_r$, on which $r\nrd$ is integral. So its level is $r$, its character is trivial, and $\Theta_{a,b}\in M_2(\Gamma_0(r))$ by \cite[(16), p.~519]{Schoeneberg1939}. This space is $\C E\oplus S_2(\Gamma_0(r))$, and $S_2(\Gamma_0(r))$ has the basis of the newforms, because $S_2(\SL_2(\Z))=0$. The constant term of $\Theta_{a,b}$ is $1$, so
+\[
+\Theta_{a,b}=E+\sum_g\beta_{a,b}(g)\,g .
+\]
+Write $r_{a,b}(n)$ for the number of $x\in L_{a,b}$ with $\nrd x=n$.
+\begin{itemize}
+\item \emph{Symmetry.} The conjugation maps $L_{a,b}$ onto $L_{b,a}$, because $\overline{a\,x\,b^{-1}}=b\,\bar x\,a^{-1}$ when $\nrd a=\nrd b$. So $\Theta_{b,a}=\Theta_{a,b}$.
+\item \emph{Elements and ideals.} For $x\in L_{a,b}$ with $\nrd x=n\ge1$, the left ideal $I_ax$ lies in $I_b$, has index $n^2$ in it, since $\nrd(I_a)=\nrd(I_b)$, and is in the class of $I_a$. Every left ideal $J\subset I_b$ of index $n^2$ in the class of $I_a$ is $I_ax$ for such an $x$, and $x$ is determined up to $\OO_a^\times$ on the left. So $r_{a,b}(n)$ is $2w_a$ times the number of these $J$. For $n=1$: $r_{a,b}(1)=2w_a$ if $[a]=[b]$, and $0$ otherwise. For a prime $p\neq r$: $(T_px)(b)=\sum_ar_{a,b}(p)\,x(a)/(2w_a)$, so
+\[
+\langle T_px,y\rangle_{\mathrm{Cl}}=\sum_{a,b}\frac{r_{a,b}(p)\,x(a)\,y(b)}{2\,w_aw_b},
+\]
+which is symmetric in $x$ and $y$. So $T_p$ is self-adjoint.
+\item \emph{The commutation relation.} Let $p\neq r$ be a prime, and let $T_p$ also denote the Hecke operator of weight $2$, $T_p\sum c(n)q^n=\sum\bigl(c(pn)+p\,c(n/p)\bigr)q^n$. Then, for fixed $a$,
+\[
+\sum_{J}\Theta_{a,[J]}=T_p\,\Theta_{a,b},
+\]
+the sum over the left ideals $J\subset I_b$ of index $p^2$. Indeed, let $J$ be one of them. There are $\alpha\in B^\times$ with $\nrd\alpha=p$ and $b'\in\widehat B^\times$ with $I_{b'}=J\alpha^{-1}$ and $\nrd b'=\nrd a$. Then $x\mapsto x\alpha^{-1}$ maps $I_a^{-1}J$ onto $L_{a,b'}$ and divides the norm by $p$, so $\Theta_{a,[J]}=\sum_{x\in I_a^{-1}J}q^{\nrd(x)/p}$. An element $x\in L_{a,b}$ lies in $I_a^{-1}J$ exactly when $I_ax\subset J$. At $p$, $I_b/pI_b$ is $M_2(\F_p)$ as a left module over itself, the $J$ are the preimages of its $p+1$ left ideals of order $p^2$, and the image of $I_ax$ is the left ideal generated by one matrix $\xi$. If $p\nmid\nrd x$, then $\xi$ is invertible and no $J$ contains $I_ax$. If $p\mid\nrd x$ and $x\notin pL_{a,b}$, then $\xi$ has rank $1$ and exactly one $J$ contains $I_ax$. If $x\in pL_{a,b}$, all $p+1$ do. So the coefficient of $q^n$ on the left is $r_{a,b}(pn)+p\,r_{a,b}(n/p)$.
+\item \emph{The eigenfunctions.} $T_pE=(p+1)E$ and $T_pg=a_p(g)g$. Taking the coefficient of $g$ in the commutation relation shows that $b\mapsto\beta_{a,b}(g)$ is an eigenfunction of every $T_p$, $p\neq r$, with eigenvalue $a_p(g)$. By~(2) it is a multiple of $e_g$. By the symmetry, $\beta_{a,b}(g)=c(g)\,e_g(a)\,e_g(b)$ with a constant $c(g)$.
+\item \emph{The constant.} Compare the coefficients of $q$: for all $a,b$,
+\[
+\frac{24}{r-1}+\sum_gc(g)\,e_g(a)\,e_g(b)=2w_a\,[a=b].
+\]
+Multiply by $e_{g'}(b)/w_b$ and sum over $b$. By the orthogonality in~(2), for every $a$,
+\[
+c(g')\,\langle e_{g'},e_{g'}\rangle_{\mathrm{Cl}}\,e_{g'}(a)=2\,e_{g'}(a).
+\]
+So $c(g')=2/\langle e_{g'},e_{g'}\rangle_{\mathrm{Cl}}$.
+\end{itemize}
+
+\emph{(4).} By~(1) with $F(L)=\beta_L(g)^2$ and by~(3),
+\[
+\sum_{L\in\Gen_1}\frac{\beta_L(g)^2}{|\Aut L|}=\frac18\sum_{a,b}\frac{4\,e_g(a)^2e_g(b)^2}{\langle e_g,e_g\rangle_{\mathrm{Cl}}^2\,w_aw_b}=\frac12 .\qedhere
+\]
+\end{proof}
+
+\begin{thm}[the constant of the norm law]\label{thm:normconstant}
+For every newform $f\in S_2(\Gamma_0(r))$, of either root number,
+\[
+C_f=\frac1{4\,\Lfun{\Sym^2f}{2}},\qquad\text{that is,}\qquad\kappa_f=1 .
+\]
+So, for every prime $d\equiv1\pmod4$ in which $r$ splits,
+\[
+\sum_i\frac{\beta_i(f)^2}{|\Aut L_i|}=\frac{d^2\,\Lfun{\Sym^2f\otimes\chi}{2}}{4\,\Lfun{\Sym^2f}{2}} .
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:normconstant} uses the results cited for Theorem~\ref{thm:norm} and for Lemma~\ref{lem:genusone}, and \cite[Thm.~(9.3)(1), p.~534]{GelbartJacquet1978}, by which $\Lfun{\Ad\sigma}{s}$ is entire. The form of \cite[Prop.~11.2]{GanQiuTakeda2014} used for Theorem~\ref{thm:norm} has no hypothesis on the character $\chi_V$, so it covers the space $V_1$, where $\chi_{V_1}=1$. The theorem agrees with Proposition~\ref{prop:kappaone}, which gives $\kappa_f=1$ for nine forms from exact data, and with Computation~\ref{comp:constant}.
+
+\begin{proof}
+We repeat the proof of Theorem~\ref{thm:norm} for the space $V_1$, the lattice $\OO$, and the Schwartz function $\phi^{(1)}=\phi_\infty\otimes\bigotimes_p\mathbf 1_{\OO_p}$, with $\phi_\infty(x)=e^{-2\pi\nrd x}$, and with the same Haar measure on $\SL_2(\A)$. The steps are the same, with the following changes.
+\begin{itemize}
+\item \emph{The dual pair and the Schwartz function.} $V_1$ is positive definite of dimension $4$ and its discriminant is a square, so $\chi_{V_1}=1$; the case of \cite{GanQiuTakeda2014} is the same. For $p\neq r$, $(\OO_p,\nrd)\cong(M_2(\Z_p),\det)$ is even and self-dual, so $\phi^{(1)}_p$ is the spherical vector. The function $\phi^{(1)}$ is fixed by $K_H^{(1)}=\mathrm O(V_1)(\R)\times\prod_p\mathrm O(\OO_p)$.
+\item \emph{The lift at a class.} For $h\in\mathrm O(V_1)(\A_f)$ and $L=B\cap h\widehat\OO$ we have $\theta(g_\tau,h;\phi^{(1)})=y\,\Theta_L(\tau)$. By Lemma~\ref{lem:genusone}(3), $\Theta_L=E+\sum_g\beta_L(g)g$ lies in $M_2(\Gamma_0(r))$. The Petersson product of $E$ with a cusp form vanishes: the operators $T_p$ are self-adjoint also for the product of a modular form and a cusp form, $T_pE=(p+1)E$, and $a_p(f)\neq p+1$. So $\theta(\phi^{(1)},f)(h)=\beta_L(f)\,\ip ff$.
+\item \emph{The class side.} As before, $\tau(\mathrm O(V_1))=1$ gives $\mathrm{vol}(K_H^{(1)})=1/M_1$. With Lemma~\ref{lem:genusone}(4),
+\[
+\ip{\theta(\phi^{(1)},f)}{\theta(\phi^{(1)},f)}=\frac{\ip ff^2}{M_1}\sum_{L\in\Gen_1}\frac{\beta_L(f)^2}{|\Aut L|}=\frac{\ip ff^2}{2M_1}.
+\]
+\item \emph{The local factors.} For every $p\neq r$ the computation of the item ``$p\nmid dr$'' applies with $\chi(p)=1$:
+\[
+Z^{(1)}_p(s)=\frac{\Lfun{\Ad\sigma_p}{s+\frac12}}{\zeta_p(2s+1)\,\zeta_p(s+\frac32)} .
+\]
+There is no place $d$. At $r$ and at $\infty$ the data are those of Theorem~\ref{thm:norm}: there $(L_{0,r},Q)\cong(O_r,\nrd)$ with $\phi_r=\mathbf 1_{L_{0,r}}$, the character $\chi_V$ is trivial at $r$ because $d$ is a square in $\Q_r$, and $(V_\infty,Q)$ is positive definite of rank $4$ with the Gaussian; $\pi_r$, $\pi_\infty$, $f_r$ and $f_\infty$ are the same. So $Z^{(1)}_r(s)Z^{(1)}_\infty(s)$ is the same function $G(s)$.
+\item \emph{Holomorphy.} Here the argument of Theorem~\ref{thm:norm} does not apply, because $\Lfun{\sigma\times\tilde\sigma}{s}$ has a pole at $s=1$. Let $S=\{\infty,r\}$. By the proof of Lemma~\ref{lem:symnonzero}, $\sigma\otimes\eta\not\cong\sigma$ for every quadratic character $\eta\neq1$; a character $\eta$ with $\sigma\otimes\eta\cong\sigma$ has $\eta^2=1$, by the central characters. So the hypothesis of \cite[Thm.~(9.3), p.~534]{GelbartJacquet1978} holds: $\sigma$ and $\sigma\otimes\eta$ are inequivalent for every character $\eta\neq1$. By part~(1) of that theorem the function $L_2(s,\sigma,1)$ is entire. It is the product of the local factors over all places, the archimedean one included \cite[(3.8.1), p.~491]{GelbartJacquet1978}, and it equals $\Lfun{\sigma\times\tilde\sigma}{s}/\zeta(s)$, with completed functions \cite[p.~473]{GelbartJacquet1978}; this is the completed $\Lfun{\Ad\sigma}{s}$. The reciprocals of its factors at $\infty$ and at $r$ are entire. So $L^S(s,\Ad\sigma)$ is holomorphic at $s=1$, and $L^S(1,\Ad\sigma)=(1-r^{-2})\,\Lfun{\Sym^2f}{2}$.
+\end{itemize}
+Hence the value at $s=\frac12$ is
+\[
+\ip{\theta(\phi^{(1)},f)}{\theta(\phi^{(1)},f)}=\ip ff\,\frac{(1-r^{-2})\,\Lfun{\Sym^2f}{2}}{\bigl((1-r^{-2})\,\zeta(2)\bigr)^2}\,G(\tfrac12).
+\]
+Comparing with the class side, and using $\zeta(2)=\pi^2/6$ and $M_1=(r-1)^2/1152$,
+\[
+\frac{G(\frac12)}{(1-r^{-2})\,\ip ff}=\frac{\zeta(2)^2}{2\,M_1\,\Lfun{\Sym^2f}{2}}=\frac{16\,\pi^4}{(r-1)^2\,\Lfun{\Sym^2f}{2}} .
+\]
+Insert this into the formula for $C_f$ at the end of the proof of Theorem~\ref{thm:norm}: $C_f=1/(4\Lfun{\Sym^2f}{2})$. The second display of the theorem is Theorem~\ref{thm:norm} with this value.
+\end{proof}
+
+\begin{cor}\label{cor:normevery}
+Let $f\in S_2(\Gamma_0(r))$ be a newform, of either root number, and let $d\equiv1\pmod4$ be a prime in which $r$ splits.
+\begin{enumerate}
+\item $\beta(f)\neq0$.
+\item The line of $\BC(f)$ exists, and it is $\C\,\beta(f)$.
+\item Let $f$ have root number $+1$. For every admissible and every $r$-admissible $D>3$,
+\[
+16\,\ipS{e_f}{e_f}^2\,\Lfun f1\,\Bv{\beta(f)}{D}^2=\epsilon_r(D)^2\,\sqrt d\,\Lfun{f\otimes\chi}{1}\,c_f(D)^2\,c_f(dD)^2 .
+\]
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:normevery} uses Theorems~\ref{thm:normconstant} and~\ref{thm:forms}(4), Corollary~\ref{cor:eigen}, Lemma~\ref{lem:symnonzero} and Corollary~\ref{cor:normlaw}.
+
+\begin{proof}
+(1) The right side of the norm law is not zero by Lemma~\ref{lem:symnonzero}. (2) By Corollary~\ref{cor:eigen}(1), $\beta(f)$ has the eigenvalues of $\BC(f)$, and by Theorem~\ref{thm:forms}(4) the functions with these eigenvalues form at most a line. (3) is the first identity of Corollary~\ref{cor:normlaw} with $\kappa_f=1$.
+\end{proof}
+
+\begin{rem}\label{rem:normconstant}\leavevmode
+\begin{enumerate}
+\item \emph{A check by hand.} Let $r=11$. There are two ideal classes, with $w=(3,2)$, and $e_f=(3,-2)$ for the newform $f$ of level $11$, with $\langle e_f,e_f\rangle_{\mathrm{Cl}}=5$. Lemma~\ref{lem:genusone}(3) gives the coefficients $\frac{18}5$, $-\frac{12}5$, $\frac85$ of $f$ in the three theta series. With the coefficient $\frac{12}5$ of $q$ in $E$, the numbers of elements of norm $1$ are $6$, $0$ and $4$, as they must be. By Lemma~\ref{lem:genusone}(1) the genus $\Gen_1$ has three classes: two with $|\Aut L|=8w_aw_b=72$ and $32$, for $a=b$, and one with $|\Aut L|=8w_aw_b/2=24$, the class of the two pairs with $a\neq b$. So $M_1=\frac{25}{288}=\frac{100}{1152}$, and the sum of Lemma~\ref{lem:genusone}(4) is $\frac{324}{25\cdot72}+\frac{144}{25\cdot24}+\frac{64}{25\cdot32}=\frac12$.
+\item \emph{What was known before.} Proposition~\ref{prop:kappaone} proves $\kappa_f=1$ for nine forms, from exact values of $\Bv vD$ and of modular symbols. Theorem~\ref{thm:normconstant} needs no computation and no hypothesis on $\Lfun f1$. For $r=11$ the two proofs are independent and give the same constant.
+\item \emph{Root number $-1$.} For a newform $f$ of root number $-1$ the theorem says that $\beta(f)\neq0$, with the same formula for its norm. Then $\Bv{\beta(f)}{D}=0$ for every admissible and every $r$-admissible $D>3$: the central value in Lemma~\ref{lem:walds} over $\Kf$ has the factor $\Lfun f1=0$, as at the end of the proof of Theorem~\ref{thm:squared}.
+\item \emph{The lines of the base changes.} Theorem~\ref{thm:forms}(2) gives at most one line for $F=F^\sigma$, as discussed in Remark~\ref{rem:bconce}. By Corollary~\ref{cor:normevery}(2) it exists for every base change $\BC(f)$ of a newform of level $r$, at every $d$. So the number $m$ of Proposition~\ref{prop:bccount}(2) counts only base changes of newforms of level $dr$ with character $\chi$.
+\end{enumerate}
+\end{rem}

@@ -1,0 +1,118 @@
+\subsection{The constant as a coefficient at the index \texorpdfstring{$d$}{d}}\label{sec:coefd}
+
+Theorem~\ref{thm:twistvalue}(3) determines $\lambda_d(f)$ up to sign. In this subsection we show that $\lambda_d(f)$ is a number that does not depend on $f$ times the coefficient with index $d$ of a second series of Sirolli and Tornar\'{\i}a, built from the same vector $e_f$ and normalised by $c_f(l)$. The second series has weight functions at an auxiliary discriminant $-l$ and at $r$. The proof compares the two weight functions at the elements $y$ with $\Delta(y)=-dl$, where both are nonzero. We keep the notation of Section~\ref{sec:constant}.
+
+\emph{The second pair.} Fix a squarefree integer $l>0$ with
+\[
+l\equiv3\pmod4,\qquad \gcd(l,dr)=1,\qquad \leg{-l}{r}=-1 .
+\]
+Then $-l$ and $-dl$ are fundamental discriminants, and $r$ is inert in $\Q(\sqrt{-l})$ and in $\Q(\sqrt{-dl})$, because $\leg dr=1$. Fix a character $\mathfrak e$ of $\Z_r^\times$ that is trivial on $1+r\Z_r$ and odd, $\mathfrak e(-1)=-1$. Its order divides $r-1$ and is divisible by $2^{v_2(r-1)}$; its values are signs exactly when $\mathfrak e$ is the Legendre symbol modulo $r$, which is odd only for $r\equiv3\pmod4$.
+
+We use~\cite[Sec.~4]{SirolliTornaria2021} a second time, with the same field, level, weight and order, now with their parameter $l$ equal to $-l$, and with their character $\chi$ equal to the Hecke character of finite order that is unramified outside $r$ and $\infty$ and whose local component at $r$ restricts to $\mathfrak e$ on $\Z_r^\times$. Their conditions hold: the conductor $l$ of $\Q(\sqrt{-l})$ is prime to $2r$, the local component at $r$ is odd, and~\cite[(4.16)]{SirolliTornaria2021} holds because the character is odd at $\infty$ and $-l<0$. Since $-l\equiv1\pmod4$ is squarefree, $(-l,\Z)$ is a fundamental discriminant. The weight functions are of type~I at the primes $p\mid l$~\cite[Sec.~4.1]{SirolliTornaria2021}, with fixed vectors $z_p$ as for $w_d$, and of type~II at $r$: for a fixed $z_r\in\OO_0\otimes\Z_r$ with $\Delta(z_r)\in\Z_r^\times$ and for $y\in\OO_0\otimes\Z_r$,
+\[
+w'_r(y)=\begin{cases}\overline{\mathfrak e}\bigl(\langle y,z_r\rangle/\langle z_r,z_r\rangle\bigr)&\text{if }\langle y,z_r\rangle/\langle z_r,z_r\rangle\in\Z_r^\times,\\ 0&\text{otherwise}\end{cases}
+\]
+\cite[(4.5)]{SirolliTornaria2021}. By~\cite[(4.11) and (4.13)]{SirolliTornaria2021}, the weight function that they attach to a finite idele $x$ of $B$ is
+\begin{equation}\label{eq:stwxprime}
+w'_x(y)=\Bigl(\prod_p\chi'_p(\nrd x_p)\Bigr)\Bigl(\prod_{p\mid l}w'_p\bigl(x_p\,y\,x_p^{-1}\bigr)\Bigr)\,w'_r\bigl(x_r\,y\,x_r^{-1}\bigr)\qquad(y\in\OO_x),
+\end{equation}
+where $\chi'_p$ is the local component at $p$ of the character $\chiq{-l}$ of $\Q(\sqrt{-l})/\Q$, and $w'_p$ is their weight function of type~I at $p$. Like $w_x$, the function $w'_x$ is defined on $\OO_x/\Z$. For a function $e$ on types, viewed as a function of $x$, and for $n\ge1$, put
+\begin{equation}\label{eq:cminusl}
+c_{-l,e}(n)=\frac12\,\lambda\bigl(n,\Z;\vartheta^{-l,\chi}(e)\bigr)=\frac12\sum_x\frac{e(x)}{t_x}\sum_{\substack{y\in\OO_x/\Z\\ \Delta(y)=-ln}}w'_x(y),
+\end{equation}
+where $x$ runs over the classes; the second expression is~\cite[(5.2) and (5.10)]{SirolliTornaria2021} with their ideals $\mathfrak a=\mathfrak b=\Z$. We write $c_{-l,f}=c_{-l,e_f}$, with the same vector $e_f$ as in $c_f$ and $T_{f,d}$. To treat the indices $d$ and $1$ together, let $w^{(d)}_x=w_x$, and let $w^{(1)}_x$ be the characteristic function of $\OO_x/\Z$, which is the weight function of~\cite{SirolliTornaria2021} for their parameter $1$.
+
+\begin{prop}\label{prop:coefd}
+Let $l$ and $\mathfrak e$ be as above, and let $m\in\{1,d\}$.
+\begin{enumerate}
+\item For every finite idele $x$ of $B$ and every $y\in\OO_x$ with $\Delta(y)=-ml$, the numbers $w^{(m)}_x(y)$ and $w'_x(y)$ are roots of unity, and the ratio
+\[
+\varepsilon(m,l)=w^{(m)}_x(y)/w'_x(y)
+\]
+does not depend on $x$ or $y$. Such $x$ and $y$ exist.
+\item For every function $e$ on types,
+\[
+T_{e,d}(l)=\mathcal K'(r,d,l)\,c_{-l,e}(d),\qquad c_e(l)=\varepsilon(1,l)\,c_{-l,e}(1),
+\]
+where $\mathcal K'(r,d,l)=\epsilon_0\,\varepsilon(d,l)$. Moreover $\mathcal K'(r,d,l)=\psi_{M_x}(y)/w'_x(y)$ for every $x$ and $y$ as in~(1) with $m=d$.
+\item Let $f$ be a newform of weight $2$ and level $r$ with root number $+1$. Then
+\[
+T_{f,d}(D)\,c_f(l)=\mathcal K'(r,d,l)\,c_{-l,f}(d)\,c_f(D)
+\]
+for every fundamental discriminant $-D<0$, and for every $D\ge1$ if $\Lfun f1\neq0$.
+\end{enumerate}
+The numbers $\varepsilon(m,l)$ and $\mathcal K'(r,d,l)$ depend only on $r$, $d$, $l$, the weight $\psi_M$, and the choices of $\mathfrak e$ and of the fixed vectors in the weight functions; they do not depend on $e$, $f$ or $D$.
+\end{prop}
+
+The proof of Proposition~\ref{prop:coefd} uses the cited statements of~\cite{SirolliTornaria2021} and~\cite[Main Thm.~7.7.1, p.~108, Thm.~27.5.10, p.~467, and Prop.~30.5.3(a), p.~552]{Voight2021}, Lemma~\ref{lem:stweight}, and, for~(3), Theorem~\ref{thm:twistvalue}.
+
+\begin{proof}
+Put $\Delta_0=-ml$. It is a fundamental discriminant, $\Delta_0\equiv1\pmod4$, and $r$ is inert in $\Q(\sqrt{\Delta_0})$.
+
+\emph{(1), the values.} Let $x$ be a finite idele and $y\in\OO_x$ with $\Delta(y)=\Delta_0$. As $\Delta_0$ is squarefree, $y\notin\Z_p+p\,(\OO_x\otimes\Z_p)$ for every prime $p$, since otherwise $p^2\mid\Delta(y)$. Conjugation by $x_p$ maps $\OO_x\otimes\Z_p$ onto $\OO_0\otimes\Z_p$. So at each prime $p$ of type~I, namely $p\mid l$, and $p=d$ if $m=d$, the element $x_pyx_p^{-1}$ has $p\mid\Delta$ and does not lie in $\Z_p+p\,(\OO_0\otimes\Z_p)$, and by the definition the type~I factor is a sign. At $r$, $\Delta(y)\in\Z_r^\times$, so the type~II factor is a value of $\overline{\mathfrak e}$ by~\cite[(4.6)]{SirolliTornaria2021}. The factors $\chi_p(\nrd x_p)$ and $\chi'_p(\nrd x_p)$ are signs. So $w^{(m)}_x(y)$ and $w'_x(y)$ are roots of unity.
+
+\emph{(1), existence.} The field $\Q(\sqrt{\Delta_0})$ is imaginary and $r$ is inert in it, so it embeds in $B$. Take $y_0\in B$ with $\trd y_0=1$ and $\nrd y_0=(1-\Delta_0)/4$, so that $\Delta(y_0)=\Delta_0$. For almost all $p$, $y_0\in\OO_0\otimes\Z_p$. For each other $p\neq r$, identify $\OO_0\otimes\Z_p$ with $\mathrm M_2(\Z_p)$. Since $\Delta_0\neq0$, the matrix $y_0$ is conjugate in $B_p^\times=\GL_2(\Q_p)$ to the companion matrix of $X^2-X+(1-\Delta_0)/4$, which lies in $\mathrm M_2(\Z_p)$; so $x_py_0x_p^{-1}\in\OO_0\otimes\Z_p$ for some $x_p\in B_p^\times$. The order $\OO_0\otimes\Z_r$ contains every integral element of $B_r$. With $x_p=1$ at all other primes, $y_0\in\OO_x$.
+
+\emph{(1), reduction to one element.} Fix $x_1$ and $y_1\in\OO_{x_1}$ with $\Delta(y_1)=\Delta_0$, and let $x$ and $y\in\OO_x$ with $\Delta(y)=\Delta_0$. The elements $2y-\trd y$ and $2y_1-\trd y_1$ have trace $0$ and square $\Delta_0$, so by the Skolem--Noether theorem~\cite[Main Thm.~7.7.1]{Voight2021} there is $\gamma\in B^\times$ with $\gamma^{-1}(2y-\trd y)\gamma=2y_1-\trd y_1$. Since $\trd(y)^2\equiv\Delta_0\equiv\trd(y_1)^2\pmod 4$, both traces are odd, so $\gamma^{-1}y\gamma\in y_1+\Z$, and $y_1\in\gamma^{-1}\OO_x\gamma=\OO_{x\gamma}$. By~\cite[(4.14)]{SirolliTornaria2021} with the trivial two-sided ideal, for both pairs, and because the weight functions are defined on $\OO_x/\Z$,
+\[
+w^{(m)}_x(y)=w^{(m)}_{x\gamma}(y_1),\qquad w'_x(y)=w'_{x\gamma}(y_1).
+\]
+So it suffices to show that $w^{(m)}_{x'}(y_1)/w'_{x'}(y_1)=w^{(m)}_{x_1}(y_1)/w'_{x_1}(y_1)$ for every finite idele $x'$ with $y_1\in\OO_{x'}$.
+
+\emph{(1), the local structure.} Let $F_1=\Q(y_1)$; its ring of integers is $\Z[y_1]$, because $\Delta_0$ is fundamental. A finite idele $x'$ has $y_1\in\OO_{x'}$ exactly when $x'_py_1x_p'^{-1}\in\OO_0\otimes\Z_p$ for every $p$. For $p\neq r$, $\OO_0\otimes\Z_p\cong\mathrm M_2(\Z_p)$, and, since $\Z_p[y_1]$ is the maximal order of $F_1\otimes\Q_p$, every embedding of it into $\OO_0\otimes\Z_p$ is optimal; these embeddings are conjugate under $(\OO_0\otimes\Z_p)^\times$~\cite[Prop.~30.5.3(a)]{Voight2021}. The centraliser of $y_1$ in $B_p^\times$ is $(F_1\otimes\Q_p)^\times$, so these $x'_p$ form the double coset $(\OO_0\otimes\Z_p)^\times x_{1,p}(F_1\otimes\Q_p)^\times$. For $p=r$, every $x'_r$ is allowed, as $\OO_0\otimes\Z_r$ is the unique maximal order of the division algebra $B_r$. Let $\Pi\in B_r^\times$ have reduced norm of valuation $1$. As $(\OO_0\otimes\Z_r)^\times$ is the group of elements of $B_r^\times$ whose reduced norm is a unit, every element of $B_r^\times$ is $k\,u\,x_{1,r}\,r^s$ with $k\in(\OO_0\otimes\Z_r)^\times$, $u\in\{1,\Pi\}$ and $s\in\Z$, and $r^s\in(F_1\otimes\Q_r)^\times$. Hence
+\[
+x'=k\,u\,x_1\,a\qquad\text{with }k\in\widehat\OO_0^\times,\quad u\in\{1,\Pi\},\quad a\in\widehat F_1^\times,
+\]
+where $\Pi$ stands at the place $r$.
+
+\emph{(1), the comparison.} By~\cite[(4.14)]{SirolliTornaria2021} with $\gamma=1$ and with the two-sided ideal of $ku$, $w^{(m)}_{x'}=\delta(u)\,w^{(m)}_{x_1a}$ and $w'_{x'}=\delta'(u)\,w'_{x_1a}$, where $\delta$ and $\delta'$ are the characters~\cite[(4.1)]{SirolliTornaria2021} of the two pairs. For $m=1$, $\delta=1$. For $m=d$, $\delta(\Pi)=\leg dr=1$. And $\delta'(\Pi)=\leg{-l}{r}\iota_r(\Pi)=(-1)(-1)=1$, where $\iota_r$ is the isomorphism of~\cite[(3.7)]{SirolliTornaria2021} from the group of two-sided ideals at $r$ to $\{\pm1\}$. Since $a$ commutes with $y_1$, \cite[(4.13)]{SirolliTornaria2021} gives
+\[
+w_{x_1a}(y_1)=\Bigl(\prod_p\chi_p(\nrd a_p)\Bigr)w_{x_1}(y_1),\qquad w'_{x_1a}(y_1)=\Bigl(\prod_p\chi'_p(\nrd a_p)\Bigr)w'_{x_1}(y_1),
+\]
+and $w^{(1)}_{x_1a}(y_1)=w^{(1)}_{x_1}(y_1)=1$. Now $\nrd a_p$ is a norm from $F_1\otimes\Q_p$, so the idele equal to $\nrd a_p$ at $p$ and to $1$ elsewhere is the norm of an idele of $F_1$. By class field theory~\cite[Thm.~27.5.10]{Voight2021}, $\nrd a_p$ therefore lies in the kernel of the local component at $p$ of $\chiq{\Delta_0}$, which is $\chi'_p$ if $m=1$ and $\chi_p\chi'_p$ if $m=d$. Since all these values are signs, the two products are equal if $m=d$, and the second is $1$ if $m=1$. This proves~(1).
+
+\emph{(2).} By~\cite[(5.2) and (5.10)]{SirolliTornaria2021}, as in the proof of~\eqref{eq:stcoeff}, and by~\eqref{eq:stcoeff} with $D=l$,
+\[
+2\,\epsilon_0\,T_{e,d}(l)=\lambda\bigl(-l,\Z;\vartheta^{d,1}(e)\bigr)=\sum_x\frac{e(x)}{t_x}\sum_{\substack{y\in\OO_x/\Z\\ \Delta(y)=-dl}}w_x(y).
+\]
+By~(1) the right side is $\varepsilon(d,l)$ times the same sum with $w'_x$ in place of $w_x$, which is $2\,c_{-l,e}(d)$ by~\eqref{eq:cminusl}. As $\epsilon_0=\pm1$, this gives the first identity. In the same way, the second formula of~\eqref{eq:stcoeff} with $D=l$ gives $2\,c_e(l)=\lambda(-l,\Z;\vartheta^{1,1}(e))$, the same double sum with $\Delta(y)=-l$ and $w^{(1)}_x$; by~(1) and~\eqref{eq:cminusl} with $n=1$ it equals $2\,\varepsilon(1,l)\,c_{-l,e}(1)$. Finally, by Lemma~\ref{lem:stweight} and~(1), $\psi_{M_x}(y)=\epsilon_0\,w_x(y)=\epsilon_0\,\varepsilon(d,l)\,w'_x(y)$.
+
+\emph{(3).} If $\Lfun f1\neq0$, Theorem~\ref{thm:twistvalue}(3) gives $T_{f,d}=\lambda_d(f)\,c_f$. So for every $D\ge1$, $T_{f,d}(D)\,c_f(l)=\lambda_d(f)\,c_f(D)\,c_f(l)=T_{f,d}(l)\,c_f(D)$, and~(2) with $e=e_f$ gives the claim. If $\Lfun f1=0$, the second formula of Theorem~\ref{thm:twistvalue}(1), together with its last sentence, gives $c_f(D)=0$ for every fundamental discriminant $-D<0$. This applies to $D$ and to $l$, so both sides vanish.
+
+The last statement holds because $\varepsilon(m,l)$ is a ratio of values of the weight functions, $\epsilon_0=\psi_M(z)$, and $\mathcal K'(r,d,l)=\psi_{M_x}(y)/w'_x(y)$.
+\end{proof}
+
+\begin{cor}\label{cor:coefd}
+Let $f$ be as in Proposition~\ref{prop:coefd}(3), and suppose that $c_f(l)\neq0$. For $n\ge1$ put $c^+_f(n)=c_{-l,f}(n)/c_f(l)$. Then $c^+_f$ does not depend on the scaling of $e_f$, $c^+_f(1)=\varepsilon(1,l)^{-1}$, and for every $D\ge1$
+\[
+T_{f,d}(D)=\mathcal K(r,d,l)\,c^+_f(d)\,c_f(D),\qquad \mathcal K(r,d,l):=\mathcal K'(r,d,l).
+\]
+In particular $\lambda_d(f)=\mathcal K(r,d,l)\,c^+_f(d)$, and $\mathcal K(r,d,l)^2\,c^+_f(d)^2=\sqrt d\,\Lfun{f\otimes\chiq d}{1}/\Lfun f1$.
+\end{cor}
+
+Here $\mathcal K(r,d,l)$ is defined to be $\mathcal K'(r,d,l)$: dividing Proposition~\ref{prop:coefd}(3) by $c_f(l)$ gives the display, and the constant depends neither on $f$ nor on $D$. The series $c^+_f$ depends on $l$ and $\mathfrak e$, which we do not show in the notation. The proof of Corollary~\ref{cor:coefd} uses Proposition~\ref{prop:coefd} and Theorem~\ref{thm:twistvalue}.
+
+\begin{proof}
+By the second formula of Theorem~\ref{thm:twistvalue}(1) with $D=l$, $c_f(l)\neq0$ implies $\Lfun f1\neq0$. So Proposition~\ref{prop:coefd}(3) holds for every $D\ge1$; divide it by $c_f(l)$. Replacing $e_f$ by $s\,e_f$ multiplies $c_{-l,f}$ and $c_f$ by $s$. The value $c^+_f(1)$ is the second identity of Proposition~\ref{prop:coefd}(2) with $e=e_f$. By Theorem~\ref{thm:twistvalue}(3), $T_{f,d}(l)=\lambda_d(f)\,c_f(l)$; comparing with the case $D=l$ of the displayed identity gives $\lambda_d(f)=\mathcal K(r,d,l)\,c^+_f(d)$, and Theorem~\ref{thm:twistvalue}(3) gives the last formula.
+\end{proof}
+
+\begin{rem}\label{rem:coefd}\leavevmode
+\begin{enumerate}
+\item \emph{The sign.} By Corollary~\ref{cor:coefd}, for two newforms $f$, $f'$ at the same genus with $c_f(l)\,c_{f'}(l)\neq0$, we have $\lambda_d(f)\,\lambda_d(f')=\mathcal K(r,d,l)^2\,c^+_f(d)\,c^+_{f'}(d)$. If $r\equiv3\pmod4$ and $\mathfrak e$ is the Legendre symbol, then all weights are signs and $\mathcal K(r,d,l)=\pm1$. In that case the question of Remark~\ref{rem:constant}(3) becomes the sign of $c^+_f(d)\,c^+_{f'}(d)$, two coefficients at the index $d$. The proposition gives no information on the sign of $c^+_f(d)$ itself.
+\item \emph{The choice of $\mathfrak e$.} Replacing $\mathfrak e$ by another odd character, or by an odd function $\Z_r^\times/(1+r\Z_r)\to\{\pm1\}$ that is not a character, multiplies $w'_x(y)$ by a number $\alpha(\Delta(y))$ of absolute value $1$ that depends only on $\Delta(y)$~\cite[Sec.~4.1 and Remark~4.10]{SirolliTornaria2021}. So Proposition~\ref{prop:coefd} and Corollary~\ref{cor:coefd} remain true, with $c_{-l,e}$ defined by the double sum in~\eqref{eq:cminusl} and with $\varepsilon(m,l)$ divided by $\alpha(-ml)$. For $r\equiv1\pmod8$ the order of $\mathfrak e$ is at least $8$, and $\varepsilon(d,l)$ need not be a fourth root of unity.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:coefd}\leavevmode
+\begin{enumerate}
+\item \emph{Proposition~\ref{prop:coefd}(1).} One program computed $w_x(y)$ and $w'_x(y)$ from the definitions in~\cite[Sec.~4]{SirolliTornaria2021}, with the right ideal classes of a Brandt module, at the nine levels $r=5$, $11$, $13$, $17$, $19$, $29$, $37$, $41$, $43$ and at $193$ pairs $(d,l)$, $47$ of them with $l$ composite ($l=15$, $35$, $39$, $51$, $55$). At all $8{,}304$ vectors $y\in\OO_x/\Z$ with $\Delta(y)=-dl$, over all classes $x$, no weight is $0$, and the ratio $w_x(y)/w'_x(y)$ is one constant for each $(r,d,l)$. Also $w'_x(y)$ is one constant for each $(r,l)$ at $\Delta(y)=-l$. The same holds with $\mathfrak e$ replaced by an odd function that is not a character. Two controls fail, as they should. Without the factors $\prod_p\chi_p(\nrd x_p)$ and $\prod_p\chi'_p(\nrd x_p)$, the ratio is not constant for $87$ of the $162$ pairs at the seven levels with more than one class; at $r=5$ and $13$ there is one class. Without the type~II factor, it is not constant for any of the $193$ pairs. At $r=17$ the constants $\varepsilon(d,l)$ include primitive $16$th roots of unity.
+\item \emph{Dependence on $d$ and $l$.} With a character $\mathfrak e$, the constants of~(1) satisfy
+\[
+\varepsilon(d_1,l_1)\,\varepsilon(d_2,l_2)=\varepsilon(d_1,l_2)\,\varepsilon(d_2,l_1)
+\]
+in all $671$ cases of two values of $d$ and two of $l$ at one level. With the odd function in place of $\mathfrak e$, this holds in $304$ of the $671$ cases.
+
+A separate program, written independently, built the series $c_{-l,f}$ for prime $l$, up to a constant factor. In place of $\mathfrak e$ it used the odd function on $(\Z/r\Z)^\times$ that is $1$ on $1,\dots,(r-1)/2$ and $-1$ on the other residues. It covered every newform of root number $+1$ with $\Lfun f1\neq0$ at the $69$ primes $23\le r\le397$ other than $37$, with the first eight admissible $d$ and the first four admissible $l$ at each level. In each of the $2{,}191$ triples $(r,d,l)$, the ratio $c_{-l,f}(d)/(c_{-l,f}(1)\,\lambda_d(f))$ is one sign for all newforms $f$ with $c_{-l,f}(1)\neq0$, as Corollary~\ref{cor:coefd} and Remark~\ref{rem:coefd}(2) predict. The program then recomputed these ratios with an odd character of order $r-1$ in place of the odd function. Their four-products, as above, are $1$ in all $11{,}403$ cases; with the odd function they are $1$ in $5{,}687$ of them.
+\end{enumerate}
+We do not know a proof that, for a character $\mathfrak e$, the number $\varepsilon(d,l)$ is the product of a function of $d$ and a function of $l$. These runs are not part of the package.
+\end{comp}

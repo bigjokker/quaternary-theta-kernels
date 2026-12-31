@@ -1,0 +1,122 @@
+\subsection{Proofs of the orbit identity, of the count form and of the sizes}\label{sec:theorems}
+
+Propositions~\ref{prop:Tp}, \ref{prop:Tdgeneric} and~\ref{prop:Td} give Statement $(\mathrm T_p)$ at every prime $p\neq r$. With Theorem~\ref{thm:reduction} this proves Theorems~\ref{thm:orbits} and~\ref{thm:count}; a sharper form of Lemma~\ref{lem:overlap} then gives Theorem~\ref{thm:orbitsizes}. The standing hypotheses are those of the whole paper: $d\equiv1\pmod4$ is a prime, and $r$ is an odd prime that splits in $\Kf$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbits}]
+By Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td}, Statement $(\mathrm T_d)$ holds for every left pair at $d$. So Theorem~\ref{thm:reduction} gives~(1), and for $0<A_0<dD$ it gives $\ell(2A_0)=R(2A_0-2A_1)$ if $r\mid A_1$ and $\ell(2A_0)=0$ otherwise. For the other integers $A$ we have $\ell(A)=0$: for odd $A$, for $A=0$ and for $A=2dD$ by Lemma~\ref{lem:orbitsum}(1), and for $A<0$ and $A>2dD$ because $0\le A(x,\Lambda)\le2dD$. This is~(2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Sum the identity of Theorem~\ref{thm:orbits}(1) over all integers $A$. On the left this gives $2\sum_A\ell(A)=2\,\Bv{\beta}{D}$. On the right, $R(c)=0$ for odd $c$ (proof of Lemma~\ref{lem:orbitsum}(1)), so $\sum_AR(2A-2dD)=\sum_cR(c)=\frac18\sum_tn_t\,\theta_t(D)\,\theta_t^{(d)}(dD)/w_t$.
+\end{proof}
+
+\begin{cor}\label{cor:newforms}
+Let $r\in\{11,17,19\}$, let $f$ be the newform of level $r$, and let $-D<0$ be a fundamental discriminant.
+\begin{enumerate}
+\item We have
+\[
+\Bv{\beta}{D}=\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\]
+\item There is a number $\lambda_d$ with $T_{f,d}=\lambda_d\,c_f$, and
+\[
+\tau_f\,\Bv{\beta}{D}=\epsilon_r(D)\,\frac{\ipS{\beta|_S}{e_f}}{8}\,c_f(D)\,c_f(dD).
+\]
+So the identity of Theorem~\ref{conj:product} holds for the multiples $v$ of $\beta$, with its sign, and also when $d\mid D$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:newforms} uses Theorem~\ref{thm:count}, Proposition~\ref{prop:countform} and, for~(2), Lemma~\ref{lem:seedtwist} and Theorem~\ref{thm:kohnenline}(2). The last one rests on \cite[Thm.~4.1]{Borcherds1998}, on the theorem of \cite[Sec.~4, p.~47]{Kohnen1982} and on the theorem of Atkin and Lehner~\cite[Lemma~24, p.~148]{AtkinLehner1970}. Computation~\ref{comp:twisted} checks $T_{f,d}=\lambda_d\,c_f$ coefficient by coefficient at the fields listed there.
+
+\begin{proof}
+(1) is Theorem~\ref{thm:count} and Proposition~\ref{prop:countform}(2). (2) At these levels there are two types with one ideal class each, and $e_f$ is proportional to $(w_+,-w_-)$ with $(w_+,w_-)=(3,2)$, $(3,1)$ and $(2,1)$ for $r=11$, $17$ and $19$ (Remark~\ref{rem:conjform}(2) and~(3)). So $\sum_tn_te_f(t)\neq0$, and then $c_f\neq0$ by Lemma~\ref{lem:orient}. The newform $f$ has root number $+1$, so Theorem~\ref{thm:kohnenline}(2) gives a number $\lambda_d$ with $T_{f,d}=\lambda_d\,c_f$. Further $\tau_f=\ipS{e_f}{e_f}\sum_tn_te_f(t)$ (Remark~\ref{rem:conjform}(3)), and $\ipS{\beta|_S}{e_f}=2\lambda_d\sum_tn_te_f(t)$ by Lemma~\ref{lem:seedtwist}. Multiply~(1) by $\tau_f$ and insert $T_{f,d}(dD)=\lambda_d\,c_f(dD)$.
+\end{proof}
+
+\emph{The sizes.} The absolute values of the local sums follow from the shape of the sets of Lemma~\ref{lem:overlap}, which we now determine in the cases that the proof of Proposition~\ref{prop:Tp} did not need.
+
+\begin{lem}\label{lem:overlapsharp}
+Let $F$, $D'$, $a_1,a_2$, $n_1,n_2$, $y_\pm$ and $C$ be as in Lemma~\ref{lem:overlap}.
+\begin{enumerate}
+\item $C$ is not empty.
+\item Let $p\mid D'$. If $n_1n_2$ is a unit, then $C$ is one vertex; otherwise $C$ is two adjacent vertices.
+\item Let $F=\Q_p$ and $p\nmid D'$, and suppose that $-D'$ is not a square in $\Q_p$. Then $C$ is one vertex, and $v(n_1)+v(n_2)$ is even.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Put $(x,z)=(y_+,y_-)$ for odd $p$; $(x,z)=\bigl(\tfrac{1+y_+}2,\tfrac{1+y_-}2\bigr)$ for $p=2$ and $D'$ odd; and $(x,z)=\bigl(\tfrac{y_+}2,\tfrac{y_-}2\bigr)$ for $p=2$ and $D'\in4\Z_2$. By the paragraph on the condition in the proof of Lemma~\ref{lem:overlap}, $[\Lambda]\in C$ exactly when $x$ and $z$ lie in $\operatorname{End}(\Lambda)$.
+
+(1) We have $y_\pm^2=-D'$ and $y_+y_-+y_-y_+=2a_1^2-2a_2^2=2(n_2-n_1)$. So $x^2\in\OO_F+\OO_Fx$, $z^2\in\OO_F+\OO_Fz$ and $xz+zx\in\OO_F+\OO_Fx+\OO_Fz$. Indeed, for odd $p$ the three elements are $-D'$, $-D'$ and $2(n_2-n_1)$. For $p=2$ and $D'$ odd, $x^2=x-\frac{1+D'}4$, likewise for $z$, and $xz+zx=x+z-1+\frac{1+n_2-n_1}2$, where $1+D'\in4\Z_2$ and $\frac{1+n_2-n_1}2=\frac{1+D'}2-n_1$. For $p=2$ and $D'=4m$ they are $-m$, $-m$ and $\frac{n_2-n_1}2=2m-n_1$. Hence $R=\OO_F+\OO_Fx+\OO_Fz+\OO_Fxz$ is closed under multiplication. The elements $1,a_1,a_2,a_1a_2$ are linearly independent over $F$, and $y_+y_-=n_2-n_1-2a_1a_2$; so $R$ has rank four, and it is an order of $M_2(F)$. It lies in a maximal order $\operatorname{End}(\Lambda)$, and then $[\Lambda]\in C$.
+
+(2) By~(1) and Lemma~\ref{lem:overlap}(2), $C$ is one vertex or two adjacent vertices. If it is one vertex, then $n_1$ is a unit by that lemma, and so is $n_2=D'-n_1$. Let $C$ consist of two adjacent vertices $[\Lambda]$ and $[\Lambda']$, with $p\Lambda\subset\Lambda'\subset\Lambda$. Then $x$ and $z$ map the line $\Lambda'/p\Lambda$ of $\Lambda/p\Lambda$ to itself, and they act on it by scalars of the residue field $k$ of $F$. For odd $p$ these scalars are $0$, because $x^2=z^2=-D'\in p\OO_F$; so $a_1=(x+z)/2$ acts on the line by $0$. For $p=2$ the squares of the two scalars are equal, since $x^2=z^2=-m$, so the scalars are equal, since $k$ has characteristic $2$; and $a_1=x+z$ acts on the line by their sum, which is $0$. In both cases $a_1\in\operatorname{End}(\Lambda)$ is not invertible modulo $p$, and $n_1=\det a_1$ is not a unit.
+
+(3) Since $p\nmid D'$, and $-D'\equiv1\pmod4$ for $p=2$, the algebra $\Q_p[x]=\Q_p(\sqrt{-D'})$ is the unramified quadratic extension of $\Q_p$, and $\Z_p[x]$ is its maximal order. A lattice $\Lambda$ with $x\in\operatorname{End}(\Lambda)$ is a module over $\Z_p[x]$, hence free of rank one, and two such lattices differ by a factor in $\Q_p(x)^\times=p^{\Z}\,\Z_p[x]^\times$. So $\mathrm{Fix}_{\Q_p}(y_+)$ is one vertex, and by~(1) it is $C$. The elements $y_+$ and $a_1a_2$ of $M_2(\Q_p)$ anticommute, and their squares are $-D'$ and $-n_1n_2$; so the Hilbert symbol $(-D',-n_1n_2)_p$ is $1$. As $\Q_p(\sqrt{-D'})$ is unramified, this symbol is $(-1)^{v(n_1n_2)}$.
+\end{proof}
+
+\begin{prop}\label{prop:localsizes}
+Let $p\neq d,r$ be a prime. For a right pair $(u,w)$ at $p$, and for a left pair $(u,v)$ at $p$,
+\[
+|S^R_p(u,w)|=E_p(A_0,A_1),\qquad|S^L_p(u,v)|=E_p(A_0,A_1),
+\]
+where $E_p$ is defined as in Section~\ref{sec:orbits} with $D'$ in place of $D$: with $v_p(A_0A_1)$, with the condition $p\mid D'$, and with the condition that $-D'$ is a square in $\Q_p$ in place of $\chiq{-D}(p)=1$.
+\end{prop}
+
+For odd $p$ and pairs that come with a $\rho$ it is Corollary~\ref{cor:localfactors}.
+
+\begin{proof}
+\emph{Right pairs.} The set of $S^R_p(u,w)$ is the set $C$ of Lemma~\ref{lem:overlap} for $F=\Q_p$, $a_1=u$ and $a_2=w$, with $n_1=A_1/d$, $n_2=A_0/d$ and $v(n_1n_2)=v_p(A_0A_1)=v$; and $S^R_p(u,w)=\Sigma(C)$ with $e=\chiq d(p)$. Let $p\nmid D'$. If $-D'$ is a square in $\Q_p$, then $C$ is a geodesic with $v+1$ vertices (Lemma~\ref{lem:overlap}(1)), and by~\eqref{eq:pathsum} $|\Sigma(C)|$ is $v+1$ for $e=1$; for $e=-1$ it is $1$ if $v$ is even and $0$ if $v$ is odd. If $-D'$ is not a square, then $C$ is one vertex and $v$ is even (Lemma~\ref{lem:overlapsharp}(3)), so $|\Sigma(C)|=1$. Let $p\mid D'$. If $p\nmid A_0A_1$, then $C$ is one vertex and $|\Sigma(C)|=1$; otherwise $C$ is two adjacent vertices and $|\Sigma(C)|=1+e$ (Lemma~\ref{lem:overlapsharp}(2)). In every case this is $E_p(A_0,A_1)$.
+
+\emph{Left pairs.} If there is $\rho\in\Q_p[u]$ of norm $d$, then $(u,v\rho)$ is a right pair with the same $A_0,A_1$, and $|S^L_p(u,v)|=|S^R_p(u,v\rho)|$ by $(\mathrm T_p)$ (Proposition~\ref{prop:Tp}). If there is none, then $(d,A_1)_p=-1$, that is, $\chiq d(p)=-1$ and $v_p(A_1)$ is odd; then $S^L_p(u,v)=0$ by $(\mathrm V_p)$. In this case $E_p=0$: if $p\nmid D'$, then $A_0=dD'-A_1$ is a unit and $v=v_p(A_1)$ is odd; if $p\mid D'$, then $p\mid A_0A_1$ and $E_p=1+\chiq d(p)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbitsizes}]
+By Theorem~\ref{thm:orbits}(2), $\ell(2A_0)=R(2A_0-2A_1)$. If $\beta(A_0)=0$, there are no elements $u,w$ as in Lemma~\ref{lem:orbitsum}(3), by Lemma~\ref{lem:brauer}(1); so $R(2A_0-2A_1)=0=W(A_0)$. Let $\beta(A_0)=1$, and fix $u,w$. By Lemma~\ref{lem:localproduct}(2) and Proposition~\ref{prop:localsizes},
+\[
+|4\,R(2A_0-2A_1)|=|S^R_d(u,w)|\prod_{p\neq d,r}E_p(A_0,A_1),
+\]
+and $E_r=1$. If $E_p=0$ for some $p\neq d$, both sides of the theorem vanish. Suppose that $E_p\neq0$ for all $p\neq d$. Then $v_p(A_0)$ and $v_p(A_1)$ are even for every prime $p\neq d$ with $\chiq d(p)=-1$, by the paragraph on the valuations in the proof of Lemma~\ref{lem:hsymbol}(3). So $(d,A_0)_p=(d,A_1)_p=1$ at every prime $p\neq d$ and at $\infty$, hence also at $d$, by Hilbert's reciprocity law: $\chi^*(A_0)=\chi^*(A_1)=1$ in the notation of Section~\ref{sec:Td}. Since $(d,-dA_1)_d=(d,A_1)_d=1$, there is $\rho\in\Q_d[u]$ of norm $d$; then $v=w\rho^{-1}$ gives a left pair $(u,v)$ at $d$ with $w=v\rho$. If $d\nmid A_0A_1$, then $|S^R_d(u,w)|=1=E_d$ by Proposition~\ref{prop:Tdgeneric}. If $d\mid A_0A_1$, Proposition~\ref{prop:Td} gives $|S^R_d(u,w)|$. It is $0$ if $v_d(A_0)\ge2$ and $v_d(A_1)\ge2$; then $d\mid D$ and $v_d(A_0A_1)\ge4$. It is $1$ if $v_d(A_0)=v_d(A_1)=1$ and $d\mid D$. In the other cases $d\nmid D$, and it is $\frac12\bigl(1+\chi(-D)\bigr)\bigl(1+\chi^*(A_0)\bigr)=1+\chiq{-D}(d)$. In each case this is $E_d(A_0,A_1)$.
+\end{proof}
+
+\begin{rem}[what is proved, and what is not]\label{rem:afterproof}
+\leavevmode
+\begin{enumerate}
+\item \emph{The sign.} Both sides of Corollary~\ref{cor:newforms}(1) change sign with the common sign of the frames, and nothing else is free. So at the levels with one newform the sign of $\Bv{\beta}{D}$ is the sign of $c_f(D)\,T_{f,d}(dD)$ for every fundamental $-D$, the factor $\ipS{e_f}{e_f}$ being positive. The theorems of Sections~\ref{sec:central} and~\ref{sec:norm} give the absolute value for admissible $D$ and do not give the sign (Remark~\ref{rem:conjform}(4)).
+\item \emph{The method.} The proof compares two counts of lattices one prime at a time. At each prime the two local sums differ by the Hilbert symbol $(d,\mathfrak q)_p$ of one rational number $\mathfrak q$, and the product of these symbols is $1$ by Hilbert's reciprocity law. No modular form enters. The forms of level $r$ enter only in Proposition~\ref{prop:countform}, which translates the count form into the language of Section~\ref{sec:product}.
+\item \emph{Several newforms.} When $S_2(\Gamma_0(r))$ has dimension greater than one, Theorem~\ref{thm:count} gives the sum over the newforms of the identities~\eqref{eq:twistedform}, by Proposition~\ref{prop:countform}(1), and it does not separate the newforms. They are separated in Section~\ref{sec:hecke}, by the method of this section applied to the vectors of norm $dn$, for the products $n$ of primes that split in $\Kf$: Theorem~\ref{thm:allnewforms} gives~\eqref{eq:twistedform} for every newform of root number $+1$. The constant of Theorem~\ref{conj:product} then comes from the values of $\beta(f)$ at the seed classes (Corollary~\ref{cor:productlaw}), and Theorem~\ref{thm:productlaw} extends the identity to the whole line. Question~\ref{q:nth} below is the form in which the statement was first found and tested.
+\item \emph{Sizes and signs of the orbits.} Theorem~\ref{thm:orbitsizes} gives the absolute value of every orbit, and Theorem~\ref{thm:orbitsigns} gives the sign of every orbit relative to one of them; it is proved in Section~\ref{sec:signs}. By Lemma~\ref{lem:localproduct} the sign of an orbit is a product of local signs, and each local sign depends on the choice of $u$ and $w$ at that prime; the theorem says how the product varies with $A_0$.
+\item \emph{Two extensions.} For prime $d$, Theorem~\ref{thm:alldorbit}(1) proves the orbit identity of Computation~\ref{comp:after}(3), including nonfundamental discriminants. Summing over $A$ gives Theorem~\ref{thm:countall}(1). For composite $d$ the local weights and the selection of orbits change, as in Theorems~\ref{thm:compositeB} and~\ref{thm:compositeGS}. The change is the one that Lemma~\ref{lem:brauer} suggests. By part~(2) of that lemma, elements $u,v$ for the left side exist in the algebra $B\otimes(d,A_1)$, and so not in $B$ unless $(d,A_1)$ is trivial. For a prime $d$, when the right side is not zero, $(d,A_1)_l=1$ at every prime $l\neq d$ by $(\mathrm V_l)$, and then at $d$ as well, by Hilbert's reciprocity law. For a composite $d$ the same argument would give only that the product of the symbols at the primes $q\mid d$ is $1$, which is what the data show; the left orbits with another pattern of signs lie in the quaternary spaces of the other algebras; their lattices form other genera of the same determinant, treated in Section~\ref{sec:compositehecke}.
+\end{enumerate}
+\end{rem}
+
+\begin{question}[the $n$-th coefficient form]\label{q:nth}
+For $n\ge1$ and a lattice $L$ of the genus put $\beta_L^{(n)}=\sum_{x\in L,\ q(x)=dn}\psi_L(x)$, so that $\beta_L^{(1)}=\beta_L$. Is it true that, for every fundamental discriminant $-D<0$ and every $n\ge1$,
+\[
+\sum_{L\in\Gen}\frac{\beta_L^{(n)}\,\ND{D}(L)}{|\Aut L|}=\frac{\epsilon_r(D)}{16}\sum_t\frac{n_t}{w_t}\,\theta_t^{(d)}(dD)\sum_{\substack{k\mid n\\(k,r)=1}}\chiq{-D}(k)\,\theta_t\bigl(Dn^2/k^2\bigr)\ ?
+\]
+\end{question}
+
+For $n=1$ this is Theorem~\ref{thm:count}. For a fixed $D$ the left side is the $n$-th coefficient of a combination of the series $\sum_{x\in L}\psi_L(x)\,q^{q(x)/d}$, and the inner sum on the right is the $n$-th coefficient of the Shimura lift of $\theta_t$ attached to $D$. The answer is yes (Corollary~\ref{cor:nthanswer}): the identity for all odd $n$, the identity for all $n$, and~\eqref{eq:twistedform} for every newform of level $r$ are equivalent (Proposition~\ref{prop:nthsides}), and these identities are Theorem~\ref{thm:allnewforms}. For a prime $n=p$ the Hecke operators relate the left side to counts of sublattices of the determinants $D$ and $Dp^2$, so the question is connected with the form of the orbit identity at discriminants that are not fundamental (Computation~\ref{comp:after}(3)); summed over the orbits, that form is Theorem~\ref{thm:countall}(1), proved, like the answer above, through the newforms. Computation~\ref{comp:after}(2) reports a test, made before the proof.
+
+\begin{comp}\label{comp:after}
+The following runs were made with programs that were written separately from those of Computations~\ref{comp:count} and~\ref{comp:orbits}. All are in exact arithmetic.
+\begin{enumerate}
+\item \emph{Theorems~\ref{thm:orbits} and~\ref{thm:orbitsizes} again.} A third program computes $\ell(A)$ and $R(c)$ from the definitions at $16$ of the $70$ genera of Computation~\ref{comp:count}(2), for every fundamental $-D$ up to a bound between $77$ and $400$: $1{,}269$ pairs (genus, $D$). The identity of Theorem~\ref{thm:orbits}(1) holds at all $3{,}426{,}061$ pairs $(D,A)$; $6{,}777$ of them have a nonzero side. Of the pairs (genus, $D$), $153$ have $d\mid D$ ($394$ nonzero orbits), $80$ have $r\mid D$ ($725$ nonzero orbits) and $417$ have $D$ even ($1{,}171$ nonzero orbits). The identity of Theorem~\ref{thm:orbitsizes} holds at all $108{,}777$ integers $A_0$ tested ($3{,}751$ with a nonzero orbit), and the sign rule of Theorem~\ref{thm:orbitsigns} at all $3{,}139$ pairs of orbits. The values agree with those of Computation~\ref{comp:orbits} at every orbit, up to one sign for each genus. At the five of these genera with $r\in\{5,7,13\}$ every $\beta_L$ is $0$, so Theorem~\ref{thm:count} reads $0=0$, while Theorem~\ref{thm:orbits} holds there at $1{,}574$ nonzero orbits.
+\item \emph{More genera, and Question~\ref{q:nth}.} A fourth set of programs, run on another machine, tested the identity of Theorem~\ref{thm:count} at $133$ genera of $30$ levels, with $r\le269$ and $d\le1193$: $11{,}957$ pairs (genus, $D$) with $d\nmid D$, of which $4{,}530$ are nonzero, and $545$ pairs with $d\mid D$, of which $188$ are nonzero. It holds at all of them. The same programs tested the identity of Theorem~\ref{thm:orbits}(1) at $53$ genera of $28$ levels ($1{,}553$ pairs, $621$ nonzero), and the identity of Question~\ref{q:nth} at the $133$ genera, at every one of them for all $n$ up to $(r+1)/6$ at least: $43{,}397$ coefficients, $16{,}443$ nonzero, no failure.
+\item \emph{Every discriminant.} Write $D=D_0f^2$ with $-D_0$ fundamental. Let $\ell_D(A)$ and $R_D(c)$ be defined as $\ell(A)$ and $R(c)$, with all sublattices $\Lambda$ of determinant $D$ and all $y_1,y_2\in S_t$ of norms $D$ and $d^2D$, and put $L_D(A)=\ell_D(A)+\ell_D(2dD-A)$. The identity of Theorem~\ref{thm:orbits}(1) fails for $f>1$ (Computation~\ref{comp:count}). In its place the following was found, and holds at all $26{,}482$ pairs $(D,A)$ tested ($21{,}675$ nonzero), at ten genera, with $D$ up to a bound between $400$ and $1{,}100$ and $1{,}135$ discriminants that are not fundamental:
+\[
+\sum_{\substack{k\mid f\\k^2\mid A}}\mu(k)\,k\,\chiq d(k)\,L_{D/k^2}\bigl(A/k^2\bigr)=\epsilon_r(D)\,R_D(2A-2dD).
+\]
+Here $\chiq d(k)=0$ when $d\mid k$. The cases $d\mid f$, $d^3\mid D$ and $r\mid f$ occur in the range. This is the single-orbit identity of Theorem~\ref{thm:alldorbit}(1). Summed over $A$, it gives Theorem~\ref{thm:countall}(1), as in Remark~\ref{rem:countall}(1).
+\item \emph{Two discriminants.} For fundamental $-D_1,-D_2<0$ let $R_{D_1,D_2}(c)$ be defined as $R(c)$, with $\nrd y_1=D_1$ and $\nrd y_2=d^2D_2$. For $c=2x$ put $m=(d^2D_1D_2-x^2)/4$. At ten genera and all pairs with $D_1,D_2\le80$ or $100$, the value $4R_{D_1,D_2}(2x)$ has the absolute value $\beta(m)\prod_pE_p$, with the factors $E_p$ of Section~\ref{sec:orbits} read as functions of $v_p(m)$, the character $\chiq{-D_1}$ in place of $\chiq{-D}$, and the condition $p\mid D_1D_2$ in place of $p\mid D$; the factor at $d$ depends on $D_1$ only. This holds at all $138{,}814$ values tested, $16{,}997$ of them nonzero. A sign rule of the same kind as Theorem~\ref{thm:orbitsigns} holds at all $4{,}638$ pairs of orbits tested with $D_1\neq D_2$. Both are proved in Section~\ref{sec:twodisc} (Theorems~\ref{thm:twodiscsizes} and~\ref{thm:twodiscsigns}).
+\item \emph{The symbol $H$ and the R\'edei symbol.} At the $4{,}951$ pairs of orbits of a run at $95$ genera, the R\'edei symbol $[d,-D,n]$ in the form of~\cite[Sec.~7]{Stevenhagen2022} is defined at $1{,}610$, where $N\xi=n\,s^2$ with $n$ a squarefree positive integer and $s$ a positive rational number. At the other $3{,}341$ the symbol $(d,-D)_v$ is not trivial at every place. At all $1{,}610$,
+\[
+H(\xi)=[d,-D,n]\prod_{\substack{p\mid s,\ p\neq d\\ \chiq{-D}(p)=-1}}\chiq d(p)^{v_p(s)} .
+\]
+Without the last product the two symbols agree at $1{,}092$ pairs and differ at $518$. The identity is Proposition~\ref{prop:redei}.
+\item \emph{Composite $d$.} Let $d\equiv1\pmod4$ be squarefree with two or three prime factors, and $r\nmid d$ an odd prime with $\chiq d(r)=1$. At each prime $q\mid d$ a local weight is defined from a frame as in Definition~\ref{defn:weight}, with a change in the normalisation of the frame when $q\equiv3\pmod4$; $\psi_L$ is the product of the local weights, and it is carried along $p$-neighbours with the factor $\chiq d(p)$. At $29$ genera, $25$ with two prime factors and $4$ with three ($d=105$, $165$, $273$, $285$), with $1{,}901$ classes in all, these weights are consistent: there is no contradiction along $644{,}328$ neighbour steps, and $\psi_L(ax)=\psi_L(x)$ for all $9{,}168$ automorphisms $a$ of the classes. A single local factor is not consistent when $q\equiv3\pmod4$; the product is. With these weights the identity of Theorem~\ref{thm:orbits}(1) fails on the genus of $(\OO,q)$: of the $10{,}189$ nonzero orbit pairs with $D\le100$ it fails at $6{,}310$, and the quotient of its two sides takes only the values $0$, $\frac12$ and $1$. In its place,
+\[
+\ell(2A_0)=R(2A_0-2A_1)\prod_{q\mid d}\frac{1+(d,A_1)_q}2\qquad\text{for }r\mid A_1
+\]
+holds at all $11{,}444$ nonzero terms of the right side, and at each of them $\prod_{q\mid d}(d,A_1)_q=1$. On the right side, the sign rule of Theorem~\ref{thm:orbitsigns}, with one factor $H_q$ for each prime $q\mid d$, holds at all $10{,}959$ pairs of orbits tested. The sizes of Theorem~\ref{thm:orbitsizes}, with one factor for each $q\mid d$, hold at the $11{,}208$ nonzero orbits where at most one prime $q\mid d$ divides both $A_0$ and $A_1$. Where two or more do, the formula holds at $236$ nonzero orbits, and at $160$ further values of $A_0$ it gives a nonzero number while the signed sum is $0$. At the $15$ of these genera with $r\in\{11,17,19\}$ there is a number $\lambda_d$ with $T_{f,d}(dD)=\lambda_d\,c_f(dD)$ for every fundamental $-D$ with $D\le120$; the number $\lambda_d^2/\ipS{e_f}{e_f}$ equals the exact ratio $\Lfun{E\otimes\chiq d}{1}/\Omega$ that Sage~\cite{Sage} returns as \file{L_ratio} for the twist by $\chiq d$ of the curve $E$ of conductor $r$; and $\lambda_d=0$ at exactly the three genera where the twist has analytic rank two. The sign and orbit laws are proved in Section~\ref{sec:compositedweights}. The corrected right sizes and the signs are given by Theorems~\ref{thm:compositerightsize} and~\ref{thm:compositerightsign}, with the cancellations described in Corollary~\ref{cor:compositerightcancel}. The twist constant and the period quotient are Corollary~\ref{cor:compositeTwistConstant} and Proposition~\ref{prop:compositeLratio}, with the optimal curves and coprime type normalization specified there.
+\end{enumerate}
+A further program, written separately from that of~(1), computes the sets of $S^L_p$ and $S^R_p$ from their definitions at $p=2,3,5,7$, for random rational pairs with valuations up to $4$, by a search in the tree: $13{,}235$ samples in $409$ classes, namely $5{,}160$ pairs $(a_1,a_2)$ as in Lemma~\ref{lem:overlapsharp} and $8{,}075$ left pairs, $3{,}700$ of them with a $\rho$ of norm $d$ and the right pair $(u,v\rho)$. At every pair $(a_1,a_2)$ the shapes are those of Lemmas~\ref{lem:overlap}(1) and~\ref{lem:overlapsharp}, and at every sample the absolute values are those of Proposition~\ref{prop:localsizes}. The runs of~(2) to~(6) were made with an \emph{independent implementation}: a set of programs written independently of ours and run on another computer, which uses none of the programs of the package. These runs are not part of the package.
+\end{comp}

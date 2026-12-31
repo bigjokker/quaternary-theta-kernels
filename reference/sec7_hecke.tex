@@ -1,0 +1,280 @@
+\subsection{The orbit identity with a Hecke operator, and every newform}\label{sec:hecke}
+
+Theorem~\ref{thm:count} is the sum over the newforms of level $r$ of the identities~\eqref{eq:twistedform} (Proposition~\ref{prop:countform}). In this subsection we prove each of these identities, at every level. On the left of Theorem~\ref{thm:count} the vectors of norm $d$ are replaced by the vectors of norm $dn$, where $n$ is a product of primes that split in $\Kf$; on the right a Brandt operator $K_n$ then stands between the two ternary series. The new identity again holds orbit by orbit (Theorem~\ref{thm:heckeorbits}). Its proof is the proof of Theorem~\ref{thm:reduction} with one new local step, at the primes dividing $n$, where the two sides count the same set. The eigenvalues of the operators $K_n$ then separate the newforms (Theorem~\ref{thm:allnewforms}). With the values of $\beta(f)$ at the seed classes (Section~\ref{sec:seedlaw}), the identity of Theorem~\ref{conj:product} follows for $v=\beta(f)$, with its constant (Corollary~\ref{cor:productlaw}).
+
+\emph{Admissible integers and the operators $K_n$.} We call an integer $n\ge1$ a \emph{Hecke index} if it is squarefree and every prime $p\mid n$ is odd, does not divide $dr$, and satisfies $\chiq d(p)=1$. For a maximal order $\OO'$ of $B$ let $\mathcal N_n(\OO')$ be the set of the maximal orders $\OO''$ of $B$ with $[\OO':\OO'\cap\OO'']=n$. Two maximal orders of $B_p$ at distance $\delta$ in the tree meet in an order of index $p^\delta$ in each of them; so $\OO''\in\mathcal N_n(\OO')$ exactly when $\OO''_p$ is adjacent to $\OO'_p$ for every prime $p\mid n$ and $\OO''_l=\OO'_l$ for every prime $l\nmid n$. There are $\prod_{p\mid n}(p+1)$ such orders. For types $t,t'$ let $K_n(t,t')$ be the number of orders of type $t'$ in $\mathcal N_n(\OO_t)$; it is also the number of orders of type $t'$ in $\mathcal N_n(\OO')$ for every $\OO'$ of type $t$, by conjugation. For a prime $n=p$ this is the matrix $K_p$ of Lemma~\ref{lem:twistedhecke}, and for every Hecke index $n$ it is the matrix $K_n$ of Section~\ref{sec:splittools}. For a Hecke index $n=n_1n_2$ we have $K_n=K_{n_1}K_{n_2}$: an order $\OO''\in\mathcal N_n(\OO_t)$ determines the order $\OO'$ with $\OO'_l=\OO''_l$ for $l\mid n_1$ and $\OO'_l=\OO_{t,l}$ for the other primes, and then $\OO'\in\mathcal N_{n_1}(\OO_t)$ and $\OO''\in\mathcal N_{n_2}(\OO')$. So the $K_p$ with $p\mid n$ commute, $K_n$ is their product, it is self-adjoint for $\ipS{\ }{\ }$, and
+\[
+K_n\,e_f=a_n(f)\,e_f
+\]
+for every newform $f$ of level $r$ with root number $+1$ (Section~\ref{sec:grossform}).
+
+\emph{The two sides.} Let $n$ be a Hecke index and $-D<0$ a fundamental discriminant. For a lattice $L$ of the genus, a vector $x\in L$ with $q(x)=dn$ and a sublattice $\Lambda\subset L$ of rank two and determinant $D$, let
+\[
+A(x,\Lambda)=D\,\bil(x_P,x_P)=c\,s_1^2-2b\,s_1s_2+a\,s_2^2
+\]
+be as in Section~\ref{sec:orbits}; only the norm of $x$ has changed. It equals $2\,q(s_1l_2-s_2l_1)$, so it is an even integer, and $0\le A(x,\Lambda)\le2dnD$. For an integer $A$ and a rational number $c$ put
+\begin{align*}
+\ell^{(n)}(A)&=\sum_{L\in\Gen}\frac1{|\Aut L|}\sum_{\substack{(x,\Lambda)\\ A(x,\Lambda)=A}}\psi_L(x),\\
+R^{(n)}(c)&=\frac18\sum_t\frac{n_t}{w_t}\sum_{\OO''\in\mathcal N_n(\OO_t)}\ \sum_{\substack{y_2\in S_t,\ y_1\in S(\OO'')\\ \nrd y_1=D,\ \nrd y_2=d^2D\\ \trd(y_1\bar y_2)=c}}\psi_{M_t}(y_2/2),
+\end{align*}
+where $S(\OO'')=(\Z+2\OO'')^0$ is the part of trace $0$ of $\Z+2\OO''$. So the vector $y_2$, which carries the weight, lies in $S_t$, and $y_1$ lies in the ternary lattice of a neighbouring order. With $\beta^{(n)}_L=\sum_{x\in L,\ q(x)=dn}\psi_L(x)$ as in Question~\ref{q:nth}, and with the functions $\theta(D)\colon t\mapsto\theta_t(D)$ and $\theta^{(d)}(dD)\colon t\mapsto\theta^{(d)}_t(dD)$ on types,
+\begin{align*}
+\sum_A\ell^{(n)}(A)&=\Bv{\beta^{(n)}}{D},\\
+\sum_cR^{(n)}(c)&=\frac18\sum_{t,t'}\frac{n_t}{w_t}\,\theta^{(d)}_t(dD)\,K_n(t,t')\,\theta_{t'}(D)=\frac18\,\ipS{\theta^{(d)}(dD)}{K_n\,\theta(D)},
+\end{align*}
+because an order $\OO''$ of type $t'$ has $\theta_{t'}(D)$ elements $y_1\in S(\OO'')$ of norm $D$. Again $R^{(n)}(c)=R^{(n)}(-c)$. For $n=1$ these are the sums $\ell(A)$ and $R(c)$ of Section~\ref{sec:orbits}.
+
+\begin{thm}[orbit identity with a Hecke operator]\label{thm:heckeorbits}
+Let $n$ be a Hecke index and $-D<0$ a fundamental discriminant.
+\begin{enumerate}
+\item For every integer $A$,
+\[
+\ell^{(n)}(A)+\ell^{(n)}(2dnD-A)=\epsilon_r(D)\,R^{(n)}\Bigl(\frac{2A-2dnD}n\Bigr).
+\]
+\item $\ell^{(n)}(A)=0$ unless $A=2nA_0$ with $A_0\in\frac1n\Z$, $0<A_0<dD$ and $v_r(A_1)\ge1$, where $A_1=dD-A_0$; and for such $A_0$,
+\[
+\ell^{(n)}(2nA_0)=R^{(n)}(2A_0-2A_1).
+\]
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:heckeorbits} uses Theorem~\ref{thm:signrule} and Lemmas~\ref{lem:splitweights} and~\ref{lem:splitlocal}; the proof is below. It uses the following proved statements of other subsections: Propositions~\ref{prop:Tp}, \ref{prop:Tdgeneric} and~\ref{prop:Td}, and Lemmas~\ref{lem:brauer} and~\ref{lem:atr}. For $n=1$ the theorem is Theorem~\ref{thm:orbits}. Computation~\ref{comp:hecke} tests it at thirteen values of $(d,r,n)$ with $n>1$.
+
+\begin{cor}[count form with $K_n$]\label{cor:heckecount}
+For every Hecke index $n$ and every fundamental discriminant $-D<0$,
+\[
+\sum_{L\in\Gen}\frac{\beta^{(n)}_L\,\ND{D}(L)}{|\Aut L|}=\frac{\epsilon_r(D)}{16}\,\ipS{\theta^{(d)}(dD)}{K_n\,\theta(D)} .
+\]
+\end{cor}
+
+The proof of Corollary~\ref{cor:heckecount} uses the same inputs as Theorem~\ref{thm:heckeorbits}, with Lemma~\ref{lem:orbitsumn}(1); the proof is below.
+
+\begin{thm}[every newform]\label{thm:allnewforms}
+Let $f$ be a newform of level $r$ with root number $+1$. Then the identity~\eqref{eq:twistedform} holds for every fundamental discriminant $-D<0$:
+\[
+\Bv{\beta(f)}{D}=\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\]
+If $c_f\neq0$, there is a number $\lambda_d(f)$ with $T_{f,d}=\lambda_d(f)\,c_f$, and
+\[
+\Bv{\beta(f)}{D}=\epsilon_r(D)\,\frac{\lambda_d(f)}{4\,\ipS{e_f}{e_f}}\;c_f(D)\,c_f(dD)
+\]
+for every fundamental discriminant $-D<0$. If $c_f=0$, then $\Bv{\beta(f)}{D}=0$ for all of them.
+\end{thm}
+
+The proof of Theorem~\ref{thm:allnewforms} uses Theorem~\ref{thm:heckeorbits}, Proposition~\ref{prop:nthsides} and Lemma~\ref{lem:independence}, which rests on the cited statement of Lemma~\ref{lem:separation}; and, for the form with $c_f(D)\,c_f(dD)$, Theorem~\ref{thm:kohnenline}(2). Through Proposition~\ref{prop:nthsides} it also uses Theorem~\ref{thm:vanish}. Computations~\ref{comp:hecke}(3) and~\ref{comp:constant}(2) test the identity at levels with several newforms. For a newform of root number $-1$ we have $\Bv{\beta(f)}{D}=0$ by Theorem~\ref{thm:vanish}, as in Proposition~\ref{prop:countform}.
+
+\begin{cor}\label{cor:nthanswer}
+The identity of Question~\ref{q:nth} holds for every $n\ge1$ and every fundamental discriminant $-D<0$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:nthanswer} uses the same inputs as Theorem~\ref{thm:allnewforms}, with Proposition~\ref{prop:nthsides}; the proof is below. For even $n$ the proof uses Lemma~\ref{lem:eichlertwo}, the relation at the prime $2$ that takes the place of~\eqref{eq:eichlerrel}.
+
+\begin{cor}[the product law for $\beta(f)$]\label{cor:productlaw}
+Let $f$ be a newform of level $r$ with root number $+1$.
+\begin{enumerate}
+\item If $c_f\neq0$, then
+\[
+\ipS{e_f}{e_f}\,\ipS{\beta(f)|_S}{e_f}=2\,\tau_f\,\lambda_d(f).
+\]
+\item For every fundamental discriminant $-D<0$,
+\[
+\tau_f\,\Bv{\beta(f)}{D}=\epsilon_r(D)\,\frac{\ipS{\beta(f)|_S}{e_f}}{8}\,c_f(D)\,c_f(dD).
+\]
+\end{enumerate}
+So the identity of Theorem~\ref{conj:product} holds for every multiple $v$ of $\beta(f)$, and it holds also when $d\mid D$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:productlaw} uses Theorems~\ref{thm:allnewforms} and~\ref{thm:kohnenline}(2), Proposition~\ref{prop:seedpair}(2) and Eichler's expansion~\eqref{eq:eichlerexp}, which is cited. Computation~\ref{comp:constant}(1) tests it at $28$ genera. Here $f$ need not have rational coefficients: both sides of~(2) are homogeneous of degree $3$ in $e_f$, and $e_f$ is taken as in Section~\ref{sec:seedlaw}.
+
+\begin{cor}[the square of $\lambda_d(f)$]\label{cor:lambdasquare}
+Let $f$ be a newform of level $r$ with root number $+1$ and $c_f\neq0$. Suppose that $c_f(D)\,c_f(dD)\neq0$ for some $D>3$ that is admissible or $r$-admissible in the sense of Sections~\ref{sec:central} and~\ref{sec:norm}. Then
+\[
+\lambda_d(f)^2\,\Lfun f1=\kappa_f\,\sqrt d\,\Lfun{f\otimes\chiq d}{1},
+\]
+with the number $\kappa_f$ of Corollary~\ref{cor:normlaw}, which does not depend on $d$. In particular, if $\Lfun{f\otimes\chiq d}{1}=0$, then $\lambda_d(f)=0$, and $\Bv{\beta(f)}{D'}=0$ for every fundamental discriminant $-D'<0$. For the nine curves of Proposition~\ref{prop:kappaone} the identity reads $\lambda_d(f)^2=\rho_d$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:lambdasquare} uses Theorem~\ref{thm:allnewforms} and Corollary~\ref{cor:normlaw}, and for the last sentence Proposition~\ref{prop:kappaone}. Theorem~\ref{thm:twistvalue} gives the identity with $\kappa_f=1$, from a cited theorem and without the hypothesis on $D$.
+
+We now prove these statements. The first two lemmas are Lemmas~\ref{lem:orbitsum} and~\ref{lem:localproduct} with $n$ put in.
+
+\emph{The similitude.} Let $n$ be a Hecke index. By Lemma~\ref{lem:splitweights} there is a $\Q$-linear bijection $\tau$ of $V$ with $q(\tau x)=n\,q(x)$ for all $x$; then $\bil(\tau x,\tau y)=n\,\bil(x,y)$, and $\tau^{-1}\gamma\tau\in\mathrm O(V)$ for $\gamma\in\mathrm O(V)$. For a lattice $L$ of the genus, as a subset of $V$, with $\tau(1)\in L$, write $L^\flat=\tau^{-1}L$. For a prime $p\mid n$ let $\mathcal L_p$ be the set of the lattices $L'\subset V_p$ with $1\in L'$ for which $(L',n\,q)$ is isometric to $(M_p,q)$. We use the following seven statements. The first three are Lemma~\ref{lem:splitweights}(2), the fourth is Lemma~\ref{lem:splitweights}(3), and the last three are contained in Lemma~\ref{lem:splitlocal}, as explained after the list.
+\begin{itemize}
+\item[(L1)] For every prime $l\nmid n$, $L^\flat_l$ is a lattice of the local genus at $l$, and $1\in L^\flat_l$.
+\item[(L2)] For every prime $p\mid n$, $L^\flat_p\in\mathcal L_p$.
+\item[(L3)] The map $L\mapsto(L^\flat_l)_l$ is a bijection from the lattices $L$ of the genus with $\tau(1)\in L$ onto the families $(L'_l)_l$, indexed by the primes, with $L'_l$ a lattice of the local genus at $l$ that contains $1$ for $l\nmid n$, with $L'_p\in\mathcal L_p$ for $p\mid n$, and with $L'_l=M_l$ for almost all $l$.
+\item[(L4)] $\psi_L(\tau y)=\omega_d(L^\flat_d;y)\prod_{l\nmid dn}s_l(L^\flat_l)$ for $y\in L^\flat$: the product~\eqref{eq:weightproduct} for the local lattices $L^\flat_l$, with no factor at the primes dividing $n$.
+\item[(P1)] Let $p\mid n$, and let $u,v\in B_p$ be orthogonal of trace $0$, with nonzero norms and $\nrd u+d\,\nrd v=D$. The set of the $L'\in\mathcal L_p$ with $\det(L'\cap P(u,v))\in(D/p^2)\,\Z_p^\times$ is finite; $N^L_p(u,v)$ denotes its number of elements.
+\item[(P2)] For orthogonal $u,w\in B_p$ of trace $0$ with nonzero norms and $\nrd u+\nrd w=D$, let $N^R_p(u,w)$ be the number of ordered pairs $(\OO',\OO'')$ of adjacent maximal orders of $B_p$ with $d(w-u)\in\OO'$ and $u+w\in\OO''$. It is finite.
+\item[(P3)] For $u,v$ as in~(P1) and every $\rho\in\Q_p[u]$ of norm $d$: $N^R_p(u,v\rho)=N^L_p(u,v)$.
+\end{itemize}
+Here is how (P1) to~(P3) follow from Lemma~\ref{lem:splitlocal}. Since $n\in p\,\Z_p^\times$, part~(1) of that lemma says that $\mathcal L_p$ consists of the lattices $H(\Lambda_1,\Lambda_2)$ with $\Lambda_2\subset\Lambda_1$ of index $p$, one for each ordered pair of adjacent vertices of the tree. By part~(2), with $D'=D$, the condition on the determinant in~(P1) says that $y_L=u+\varsigma v$ lies in $\operatorname{End}(\Lambda_1)$ and $y_R=u-\varsigma v$ in $\operatorname{End}(\Lambda_2)$, where $\varsigma\in\Z_p^\times$, $\varsigma^2=d$. So the number in~(P1) is the number $N^L_p(u,v)$ of part~(3), which is finite. The number in~(P2) is the number $N^R_p(u,w)$ of part~(3): $d$ is a unit at $p$, and $u-w\in\OO'$ exactly when $d(w-u)\in\OO'$. And (P3) is the identity of part~(3). In the proofs below we use only (L1) to~(L4) and (P1) to~(P3).
+
+\begin{lem}\label{lem:orbitsumn}
+Let $n$ be a Hecke index and $\tau$ as above.
+\begin{enumerate}
+\item $\ell^{(n)}(A)=0$ for odd $A$, and $\ell^{(n)}(0)=\ell^{(n)}(2dnD)=0$. If the sum $R^{(n)}(c)$ is not empty, then $c=2A_0-2A_1$ with $A_0\in\frac1n\Z$, $0\le A_0\le dD$ and $A_1=dD-A_0$; and $R^{(n)}(\pm2dD)=0$.
+\item Let $A_0\in\frac1n\Z$ with $0<A_0<dD$, and $A_1=dD-A_0$. If $B$ contains no two orthogonal elements $u,v$ of trace $0$ with $\nrd u=A_1/d$ and $\nrd v=A_0/d^2$, then $\ell^{(n)}(2nA_0)=0$. Otherwise fix such $u,v$. Then
+\[
+4\,\ell^{(n)}(2nA_0)=\sum_L\psi_L(\tau(1)),
+\]
+the sum over the lattices $L$ of the genus, as subsets of $V$, with $\tau(1)\in L$ and $\det\bigl(L^\flat\cap P(u,v)\bigr)=D/n^2$.
+\item Let $A_0$ and $A_1$ be as in~(2). If $B$ contains no two orthogonal elements $u,w$ of trace $0$ with $\nrd u=A_1/d$ and $\nrd w=A_0/d$, then $R^{(n)}(2A_0-2A_1)=0$. Otherwise fix such $u,w$ and put $y_1=u+w$, $y_2=d(w-u)$. Then
+\[
+4\,R^{(n)}(2A_0-2A_1)=\sum_{(\OO',\OO'')}\psi_{(\OO',q)}(y_2/2),
+\]
+the sum over the pairs of maximal orders of $B$ with $\OO''\in\mathcal N_n(\OO')$, $y_2\in S(\OO')$ and $y_1\in S(\OO'')$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:orbitsumn} uses Theorem~\ref{thm:signrule} and Lemma~\ref{lem:splitweights}.
+
+\begin{proof}
+(2) Let $L$ be a lattice of the genus, $x\in L$ with $q(x)=dn$, and $\Lambda\subset L$ of rank two and determinant $D$, with $A(x,\Lambda)=2nA_0$. As in the proof of Lemma~\ref{lem:orbitsum}, $\Lambda=L\cap P$ for $P=\Lambda\otimes\Q$. Since $q(\tau(1))=dn$, Witt's theorem gives $\gamma\in\mathrm O(V)$ with $\gamma x=\tau(1)$; by~\eqref{eq:weightinv} we may take $x=\tau(1)$. Let $l_1,l_2$ be a basis of $\Lambda$ and $X'=\tau^{-1}l_1$, $Y'=\tau^{-1}l_2$. They span a lattice $\Lambda'=\tau^{-1}\Lambda$ with Gram matrix $n^{-1}\bigl(\begin{smallmatrix}a&b\\ b&c\end{smallmatrix}\bigr)$, of determinant $D/n^2$, and $\bil(1,X')=s_1/n$, $\bil(1,Y')=s_2/n$. Let $u'=[X',Y']$ and $v'=\trd(X')Y'-\trd(Y')X'$. The computation in the proof of Lemma~\ref{lem:orbitsum}, which holds for every pair of linearly independent elements of $B$, gives $\nrd u'+d\,\nrd v'=D/n^2$ and
+\[
+2d^2\nrd v'=c'\,s_1'^2-2b'\,s_1's_2'+a'\,s_2'^2=n^{-3}A(x,\Lambda),
+\]
+where the letters with a dash are the Gram matrix and the products with $1$ of $X',Y'$. Put $u=n\,u'$ and $v=n\,v'$. Then $u,v$ are orthogonal of trace $0$, $\nrd v=A(x,\Lambda)/(2nd^2)=A_0/d^2$ and $\nrd u=D-d\,\nrd v=A_1/d$; and $\tau^{-1}P=P(u',v')=P(u,v)$ by~\eqref{eq:planecoord}. So if $B$ has no such $u,v$, the sum $\ell^{(n)}(2nA_0)$ is empty. Otherwise, by the proof of Lemma~\ref{lem:orbitsum}(2), the pairs $(1,P(u,v))$ with $u,v$ of these norms form one orbit of the stabiliser $\mathrm O(B^0,\nrd)$ of $1$ in $\mathrm O(V)$, and the stabiliser of each pair has order $4$. The map $\gamma\mapsto\tau\gamma\tau^{-1}$ carries the stabiliser of $1$ in $\mathrm O(V)$ onto that of $\tau(1)$. So the pairs $(x,P)$ that occur in $\ell^{(n)}(2nA_0)$ lie in one orbit of $\mathrm O(V)$, the orbit of $(\tau(1),\tau P(u,v))$ for the fixed $u,v$, and the stabiliser $\Gamma$ of this pair has order $4$. Let $\mathcal L$ be the set of lattices in the statement; the condition there says $\det(L\cap\tau P(u,v))=D$. Counting the triples $(L,x,\Lambda)$ by orbits of $\mathrm O(V)$, with~\eqref{eq:weightinv},
+\[
+\ell^{(n)}(2nA_0)=\sum_{L\in\Gamma\backslash\mathcal L}\frac{\psi_L(\tau(1))}{|\Gamma_L|}=\frac14\sum_{L\in\mathcal L}\psi_L(\tau(1)).
+\]
+
+(3) For $y_1,y_2\in B^0$ with $\nrd y_1=D$, $\nrd y_2=d^2D$ and $\trd(y_1\bar y_2)=c=2A_0-2A_1$, the elements $u=(y_1-y_2/d)/2$ and $w=(y_1+y_2/d)/2$ are orthogonal with $\nrd u=A_1/d$ and $\nrd w=A_0/d$, and conversely; and $B^\times/\Q^\times$ acts on these pairs $(y_1,y_2)$ by conjugation, transitively and with trivial stabilisers (proof of Lemma~\ref{lem:orbitsum}(3)). Consider the triples $(\OO',\OO'',(y_1,y_2))$ with $\OO''\in\mathcal N_n(\OO')$, $y_2\in S(\OO')$ and $y_1\in S(\OO'')$. The group $B^\times/\Q^\times$ acts on them, and the function $\psi_{(\OO',q)}(y_2/2)$ is constant on its orbits, by~\eqref{eq:weightinv} for the maps $c_h$. Every orbit contains exactly one triple with a given pair $(y_1,y_2)$; and it contains triples with $\OO'=\OO_t$ for exactly one type $t$, namely $2w_t/n_t$ of them, the order of the stabiliser of $\OO_t$. So
+\[
+\sum_t\frac{n_t}{2w_t}\sum_{\OO''\in\mathcal N_n(\OO_t)}\ \sum_{y_2\in S_t,\ y_1\in S(\OO'')}\psi_{M_t}(y_2/2)=\sum_{(\OO',\OO'')}\psi_{(\OO',q)}(y_2/2),
+\]
+where on the left the pairs have the given norms and $\trd(y_1\bar y_2)=c$, and on the right the pair is fixed. The left side is $4R^{(n)}(c)$.
+
+(1) We saw that $A(x,\Lambda)$ is even. For $A=2dnD$ the vector $x$ lies in $P$, and for $A=0$ it is orthogonal to $P$. The argument for $\ell(2dD)$ and $\ell(0)$ in the proof of Lemma~\ref{lem:orbitsum}(1) uses the norm of $x$ only through Witt's theorem, and the planes $P_0^\perp$ and $P_0$ have the same determinants as there, up to squares, since $\det P_0=D$ and $\det P_0^\perp=\det V/\det P_0$ do not involve $q(x)$; so it gives $\ell^{(n)}(2dnD)=\ell^{(n)}(0)=0$. Now let $t$, $\OO''\in\mathcal N_n(\OO_t)$ and $y_1,y_2$ be a term of $R^{(n)}(c)$. Two adjacent vertices are the classes of lattices $\Lambda_1\supset\Lambda_2\supset p\Lambda_1$, and then $p\operatorname{End}(\Lambda_2)\subset\operatorname{End}(\Lambda_1)$ and $p\operatorname{End}(\Lambda_1)\subset\operatorname{End}(\Lambda_2)$; so $n\,\OO''\subset\OO_t$, and $nc=\trd(ny_1\,\bar y_2)\in\Z$. At the prime $2$ we have $\OO''_2=\OO_{t,2}$, because $n$ is odd, and the computation in the proof of Lemma~\ref{lem:orbitsum}(1), made in $\OO_{t,2}$, gives $c\equiv2D\pmod{4\Z_2}$. So $nc\equiv2nD\equiv2dnD\pmod4$, and $A_0=(c+2dD)/4$ satisfies $nA_0\in\Z$ and $c=2A_0-2A_1$. Since $\trd(y_1\bar y_2)^2\le4\,\nrd y_1\,\nrd y_2$, we have $|c|\le2dD$, that is $0\le A_0\le dD$, with equality only for $y_2=\pm d\,y_1$. In that case $y_2/2=\pm d\,y_1/2$ with $y_1/2\in\OO''\otimes\Z_d=\OO_t\otimes\Z_d$, and $\psi_{M_t}(y_2/2)=0$ because $dM_t\subset R(M_t)$.
+\end{proof}
+
+In the next lemma, $(u,v)$ is a left pair and $(u,w)$ a right pair at every prime $l\nmid n$, $l\neq r$, in the sense of Section~\ref{sec:reduction}, with the invariants $A_0,A_1\in\Z_l$ and $D'=D$; so the sums $S^L_l(u,v)$ and $S^R_l(u,w)$ are defined.
+
+\begin{lem}\label{lem:localproductn}
+Let $n$ be a Hecke index, $A_0\in\frac1n\Z$ with $0<A_0<dD$, and $A_1=dD-A_0$.
+\begin{enumerate}
+\item Let $u,v\in B$ be as in Lemma~\ref{lem:orbitsumn}(2). Then
+\[
+4\,\ell^{(n)}(2nA_0)=\chi(2)\,\lambda_r\prod_{l\nmid nr}S^L_l(u,v)\prod_{p\mid n}N^L_p(u,v),
+\]
+where $\lambda_r=1$ if $v_r(A_1)\ge1$ and $\lambda_r=0$ otherwise.
+\item Let $u,w\in B$ be as in Lemma~\ref{lem:orbitsumn}(3). Then
+\[
+4\,R^{(n)}(2A_0-2A_1)=\chi(2)\prod_{l\nmid nr}S^R_l(u,w)\prod_{p\mid n}N^R_p(u,w).
+\]
+\end{enumerate}
+The products over $l$ run over the primes not dividing $nr$, and almost all factors are $1$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:localproductn} uses Theorem~\ref{thm:signrule} and Lemmas~\ref{lem:splitweights}, \ref{lem:splitlocal}, \ref{lem:localsets} and~\ref{lem:atr}.
+
+\begin{proof}
+(1) By~(L3) the lattices $L$ of the genus with $\tau(1)\in L$ correspond to the families $(L^\flat_l)_l$. The condition $\det(L^\flat\cap P(u,v))=D/n^2$ holds exactly when $\det(L^\flat_l\cap P(u,v))\in(D/n^2)\,\Z_l^\times$ for every prime $l$. For $l\nmid n$ this is the condition $\det(L^\flat_l\cap P(u,v))\in D\,\Z_l^\times$ of Lemma~\ref{lem:localproduct}, for a lattice of the local genus at $l$ that contains $1$, by~(L1). For $p\mid n$ it is the condition of~(P1), for a lattice of $\mathcal L_p$, by~(L2). By~(L4) the weight $\psi_L(\tau(1))$ is the product of the local weights of the $L^\flat_l$ at the vector $1$, over the primes $l\nmid n$. So the sum of Lemma~\ref{lem:orbitsumn}(2) is the product, over all primes, of local sums. At $l\nmid nr$ the local sum is the one found in the proof of Lemma~\ref{lem:localproduct}: it is $S^L_l(u,v)$ for $l\neq d$ and $\chi(2)\,S^L_d(u,v)$ for $l=d$. At $r$ the only lattice is $\OO_r$, with sign $1$, and it counts exactly when $v_r(A_1)\ge1$: this is Lemma~\ref{lem:atr}, which is stated for nonzero $A_0,A_1\in\Z_r$ with $A_0+A_1=dD$. At $p\mid n$ there is no weight, and the local sum is the number $N^L_p(u,v)$ of~(P1).
+
+(2) A pair $(\OO',\OO'')$ of maximal orders with $\OO''\in\mathcal N_n(\OO')$ is given by a maximal order $\OO'_l=\OO''_l$ at every prime $l\nmid n$, equal to $\OO_{0,l}$ for almost all $l$, and by an ordered pair of adjacent maximal orders $(\OO'_p,\OO''_p)$ at every $p\mid n$. The conditions $y_2\in S(\OO')$ and $y_1\in S(\OO'')$ are local. At $l\nmid n$ they are the conditions of Lemma~\ref{lem:orbitsum}(3) for the order $\OO'_l$. At $p\mid n$ they say $y_2=d(w-u)\in\OO'_p$ and $y_1=u+w\in\OO''_p$, because $p$ is odd. By~\eqref{eq:weightproduct} the weight $\psi_{(\OO',q)}(y_2/2)$ is the product of the local weights of the orders $\OO'_l$, and at $p\mid n$ the sign~\eqref{eq:signorder} is $1$, because $\chiq d(p)=1$. So the sum of Lemma~\ref{lem:orbitsumn}(3) is the product of the local sums of the proof of Lemma~\ref{lem:localproduct} at the primes $l\nmid n$, that is $S^R_l(u,w)$ for $l\neq d,r$, $\chi(2)\,S^R_d(u,w)$ at $d$ and $1$ at $r$, and of the numbers $N^R_p(u,w)$ of~(P2) at the primes $p\mid n$.
+
+In both parts the local sets at $l\nmid n$ are finite and equal to $\{M_2(\Z_l)\}$ for almost all $l$, as in the proof of Lemma~\ref{lem:localproduct}. The set of~(P1) is finite. For~(P2): if $\OO'=\operatorname{End}(\Lambda_2)$ and $\OO''=\operatorname{End}(\Lambda_1)$ are adjacent, then $p\,\OO'\subset\OO''$, so $\OO''$ contains $pd(w-u)$ and $pd(u+w)$, hence $2pd\,u$ and $2pd\,w$; these anticommute, have trace $0$ and nonzero norms in $\Z_p$, and as in the proof of Lemma~\ref{lem:localproduct} only finitely many maximal orders contain both.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heckeorbits}]
+By Lemma~\ref{lem:orbitsumn}(1) and the bounds $0\le A(x,\Lambda)\le2dnD$ and $|c|\le2dD$, both sides of~(1) vanish unless $A=2nA_0$ with $A_0\in\frac1n\Z$ and $0<A_0<dD$, and then $(2A-2dnD)/n=2A_0-2A_1$ and $2dnD-A=2nA_1$. Fix such an $A_0$. We show
+\begin{equation}\label{eq:heckeone}
+\ell^{(n)}(2nA_0)=\lambda_r(A_1)\,R^{(n)}(2A_0-2A_1),
+\end{equation}
+where $\lambda_r(a)=1$ if $v_r(a)\ge1$ and $\lambda_r(a)=0$ otherwise. We follow the proof of Theorem~\ref{thm:reduction}. Statements $(\mathrm T_l)$ and $(\mathrm V_l)$ hold at every prime $l\neq r$, for all left pairs and right pairs at $l$ (Propositions~\ref{prop:Tp}, \ref{prop:Tdgeneric} and~\ref{prop:Td}); we use them at the primes $l\nmid nr$. Lemma~\ref{lem:brauer} holds for the rational numbers $A_0,A_1$.
+
+\emph{(a) Suppose that $u,v$ as in Lemma~\ref{lem:orbitsumn}(2) exist and that $(d,A_1)_l=1$ at all places.} By Lemma~\ref{lem:brauer}(3) there is $\rho\in\Q(u)$ of norm $d$, and $u$, $w=v\rho$ are elements for the right side. By Lemma~\ref{lem:localproductn}(2), by $(\mathrm T_l)$ at the primes $l\nmid nr$ and by~(P3) at the primes $p\mid n$,
+\[
+4\,R^{(n)}(2A_0-2A_1)=\chi(2)\prod_{l\nmid nr}(d,\mathfrak q)_l\,S^L_l(u,v)\prod_{p\mid n}N^L_p(u,v),\qquad\mathfrak q=\mathfrak q(\rho)\in\Q^\times .
+\]
+Here $\mathfrak q\neq0$ because $\rho\notin\Q$. Now $(d,\mathfrak q)_r=1$ because $\chiq d(r)=1$, $(d,\mathfrak q)_p=1$ for $p\mid n$ because $d$ is a square in $\Q_p$, and $(d,\mathfrak q)_\infty=1$ because $d>0$. So $\prod_{l\nmid nr}(d,\mathfrak q)_l=1$ by Hilbert's reciprocity law, and~\eqref{eq:heckeone} follows from Lemma~\ref{lem:localproductn}(1).
+
+\emph{(b) Suppose that $(d,A_1)_{l_0}=-1$ for some place $l_0$.} The number of such places is even and $\infty$ is not one of them, so we may take $l_0\neq d$. Then $\chiq d(l_0)=-1$ and $v_{l_0}(A_1)$ is odd; in particular $l_0\neq r$ and $l_0\nmid n$. If $u,v$ exist, then $S^L_{l_0}(u,v)=0$ by $(\mathrm V_{l_0})$, so $\ell^{(n)}(2nA_0)=0$ by Lemma~\ref{lem:localproductn}(1); otherwise $\ell^{(n)}(2nA_0)=0$ by Lemma~\ref{lem:orbitsumn}(2). If $u,w$ exist, then $S^R_{l_0}(u,w)=0$, so $R^{(n)}(2A_0-2A_1)=0$; otherwise it is $0$ by Lemma~\ref{lem:orbitsumn}(3). So both sides of~\eqref{eq:heckeone} vanish.
+
+\emph{(c) Suppose that $(d,A_1)_l=1$ at all places and that no $u,v$ exist.} Then $\ell^{(n)}(2nA_0)=0$, and by Lemma~\ref{lem:brauer}(1) and~(2) no $u,w$ exist either, so $R^{(n)}(2A_0-2A_1)=0$.
+
+This proves~\eqref{eq:heckeone}, which with Lemma~\ref{lem:orbitsumn}(1) is~(2). For~(1), apply~\eqref{eq:heckeone} to $A_0$ and to $A_1$, with $R^{(n)}(c)=R^{(n)}(-c)$:
+\[
+\ell^{(n)}(2nA_0)+\ell^{(n)}(2nA_1)=\bigl(\lambda_r(A_1)+\lambda_r(A_0)\bigr)\,R^{(n)}(2A_0-2A_1).
+\]
+If no $u,w$ exist, then $R^{(n)}(2A_0-2A_1)=0$. If they exist, then $B\otimes\Q_r\cong(-A_1/d,-A_0/d)$ is a division algebra, so $v_r(A_0)$ and $v_r(A_1)$ are not both even, and their minimum is at most $v_r(D)\le1$; hence exactly one of $A_0,A_1$ has positive valuation at $r$ when $r\nmid D$, and both have when $r\mid D$. So $\lambda_r(A_0)+\lambda_r(A_1)=\epsilon_r(D)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:heckecount}]
+Sum the identity of Theorem~\ref{thm:heckeorbits}(1) over all integers $A$. The left side gives $2\sum_A\ell^{(n)}(A)=2\,\Bv{\beta^{(n)}}{D}$. On the right, the numbers $(2A-2dnD)/n$ are distinct, and by Lemma~\ref{lem:orbitsumn}(1) they include every $c$ for which the sum $R^{(n)}(c)$ is not empty; so the right side gives $\epsilon_r(D)\sum_cR^{(n)}(c)=\frac18\,\epsilon_r(D)\,\ipS{\theta^{(d)}(dD)}{K_n\theta(D)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allnewforms}]
+In this proof $f$ runs over the newforms of level $r$ with root number $+1$. Fix $D$, and let $\Delta_f$ be the difference of the two sides of~\eqref{eq:twistedform} at $D$. Let $n$ be a Hecke index. By Proposition~\ref{prop:nthsides}(1),
+\[
+\Bv{\beta^{(n)}}{D}=\sum_fa_n(f)\,\Bv{\beta(f)}{D}.
+\]
+By Proposition~\ref{prop:nthsides}(2),
+\[
+\frac{\epsilon_r(D)}{16}\,\ipS{\theta^{(d)}(dD)}{K_n\,\theta(D)}=\sum_fa_n(f)\,\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} ;
+\]
+this is the expansion of $\theta(D)$ in the orthogonal basis $1$, $e_f$ of the functions on types, with $K_ne_f=a_n(f)\,e_f$, $\ipS{e_f}{\theta(D)}=2c_f(D)$, $\ipS{\theta^{(d)}(dD)}{e_f}=2T_{f,d}(dD)$ and $\ipS{\theta^{(d)}(dD)}{1}=0$ (Lemma~\ref{lem:eisvanish}). By Corollary~\ref{cor:heckecount} the two left sides are equal. So
+\[
+\sum_fa_n(f)\,\Delta_f=0\qquad\text{for every Hecke index }n .
+\]
+By Lemma~\ref{lem:independence} the functions $n\mapsto a_n(f)$ on the Hecke indices are linearly independent. So $\Delta_f=0$ for every $f$, which is~\eqref{eq:twistedform}. If $c_f\neq0$, Theorem~\ref{thm:kohnenline}(2) gives $\lambda_d(f)$ with $T_{f,d}=\lambda_d(f)\,c_f$; insert $T_{f,d}(dD)=\lambda_d(f)\,c_f(dD)$. If $c_f=0$, the right side of~\eqref{eq:twistedform} is $0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nthanswer}]
+By Proposition~\ref{prop:nthsides}(1) and~(2), for every $n$ the two sides of the identity of Question~\ref{q:nth} are $\sum_fa_n(f)\,\Bv{\beta(f)}{D}$ and $\sum_fa_n(f)$ times the right side of~\eqref{eq:twistedform}, the sums over the newforms of root number $+1$. They agree term by term, by Theorem~\ref{thm:allnewforms}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:productlaw}]
+(1) Apply Proposition~\ref{prop:seedpair}(2) to $u=e_f$. In it the sum is over all newforms $g$ of level $r$:
+\[
+\sum_g\ipS{\beta(g)|_S}{e_f}\,g=2\,U(T_{f,d}) .
+\]
+By Theorem~\ref{thm:kohnenline}(2), $T_{f,d}=\lambda_d(f)\,c_f$. The map $U$ is linear, and $\ipS{e_f}{1}=0$, so by~\eqref{eq:Ucu}
+\[
+2\,U(T_{f,d})=2\,\lambda_d(f)\,U(c_f)=2\,\lambda_d(f)\sum_g\frac{\ipS{e_g^2}{e_f}}{\nu_g}\,g .
+\]
+The newforms are linearly independent. Comparing the coefficients of $g=f$ gives $\ipS{\beta(f)|_S}{e_f}=2\lambda_d(f)\,\ipS{e_f^2}{e_f}/\nu_f$. Here $\ipS{e_f^2}{e_f}=\tau_f$, and $\nu_f=\ipS{e_f^2}{1}=\ipS{e_f}{e_f}$ because $f$ has root number $+1$.
+
+(2) Let $c_f\neq0$. Multiply the second identity of Theorem~\ref{thm:allnewforms} by $\tau_f$. By~(1),
+\[
+\frac{\tau_f\,\lambda_d(f)}{4\,\ipS{e_f}{e_f}}=\frac{\ipS{\beta(f)|_S}{e_f}}8 .
+\]
+If $c_f=0$, the left side is $0$ by Theorem~\ref{thm:allnewforms}, and the right side is $0$ because $c_f(D)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lambdasquare}]
+By Theorem~\ref{thm:allnewforms},
+\[
+16\,\ipS{e_f}{e_f}^2\,\Bv{\beta(f)}{D}^2=\epsilon_r(D)^2\,\lambda_d(f)^2\,c_f(D)^2\,c_f(dD)^2 .
+\]
+Multiply by $\Lfun f1$, compare with the first identity of Corollary~\ref{cor:normlaw} at this $D$, and divide by $\epsilon_r(D)^2c_f(D)^2c_f(dD)^2$. This is the identity. Since $c_f(D)\,c_f(dD)\neq0$, we have $\Lfun f1\neq0$, by the last paragraph of the proof of Theorem~\ref{thm:squared}. So $\Lfun{f\otimes\chiq d}{1}=0$ gives $\lambda_d(f)=0$, and then the right side of the second identity of Theorem~\ref{thm:allnewforms} is $0$ for every fundamental $-D'<0$. For the nine curves $\kappa_f=1$, and $\rho_d=\sqrt d\,\Lfun{f\otimes\chiq d}{1}/\Lfun f1$ by definition.
+\end{proof}
+
+The coefficients of the other newforms $g$ in the proof of Corollary~\ref{cor:productlaw}(1) give
+\[
+\ipS{\beta(g)|_S}{e_f}=\frac{2\,\lambda_d(f)\,\ipS{e_g^2}{e_f}}{\nu_g}
+\]
+for every newform $g$ of level $r$ and every $f$ of root number $+1$ with $c_f\neq0$. This is the component along $e_f$ of Theorem~\ref{thm:seedlaw}(4), with $g$ in the place of the newform there; it needs $c_f\neq0$ for this one $f$ only, and not hypothesis~(N). In particular, if $\lambda_d(f)=0$, then $\ipS{\beta(g)|_S}{e_f}=0$ for every newform $g$. By Theorem~\ref{thm:twistvalue}(3), for $f$ with $\Lfun f1\neq0$, $\lambda_d(f)=0$ exactly when $\Lfun{f\otimes\chiq d}{1}=0$. For $v=\beta(f)$ and these $f$ this proves what Remark~\ref{rem:conjform}(6) records as observed; the forms computed there have $\Lfun f1\neq0$.
+
+\begin{comp}\label{comp:hecke}
+The statement of Theorem~\ref{thm:heckeorbits} was tested with the independent implementation of Computation~\ref{comp:after}, before its proof had been read by a referee. That implementation uses none of the programs of the package. It finds the left sides by enumeration of the vectors of norm $dn$ and of the sublattices, and the orders $\OO''$ as right orders of the left ideals of norm $p$; it uses the frames of its earlier runs (Computation~\ref{comp:after}(2)) and no new sign.
+\begin{enumerate}
+\item \emph{Theorem~\ref{thm:heckeorbits} at a prime.} At the eleven triples $(d,r,p)=(13,17,3)$, $(13,23,3)$, $(5,19,11)$, $(29,7,5)$, $(5,11,19)$, $(17,13,19)$, $(17,67,13)$, $(13,101,3)$, $(13,139,3)$, $(5,89,11)$ and $(37,73,3)$, with $\chiq d(p)=1$, and every fundamental $-D$ with $D\le300$, $200$ or $150$, both parts of the theorem hold at all $19{,}461{,}503$ pairs $(D,A)$, of which $20{,}656$ have a nonzero side. Of the $827$ pairs (genus, $D$), $131$ have $p\mid D$, $88$ have $d\mid D$ and $44$ have $r\mid D$. Among the $11{,}208$ nonzero left orbits, $1{,}951$ have $nA_0$ divisible by $p$. At the levels $7$ and $13$, at level $17$ with $p=3$ and at level $11$ with $p=19$, both sides of Corollary~\ref{cor:heckecount} are $0$ at every $D$, while the single orbits are not. Two controls with other lattices in the place of the $S(\OO'')$ fail, at $88$ and at $94$ pairs.
+\item \emph{A product of two primes.} For $n=51$ and $(d,r)=(13,23)$ and $(13,29)$, with the $72$ orders $\OO''$ for each type and $D\le150$: no failure at $9{,}093{,}802$ pairs, $4{,}732$ of them nonzero.
+\item \emph{Theorem~\ref{thm:allnewforms}.} The identity~\eqref{eq:twistedform} was tested for single newforms, in exact arithmetic in the field of coefficients. At $(d,r)=(13,23)$, with one pair of conjugate newforms, it holds at all $94$ fundamental $-D$ with $D\le300$; $42$ are nonzero. At $(17,67)$, with three newforms of root number $+1$, it holds for the rational one at all $62$ discriminants with $D\le200$ ($27$ nonzero), and for the two conjugate ones both sides are $0$ at all $62$. At $(5,89)$, with six newforms of root number $+1$, it holds for the five conjugate ones at all $62$ discriminants ($33$ nonzero), and for the rational one both sides are $0$ at all $62$. This last form belongs to the curve $89b$, and $\Lfun{E\otimes\chiq5}{1}=0$ (Computation~\ref{comp:signedcount}(3)); compare Corollary~\ref{cor:lambdasquare}.
+\item \emph{The prime $2$.} Let $d\equiv1\pmod8$. The statement of Theorem~\ref{thm:heckeorbits} with $n=2$ and the three orders $\OO''$ with $[\OO_t:\OO_t\cap\OO'']=2$ holds at $(d,r)=(17,13)$, $(17,19)$, $(41,5)$ and $(17,67)$: no failure at $4{,}648{,}812$ pairs, $12{,}938$ of them nonzero. This is Theorem~\ref{even-t:even} at $n=2$ (Section~\ref{sec:heckeeven}).
+\item \emph{Primes that are inert in $\Kf$.} The statement of Theorem~\ref{thm:heckeorbits} with $n=p$ and $\chiq d(p)=-1$ holds at $(d,r,p)=(5,11,3)$, $(13,17,5)$, $(17,13,3)$, $(5,19,7)$ and $(13,23,7)$: no failure at $5{,}787{,}998$ pairs, $7{,}284$ of them nonzero. At all $3{,}896$ nonzero left orbits the integers $pA_0$ and $pA_1$ are prime to $p$. This is Theorem~\ref{inert-t:inert} (Section~\ref{sec:heckeinert}).
+\end{enumerate}
+These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:hecke}
+\leavevmode
+\begin{enumerate}
+\item \emph{What happens at the primes dividing $n$.} A prime $p$ with $\chiq d(p)=1$ is a norm from $\Kf$, and this gives the similitude $\tau$ of $V$. It carries the vectors of norm $dn$ to the vector $1$ and the genus to itself at all primes not dividing $n$, with the same local weights (Lemma~\ref{lem:splitweights}). At $p\mid n$ the character $\chi_p$ is trivial, so there is no sign, and the two local numbers $N^L_p$ and $N^R_p$ count one and the same set of pairs of adjacent vertices (Lemma~\ref{lem:splitlocal}). So no statement $(\mathrm T_p)$ is needed at these primes, and no Hilbert symbol appears there.
+\item \emph{The sizes of the orbits.} By Lemma~\ref{lem:localproductn}, the sum $\ell^{(n)}(2nA_0)$ is $0$ unless $v_r(A_1)\ge1$, and then the absolute value of $4\,\ell^{(n)}(2nA_0)$ is the product of the absolute values of the sums $S^L_l(u,v)$ at the primes $l\nmid nr$ and of the numbers $N^L_p(u,v)$ at the primes $p\mid n$. The first are given, in terms of the invariants $A_0,A_1\in\frac1n\Z$, by Proposition~\ref{prop:localsizes} for $l\neq d$ and by Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td} for $l=d$. We have not computed the numbers $N^L_p(u,v)$ in terms of $A_0$ and $A_1$.
+\item \emph{Primes that are inert in $\Kf$.} The proof above does not reach the integers $n$ with a prime factor $p$ such that $\chiq d(p)=-1$; Section~\ref{sec:heckeinert} gives the case $n=p$ by writing the left side through the algebra $B\otimes(d,p)$. The vectors of norm $dp$ still form one orbit of $\mathrm O(V)$, but the stabiliser of such a vector is the orthogonal group of the trace-zero part of another quaternion algebra, $B\otimes(d,p)$, which is ramified at $r$, $p$, $d$ and $\infty$; so the two sides are sums over the orbits of two different groups. The identity of Question~\ref{q:nth} at these $n$ holds nevertheless, as a consequence of the identities at the Hecke indices (Corollary~\ref{cor:nthanswer}). In Computation~\ref{comp:hecke}(5) the statement of Theorem~\ref{thm:heckeorbits} holds at such primes as well, orbit by orbit, at five genera; there the nonzero orbits all have $pA_0$ and $pA_1$ prime to $p$. This is Theorem~\ref{inert-t:inert}; for odd squarefree $n$ prime to $dr$ with inert prime factors the orbit identity is Theorem~\ref{thm:compositeheckesquarefree}.
+\item \emph{The whole line.} Theorem~\ref{conj:product} is stated for every $v$ on the line of $\BC(f)$, and Corollary~\ref{cor:productlaw} gives it for the multiples of $\beta(f)$. These are all of the line when $\beta(f)\neq0$. By Theorem~\ref{thm:norm} and Lemma~\ref{lem:symnonzero}, $\beta(f)\neq0$ at one $d$ exactly when $C_f\neq0$, and then at every $d$. Theorem~\ref{thm:normconstant} gives $C_f=1/(4\Lfun{\Sym^2f}{2})\neq0$ for every newform $f$ of level $r$, so $\beta(f)\neq0$ at every $d$ and the line of $\BC(f)$ is $\C\beta(f)$ (Corollary~\ref{cor:normevery}). With this, Theorem~\ref{conj:product} holds on the whole line (Theorem~\ref{thm:productlaw}). When $\tau_f=0$, its identity reads $0=0$ for $v=\beta(f)$, by Corollary~\ref{cor:productlaw}(1), while Theorem~\ref{thm:allnewforms} still gives $\Bv{\beta(f)}{D}$ as the product $c_f(D)\,c_f(dD)$ with the constant $\epsilon_r(D)\lambda_d(f)/(4\ipS{e_f}{e_f})$.
+\item \emph{The two constants.} Remark~\ref{rem:kappa} notes that the theorems of Section~\ref{sec:norm} do not give the equality $\kappa=|\kappa_d|$ of the constant $\kappa$ of the squared law with the absolute value of the constant of Theorem~\ref{conj:product}. It holds for every real $v$ on the line (Remark~\ref{rem:lawproved}(1)). For $v=\beta(f)$ and $\tau_f\neq0$ it also follows under the hypothesis of Corollary~\ref{cor:lambdasquare}, by Theorem~\ref{thm:allnewforms} and Corollary~\ref{cor:productlaw}; Corollary~\ref{cor:lambdasquare} is the same equality written for $\lambda_d(f)$. What the $L$-values do not give is the sign of $\lambda_d(f)$. The identity $\lambda_d(f)^2=\rho_d$ holds for every $f$ with $\Lfun f1\neq0$: it follows from a formula of Gross's kind for the numbers $T_{f,d}(n)$, with the genus character of $\Q(\sqrt{-dn})$ that belongs to the factor $d$ of the discriminant. Under the action of the class group on the elements $y$ of norm $dn$, the weights $\psi_{M_t}(y/2)$ change by this character, by~\eqref{eq:canonweight}. Such a formula is the theorem of Sirolli and Tornar\'{\i}a that Section~\ref{sec:constant} uses (Theorem~\ref{thm:twistvalue}). With it, Corollary~\ref{cor:lambdasquare} gives $\kappa_f=1$, the norm law of Corollary~\ref{cor:normlaw}, for every $f$ that satisfies its hypothesis at one $d$ with $\Lfun{f\otimes\chiq d}{1}\neq0$ (Corollary~\ref{cor:normall}). Theorem~\ref{thm:normconstant} proves $\kappa_f=1$ for every newform $f$ of level $r$ by another route, without this hypothesis.
+\end{enumerate}
+\end{rem}

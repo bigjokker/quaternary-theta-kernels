@@ -1,0 +1,322 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.16in,top=1.02in,bottom=1.02in,headheight=16pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,57,79}
+\definecolor{accent}{RGB}{0,102,101}
+\definecolor{linecolor}{RGB}{188,207,212}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A signed product formula for plane counts in quaternary theta kernels},pdfauthor={bigjokker},pdfsubject={Companion article, edition 0.2.0}}
+\makeatletter
+\def\ps@note{\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}Companion article 0.2.0\hfill\thepage}}\let\@evenfoot\@oddfoot
+\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hfill A signed product formula for plane counts}\vskip4pt\color{linecolor}\hrule height .45pt}}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.5ex}{.9ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{note}
+\linespread{1.16}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\trd}{\operatorname{trd}}
+\newcommand{\nrd}{\operatorname{nrd}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\seed}[2]{\langle #1,#2\rangle_S}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{accent}\bfseries #1}\quad}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{accent}NUMBER THEORY\hfill COMPANION ARTICLE\quad 0.2.0}\par
+\vspace{4pt}
+{\color{ink}\hrule height 1.25pt}
+\vspace{22pt}
+\noindent{\fontsize{20.74}{25}\selectfont\bfseries\color{ink}
+A signed product formula for plane\\
+counts in quaternary theta kernels\par}
+\vspace{12pt}
+\noindent{\large bigjokker}\hfill{\small 31 December 2026}\par
+\vspace{18pt}
+\noindent\textbf{Abstract.}
+A relation among theta series cancels the counts of vectors of every norm. It can still detect sublattices of rank two. In a family of quaternary genera we express their weighted counts as products of two coefficients of a single modular form of weight $3/2$, with an explicit local factor. We derive the formula on a base-change line from the comparison and norm identities of the accompanying reference. We then invert the conductor identity to count saturated planes and give a finite verification by exterior products.
+
+\section{A cancellation that stops at rank one}
+Consider four lattices $L_0,L_1,L_2,L_3$ whose matrices are given on the next page. Write $\theta_i$ for the series counting vectors of each norm in $L_i$. They satisfy
+\[
+ \theta_0+\theta_1=\theta_2+\theta_3 .
+\]
+Thus no count of individual vectors at a fixed norm distinguishes the pair on the left from the pair on the right. Now let $N_i(D)$ count rank-two sublattices of Gram determinant $D$. At determinant $3$ we find
+\[
+ (N_0,N_1,N_2,N_3)=(0,0,0,1).
+\]
+The weighted difference is $-1/8$ in the natural normalization. At determinant $4$ it changes sign. At $11$ it doubles. The explanation involves a local factor at $11$ and two coefficients of a ternary theta series.
+
+\par\vfill
+{\color{linecolor}\hrule}\vskip 7pt
+\noindent{\small\color{ink}\textbf{Scope.}
+The reference \cite{ref} contains the local and automorphic arguments. Section~\ref{s:proof} states which results enter the proof here. The calculation of the saturated counts in Section~\ref{s:sat} and the verification in Section~\ref{s:verify} can be read separately.\par}
+
+\clearpage
+\section{Four lattices of determinant 605}\label{s:four}
+Use the quadratic form $q_i(x)=x^{\mathsf T}G_i x/2$ on $\Z^4$. In the order of \cite[Table~4]{ref}, the Gram matrices are
+\begin{align*}
+ G_0&=\begin{pmatrix}10&5\\5&8\end{pmatrix}
+             \oplus\begin{pmatrix}2&1\\1&6\end{pmatrix},
+ &G_1&=\begin{pmatrix}2&1\\1&6\end{pmatrix}
+             \oplus\begin{pmatrix}2&1\\1&28\end{pmatrix},\\[3pt]
+ G_2&=\begin{pmatrix}4&-1&1&1\\-1&4&1&1\\1&1&8&-3\\1&1&-3&8\end{pmatrix},
+ &G_3&=\begin{pmatrix}2&-1&1&-1\\-1&2&0&1\\1&0&8&-4\\-1&1&-4&30\end{pmatrix}.
+\end{align*}
+Their automorphism orders are $16,16,24,24$. For $v=(2,2,-3,-3)$ the coordinates divided by these orders are $(1,1,-1,-1)/8$. Put
+\[
+ B_v(D)=\tfrac18\{N_0(D)+N_1(D)-N_2(D)-N_3(D)\}.
+\]
+Here sublattices have neither a chosen basis nor an orientation.
+
+\lead{A hand check.}
+Write a reduced even binary Gram matrix as
+$\left(\begin{smallmatrix}2a&b\\b&2c\end{smallmatrix}\right)$, with $|b|\le a\le c$.
+If $D=4ac-b^2$ is $3$ or $4$, then $3a^2\le D$ forces $a=1$, and $c=1$ follows. We only need the vectors with $q_i=1$. With $e_j$ the coordinate vectors, they are
+\[
+ \begin{array}{c|l}
+ L_0&\pm e_3\\
+ L_1&\pm e_1,\ \pm e_3\\
+ L_2&\varnothing\\
+ L_3&\pm e_1,\ \pm e_2,\ \pm(e_1+e_2).
+ \end{array}
+\]
+For instance, eliminating the first two coordinates of $G_3$ by completing squares leaves the binary form
+$\frac{22}{3}(x_3-x_4/2)^2+\frac{55}{2}x_4^2$ in the squared length.
+Thus a vector of squared length two has $x_3=x_4=0$.
+In $L_3$ the three pairs up to sign span the same plane, of determinant $3$. In $L_1$ the two pairs span an orthogonal plane of determinant $4$. This gives
+\[
+ B_v(3)=-\tfrac18,\qquad B_v(4)=\tfrac18 .
+\]
+
+\clearpage
+\section{The signed product law}\label{s:law}
+Let $d\equiv1\pmod4$ be prime. Let $r$ be an odd prime split in $K=\Q(\sqrt d)$.
+In the quaternion algebra over $\Q$ ramified precisely at $r$ and infinity, take a maximal order $\OO$. On $\OO$ set
+\[
+ q_d(x)=\nrd(x)+\frac{d-1}{4}\trd(x)^2 .
+\]
+The associated even lattice has determinant $dr^2$. Write $\Gen$ for its genus, using one representative $L$ per isometry class. A plane means a rank-two sublattice. With $N_D(L)$ counting planes of determinant $D$, define
+\[
+ B_v(D)=\sum_{L\in\Gen}\frac{v(L)N_D(L)}{|\Aut L|},\qquad
+ \ip{v}{u}=\sum_{L\in\Gen}\frac{v(L)u(L)}{|\Aut L|}.
+\]
+The mass pairing is bilinear. The theta kernel consists of the functions $v$ for which the same sum with $N_D(L)$ replaced by the ordinary theta series of $L$ is zero.
+
+Fix a normalized newform $f\in S_2(\Gamma_0(r))$ of root number $+1$.
+Its base change $\BC(f)$ to $K$ defines a line in this kernel by \cite[Theorem~3.2 and Corollary~6.15]{ref}.
+To define the other side, index conjugacy classes of maximal orders by $t$. Put $w_t=|\OO_t^\times|/2$ and let $n_t$ count left ideal classes of type $t$.
+Choose a nonzero real Brandt eigenfunction $e_f$ for $f$ on these types. For $S_t=(\Z+2\OO_t)\cap\ker(\trd)$ put
+\[
+ c_f(n)=\frac12\sum_t\frac{n_t e_f(t)}{w_t}
+          \#\{y\in S_t:\nrd(y)=n\},\qquad
+ \epsilon_r(D)=1+\mathbf1_{r\mid D}.
+\]
+These are the coefficients of Gross's form in the normalization of \cite[Section~7.2]{ref} and the local factor at $r$, respectively.
+
+\begin{theorem}\label{t:law}
+Let $v$ be on the line of $\BC(f)$. If $L(f,1)\ne0$, there is a constant $\kappa_d(v)$ independent of $D$ such that for every fundamental discriminant $-D<0$,
+\begin{equation}\label{eq:law}
+ B_v(D)=\epsilon_r(D)\,\kappa_d(v)\,c_f(D)c_f(dD).
+\end{equation}
+If $L(f,1)=0$, then $c_f(D)=B_v(D)=0$ for every such $D$.
+\end{theorem}
+There is no coprimality assumption on $D$. We use the classical normalization with central point $1$ for $f$.
+
+\clearpage
+\section{Where the sign enters}\label{s:proof}
+The comparison is linear in $v$. It therefore suffices to identify one nonzero vector on the line and determine the count for it with its sign. The following inputs from \cite{ref} specify the normalization, including the common sign choice.
+
+\lead{The vector.}
+For each $L$, take the coefficient of the normalized form $f$ in the weighted theta series of \cite[Section~5]{ref}. Denote the resulting function on the classes by $\beta(f)$. The local weights are fixed coherently up to one common sign by Theorem~5.9 there.
+By Theorem~6.14 and Corollary~6.15 there, $\beta(f)$ spans the line and
+\[
+ M_f=\ip{\beta(f)}{\beta(f)}
+    =\frac{d^2L(\Sym^2 f\otimes\chi_d,2)}{4L(\Sym^2 f,2)}\ne0 .
+\]
+Here $\chi_d$ is the quadratic character of $K$. Write
+$H_f=\sum_t n_t e_f(t)^2/w_t$, which is positive.
+
+\lead{The comparison.}
+Using the same local weights at the maximal orders, let $T_{f,d}$ be the twisted series of \cite[Section~7.6]{ref}. Its coefficient at $n$ uses vectors of norm $dn$ in $S_t$, with the weight of $y/2$ and the same factors $n_t e_f(t)/(2w_t)$ as in $c_f$. By \cite[Theorem~7.119]{ref},
+\begin{equation}\label{eq:compare}
+ B_{\beta(f)}(D)=\frac{\epsilon_r(D)}{4H_f}\,c_f(D)T_{f,d}(dD).
+\end{equation}
+The input is a signed identity. Its proof compares the two counts on individual orbits and separates the newforms by Hecke operators. Squaring at this stage would lose the information needed in~\eqref{eq:law}.
+
+\lead{The two forms.}
+If $L(f,1)\ne0$, then \cite[Theorem~7.151]{ref} gives
+\[
+ T_{f,d}=\lambda_d(f)c_f,\qquad
+ \lambda_d(f)^2=\sqrt d\,\frac{L(f\otimes\chi_d,1)}{L(f,1)} .
+\]
+When $L(f,1)=0$, that theorem instead gives $c_f(D)=0$ at every fundamental $-D$. It is essential here to take the two cases separately.
+
+\begin{proof}[Proof of Theorem~\ref{t:law}]
+Write $v=a\beta(f)$ with $a=\ip{v}{\beta(f)}/M_f$.
+If $L(f,1)\ne0$, substitute into~\eqref{eq:compare} and take
+$\kappa_d(v)=a\lambda_d(f)/(4H_f)$. Otherwise the factor $c_f(D)$ makes~\eqref{eq:compare} zero.
+\end{proof}
+
+\clearpage
+\section{Normalizing the constant}\label{s:constant}
+Reversing all local weights reverses both $\beta(f)$ and $T_{f,d}$. For fixed $v$ the scalars $a$ and $\lambda_d(f)$ both change sign, so their product is unchanged. Rescaling $e_f$ by a real number $u\ne0$ multiplies $H_f$ by $u^2$ and each coefficient by $u$. The two changes cancel in~\eqref{eq:law}.
+
+If $L(f,1)\ne0$, squaring the expression for $\kappa_d(v)$ and using $\ip{v}{v}=a^2 M_f$ gives
+\[
+ \kappa_d(v)^2=
+ \frac{\ip{v}{v}\,L(f\otimes\chi_d,1)\,L(\Sym^2 f,2)}
+ {4d^{3/2}H_f^2\,L(f,1)\,L(\Sym^2 f\otimes\chi_d,2)} .
+\]
+In particular a vanishing quadratic twist forces a zero count even when the untwisted central value is nonzero.
+
+\lead{An alternative when the cubic moment is nonzero.}
+For the seed classes $M_t=(\OO_t,q_d)$ write $v_S(t)=v(M_t)$.
+Set $\seed{x}{y}=\sum_t n_t x(t)y(t)/w_t$ and
+$\tau_f=\sum_t n_t e_f(t)^3/w_t$.
+Corollary~7.121 of \cite{ref} gives
+\begin{equation}\label{eq:moment}
+ \tau_f B_v(D)=\epsilon_r(D)\,
+       \frac{\seed{v_S}{e_f}}{8}\,c_f(D)c_f(dD).
+\end{equation}
+When $L(f,1)\ne0$ the same corollary gives
+$H_f\seed{\beta(f)_S}{e_f}=2\tau_f\lambda_d(f)$.
+Thus for $\tau_f\ne0$ we may take $\kappa_d(v)=\seed{v_S}{e_f}/(8\tau_f)$.
+If $\tau_f=0$, use~\eqref{eq:compare} instead.
+
+\lead{Return to determinant 605.}
+The four matrices on page~\pageref{s:four} form the genus for $(d,r)=(5,11)$. Their masses add to $5/24$. The matrix of $2$-neighbours is
+\[
+ \begin{pmatrix}1&2&2&0\\2&1&0&2\\3&0&2&0\\0&3&0&2\end{pmatrix}.
+\]
+Its kernel is the line of $v=(2,2,-3,-3)$. The level-$11$ newform has $a_2=-2$, giving the eigenvalue $a_2^2-4=0$ at this inert prime. This identifies the line, and hence the theta relation, by \cite[Example~10.1]{ref}.
+At the two seeds $L_0,L_2$ take $e_f=(-2,3)$ and $n_t/w_t=1/2,1/3$, respectively. Then $\seed{v_S}{e_f}=-5$ and $\tau_f=5$. Formula~\eqref{eq:moment} gives the constant $-1/8$.
+
+\clearpage
+\section{Determinants with a conductor}\label{s:cond}
+For the four lattices the two ternary forms are
+\begin{align*}
+ Q_0(x,y,z)&=4x^2+11y^2+12z^2+4xz,\\
+ Q_2(x,y,z)&=3x^2+15y^2+15z^2-2xy-2xz-14yz .
+\end{align*}
+In this display the subscripts name the two seed classes. Denote by $c(n)$ half the number of representations by $Q_2$ minus half the number by $Q_0$. In particular $c(3)=1$, so Theorem~\ref{t:law} implies $L(f,1)\ne0$. The following values show the two corrections.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$D$&$c(D)$&$c(5D)$&$\epsilon_{11}(D)$&$B_v(D)$&
+ $-\epsilon_{11}(D)c(D)c(5D)/8$\\
+\midrule
+3&1&1&1&$-1/8$&$-1/8$\\
+4&$-1$&1&1&$1/8$&$1/8$\\
+11&$-1$&1&2&$1/4$&$1/4$\\
+12&$-1$&$-3$&1&$-1/8$&$-3/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $D=11$ the two coefficients are the same as at $4$, so a constant alone cannot account for both values. At $12$ the difference between the last two columns has a different cause. The discriminant $-12$ has conductor $2$.
+
+Return to the general setting of Theorem~\ref{t:law} with $L(f,1)\ne0$. Fix a fundamental $-D_0$ and put $D_n=D_0n^2$. For $n\ge1$ set
+\[
+ B(n)=B_v(D_n),\qquad
+ A(n)=\epsilon_r(D_n)\kappa_d(v)c_f(D_n)c_f(dD_n).
+\]
+By \cite[Theorem~7.167(2)]{ref}, multiplied by the scalar $a$ in Section~\ref{s:proof}, the exact relation is
+\begin{equation}\label{eq:conductor}
+ A(n)=\sum_{k\mid n}\mu(k)\,k\,\chi_d(k)\,B(n/k).
+\end{equation}
+It uses $\epsilon_r(D_n)$ at the full discriminant. For $-12$, we have $D_0=3$ and $\chi_5(2)=-1$. Thus $A(2)=B(2)+2B(1)=-3/8$ as required.
+
+Write $u(k)=k\chi_d(k)$ and let $*$ denote Dirichlet convolution. Complete multiplicativity gives $u*(\mu u)=\delta_1$, even at the prime $d$ where $u(d)=0$. Consequently $B=u*A$.
+
+\clearpage
+\section{Counting only saturated planes}\label{s:sat}
+If $U$ is a plane in $L$, its saturation is $\overline U=(U\otimes\Q)\cap L$.
+Let $P(n)$ be the same weighted count as $B(n)$ with the additional requirement $U=\overline U$. Two corrections are involved. Formula~\eqref{eq:conductor} accounts for the conductor in a product of modular coefficients. To count saturated planes one must also remove all proper finite-index sublattices.
+
+\begin{proposition}\label{p:primitive}
+In the setting of Section~\ref{s:cond},
+\[
+ P(n)=\sum_{k\mid n} w(k)\,A(n/k),\qquad
+ w(k)=\sum_{abc=k}\mu(a)\,b\mu(b)\,c\chi_d(c).
+\]
+The weight is multiplicative. At a prime $p$ its generating series is
+\[
+ \sum_{j\ge0}w(p^j)X^j=\frac{(1-X)(1-pX)}{1-p\chi_d(p)X}.
+\]
+\end{proposition}
+\begin{proof}
+A sublattice of index $m$ in a saturated plane multiplies its determinant by $m^2$. The smaller determinant must itself be a binary discriminant in absolute value. Since $-D_0$ is fundamental this forces $m\mid n$. Indeed, at odd primes the valuation of $D_0$ is at most one. At $2$, if $4\mid D_0$ then $D_0/4$ is $1$ or $2$ modulo $4$ and cannot be the absolute value of a negative discriminant after multiplication by an odd square.
+
+Hermite normal form gives $\sigma_1(m)=\sum_{a\mid m}a$ sublattices of index $m$ in any fixed plane. Each plane has a unique saturation, hence $B=\sigma_1*P$. Since $\sigma_1=\mathbf1*\mathrm{id}$, with $\mathrm{id}(k)=k$, its convolution inverse is $\mu*(\mu\,\mathrm{id})$. Substitute $B=u*A$ and multiply the three local series.
+\end{proof}
+For a prime conductor,
+\[
+ P(p)=A(p)+\bigl(p\chi_d(p)-p-1\bigr)A(1).
+\]
+If $p$ splits, this reduces to $A(p)-A(1)$. At $p=2$ in the example the coefficient is $-5$. Thus at determinant $12$ the saturated count is $-3/8+5/8=1/4$. The difference from the full count is explained by the three index-two sublattices of the determinant-three plane, each with weight $-1/8$.
+
+\clearpage
+\section{An exact finite verification}\label{s:verify}
+The plane enumeration below uses the matrices in Section~\ref{s:four} and the two ternary forms in Section~\ref{s:cond}. It provides a check of the signs, the factor at $11$ and the two inversions. The general identities depend on the results cited above.
+
+\lead{Enumerating planes.}
+For a Gram matrix $G$ the exterior square has matrix
+\[
+ H_{ij,kl}=G_{ik}G_{jl}-G_{il}G_{jk}\quad(i<j,\ k<l).
+\]
+The squared length of $x\wedge y$ is the Gram determinant of $x,y$. In the coordinate order $12,13,14,23,24,34$, a nonzero vector $(a,b,c,e,g,h)$ represents a rational plane exactly when
+\[
+ ah-bg+ce=0.
+\]
+Indeed, for $a\ne0$ the wedge of
+$(1,0,-e/a,-g/a)$ and $(0,a,b,c)$ has the required coordinates. A permutation reduces the other cases to this one. Conversely every wedge satisfies the equation.
+
+For a rational plane take the intersection with $\Z^4$.
+A basis of that intersection extends to an integral basis of $\Z^4$, so its wedge is primitive. All rational wedges on that plane are proportional. It follows that the primitive integral solutions up to sign count the saturated planes exactly once.
+
+\lead{Checking the bounds.}
+Complete squares over $\Q$ and clear denominators. Each remaining term has the form $w(mx_i+h)^2$ with positive integers $w,m$, and $h$ is integral once later coordinates are fixed. For remaining budget $R$ the condition is $|mx_i+h|\le\lfloor\sqrt{\lfloor R/w\rfloor}\rfloor$. This interval includes both endpoints, even for vectors on the boundary.
+
+\lead{Reproduction.}
+From the directory containing the two editions, run
+\begin{verbatim}
+python -I -B verify/check_605.py
+\end{verbatim}
+The program also enumerates the ternary vectors through norm $10{,}000$. For $3\le D\le 2000$, $D\equiv0,3\pmod4$, it compares the conductor sum with the product and the primitive enumeration with Proposition~\ref{p:primitive}. All $1{,}000$ rows agree. There are $611$ fundamental cases, of which $252$ have nonzero weighted count, and $389$ cases of larger conductor. The exact fractions are in \code{counts_605.csv}.
+
+\clearpage
+\section{Reading the evidence}\label{s:scope}
+The four-lattice calculation can be reproduced in two ways. The program in Section~\ref{s:verify} starts with four matrices and uses the exterior square. The second method starts with the first matrix and the two Hecke eigenvalues of $11a$ at $2$ and $3$. It obtains the other classes by neighbours and counts sublattices by reduced binary forms. Its command is
+\begin{verbatim}
+python -I -B verify/example_5_11.py 400
+\end{verbatim}
+There are $122$ fundamental cases to this bound. Of the $102$ with $5\nmid D$, both sides are nonzero in $46$. Among the $20$ with $5\mid D$, both sides are nonzero exactly for $D=15,115,335$. Both groups are checked on every run at this bound.
+
+\lead{Other levels.}
+The two tables of product tests in \cite[Tables~3 and~6]{ref} cover $27$ runs. Their main ranges contain $2{,}517$ cases with $d\nmid D$. The accompanying programs test $161$ further cases with $d\mid D$. At higher levels the identity with $\tau_f$ and the test of a single constant are separate checks. The second test uses only the main range. Neither a vanishing moment nor a finite set of zero counts proves vanishing on a line.
+
+\lead{Limits.}
+The proof of Theorem~\ref{t:law} uses the signed comparison, the norm computation and the proportionality of the half-integral weight forms in the reference. The finite tests do not prove these inputs. The argument here assumes prime $d$ and prime level $r$ throughout. The changes in the local weights and the selection of orbits at composite discriminant are treated separately in \cite[Sections~8--9]{ref}.
+
+\begin{thebibliography}{R}
+\bibitem[R]{ref} bigjokker, \emph{Sublattice counts on quaternary theta kernels and central values of base-change $L$-functions}, reference edition 0.2.0, 31 December 2026. Distributed with this article as \code{reference/paper.pdf}. All references to numbered results in that work use this edition.
+\end{thebibliography}
+\par\vfill
+{\color{linecolor}\hrule}\vskip 7pt
+\noindent{\small\color{ink}\textbf{Disclosure.}
+The author used AI assistance in research, proof development, programming, testing and writing. Review was internal and AI-assisted. There is no independent human referee report.\par}
+\end{document}

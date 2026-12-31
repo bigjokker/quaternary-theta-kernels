@@ -1,0 +1,128 @@
+\subsubsection{Choosing the local vectors for a twisted toric period}
+\label{sec:toric-selection}
+
+Let \(F\) have the local representations of
+Theorem~\ref{thm:forms}(1). Let \(s\equiv3\pmod4\) be an odd
+prime with \(s\nmid dr\) and \(\leg{-s}{r}=-1\), so that \(s\) is admissible
+(Definition~\ref{defn:admissible}); below the last condition enters only
+through \(\eta_v(\varpi_v)=-1\) above \(r\). Put
+\(\eta=\chiq{-s}\circ N_{\Kf/\Q}\), and let \(E/\Kf\) be CM.
+For the period in Proposition~\ref{prop:toriczerolines} with
+this twist use \(\Omega=\eta\circ N_{E/\Kf}\).
+An order of local conductor exponent \(a\) means the order
+\(\OO_v+\mathfrak p_v^a\OO_{E,v}\) in the quadratic algebra
+\(E_v\), with \(\OO_v=\OO_{\Kf_v}\).
+
+\begin{prop}[Local choices for the period]
+\label{prop:toric-selection}
+The following choices give nonzero local factors.
+\begin{enumerate}
+\item Above \(r\), take an unramified quadratic field and
+conductor exponent zero. If the local quadratic field is
+ramified, with conductor exponent zero, the local factor is nonzero
+exactly when \(\mu_v(\varpi_v)\eta_v(\varpi_v)=1\), that is, when
+\(\mu_v(\varpi_v)=-1\). Here the division representation is
+\(\mu_v\circ\nrd\) as in Theorem~\ref{thm:forms}. A split algebra cannot embed there.
+\item Above \(s\), if \(E_v\) is split or unramified quadratic,
+take exponent one. In the split case use a vertex one edge off
+the apartment, and in the unramified quadratic case use a
+neighbour of its fixed vertex. A maximal-order embedding of
+exponent zero gives zero in these two cases. If \(E_v\) is
+ramified quadratic, take exponent zero.
+\item At the other finite places, including the places dividing
+\(d\) and those above \(2\), take exponent zero. This applies to
+split, unramified quadratic and ramified quadratic algebras at
+these places.
+\end{enumerate}
+At the real places the local factor is nonzero for a CM
+extension. With these choices every local factor \(\alpha_v\) of
+\cite[Prop.~7, p.~222]{Waldspurger1985} is nonzero, so the period of
+Proposition~\ref{prop:toriczerolines} at the corresponding vector, a finite
+sum as in~\eqref{eq:toricraysum}, is nonzero exactly when
+\(L\bigl(1/2,\BC_{E/\Kf}(\pi)\otimes\Omega\bigr)\ne0\), where \(\pi\) is the
+automorphic representation of \(F\).
+\end{prop}
+
+The proof of Proposition~\ref{prop:toric-selection} uses the local representations of Theorem~\ref{thm:forms} and, for its
+last sentence, the product formula \cite[Prop.~7, p.~222]{Waldspurger1985},
+whose local factors \(\alpha_v\) are the integrals computed in the proof.
+Of the spherical Hecke eigenvalues the proof uses only \(|\lambda|<Q+1\),
+which holds for every infinite-dimensional unitary spherical
+representation with trivial central character; the Ramanujan bound
+\cite[Thm.~1]{Blasius2006} gives more.
+
+\begin{proof}
+At a real place the weight-two division representation is
+trivial modulo the center, and the norm of a complex element
+is positive. At a division place with character \(\mu_v\circ\nrd\)
+the test is whether \((\mu_v\eta_v^{-1})\circ N_{E_v/\Kf_v}=1\).
+Both characters are unramified above \(r\). Norms from the
+unramified quadratic field have even valuation, and norms from
+the ramified quadratic field have arbitrary valuation.
+This gives the stated test. The unique division maximal order
+contains the local field's ring of integers.
+
+At a split quaternion place put \(Q=|\OO_v/\mathfrak p_v|\).
+Let \(\lambda\) be the unnormalised spherical Hecke eigenvalue
+and let \(\Phi(j)\), with \(\Phi(0)=1\), be the normalised
+spherical matrix coefficient at distance \(j\). The tree gives
+\[
+ \Phi(1)=\frac{\lambda}{Q+1},\qquad
+ Q\Phi(j+1)=\lambda\Phi(j)-\Phi(j-1)\quad(j\ge1).
+\]
+Unitarity gives \(|\lambda|<Q+1\). In particular \(|\Phi(1)|<1\),
+\(\Phi(2)=(\lambda^2-Q-1)/(Q(Q+1))<1\), and the roots of
+\(Qx^2-\lambda x+1\) have absolute value less than \(1\), so \(\Phi(j)\)
+decays geometrically. Temperedness, \(|\lambda|\le2\sqrt Q\), gives
+\(\Phi(j)=O((j+1)Q^{-j/2})\).
+
+For exponent zero with \(E_v/\Kf_v\) unramified and
+\(\Omega_v\) unramified, the quotient of \(E_v^\times\) by
+the center fixes the vertex and \(\Omega_v\) is trivial.
+For \(E_v/\Kf_v\) ramified, the quotient has two cosets modulo
+the center and the torus units. The lattices stable under \(\OO_{E,v}^\times\) are the
+fractional \(\OO_{E,v}\)-ideals, which give two adjacent vertices, and a
+torus uniformizer interchanges them. The integral is a positive volume
+times \(1+\Omega_v(\varpi_E)^{-1}\Phi(1)\), which is nonzero
+for unramified quadratic or trivial \(\Omega_v\). This argument
+includes ramified extensions at residue characteristic two.
+For a split torus at exponent zero with unramified \(\Omega_v\),
+put \(c=\Omega_v(\varpi_v,1)\). Summing by distance along the
+apartment gives
+\[
+ 1+2\sum_{j\ge1}c^j\Phi(j)
+ =\frac{(1-Q^{-1})(1+c\lambda/(Q+1))}
+ {1+Q^{-1}-c\lambda/Q}>0,
+\]
+by the recurrence and \(c^2=1\). These three calculations
+apply at the places dividing \(d\) and those above \(2\),
+since \(\eta_v\) is unramified there and the representation
+of \(\mathrm{GL}_2(\Kf_v)\) is spherical, as \(F\) has level \(r\OO_\Kf\).
+
+Above \(s\), \(\eta_v\) is the nontrivial tame quadratic
+character on residue units. This follows from surjectivity
+of the residue-field norm, as \(s\nmid d\). If \(E_v\) is
+ramified, the norm on residue units is squaring, so \(\Omega_v\)
+is unramified and the preceding two-coset calculation applies.
+If \(E_v\) is split or unramified quadratic, \(\Omega_v\)
+is nontrivial on the maximal-order torus units and trivial
+on principal units. At the exponent-zero vertex the integral
+vanishes by invariance under the units.
+
+For a split torus, move one step off its apartment. An element
+\(\operatorname{diag}(z,1)\) with \(z\) a unit fixes the new
+vertex exactly when its residue is \(1\). Otherwise the
+distance is two. When the valuation of \(z\) is nonzero, the
+distance is \(|v(z)|+2\) regardless of its unit part, so these
+shells cancel by the nontrivial unit character. The remaining
+integral is the principal-unit volume times \(1-\Phi(2)>0\).
+For the unramified quadratic torus, the quotient of its
+residue units by central residue units acts simply
+transitively on the neighbours of the fixed vertex. At one
+such neighbour, the identity residue class fixes it and all
+others move it a distance two. The same character sum gives
+a positive volume times \(1-\Phi(2)\). In both cases the
+intersection order at the new vertex is
+\(\OO_v+\mathfrak p_v\OO_{E,v}\): the residues of preserving
+torus elements have to act as scalars on the chosen line.
+\end{proof}

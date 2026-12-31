@@ -1,0 +1,181 @@
+\subsection{The sign rule}\label{sec:signrule}
+
+We keep the notation of Section~\ref{sec:weighted}: $\chi=\chiq{d}$, and $R(L)$, $U(L)$, $C(L)$ and the weights of frames as in Definition~\ref{defn:weight}. Recall that $r$ splits in $\Kf$.
+
+\emph{The two weights of a lattice.} For $L\in\Gen$ let $\Psi(L)=\{\psi_L,-\psi_L\}$, where $\psi_L$ is the weight of a frame of $U(L)$. By Lemma~\ref{lem:weight}(4), $\Psi(L)$ does not depend on the frame. It consists of the functions $L\to\{0,\pm1\}$ that vanish outside the preimage of $C(L)$ and satisfy Lemma~\ref{lem:weight}(3) on it. An element of $\Psi(L)$ depends only on the image $\bar x\in U(L)$, so it is constant on the cosets of $L\cap R(L)$, and through $U(L)$ it is also defined on $L_d$. Changing a frame $(e,f,g)$ to $(\lambda e,\lambda^{-1}f,g)$ with $\chi(\lambda)=-1$ changes the sign of its weight, so every element of $\Psi(L)$ is the weight of some frame.
+
+\emph{Spinor norms.} Write $\bil(x,x)=2q(x)$. For an anisotropic $y$ the symmetry is $\tau_y(x)=x-\bil(x,y)\,q(y)^{-1}y$. The spinor norm is the homomorphism
+\[
+\theta\colon \mathrm O(V)\to\Q^\times/\Q^{\times2},\qquad \theta(\tau_y)=q(y)\,\Q^{\times2},
+\]
+on $V=L_0\otimes\Q$ \cite[\S55]{OMeara1963}. The normalisation of \cite[\S55]{OMeara1963} uses $\bil(y,y)=2q(y)$ in place of $q(y)$. The two differ by the class of $2$ on improper isometries, and we use $q(y)$ consistently at every place. The same definition gives $\theta_v$ on $\mathrm O(V_v)$ at every place $v$, and $\theta$ on $\mathrm O(U(L))$ with values in $\F_d^\times/\F_d^{\times2}$.
+
+\emph{Local characters.} Put $\chi_v(t)=(d,t)_v$, the Hilbert symbol at $v$. For a prime $p\nmid d$ we have $\chi_p(p)=\chi(p)$. By Hilbert reciprocity \cite[71:18]{OMeara1963}, $\prod_v\chi_v(t)=1$ for every $t\in\Q^\times$.
+
+\emph{The invariant $\eta$.} Fix $\psi_0\in\Psi(L_0)$. For $L\in\Gen$ and $\psi\in\Psi(L)$, choose $g=(g_v)\in\mathrm O(V_\A)$ with $g_v(L_{0,v})=L_v$ for all $v$. Then $g_d$ maps $L_{0,d}$ onto $L_d$ and $R(L_0)$ onto $R(L)$. With $\psi$ defined on $L_d$ through $U(L)$, the restriction of $\psi\circ g_d$ to $L_0$ lies in $\Psi(L_0)$; we write it $\psi\circ g_d$. Write $\psi\circ g_d=(\psi\circ g_d:\psi_0)\,\psi_0$ with $(\psi\circ g_d:\psi_0)\in\{\pm1\}$, and put
+\begin{equation}\label{eq:eta}
+\eta(L,\psi)=(\psi\circ g_d:\psi_0)\,\prod_v\chi_v\bigl(\theta_v(g_v)\bigr).
+\end{equation}
+The product is finite: for almost all $v$, $g_v\in\mathrm O(L_{0,v})$, and then $\chi_v(\theta_v(g_v))=1$ by Lemma~\ref{lem:stab}.
+
+\begin{thm}[sign rule]\label{thm:signrule}
+The sign $\eta(L,\psi)$ does not depend on the choice of $g$, and:
+\begin{enumerate}
+\item[(a)] $\eta(L,-\psi)=-\eta(L,\psi)$;
+\item[(b)] $\eta(\gamma L,\psi\circ\gamma^{-1})=\eta(L,\psi)$ for every $\gamma\in\mathrm O(V)$;
+\item[(c)] if $L'$ is a $p$-neighbour of $L$, with $p\nmid dr$ and $p=2$ allowed, then $\eta(L',\psi)=\chi(p)\,\eta(L,\psi)$.
+\end{enumerate}
+Consequently:
+\begin{enumerate}
+\item No automorphism reverses the weight: $\psi\circ a=\psi$ for every $a\in\Aut L$ and every $\psi\in\Psi(L)$.
+\item For each class $L_i$ there is exactly one $\psi_i\in\Psi(L_i)$ with $\eta(L_i,\psi_i)=1$. Let $L'$ be a $p$-neighbour of $L_i$ and $\gamma\colon L'\to L_j$ an isometry. Then $\psi_j\circ\gamma=\chi(p)\,\psi_i$.
+\end{enumerate}
+\end{thm}
+
+Theorem~\ref{thm:signrule} is proved directly for $d\equiv1\pmod8$, and uses \cite[Thm.~9.5, p.~397]{OMearaPollak1965} for $d\equiv5\pmod8$.
+
+In (c), $\psi$ is a weight on $L'$ by Lemma~\ref{lem:neighbours}(4).
+
+Part~(2) says the following. Carry a weight to a $p$-neighbour, multiply it by $\chi(p)$, and pull it back to the representative of the neighbour's class by an isometry. This rule gives the same weight along every chain of neighbours. The weights $\psi_i$ are defined on every class, also on classes that no chain from $L_0$ reaches. They depend on one global choice, the sign of $\psi_0$.
+
+Choose the frame of each $L_i$ so that its weight is $\psi_i$. By~(2), $g_{L_j}=\chi(p)\,g_{L'}$ for every $p$-neighbour $L'\cong L_j$ of $L_i$, where $g_{L'}$ is formed with $\psi_i$. So the signs of Theorem~\ref{thm:theta}(3) are $\epsilon(L')=\chi(p)$, which is the hypothesis of Corollary~\ref{cor:eigen}.
+
+\subsection{Proof of the sign rule}\label{sec:signproof}
+
+\begin{lem}\label{lem:generation}
+Let $p$ be an odd prime and $M$ a $\Z_p$-lattice on a regular quadratic space over $\Q_p$. Then every $a\in\mathrm O(M)$ is a product of symmetries $\tau_z$ that lie in $\mathrm O(M)$.
+\end{lem}
+
+The statement is also in \cite[p.~385]{OMearaPollak1965}, which refers to \cite[92:4]{OMeara1963}; we give the short proof.
+
+\begin{proof}
+We use induction on the rank $n$; the case $n=0$ is empty. Let $\mathfrak s=\bil(M,M)$ be the scale of $M$.
+
+\emph{A splitting vector.} There is $x\in M$ with $\bil(x,x)\Z_p=\mathfrak s$. Indeed, take $u,v\in M$ with $\bil(u,v)\Z_p=\mathfrak s$. If neither $\bil(u,u)$ nor $\bil(v,v)$ generates $\mathfrak s$, then $\bil(u+v,u+v)=\bil(u,u)+2\bil(u,v)+\bil(v,v)$ does, because $2$ is a unit. For such $x$ we have $q(x)\Z_p=\mathfrak s$, and $M=\Z_px\perp M'$ with $M'=\{w\in M:\bil(w,x)=0\}$: the vector $w-\bil(w,x)\bil(x,x)^{-1}x$ lies in $M'$, since $\bil(w,x)\in\mathfrak s$.
+
+\emph{Moving $ax$ back to $x$.} Put $y=ax$. Then $q(y)=q(x)$ and $\bil(y,M)=\bil(x,M)=\mathfrak s$.
+\begin{itemize}
+\item The vectors $x\pm y$ lie in $M$, so $2q(x\pm y)=\bil(x\pm y,x\pm y)\in\mathfrak s$.
+\item $q(x+y)+q(x-y)=4q(x)$ generates $\mathfrak s$. So $q(z)\Z_p=\mathfrak s$ for $z=x-y$ or for $z=x+y$.
+\item For that $z$, $\bil(M,z)\subseteq\mathfrak s=q(z)\Z_p$, so $\tau_z\in\mathrm O(M)$.
+\item If $z=x-y$, then $q(z)=-\bil(y,z)$, so $\tau_z(y)=x$.
+\item If $z=x+y$, then $q(z)=\bil(y,z)$, so $\tau_z(y)=-x$. Then $\tau_x(-x)=x$, and $\tau_x\in\mathrm O(M)$ because $\bil(M,x)\subseteq q(x)\Z_p$.
+\end{itemize}
+So with $s=\tau_z$ or $s=\tau_x\tau_z$, the isometry $a'=sa$ lies in $\mathrm O(M)$ and fixes $x$.
+
+\emph{Induction.} $a'$ preserves $M'$, a regular lattice of rank $n-1$. By induction, $a'|_{M'}$ is a product of symmetries $\tau_w$ with $w\in M'$ and $\tau_w\in\mathrm O(M')$. Each such $\tau_w$ fixes $x$, so it lies in $\mathrm O(M)$, because $M=\Z_px\perp M'$. Hence $a=s^{-1}a'$ is a product of symmetries in $\mathrm O(M)$.
+\end{proof}
+
+\begin{lem}\label{lem:weightaction}
+Let $L\in\Gen$, $s\in\mathrm O(U(L))$ and $\psi\in\Psi(L)$. Then $\psi\circ s=\chi(\theta(s))\,\psi$ on $C(L)$.
+\end{lem}
+
+\begin{proof}
+$s$ preserves $\bar q$, $\bil\bmod d$ and $C(L)$. So $\psi\circ s$ satisfies the hypothesis of Lemma~\ref{lem:weight}(4), and $\psi\circ s=\delta(s)\psi$ for a character $\delta$ of $\mathrm O(U(L))$. Consider a symmetry $\tau_y$ of $U(L)$.
+\begin{itemize}
+\item $C(L)$ spans $U(L)$: in a frame it contains $e$, $f$ and $e-cf+g$. So there is $u\in C(L)$ with $\bil(u,y)\neq0$.
+\item Then $\bil(u,\tau_yu)=-\bil(u,y)^2/\bar q(y)\neq0$.
+\item By Lemma~\ref{lem:weight}(3), $\delta(\tau_y)=\psi(u)\psi(\tau_yu)=\chi(-\bar q(y))=\chi(\bar q(y))$, since $\chi(-1)=1$.
+\end{itemize}
+By the Cartan--Dieudonn\'e theorem \cite[43:3]{OMeara1963}, $\mathrm O(U(L))$ is generated by symmetries, so $\delta=\chi\circ\theta$.
+\end{proof}
+
+\begin{lem}[the place $d$]\label{lem:placed}
+Let $L\in\Gen$, $a\in\mathrm O(L_d)$ and $\psi\in\Psi(L)$. Then $\psi\circ a=\chi_d(\theta_d(a))\,\psi$.
+\end{lem}
+
+\begin{proof}
+By the proof of Lemma~\ref{lem:weight}(1), $L_d=\Z_dz\perp M$ with $q(z)=d$ and $(M,q)\cong(\sltwo(\Z_d),\det)$ unimodular, and $R(L)=\Z_dz\perp dM$.
+
+$a$ preserves $L_d^\#$, hence $R(L)$, and induces $\bar a\in\mathrm O(U(L))$. By Lemma~\ref{lem:weightaction}, $\psi\circ a=\chi(\theta(\bar a))\psi$. The maps $a\mapsto\chi(\theta(\bar a))$ and $a\mapsto\chi_d(\theta_d(a))$ are characters of $\mathrm O(L_d)$. By Lemma~\ref{lem:generation} with $p=d$, it suffices to compare them on the symmetries $\tau_y\in\mathrm O(L_d)$ with $y$ primitive. Such a $\tau_y$ lies in $\mathrm O(L_d)$ if and only if $\bil(L_d,y)\subseteq q(y)\Z_d$.
+\begin{itemize}
+\item \emph{$q(y)$ a unit.} Then $\bar y$ is anisotropic, and $\bar a$ is the symmetry $\tau_{\bar y}$ of $U(L)$, because $\bil(R(L),L_d)\subseteq d\Z_d$. Both characters take the value $\leg{q(y)}d=(d,q(y))_d$.
+\item \emph{$v_d(q(y))=1$.} Then $\bil(L_d,y)\subseteq d\Z_d$, so $y\in R(L)$. Since $\bil(x,y)q(y)^{-1}\in\Z_d$, we get $\tau_y(x)-x\in R(L)$, so $\bar a=1$. On the other side, write $y=a_0z+dw$ with $w\in M$. Then $q(y)=d\,(a_0^2+d\,q(w))$, and $a_0$ is a unit. So $q(y)\in d\,\Z_d^{\times2}$, and $(d,q(y))_d=(d,d)_d=(d,-1)_d=\leg{-1}d=1$.
+\item \emph{$v_d(q(y))\ge2$.} Then $y\in d^2L_d^\#\subseteq dL_d$, against primitivity. This case does not occur.
+\end{itemize}
+\end{proof}
+
+\begin{lem}[a neighbour step]\label{lem:neighbourspin}
+Let $p\nmid dr$ be a prime, $p=2$ included, and let $L'$ be a $p$-neighbour of $L\in\Gen$. Then $L'_p=h(L_p)$ for an $h\in\mathrm O(V_p)$ with $\theta_p(h)=p\,\Q_p^{\times2}$. Hence $\chi_p(\theta_p(h))=\chi(p)$.
+\end{lem}
+
+\begin{proof}
+By Lemma~\ref{lem:neighbours}(2), $L'=L(\ell)=L_\ell+\Z x/p$ with $x\in L$ spanning $\ell$ and $q(x)\in p^2\Z$. The lattice $L_p$ is unimodular (proof of Lemma~\ref{lem:neighbours}(1)).
+
+\emph{An isotropic $x'$.} Take $y\in L_p$ with $\bil(x,y)=1$. The polynomial $q(x+sy)=q(x)+s+s^2q(y)$ has value $q(x)\in p^2\Z_p$ at $s=0$ and unit derivative there. By Hensel's lemma (for $p=2$ as well) it has a root $s\in p^2\Z_p$. Put $x'=x+sy$. Then $x'/p\in x/p+pL_p$, and $\bil(x',w)\equiv\bil(x,w)\pmod p$ for all $w\in L_p$. So $L'_p=(L_\ell)_p+\Z_px'/p$.
+
+\emph{A hyperbolic plane.} Take $y'\in L_p$ with $\bil(x',y')=1$, and replace it by $y'-q(y')x'$, which is isotropic. Then $H=\Z_px'+\Z_py'$ is a unimodular hyperbolic plane, $L_p=H\perp L''$, and
+\[
+L'_p=\Z_p\,x'/p+\Z_p\,py'+L''.
+\]
+
+\emph{The isometry.} Let $h$ be $x'\mapsto x'/p$, $y'\mapsto py'$, the identity on $L''$. A direct check gives $h=\tau_{x'-y'}\tau_{px'-y'}$. Hence
+\[
+\theta_p(h)=q(x'-y')\,q(px'-y')=(-1)(-p)=p .
+\]
+Finally, $\chi_p(p)=(d,p)_p=\chi(p)$: for odd $p$ this is $\leg dp$, and for $p=2$ it is $(-1)^{(d^2-1)/8}$.
+\end{proof}
+
+\begin{lem}[stabilisers away from $d$]\label{lem:stab}
+Let $L\in\Gen$, $v\neq d$ a place and $a\in\mathrm O(L_v)$. Then $\chi_v(\theta_v(a))=1$.
+\end{lem}
+
+Lemma~\ref{lem:stab} is proved, except at $v=2$ for $d\equiv5\pmod8$, where it uses \cite[Thm.~9.5, p.~397]{OMearaPollak1965}.
+
+\begin{proof}
+\emph{$v=r$ and $v=\infty$.} Here $\chi_v=1$. At $r$, $\leg dr=1$, so $d$ is a square in $\Q_r$. At $\infty$, $d>0$.
+
+\emph{$v=p$ odd, $p\nmid dr$.} By Lemma~\ref{lem:generation}, $a$ is a product of symmetries $\tau_y\in\mathrm O(L_p)$, and we may take each $y$ primitive. Since $L_p$ is unimodular, $\bil(L_p,y)=\Z_p$, so $\tau_y\in\mathrm O(L_p)$ forces $q(y)\in\Z_p^\times$. And $\chi_p$ is trivial on $\Z_p^\times$, because $d$ is a unit at $p$.
+
+\emph{$v=2$, $d\equiv1\pmod8$.} Then $d\in\Q_2^{\times2}$, so $\chi_2=1$.
+
+\emph{$v=2$, $d\equiv5\pmod8$.} We use the conventions of \cite{OMeara1963}, as \cite[p.~386]{OMearaPollak1965} does: a bilinear form $B$ with quadratic form $Q(x)=B(x,x)$, the norm $\mathfrak nL$ (the ideal generated by $Q(L)$), and the discriminant $dL$.
+\begin{itemize}
+\item Take $B=\bil$, so $Q=2q$. Then $L_2$ is unimodular, since the Gram determinant $dr^2$ is odd ($r$ is odd). Its norm is $\mathfrak nL_2=2\Z_2$, since $q(L_2)\subseteq\Z_2$ and $L_0$ contains $1$ with $q(1)=d$ odd. Its discriminant is $dL_2=dr^2\in d\,\Z_2^{\times2}$, which is the class $5$, since $d\equiv5\pmod8$.
+\item No lattice in the table of \cite[Thm.~9.5, p.~397]{OMearaPollak1965} has dimension $4$, norm $2\mathfrak o$ and discriminant $5$. Hence $\mathrm O(L_2)$ is generated by the symmetries it contains.
+\item Symmetries do not depend on the scaling of the form, and $\theta_2$ is computed with $q$ as above. Let $\tau_y\in\mathrm O(L_2)$ with $y$ primitive. Then $\bil(L_2,y)=\Z_2$ by unimodularity, so $q(y)\in\Z_2^\times$.
+\item $\chi_2$ is trivial on $\Z_2^\times$, because $\Q_2(\sqrt d)/\Q_2$ is unramified for $d\equiv1\pmod4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:signrule}]
+\emph{Independence of $g$.} Any other choice is $ga$ with $a_v\in\mathrm O(L_{0,v})$ for all $v$.
+\begin{itemize}
+\item By Lemma~\ref{lem:placed} for $L_0$, the first factor of \eqref{eq:eta} changes by $\chi_d(\theta_d(a_d))$.
+\item By Lemma~\ref{lem:stab}, the product changes by the same factor $\chi_d(\theta_d(a_d))$.
+\end{itemize}
+The two changes cancel.
+
+\emph{(a)} is clear from \eqref{eq:eta}.
+
+\emph{(b).} $\gamma g$ is an admissible choice for $\gamma L$, and $(\psi\circ\gamma^{-1})\circ(\gamma g)_d=\psi\circ g_d$. The product changes by $\prod_v(d,\theta(\gamma))_v=1$, by reciprocity, since $\theta(\gamma)\in\Q^\times/\Q^{\times2}$.
+
+\emph{(c).} We have $L'_v=L_v$ for $v\neq p$. By Lemma~\ref{lem:neighbourspin}, replace $g_p$ by $hg_p$ and keep $g_v$ for $v\neq p$. Since $p\neq d$, the first factor is unchanged, and $\Psi(L')=\Psi(L)$. The product changes by $\chi_p(\theta_p(h))=\chi(p)$.
+
+\emph{Consequence (1).} Let $a\in\Aut L$. Then $a_d$ preserves $L_d$ and $R(L)$, so $\psi\circ a\in\Psi(L)=\{\pm\psi\}$. By (b) with $\gamma=a^{-1}$, $\eta(L,\psi\circ a)=\eta(L,\psi)$. So $\psi\circ a=\psi$, by (a).
+
+\emph{Consequence (2).} Existence and uniqueness of $\psi_i$ follow from (a). For the rule:
+\[
+\eta\bigl(L_j,\chi(p)\,\psi_i\circ\gamma^{-1}\bigr)=\eta\bigl(L',\chi(p)\,\psi_i\bigr)=\chi(p)^2\,\eta(L_i,\psi_i)=1 .
+\]
+The first equality is (b); the second is (a) and (c). Hence $\chi(p)\,\psi_i\circ\gamma^{-1}=\psi_j$.
+\end{proof}
+
+\begin{rem}\label{rem:signhyp}
+The proof uses $d\equiv1\pmod4$ in three places:
+\begin{itemize}
+\item $\chi(-1)=1$ in Lemma~\ref{lem:weightaction};
+\item $(d,d)_d=1$ in Lemma~\ref{lem:placed};
+\item $\chi_2$ trivial on units in Lemma~\ref{lem:stab}.
+\end{itemize}
+It uses that $r$ splits in $\Kf$ only in Lemma~\ref{lem:stab}, at $v=r$. The invariant $\eta$ is the spinor character $\chi\circ\theta$, corrected at $d$ by the action on the weights.
+\end{rem}
+
+\begin{comp}\label{comp:signrule}
+Consequences (1) and (2) of Theorem~\ref{thm:signrule} were checked by program, independently of the proof. Every class was given a weight along a spanning tree of $2$- and $3$-neighbours, and every further $2$- or $3$-neighbour edge was tested.
+\begin{itemize}
+\item $(d,r)=(73,19)$, $(101,19)$, $(137,19)$, $(149,19)$, $(701,19)$: $182$, $180$, $398$, $312$ and $2{,}740$ classes, and $60{,}592$ edges in all. Every edge is consistent, and no generator of any automorphism group reverses the weight.
+\item $(d,r)=(5,11)$, $(37,11)$, $(53,11)$, $(5,89)$: $4$, $25$, $31$ and $54$ classes, with $60$, $525$, $465$ and $810$ edges. Every edge is consistent.
+\end{itemize}
+Of these, $d=5$, $37$, $53$, $101$, $149$ and $701$ are $5\bmod 8$. These runs are not part of the package.
+\end{comp}

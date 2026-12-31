@@ -1,0 +1,107 @@
+\subsection{Planes of determinant \texorpdfstring{$p^2D_0$}{p squared D0}}\label{sec:nonfund}
+
+In this subsection $p$ is an odd prime with $p\nmid dr$, and $-D_0<0$ is a fundamental discriminant. We put $c=\chiq{-D_0}(p)$ and $e=\chi(p)$, so $e\in\{\pm1\}$, and $c=0$ exactly when $p\mid D_0$. A plane of $L\in\Gen$ is a sublattice of rank two, and its determinant is that of its even Gram matrix, as in Section~\ref{sec:central}. A plane $U$ is \emph{saturated} if $U=(U\otimes\Q)\cap L$. Passing to an overlattice of index $m$, or dividing the form by a factor $m$ of its content, divides the discriminant by $m^2$. For a plane of determinant $D_0$, the fundamentality of $-D_0$ therefore forces saturation index and content both to be $1$. For a plane of determinant $p^2D_0$, a prime $\ell\ne p$ dividing the index or content would give a discriminant $-p^2D_0/\ell^2$, hence a discriminant $-D_0/\ell^2$, since $p$ is odd and $\ell\ne p$. The index and content have $p$-valuation at most $1$, since $v_p(p^2D_0)\le3$. Thus every plane of determinant $p^2D_0$ is of exactly one of four kinds:
+\begin{itemize}
+\item[(P)] saturated, with a primitive form, of discriminant $-p^2D_0$;
+\item[(SC)] saturated, with $p$ times a form of discriminant $-D_0$;
+\item[(N1)] of index $p$ in a plane of determinant $D_0$, with a primitive form;
+\item[(Np)] of index $p$ in a plane of determinant $D_0$, with $p$ times a form of discriminant $-D_0$.
+\end{itemize}
+For a function $v$ on the classes and a kind $k$ we write $B^k_v(p^2D_0)=\sum_iv(i)\,N^k(L_i)/|\Aut L_i|$, where $N^k(L)$ is the number of planes of $L$ of determinant $p^2D_0$ and of kind $k$. So $\Bv v{p^2D_0}$ is the sum of the four.
+
+Besides the operator $A_p$ of the $p$-neighbours we use a second one. Let $\mathcal M_p(L)$ be the set of lattices $M$ with $pL\subset M\subset L$ for which $M/pL$ is a totally isotropic plane of the quadratic space $L/pL$ over $\F_p$. A lattice on another quadratic space is said to lie in $\Gen$ if it is isometric to a lattice of $\Gen$. Put $\mathcal M_p(i,j)$ for the number of $M\in \mathcal M_p(L_i)$ with $(M,q/p)\cong L_j$, and $(\mathcal M_pv)(i)=\sum_j\mathcal M_p(i,j)\,v(j)$.
+
+\begin{lem}\label{lem:similitude}\leavevmode
+\begin{enumerate}
+\item If $e=-1$, then $\mathcal M_p(L)$ is empty. If $e=1$, then $\mathcal M_p(L)$ has $2(p+1)$ elements, and $(M,q/p)\in\Gen$ for each of them.
+\item $\mathcal M_p$ is self-adjoint for $\ip\cdot\cdot$: $\ip{\mathcal M_pv}{w}=\ip v{\mathcal M_pw}$ for all functions $v,w$ on the classes.
+\item If $e=1$, then $\sum_{M\in \mathcal M_p(L)}\theta_{(M,q/p)}=2\,T_p\theta_L$. Hence $\Theta_{\mathcal M_pv}=2\,T_p\Theta_v$ for every function $v$ on the classes.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:similitude} uses the even unimodular classification over $\Z_2$ \cite[Lemma~3.1 and Thm.~5.1]{AllcockGalMark2020}, the Hasse--Minkowski theorem and Witt cancellation \cite[Thms.~14.3.3 and~4.2.22(b)]{Voight2021}.
+
+\begin{proof}
+\emph{(1).} The space $L/pL$ is non-degenerate of dimension $4$, with discriminant $d$ up to squares. It has Witt index $2$ if $e=1$ and $1$ if $e=-1$. In the first case its totally isotropic planes form two families of $p+1$. Let $M\in \mathcal M_p(L)$. The form $q$ is divisible by $p$ on $M$, and the even Gram matrix of $(M,q/p)$ has the determinant of $L$, since $[L:M]=p^2$. At $p$, $(M_p,q/p)$ is integral of unit determinant, as is $L_p$, with the same determinant square class. Over $\Z_\ell$ for odd $\ell$, unimodular lattices of a fixed rank and determinant square class are isometric. Over $\F_\ell$, a non-degenerate binary form represents every nonzero scalar, by the split form or the surjective norm from the quadratic extension. Successively splitting off vectors of norm $1$ reduces the classification over $\F_\ell$ to the determinant of a line. Isometric unimodular reductions lift to isometric lattices: lift an orthogonal basis of the reduction, orthogonalize over $\Z_\ell$, and rescale the lifts by square roots of units congruent to $1$ modulo $\ell$. This gives $(M_p,q/p)\cong L_p$. At a prime $\ell\neq p$, $(M_\ell,q/p)=(L_\ell,p^{-1}q)$. For odd $\ell$ the Jordan components of $L_\ell$ have odd rank at $\ell=d$ and even rank otherwise, and $p$ is a square in $\Z_d^\times$ because $\leg pd=\leg dp=e=1$; so scaling by the unit $p^{-1}$ changes no Jordan component. At $\ell=2$, $L_2$ is an orthogonal sum of copies of $H=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $A=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$, and $uH\cong H$, $uA\cong A$ for every unit $u$: use $(x,y)\mapsto(ux,y)$ on $H$, and on $A$, the norm form of the unramified quadratic extension of $\Q_2$, multiplication by an element of norm $u$. So $(M,q/p)$ is locally isometric to $L$ everywhere. The orthogonal sum of $(\Q M,q/p)$ and $(V',-q)$ is hyperbolic at every place. Applying Hasse--Minkowski successively to split off hyperbolic planes shows it is hyperbolic over $\Q$. Witt cancellation gives $(\Q M,q/p)\cong (V',q)$, so $(M,q/p)$ is isometric to a lattice of $\Gen$.
+
+\emph{(2).} If $M\in \mathcal M_p(L)$, then $pL\in \mathcal M_p((M,q/p))$, and $(pL,q/p^2)\cong(L,q)$. So the relation is symmetric, and the proof of Lemma~\ref{lem:selfadjoint} applies.
+
+\emph{(3).} The coefficient of $e(n\tau)$ on the left is the number of pairs $(M,x)$ with $x\in M$ and $q(x)=pn$. A vector $x\in pL$ lies in all $2(p+1)$ lattices $M$. A vector $x\in L\smallsetminus pL$ with $p\mid q(x)$ spans an isotropic line of $L/pL$, which lies in exactly two totally isotropic planes, one in each family. So the coefficient is $2r_L(pn)+2p\,r_L(n/p)$, which is $2(T_pr_L)(n)$ since $\chi(p)=1$; at $n=0$ both sides are $2(p+1)$.
+\end{proof}
+
+\begin{prop}\label{prop:nonfund}
+Let $v$ be a function on the classes with $A_pv=\mu v$ and $\mathcal M_pv=\lambda v$. Then
+\begin{align*}
+B^{\mathrm P}_v(p^2D_0)&=\bigl(\mu-(1+ce)-c^2(1+c)-(1+c)\lambda+(1+c)^2(1+e)\bigr)\,\Bv v{D_0},\\
+B^{\mathrm{SC}}_v(p^2D_0)&=\bigl(\lambda-(1+e)(1+c)\bigr)\,\Bv v{D_0},\\
+B^{\mathrm{N1}}_v(p^2D_0)&=(p-c)\,\Bv v{D_0},\qquad B^{\mathrm{Np}}_v(p^2D_0)=(1+c)\,\Bv v{D_0}.
+\end{align*}
+In particular
+\[
+\Bv v{p^2D_0}=(\mu-c\lambda+c^2e+p)\,\Bv v{D_0},
+\]
+and the saturated planes contribute $(\mu-c\lambda+c^2e-1)\,\Bv v{D_0}$. For $c=\pm1$ the factor $c^2(1+c)$ is $1+c$, and $c^2e=e$. If $e=-1$, then $\lambda=0$, and $v$ need only be an eigenvector of $A_p$. If $c=0$, the formulas for the total and for the saturated planes hold for every $v$ with $A_pv=\mu v$.
+\end{prop}
+
+The proof of Proposition~\ref{prop:nonfund} uses Lemma~\ref{lem:similitude}.
+
+\begin{proof}
+Fix $L$. Write $\bar U$ for the image of a plane $U$ in $L/pL$.
+
+\emph{The kinds N1 and Np.} Let $W$ be a plane of determinant $D_0$. If $p\nmid D_0$, then $W/pW$ is a non-degenerate binary space, with $1+c$ isotropic lines. If $p\mid D_0$, the form of $W$ is primitive, since $-D_0$ is fundamental, and $p$ divides its discriminant exactly once. So modulo $p$ it has rank one. Let $(z_0,w)$ be a basis of $W$ with $\bar z_0$ spanning the radical of $W/pW$. Then $p\mid\bil(z_0,w)$ and $p\mid q(z_0)$, so $p\nmid q(w)$ as the form is primitive, and $q(xz_0+yw)\equiv y^2q(w)\pmod p$. So the radical is the only isotropic line, and again there are $1+c=1$ of them. From $\bil(z_0,w)^2-4q(z_0)q(w)=-D_0$ we get $p\,\|\,q(z_0)$, and the same holds for every $kz_0+pw'$ with $p\nmid k$ and $w'\in W$, since $q(kz_0+pw')\equiv k^2q(z_0)\pmod{p^2}$. The $p+1$ sublattices of index $p$ of $W$ correspond to the lines of $W/pW$: the sublattice $\Z z+pW$ belongs to the line of $z$, and its form has content $p$ exactly when $q(z)\equiv0\pmod p$. This gives the counts of N1 and Np.
+
+\emph{The kind SC, when $e=1$.} Count the pairs $(M,W')$ with $M\in \mathcal M_p(L)$ and $W'$ a plane of $(M,q/p)$ of determinant $D_0$. Each $W'$ is a plane of $L$ of determinant $p^2D_0$ whose form has content $p$, so of kind SC or Np. A plane $U$ of kind SC has $\bar U$ a totally isotropic plane, so it lies in exactly one $M$, namely $U+pL$. A plane $U=\Z z+p\Z w$ of kind Np has $\bar U=\F_p\bar z$, an isotropic line, which lies in exactly two totally isotropic planes, one in each family. So the number of pairs is $N^{\mathrm{SC}}(L)+2N^{\mathrm{Np}}(L)$. Summing over the classes with the weights $v(i)/|\Aut L_i|$ and using Lemma~\ref{lem:similitude}(2), the number of pairs gives $\ip{v}{\mathcal M_p\ND{D_0}}=\ip{\mathcal M_pv}{\ND{D_0}}=\lambda\,\Bv v{D_0}$, where $\ND{D_0}$ is the function $i\mapsto\ND{D_0}(L_i)$. With the count of Np this gives the formula for SC. If $e=-1$, no plane is of kind SC, since $L/pL$ has no totally isotropic plane; and $\mathcal M_p=0$.
+
+\emph{The kind P.} Count the pairs $(L',W')$ with $L'$ a $p$-neighbour of $L$ and $W'$ a plane of $L'$ of determinant $D_0$. Let $L'$ belong to the isotropic line $\F_p\bar x$, so that $L\cap L'=L_x=\{y\in L:\bil(x,y)\equiv0\pmod p\}$ and $L'=\Z x/p+L_x$, with $q(x)\equiv0\pmod{p^2}$.
+\begin{itemize}
+\item If $W'\subset L_x$, then $W'$ is a plane of $L$ of determinant $D_0$ with $\bar x\perp\bar W'$. If $p\nmid D_0$, the orthogonal complement $\bar W'^{\perp}$ of $\bar W'$ is a non-degenerate binary space of determinant $dD_0$ up to squares, with $1+ce$ isotropic lines. If $p\mid D_0$, the radical of $\bar W'^{\perp}$ is $\bar W'^{\perp}\cap\bar W'$, which is the radical line of $\bar W'$. So the form on $\bar W'^{\perp}$ has rank one, and its only isotropic line is that radical; again $1+ce=1$. So each plane of $L$ of determinant $D_0$ occurs in $1+ce$ such pairs.
+\item If $W'\not\subset L_x$, then $U=W'\cap L_x$ is a plane of $L$ of index $p$ in $W'$, of determinant $p^2D_0$, and $W'=U+\Z u/p$ for some $u\in U$ with $u/p\notin L$. Conversely, given $U$, the pairs with $W'\cap L=U$ correspond to the overlattices $W'=U+\Z u/p$ of index $p$ that are integral and not contained in $L$: then $\bil(u,U)\subset p\Z$ and $q(u)\equiv0\pmod{p^2}$, so $\bar u$ is isotropic, $u\notin pL$, and $L'$ must be the neighbour of the line $\F_p\bar u$, which contains $W'$.
+\begin{itemize}
+\item Kind P: an integral overlattice $U+\Z u/p$ needs $\bil(u,U)\subset p\Z$, so $u$ spans the radical of the form of $U$ modulo $p$, which is a line. Conversely, let $(u,w)$ be a basis of $U$ with $u$ in the radical. Then $p\mid\bil(u,w)$ and $p\mid q(u)$, and $p\nmid q(w)$ because the form is primitive; the discriminant $\bil(u,w)^2-4q(u)q(w)=-p^2D_0$ then gives $p^2\mid q(u)$. So $U+\Z u/p$ is integral, and it is not contained in $L$, as $U$ is saturated. One pair.
+\item Kind SC: the integral overlattices are $U+\Z u/p$ with $q(u)/p\equiv0\pmod p$, one for each of the $1+c$ isotropic lines of the form $q/p$ on $U/pU$, whose discriminant is $-D_0$ (as for $W/pW$ above). They are not contained in $L$, as $U$ is saturated. $1+c$ pairs.
+\item Kind Np, $U=\Z z+p\Z w$ inside $W=\Z z+\Z w$ with $q(z)\equiv0\pmod p$. The overlattices of index $p$ are $W$, which lies in $L$, and the $U+\Z(z+tpw)/p$ for $t\bmod p$. Such a lattice is integral if and only if $q(z+tpw)\equiv0\pmod{p^2}$, that is, $q(z)/p+t\,\bil(z,w)\equiv0\pmod p$. If $p\nmid D_0$, then $\bil(z,w)\not\equiv0\pmod p$, since $\bar z$ is isotropic and $W/pW$ is non-degenerate, so exactly one $t$ works, and that lattice is not contained in $L$, as $W$ is saturated: one pair. If $p\mid D_0$, then $\bar z$ spans the radical of $W/pW$, so $p\mid\bil(z,w)$, and the condition becomes $p^2\mid q(z)$, which fails since $p\,\|\,q(z)$: no pair. So there are $c^2$ pairs.
+\item Kind N1: here $q(z)\not\equiv0\pmod p$, so $\bil(z+tpw,z)\equiv2q(z)\not\equiv0\pmod p$, and no $U+\Z(z+tpw)/p$ is integral. The remaining overlattice $W$ lies in $L$. No pair.
+\end{itemize}
+\end{itemize}
+So $\sum_{L'}\ND{D_0}(L')-(1+ce)\ND{D_0}(L)=N^{\mathrm P}(L)+(1+c)N^{\mathrm{SC}}(L)+c^2N^{\mathrm{Np}}(L)$, the sum over the $p$-neighbours $L'$ of $L$. Summing with the weights $v(i)/|\Aut L_i|$ and using Lemma~\ref{lem:selfadjoint}, the left side gives $(\mu-1-ce)\Bv v{D_0}$. With the counts of SC and Np this is the formula for P. The totals follow, since $c^3=c$. For $c=0$ the identity reads $B^{\mathrm P}_v(p^2D_0)+B^{\mathrm{SC}}_v(p^2D_0)=(\mu-1)\,\Bv v{D_0}$, which uses only $A_p$; with the counts of N1 and Np it gives the totals without $\mathcal M_p$.
+\end{proof}
+
+\begin{cor}\label{cor:nonfund}\leavevmode
+\begin{enumerate}
+\item $\Bv 1{p^2D_0}=(p^2+p+1-c^2)\,\Bv 1{D_0}$ if $e=-1$, and $\Bv 1{p^2D_0}=\bigl((p+1-c)^2+p\bigr)\,\Bv 1{D_0}$ if $e=1$. The planes of kind P contribute $(p-c)(p-ce)\,\Bv 1{D_0}$.
+\item Let $f$ be a newform of level $r$ and $v=\beta(f)$. If $e=-1$, then $\Bv v{p^2D_0}=\bigl(a_p(f)^2-p-c^2\bigr)\Bv v{D_0}$. If $e=1$, and $c=0$ or $\mathcal M_p\beta(f)=2a_p(f)\beta(f)$, then $\Bv v{p^2D_0}=\bigl((a_p(f)-c)^2+p\bigr)\Bv v{D_0}$.
+\item Let $g$ be as in Section~\ref{sec:plaincounts}. If $e=1$, then $\mathcal M_p\gamma(g)=2a_p(g)\gamma(g)$ and $B_g(p^2D_0)=\bigl((a_p(g)-c)^2+p\bigr)B_g(D_0)$. If $e=-1$, then $B_g(p^2D_0)=\bigl(a_p(g)^2+3p-c^2\bigr)B_g(D_0)$, where $a_p(g)^2=-|a_p(g)|^2$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:nonfund}(1) uses Lemma~\ref{lem:similitude}, that of~(2) uses Lemma~\ref{lem:similitude} and Corollary~\ref{cor:eigen}(1), and that of~(3) uses Lemma~\ref{lem:similitude}, Lemma~\ref{lem:bcgline}(1) and Lemma~\ref{lem:gltwo}(4). The hypothesis $\mathcal M_p\beta(f)=2a_p(f)\beta(f)$ in~(2) for $e=1$ and $c\neq0$ holds by Corollary~\ref{cor:mlines}(1), which is proved with Hecke operators in Section~\ref{sec:mlines}; before that proof it was checked by computation (Computation~\ref{comp:nonfund}).
+
+\begin{proof}
+For $v=1$: $\mu=(p+1)^2$ and $\lambda=2(p+1)$ if $e=1$, and $\mu=p^2+1$ and $\lambda=0$ if $e=-1$; these are the numbers of neighbours and of the $M$. For $v=\beta(f)$: $\mu=a_p(f)^2-(1-e)p$ by Corollary~\ref{cor:eigen}(1). For $v=\gamma(g)$: $\mu=m_p(g)=a_p(g)^2+(1-e)p$ by Lemma~\ref{lem:bcgline}(1). If $e=1$, Lemma~\ref{lem:similitude}(3) and Lemma~\ref{lem:gltwo}(4) give, as in the proof of Lemma~\ref{lem:bcgline}(1),
+\[
+\bigl(\mathcal M_p\gamma(g)\bigr)(L)\,\langle g,g\rangle_{dr}=\sum_{M\in \mathcal M_p(L)}\langle\theta_{(M,q/p)},g\rangle_{dr}=2\langle T_p\theta_L,g\rangle_{dr}=2\,\overline{a_p(g)}\,\langle\theta_L,g\rangle_{dr},
+\]
+and $\overline{a_p(g)}=\chi(p)a_p(g)=a_p(g)$. Proposition~\ref{prop:nonfund} gives the formulas; for $c=0$ only $\mu$ enters.
+\end{proof}
+
+Proposition~\ref{prop:nonfund} expresses the counts at $p^2D_0$ in terms of those at $D_0$. On the line of $\BC(g)$ the seed is given by Theorem~\ref{thm:plaincounts} and Propositions~\ref{prop:plaincountsr}, \ref{prop:plaincountsd} and~\ref{prop:plaincountsdr}, according to which of $d$ and $r$ divide $D_0$. On the line of $\BC(f)$ for $f$ of root number $+1$, the signed seed is given by Theorem~\ref{thm:productlaw}. The primitive quadratic twist attached to $-p^2D_0$ is the one attached to $-D_0$.
+
+\begin{rem}\label{rem:nonfund}\leavevmode
+\begin{enumerate}
+\item \emph{One factor on all lines.} Let $\psi$ be the quadratic character of $\Kf$ that belongs to $\Kf(\sqrt{-D_0})/\Kf$. Then $\psi(\mathfrak q)=c$ for the two primes $\mathfrak q$ above $p$ if $e=1$, and $\psi(p\OO_\Kf)=c^2$ if $e=-1$. Put $a_{\mathfrak q}=N\mathfrak q+1$ for $v=1$. For $v=\beta(f)$ put $a_{\mathfrak q}=a_p(f)$ if $e=1$ and $a_{p\OO_\Kf}=a_p(f)^2-2p$ if $e=-1$. For $\gamma(g)$ put $a_{\mathfrak q}=a_p(g)$ if $e=1$ and $a_{p\OO_\Kf}=a_p(g)^2+2p$ if $e=-1$. By the proof of Corollary~\ref{cor:nonfund}, $\mu=\prod_{\mathfrak q\mid p}a_{\mathfrak q}$ in each case. If $e=1$, then $\lambda=\sum_{\mathfrak q\mid p}a_{\mathfrak q}$ for $v=1$ and for $\gamma(g)$; for $\beta(f)$ this is the hypothesis of Corollary~\ref{cor:nonfund}(2), which holds by Corollary~\ref{cor:mlines}(1). So the three parts of Corollary~\ref{cor:nonfund} read
+\[
+\Bv v{p^2D_0}=\Bigl(\prod_{\mathfrak q\mid p}\bigl(a_{\mathfrak q}-\psi(\mathfrak q)\bigr)+p\Bigr)\Bv v{D_0}.
+\]
+By Theorem~\ref{thm:forms}(1) and the description of base change at the unramified primes in \cite[Chs.~1 and~2]{Langlands1980} (at a split prime the lifting of $\pi_p$ is $\pi_p\otimes\pi_p$, and at an inert prime it is given by the definition~(i) of a lifting of a principal series; pp.~2 and~9 of the edition retypeset at the Institute for Advanced Study), these $a_{\mathfrak q}$ are the eigenvalues of the operators $T_{\mathfrak q}$ of Section~\ref{sec:dictionary} on $\phi_v$, that is, the Hecke eigenvalues at $\mathfrak q$ of the Eisenstein series, of $\BC(f)$ and of $\BC(g)$; compare Proposition~\ref{prop:dictionary}, by which $\mu$ is the eigenvalue of $T_{\mathfrak q}T_{\mathfrak q'}$ or of $T_{(p)}$.
+\item \emph{The product law at $p^2D_0$.} Let $f$ have root number $+1$, as in Theorem~\ref{thm:productlaw}, and let $v$ lie on the line of $\BC(f)$, under the hypothesis of Corollary~\ref{cor:nonfund}(2). By Corollary~\ref{cor:twistedeigen} and the definition of $T(p^2)$ in Section~\ref{sec:twisted}, $c_f(p^2D_0)=(a_p(f)-c)\,c_f(D_0)$ and $T_{f,d}(dp^2D_0)=(a_p(f)-ce)\,T_{f,d}(dD_0)$. Corollary~\ref{cor:nonfund}(2) reads $\Bv v{p^2D_0}=\bigl((a_p(f)-c)(a_p(f)-ce)+ep\bigr)\Bv v{D_0}$. With Theorem~\ref{thm:productlaw}(2) at $D_0$ this gives, for $D=p^2D_0$,
+\[
+\Bv vD=\epsilon_r(D)\,\frac{\ip v{\beta(f)}}{\ip{\beta(f)}{\beta(f)}}\cdot\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}}+\chi(p)\,p\,\Bv v{D_0}.
+\]
+So the formula of Theorem~\ref{thm:productlaw}(2) holds at $D=p^2D_0$ up to the term $\chi(p)\,p\,\Bv v{D_0}$.
+\end{enumerate}
+Nothing else in the paper uses this remark.
+\end{rem}
+
+\begin{comp}\label{comp:nonfund}
+Proposition~\ref{prop:nonfund} was checked in exact arithmetic, with its formulas fixed before the run, at the genera $(d,r)=(5,11)$, $(37,11)$, $(53,11)$, $(5,19)$ and $(17,19)$, for $p=3$ and $p=7$, at every fundamental $-D_0$ with $p\nmid D_0$ and $D_0\le40$ ($p=3$) or $D_0\le20$ ($p=7$), for $v=1$ and $v=\beta(f)$. The four kinds were counted separately. All $170$ cases agree; in $98$ of them $\Bv v{D_0}\neq0$, and in the other $72$ all four counts vanish. Here $e=1$ for $p=3,7$ at $d=37$ and for $p=7$ at $d=53$, and $e=-1$ otherwise. At these three pairs $(d,p)$ with $e=1$ the matrices $\mathcal M_p$ were computed, and $\mathcal M_p\beta(f)=2a_p(f)\beta(f)$ holds; in $13$ of the cases there, $c=1$ and the count of kind SC is not zero, so the sign of $\lambda$ is tested. A second run covered $p\mid D_0$, with the formulas for $c=0$ fixed before its results were read: the same five genera, $p=3$, $5$ and $7$ with $p\nmid dr$, every fundamental $-D_0$ with $p\mid D_0$ and $D_0\le87$ ($p=3$), $D_0\le40$ ($p=5$) or $D_0\le28$ ($p=7$), and $v=1$ and $v=\beta(f)$. All $104$ cases agree; in $37$ of them $\Bv v{D_0}\neq0$. In the $4$ cases at $(d,r)=(37,11)$ with $p=3$ and $D_0\in\{3,15\}$, $e=1$ and the count of kind SC is not zero. A program written separately, which takes from the package only the class representatives, the orders $|\Aut L_i|$ and the matrices $A_\ell$, confirmed the four counts of the proof lattice by lattice at these five genera and at $(89,11)$, $(13,43)$ and $(17,43)$, for $p=3$, $5$ and~$7$, with $p\mid D_0$ and with $p\nmid D_0$; its predictions were fixed before its run. A third program, written without the formulas above, fitted the ratios $\Bv v{p^2D_0}/\Bv v{D_0}$ for $v=1$, $\beta(f)$ and $\gamma(g)$ to the $1335$ cases with $D_0\le60$ at seven genera, for the primes $p\le13$ with $p\nmid dr$ and for $p=2$, with $\gcd(D_0,dr)=1$ and $\chiq{-D_0}(r)=-1$. It found the formulas of Corollary~\ref{cor:nonfund}, for $p=2$ as well, and they hold at all $542$ cases with $60<D_0\le100$, which were computed after the fit was fixed. Outside this section: $p\mid dr$, $D=p^4D_0$ and $D$ with two primes squared; the separate program also fitted rules there, which are not used here. For $p=2$, Proposition~\ref{prop:ptwo} proves the identity of Corollary~\ref{cor:severalprimes}(1) at every $2$-fundamental $D_1$; with Remark~\ref{rem:mlines}(3), this gives the formulas of Corollary~\ref{cor:nonfund}(1) and~(2) at $p=2$ as well. The proof of Corollary~\ref{cor:nonfund}(3) applies at $p=2$ as written, with Proposition~\ref{prop:ptwo} (which gives Lemma~\ref{lem:similitude} and Corollary~\ref{cor:severalprimes}(1) at $p=2$) and Lemma~\ref{lem:selfadjoint} in place of Proposition~\ref{prop:nonfund}: Lemma~\ref{lem:bcgline}(1) holds at $p=2$ (by Lemma~\ref{lem:eichler}, $p=2$ included, and Lemma~\ref{lem:gltwo}(4)). So the formulas of Corollary~\ref{cor:nonfund}(3) hold at $p=2$ as well, and the fit agrees with them. These runs are not part of the package.
+\end{comp}

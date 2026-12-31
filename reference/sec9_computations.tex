@@ -1,0 +1,110 @@
+\section{Computations}\label{sec:computations}
+
+The programs supplied with this edition use exact integer and rational arithmetic for the lattice counts. Computations in number fields use the indicated arithmetic packages. Approximations occur in numerical evaluations of $L$-functions, analytic ranks and analytic orders of $\Sha$ inferred from those evaluations, determinants of height pairings and the numerical test of Lemma~\ref{lem:weight}(5). The height determinants are printed to six decimal places. We distinguish the checks that can be rerun with this edition from the wider computational record.
+
+\subsection{Algorithms}\label{sec:algorithms}
+
+A lattice is given by its even Gram matrix $G$, so that $x^{\mathsf T}Gx=2q(x)$. Let $r\equiv3\pmod4$, let $B=\Q\langle i,j\rangle$ with $i^2=-1$, $j^2=-r$ and $ij=-ji$, and let $\OO=\Z+\Z\frac{1+j}2+\Z i+\Z\frac{i+ij}2$, a maximal order (for $r=11$, the order of Section~\ref{sec:ex605}). Then $L_0=(\OO,q)$ has the Gram matrix
+\[
+\begin{pmatrix}2d&d\\d&(r+d)/2\end{pmatrix}\oplus\begin{pmatrix}2&1\\1&(r+1)/2\end{pmatrix}.
+\]
+For $r\equiv1\pmod4$ the programs take a maximal order $\OO$ with a $\Z$-basis $x_1,\dots,x_4$ from Sage, and $L_0$ has the Gram matrix $\bigl(\trd(x_k\bar x_l)+\frac{d-1}2\trd(x_k)\trd(x_l)\bigr)_{k,l}$. Its determinant $dr^2$ is checked.
+
+\emph{Short vectors and isometries.} For $x^{\mathsf T}Gx\le C$ we complete squares over $\Q$, then clear denominators. Each term now has the form $w(mx_i+h)^2$ with $w,m$ positive integers and $h$ integral once the later coordinates are fixed. For a remaining budget $R$ the exact interval is given by $|mx_i+h|\le\lfloor\sqrt{\lfloor R/w\rfloor}\rfloor$. This avoids rounding at the boundary. An isometry $L\to L'$ is determined by the images of a basis of $L$. We enumerate these images among the vectors of $L'$ of the right norms, testing the inner products at each step. The order $|\Aut L|$ is counted in the same way.
+
+\emph{Classes.} Let $p\nmid dr$ be a prime. For each isotropic line of $L/pL$, choose a vector $x$ on it with $q(x)\equiv0\pmod{p^2}$. The $p$-neighbour is then $L'=\Z\,x/p+\{y\in L:\bil(x,y)\in p\Z\}$~\cite{Kneser1957}. The classes of $\Gen$ are found by starting from $L_0$ and closing under $2$-neighbours. A new lattice is first compared with the known classes by its theta series up to $q=8$, and then by an exact isometry test. The list is complete when the masses add up to the value of Proposition~\ref{prop:mass}.
+
+\emph{Hecke operators and the line of $\BC(f)$.} The neighbour matrix $A_p$ has $(i,j)$ entry equal to the number of $p$-neighbours of $L_i$ in the class of $L_j$. Each row sums to $p^2+1$ if $p$ is inert in $\Kf$ and to $(p+1)^2$ if $p$ splits. On the line of $\BC(f)$, $A_p$ acts by (Corollary~\ref{cor:eigen}(1))
+\[
+\mu_p=\begin{cases}a_p^2-2p,&p\text{ inert in }\Kf,\\ a_p^2,&p\text{ split in }\Kf,\end{cases}
+\]
+where $a_p$ is the eigenvalue of $f$. We compute $a_p$ by counting points on a Weierstrass equation of the curve of $f$. The line is then the common kernel of the matrices $A_p-\mu_p$ for the first primes $p\nmid dr$.
+
+\emph{Sublattice counts.} The count $\ND{D}(L)$ of Section~\ref{sec:central} is the number of rank-two sublattices of $L$ whose even Gram matrix has determinant $D$. For fundamental $-D$ all of them are primitive. We compute
+\[
+\ND{D}(L)=\sum_T\frac{r_L(T)}{|\Aut T|},
+\]
+where $T=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$ runs over the reduced even binary forms ($0\le2b\le a\le c$) of determinant $D$, and $r_L(T)$ is the number of ordered pairs $(x,y)$ in $L$ with Gram matrix $T$. A reduced form has $D\ge3ac/4$, so only vectors with $x^{\mathsf T}Gx\le4D/(3\min L)$ are needed.
+
+\emph{Seed classes and Gross forms.} The seed classes are found by Corollary~\ref{cor:seedcount}: they are the classes containing a vector $z$ with $Gz\equiv0\pmod d$ and $z^{\mathsf T}Gz=2d$. For a seed class $M$ with such a vector $z$, the map $x\mapsto2dx-\bil(x,z)z$ sends $M$ onto a lattice in $z^\perp$ on which $q$ is $d^2N$, where $N(x)=4q(x)-\bil(x,z)^2/d$. This gives the Gram matrix of the ternary lattice $S_t$ of Lemma~\ref{lem:seeds}(5), and from it the series $\theta_t$. The unit index $w_t$ is read off from~\eqref{eq:units}. For two types, $e_f$ is fixed up to scaling by $\ipS{e_f}{1}=0$. For more types, $e_f$ and the numbers $n_t$ are read from a file made with the Brandt modules of Sage, and each seed class is matched to its type by an isometry of ternary lattices. Then $c_f$, $\tau_f$, $\ipS{v|_S}{e_f}$ and $m_f(v)$ are formed as in Sections~\ref{sec:grossform} and~\ref{sec:conj}.
+
+\subsection{The programs that come with the paper}\label{sec:package}
+
+The directory \file{verify} contains the programs and their inputs. For the table calculations use Python~3.10 or later with its standard library. The optional regeneration of the Brandt and ray class data uses SageMath. The principal programs are
+\begin{itemize}
+\item \file{lattice.py}: the algorithms of Section~\ref{sec:algorithms};
+\item \file{example_5_11.py} for the checks specified in Computation~\ref{comp:605};
+\item \file{law_check.py}: the checks below for a genus $(d,r)$ with $r\in\{11,19\}$;
+\item \file{law_check_types.py}: the same checks at the levels $r=67$, $139$, $179$ and $r=17$, $37$, $73$, $89$, with one data file for each level in the folder \file{data};
+\item \file{brandt_types.py} for the input data on types, and \file{toric_map.py} for the maps used in Proposition~\ref{prop:toriczerolines}.
+\end{itemize}
+For $r=11$ and $19$ the space $S_2(\Gamma_0(r))$ is spanned by one newform, $11a$ or $19a$, and $B$ has two types of maximal orders. Each program exits with status $0$ only if every check passes, provided it is run without Python's option \texttt{-O}, which removes assert statements.
+
+The program \file{law_check.py} checks the following.
+\begin{enumerate}
+\item The $2$-neighbour classes have the mass of Proposition~\ref{prop:mass}.
+\item The neighbour matrices at $2$ and $3$ have one common eigenline with the eigenvalues $\mu_2$ and $\mu_3$ of $\BC(f)$.
+\item Exactly two classes contain a vector as in Corollary~\ref{cor:seedcount}, and each contains exactly two.
+\item The unit indices $w_t$ are those of the two types, and $|\Aut M_t|=8w_t/n_t$ (Lemma~\ref{lem:seeds}(3)).
+\item The coefficients of $c_f$ are integers, and Lemma~\ref{lem:orient} holds.
+\item Theorem~\ref{conj:product}, in the form of Remark~\ref{rem:conjform}(2), holds at every fundamental $-D$ with $D\le400$.
+\end{enumerate}
+The program checks the two ranges $d\nmid D$ and $d\mid D$ separately. A failure in either range causes a nonzero exit. Table~\ref{tab:lawcheck} gives the five runs.
+
+\begin{table}[!htbp]
+\centering
+\caption{Runs of \file{law_check.py} with $D\le400$. Here $v$ is the primitive generator of the line of $\BC(f)$, and the last two columns count fundamental $-D$.}\label{tab:lawcheck}
+\begin{tabular}{@{}c c c r r r r@{}}
+\toprule
+$d$ & $r$ & $f$ & $h$ & $|m_f(v)|$ & $d\nmid D$: checked (nonzero) & $d\mid D$: formula holds\\
+\midrule
+$5$ & $11$ & $11a$ & $4$ & $1$ & $102\ (46)$ & $20$ of $20$\\
+$37$ & $11$ & $11a$ & $25$ & $1$ & $118\ (54)$ & $4$ of $4$\\
+$53$ & $11$ & $11a$ & $31$ & $2$ & $119\ (50)$ & $3$ of $3$\\
+$5$ & $19$ & $19a$ & $7$ & $1$ & $102\ (40)$ & $20$ of $20$\\
+$17$ & $19$ & $19a$ & $26$ & $1$ & $113\ (46)$ & $9$ of $9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In all five genera every check passed. The two seed classes have $|\Aut M_t|=16,24$ for $r=11$ and $16,8$ for $r=19$, and $v|_S$ is a multiple of $e_f$. At $d=17$ the prime $2$ splits in $\Kf$, so the $2$-neighbour graph has nine edges at each class; in the other four genera it has five. The commands are
+\begin{verbatim}
+python3 example_5_11.py 400
+python3 law_check.py 5 11 400
+python3 law_check.py 37 11 400
+python3 law_check.py 53 11 400
+python3 law_check.py 5 19 400
+python3 law_check.py 17 19 400
+\end{verbatim}
+The program \file{law_check_types.py} makes checks~(1)--(5) at the levels of Section~\ref{sec:moretypes}, with $e_f$ and $n_t$ taken from a data file; for $r\equiv1\pmod4$ the data file also gives the maximal order that defines $L_0$. In~(3) the number of seed classes is the type number, and each seed class is matched to its type by an isometry of ternary lattices. In addition, it checks that $c_f$ is an eigenform of the Hecke operators $T(p^2)$ of weight $3/2$ for $p=3,5,7$, with the eigenvalues $a_p(f)$; this tests the data file. It checks integrality for all coefficients computed. In~(6) it checks Theorem~\ref{conj:product} in the form with $\tau_f$ at every fundamental $-D$ with $D\le300$, treating $d\mid D$ separately. The additional check of factorisation with one constant $\kappa_d$ is restricted to $d\nmid D$, the range of Table~\ref{tab:types}. Two example commands are
+\begin{verbatim}
+python3 law_check_types.py 17 data/BRANDT_67a.json 300
+python3 law_check_types.py 13 data/BRANDT_17a.json 300
+\end{verbatim}
+Across the $27$ rows of Tables~\ref{tab:types} and~\ref{tab:lawcheck} the programs check $2{,}517$ fundamental cases with $d\nmid D$, including $841$ nonzero counts, and $161$ additional cases with $d\mid D$. The example at $(5,11)$ overlaps a table run and is excluded from these totals. Use \file{python run.py} in the verification directory to repeat all runs and compare the results with the saved values.
+
+The script \file{check_605.py} gives a second enumeration for the example. A primitive decomposable integral bivector up to sign specifies a saturated plane. In lexicographic coordinates $(a,b,c,d',e,f')$ on the exterior square, decomposability is the equation $af'-be+cd'=0$. The norm for the matrix of second minors is the Gram determinant. A saturated plane has $\sum_{j\mid m}j$ sublattices of index $m$, by Hermite normal form, and each multiplies the determinant by $m^2$.
+
+The scripts \file{check_631.py} and \file{check_quotients.py} separate the exact class-number test from the numerical fit of Computation~\ref{comp:plaincounts}. The latter reuses the recorded numerical central values. The scripts \file{check_curves.py} and \file{check_periods.py} cover the stated finite checks in Section~\ref{sec:examples}. For the rank upper bounds, \file{check_ranks.py} invokes Sage and PARI in a separate calculation. We describe its inputs to make clear where certification enters. The file \file{VERIFY.md} gives the commands and limits.
+
+\medskip
+\noindent\textbf{The six descents.}
+For the Weierstrass equation of Table~\ref{tab:curves} put
+\[
+ X=4x,\qquad Y=4(2y+a_1x+a_3),\qquad
+ h(T)=T^3+b_2 T^2+8b_4T+16b_6 .
+\]
+Here $b_2=a_1^2+4a_2$, $b_4=2a_4+a_1a_3$ and $b_6=a_3^2+4a_6$. Then $Y^2=h(X)$. The program checks irreducibility and uses the map $X-T$ in the cubic extension $\Kf[T]/(h)$, taken modulo squares. It certifies the class groups in the base and descent fields with PARI. It computes the norm kernel on square classes with even valuations outside the primes above $2\,\mathrm{disc}(h)$ and imposes the local conditions there and at the real places. It checks the dimension of the resulting space and the independence of the images of both points. Each dimension is two. This gives the rank upper bound independently of the numerical height determinants. The checks do not assert that the displayed points generate the full group.
+
+\subsection{Sources of the larger ranges}\label{sec:sources}
+
+The other computations of the paper were made with programs written for this project, in Python, Sage and PARI/GP. Each is described where it is stated:
+\begin{itemize}
+\item Computations~\ref{comp:grosscount} and~\ref{comp:thetachecks} (Sections~\ref{sec:central} and~\ref{sec:signed});
+\item Computation~\ref{comp:signrule} (Section~\ref{sec:signrule}) and Computation~\ref{comp:signedcount} (Section~\ref{sec:signedcomp});
+\item Computations~\ref{comp:product}, \ref{comp:twisted} and~\ref{comp:seesaw} (Section~\ref{sec:product});
+\item Computation~\ref{comp:normlaw} (Section~\ref{sec:norm}).
+\end{itemize}
+The computations not listed above are described where they are stated, each with its range and, where there is one, the second program that confirmed it. Several of them take the class representatives and other data or routines from the programs of Section~\ref{sec:package}, as their descriptions state.
+
+Where a statement was confirmed by a second program, that program was written separately. In Computation~\ref{comp:product}, the full ranges of~(1) come from one program, the eighteen fields with $r=11$ in~(2) from a second, and the five fields with $r=19$, together with the confirmation at $d=5$ for $D\le2000$, from a third. The analytic orders of Sha in~(4) were computed from $\Lfun{E\otimes\chiq d}{1}$ and the Birch and Swinnerton-Dyer formula, and so were those in Computation~\ref{comp:types}(6). In Computation~\ref{comp:types}, the rows of Table~\ref{tab:types} come from \file{law_check_types.py}. A separate program confirms them, except the four rows with $r=17$ and $d>200$, and the program behind Computation~\ref{comp:product}(1) confirms the rows with $r=67$ and with $r=17$ and adds $d=73$ and $89$ for $67a$. In Computation~\ref{comp:seesaw}, the central values come from the modular symbols of $11a$ by Birch's formula, in Sage. In Computation~\ref{comp:signedcount}, part~(1) was computed with one set of programs, and parts~(2) and~(3), together with the bound on the dimension in part~(1), with another, written separately. Parts~(4) and~(5), and the dimensions of the two lines in part~(3), come from three further programs (at $(29,67)$, $(37,67)$, $(13,139)$ and $(13,179)$, part~(5) from a program written separately), which build the classes and $v$ with the package of Section~\ref{sec:package}; the bases of the newform orbits in~(5) are from Sage. The second program of part~(4) is the one behind Computation~\ref{comp:product}(1); it builds its own classes, frames and eigenvectors.

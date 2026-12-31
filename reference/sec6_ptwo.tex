@@ -1,0 +1,95 @@
+\subsection{The prime \texorpdfstring{$2$}{2}}\label{sec:ptwo}
+
+The proofs of Lemma~\ref{lem:similitude}, Corollary~\ref{cor:severalprimes}(1) and Propositions~\ref{prop:pfour}, \ref{prop:higherinert} and~\ref{prop:highersplit} are written for odd $p$. They use that $p$ is odd only through some facts about reductions modulo $p$. Here we prove these facts for $p=2$, which does not divide $dr$.
+
+Call $D_1\ge3$ \emph{$2$-fundamental} if $D_1\equiv3\pmod4$, or $D_1\equiv4$ or $8\pmod{16}$. Every $D\ge3$ with $D\equiv0,3\pmod4$ is $4^kD_1$ for exactly one $k\ge0$ and one $2$-fundamental $D_1$: if $4\mid D$ and $D/4\equiv0,3\pmod4$, pass to $D/4$. For $2$-fundamental $D_1$ put $c=0$ if $D_1$ is even, $c=1$ if $D_1\equiv7\pmod8$, and $c=-1$ if $D_1\equiv3\pmod8$. This is the Kronecker symbol $\bigl(\frac{-D_1}2\bigr)$, and $c=\chiq{-D_1}(2)$ when $-D_1$ is a fundamental discriminant. Put $e=\chi(2)$; so $e=1$ if $d\equiv1\pmod8$, and $e=-1$ if $d\equiv5\pmod8$.
+
+In $L/2L$ we use the form $q$ modulo $2$, as in Lemma~\ref{lem:neighbours}(1): a line is \emph{isotropic} if it is spanned by the image of some $x$ with $2\mid q(x)$, a subspace is \emph{totally isotropic} if $q$ is even on its preimage, and $\perp$ is taken for $\bil$ modulo $2$. With this reading, $A_2$ and $\mathcal M_2$ are defined as $A_p$ and $\mathcal M_p$ in Section~\ref{sec:nonfund}, and $\mathcal M_2=0$ if $e=-1$. A plane $U$ of $L$ is \emph{$2$-saturated} if $U\cap2L=2U$, and $\bar U$ is its image in $L/2L$.
+
+\begin{lem}\label{lem:twoforms}
+Let $U$ be a plane of $L\in\Gen$, with basis $(z,w)$, determinant $D=4q(z)q(w)-\bil(z,w)^2$, and content $g$ of its form.
+\begin{enumerate}
+\item If $D$ is odd, then $U$ is $2$-saturated, $\bil$ is non-degenerate modulo $2$ on $\bar U$, and $\bar U$ has $1+\bigl(\frac{-D}2\bigr)$ isotropic lines.
+\item Let $U$ be $2$-saturated, $4\mid D$ and $g$ odd. Then $\bil(U,U)\subset2\Z$, and $\bar U$ has exactly one isotropic line. If the image of $u\in U$ spans it, then $q(u)\bmod4$ depends only on this line; $4\mid q(u)$ if $D/4\equiv0,3\pmod4$, and $2\,\|\,q(u)$ if $D/4\equiv1,2\pmod4$.
+\item If $g$ is even, then $\bar U$ is totally isotropic.
+\item For $u\in U$, the lattice $U+\Z u/2$ is integral exactly when $\bil(u,U)\subset2\Z$ and $4\mid q(u)$.
+\item A plane whose determinant is $2$-fundamental is $2$-saturated, and its form has odd content.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\emph{(1).} If $U$ has index $2$ in a plane, then $4\mid D$; so $U$ is $2$-saturated. As $D$ is odd, so is $\bil(z,w)$, and the Gram matrix of $\bil$ on $\bar U$ is $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$. The three lines of $\bar U$ are spanned by the images of $z$, $w$ and $z+w$, and $q(z+w)\equiv q(z)+q(w)+1\pmod2$. If $q(z)$ and $q(w)$ are both odd, none of the three is isotropic, and $D\equiv4-1\equiv3\pmod8$. Otherwise exactly two are, and $D\equiv-\bil(z,w)^2\equiv7\pmod8$.
+
+\emph{(2).} From $\bil(z,w)^2=4q(z)q(w)-D$ we get $2\mid\bil(z,w)$, so $\bil(U,U)\subset2\Z$. Then $q(xz+yw)\equiv x\,q(z)+y\,q(w)\pmod2$ for $x,y\in\Z$, and this function on $\bar U$ is not zero, as $g$ is odd. So it vanishes on exactly one line. We may take $z$ primitive in $U$ with image on this line; then $q(z)$ is even and $q(w)$ odd. The vectors with image on the line are $kz+2y$ with $k$ odd and $y\in U$, and $q(kz+2y)=k^2q(z)+2k\,\bil(z,y)+4q(y)\equiv q(z)\pmod4$. Write $\bil(z,w)=2b'$. Then $D/4=q(z)q(w)-b'^2$, which is $\equiv-b'^2\equiv0,3\pmod4$ if $4\mid q(z)$, and $\equiv2-b'^2\equiv1,2\pmod4$ if $2\,\|\,q(z)$.
+
+\emph{(3).} $q$ is even on $U$.
+
+\emph{(4).} For $y\in U$ and $k\in\Z$, $q(ku/2+y)=k^2q(u)/4+k\,\bil(u,y)/2+q(y)$.
+
+\emph{(5).} If $U$ is not $2$-saturated, it has index $2$ in a plane of $L$, whose determinant $D/4$ is $\equiv0,3\pmod4$. If the form $q$ on $U$ has even content, then $q/2$ is an integral form on $U$, whose determinant $D/4$ is again $\equiv0,3\pmod4$. In both cases $D$ is not $2$-fundamental.
+\end{proof}
+
+\begin{lem}\label{lem:twospace}
+Let $L\in\Gen$.
+\begin{enumerate}
+\item Let $P\subset L/2L$ be a plane on which $\bil$ is non-degenerate, with $1+c'$ isotropic lines, $c'=\pm1$. Then $\bil$ is non-degenerate on $P^\perp$, and $P^\perp$ has $1+c'e$ isotropic lines.
+\item If $x\in L$ and $q(x)$ is odd, then $\bar x\in\bar x^\perp$, and $\bar x^\perp$ has $3$ isotropic lines.
+\item If $\F_2\bar x$ is an isotropic line, then $\bar x^\perp=\F_2\bar x\oplus Q$ with $Q$ a plane as in~(1) with $1+e$ isotropic lines, and $\bar x^\perp$ has $1+2(1+e)$ isotropic lines.
+\item If $e=1$, the totally isotropic planes of $L/2L$ are $6$, in two families of $3$. Each isotropic line lies in exactly one plane of each family, two distinct planes of one family meet in $0$, and two planes of different families meet in a line.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:twospace} uses Lemma~\ref{lem:neighbours}(1), for~(1) and~(3), and the facts listed for Proposition~\ref{prop:dictionary}, for~(4), through Step~6 of its proof; part~(2) follows directly.
+
+\begin{proof}
+\emph{(1).} $L/2L=P\oplus P^\perp$, as $\bil$ is non-degenerate on $L/2L$ and on $P$; so it is non-degenerate on $P^\perp$, and $P^\perp$ has $1+c''$ isotropic lines with $c''=\pm1$, as in Lemma~\ref{lem:twoforms}(1). For $u\in P$ and $u'\in P^\perp$, $q(u+u')\equiv q(u)+q(u')\pmod2$. A plane with $1+c'$ isotropic lines has $2+c'$ vectors with $q$ even, $0$ included, and $2-c'$ others. So $L/2L$ has $(2+c')(2+c'')+(2-c')(2-c'')=8+2c'c''$ vectors with $q$ even. By Lemma~\ref{lem:neighbours}(1) there are $(2+1)^2+1=10$ of them if $e=1$ and $2^2+1+1=6$ if $e=-1$, that is, $8+2e$. So $c''=c'e$.
+
+\emph{(2).} $\bil(x,x)=2q(x)$ is even, so $\bar x\in\bar x^\perp$, a space of dimension $3$. For $y$ with $\bar y\in\bar x^\perp$, $q(y+x)\equiv q(y)+1\pmod2$. So $\bar y\mapsto\bar y+\bar x$ pairs the six vectors of $\bar x^\perp\smallsetminus\F_2\bar x$, with one isotropic vector in each pair; and $\bar x$ is not isotropic.
+
+\emph{(3).} Take $y\in L$ with $\bil(x,y)$ odd, and replace $y$ by $y+q(y)x$; then $q(y)$ and $q(x)$ are even. So $H=\F_2\bar x+\F_2\bar y$ is a plane as in~(1) with $2$ isotropic lines, and $Q=H^\perp$ has $1+e$ isotropic lines by~(1). Now $\bar x^\perp=\F_2\bar x\oplus Q$, and $q(tx+v)\equiv q(v)\pmod2$ for $\bar v\in Q$. So the isotropic lines of $\bar x^\perp$ are $\F_2\bar x$ and, for each isotropic vector $\bar v$ of $Q$, the lines of $\bar v$ and $\bar v+\bar x$.
+
+\emph{(4).} By Step~6 of the proof of Proposition~\ref{prop:dictionary}, which is written for every $p\nmid dr$, $L/2L$ is isometric to $(M_2(\F_2),\det)$, as $L$ is locally isometric to $L_0$. There the totally isotropic planes are the planes $\{w:wz=0\}$ and $\{w:z^{\mathrm t}w=0\}$ with $z\in\F_2^2\smallsetminus\{0\}$, as in Step~1 of the proof of Lemma~\ref{lem:mlines}. A matrix of rank one lies in the plane of its kernel and in the plane of its image, two planes of one family meet in $0$, and $\{w:wz=0\}\cap\{w:z'^{\mathrm t}w=0\}$ is a line.
+\end{proof}
+
+\begin{prop}\label{prop:ptwo}
+Let $D_1$ be $2$-fundamental, and let $c$ and $e$ be as above. Then Lemma~\ref{lem:similitude}, Corollary~\ref{cor:severalprimes}(1) with $D_0=D_1$, and Propositions~\ref{prop:pfour}, \ref{prop:higherinert} and~\ref{prop:highersplit} hold for $p=2$, with this $D_1$, $c$ and $e$; and if $e=1$, so do Lemma~\ref{lem:mlines}(1) and~(4) for $p=2$. In particular $A_2$ and $\mathcal M_2$ commute, and
+\[
+\ND{4^kD_1}=\mathcal U_k\,\ND{D_1}\qquad\text{for every }k\ge0,
+\]
+with $\mathcal U_k$ as in Theorem~\ref{thm:higherpowers} for $p=2$.
+\end{prop}
+
+The proof of Proposition~\ref{prop:ptwo} uses the facts listed for Lemma~\ref{lem:similitude} and for Proposition~\ref{prop:dictionary}; for the commutation of $A_2$ and $\mathcal M_2$, it also uses Theorem~\ref{thm:forms}(1) and~(2).
+
+\begin{proof}
+We go through the proofs in order. Where they use that $p$ is odd we give the argument for $p=2$; elsewhere they hold as written, with $p=2$ and with Lemma~\ref{lem:twospace} for the facts about $L/pL$. Where a proof for odd $p$ uses the radical line of $\bar U$, for a saturated plane $U$ with primitive form and determinant divisible by $p$, we use the isotropic line of Lemma~\ref{lem:twoforms}(2); it is the only isotropic line of $\bar U$ in both cases. By Lemma~\ref{lem:twoforms}(4), an overlattice $U+\Z u/2$ is integral exactly when $\bil(u,U)\subset2\Z$ and $4\mid q(u)$. In these counts $U$ has determinant divisible by $4$, so $\bil(U,U)\subset2\Z$: in any basis the two diagonal entries are even, and the determinant condition forces the off-diagonal entry to be even. Thus only $q(u)\bmod4$ remains to be tested. When we apply the binary-form calculation of Lemma~\ref{lem:twoforms}(1) or~(2) to a rescaled form on $U$, the reduction is taken on $U/2U$ with that form. The calculation uses only the integral binary form and its determinant.
+
+\emph{Lemma~\ref{lem:similitude}.} If $e=-1$, then $\mathcal M_2(L)$ is empty: for an isotropic line $\F_2\bar x$, the space $\bar x^\perp$ has $1+2(1+e)=1$ isotropic line by Lemma~\ref{lem:twospace}(3), while a totally isotropic plane through $\bar x$ lies in $\bar x^\perp$ and has $3$. If $e=1$, the families in~(1) are those of Lemma~\ref{lem:twospace}(4). For $M\in\mathcal M_2(L)$, $q$ is even on $M$, so $\bil(M,M)\subset2\Z$ and $(M,q/2)$ is an even lattice; its even Gram matrix has the determinant of $L$, which is odd. So $(M_2,q/2)$ is even and unimodular with the determinant of $L_2$, and so isometric to $L_2$, since an even unimodular lattice of rank $4$ over $\Z_2$ is $H\perp H$ or $H\perp A$, in the notation of that proof, and the two have different determinants modulo squares. At $\ell=d$, $2$ is a square in $\Z_d^\times$, since $d\equiv1\pmod8$ when $e=1$. At $\ell=r$ and the other odd $\ell$ the argument is unchanged, and the prime $2$ is now $p$. Parts~(2) and~(3) hold as written, by Lemma~\ref{lem:twospace}(4).
+
+\emph{Lemma~\ref{lem:mlines}(1) and~(4), and the commutation.} Step~1 of that proof holds for $p=2$ as written: it uses Step~6 of the proof of Proposition~\ref{prop:dictionary}, written for every $p\nmid dr$, and the totally isotropic planes of $(M_2(\F_2),\det)$, as in Lemma~\ref{lem:twospace}(4). So $\mathcal M_2$ acts by scalars on the constants and on the line of each $F$, as $A_2$ does by Proposition~\ref{prop:dictionary}(6), and the two commute, as for odd $p$ before Theorem~\ref{thm:higherpowers}.
+
+\emph{Corollary~\ref{cor:severalprimes}(1).} The four kinds of planes of determinant $4D_1$ are defined as there, with $p=2$; every plane of determinant $D_1$ is $2$-saturated and its form has odd content, by Lemma~\ref{lem:twoforms}(5). If a plane $U$ of determinant $4D_1$ is not $2$-saturated, take $u\in U\smallsetminus2U$ with $u/2\in L$; then $U+\Z u/2$ has determinant $D_1$, so it is $2$-saturated, and $U$ has index $2$ in it. The content of the form of $U$ is not divisible by $4$, as the form $q/4$ would have determinant $D_1/4$, which is not an integer $\equiv0,3\pmod4$.
+\begin{itemize}
+\item Kinds N1 and Np. A plane $W$ of determinant $D_1$ has $1+c$ isotropic lines in $\bar W$, by Lemma~\ref{lem:twoforms}(1) if $D_1$ is odd and by Lemma~\ref{lem:twoforms}(2) if $D_1$ is even. If $D_1$ is even, $2\,\|\,q(z_0)$ for $z_0$ with image on that line, by Lemma~\ref{lem:twoforms}(2), as $D_1/4\equiv1,2\pmod4$; this replaces $p\,\|\,q(z_0)$, also for the vectors $kz_0+2w'$.
+\item Kind SC: as written; $\bar U$ is totally isotropic by Lemma~\ref{lem:twoforms}(3).
+\item Kind P, through its parent plane $W'$ of determinant $D_1$, retained in $L_x$. For $D_1$ odd, $\bar W'^\perp$ has $1+ce$ isotropic lines by Lemma~\ref{lem:twospace}(1). For $D_1$ even, $\bar W'\subset\bar W'^\perp$ by Lemma~\ref{lem:twoforms}(2), so $\bar W'^\perp=\bar W'$, with one isotropic line, and $1=1+ce$.
+\item Overlattices. Kind P: $U$ has determinant $4D_1$, and $D_1\equiv0,3\pmod4$; so $4\mid q(u)$ for $u$ with image on the isotropic line of $\bar U$, by Lemma~\ref{lem:twoforms}(2), and $q(u)$ is odd for the other $u\notin2U$. One pair. Kind SC: as written. Kind Np: the condition is $q(z)/2+t\,\bil(z,w)\equiv0\pmod2$, as there; $\bil(z,w)$ is odd if $D_1$ is odd, by Lemma~\ref{lem:twoforms}(1), and even with $2\,\|\,q(z)$ if $D_1$ is even. So $c^2$ pairs. Kind N1: $q(z+2tw)\equiv q(z)\pmod2$ is odd, so no overlattice is integral; this replaces the argument through $\bil(z+tpw,z)$.
+\end{itemize}
+
+\emph{Proposition~\ref{prop:pfour}.} In Step~1(a), $j\le2$: a form with content divisible by $8$ has determinant $64D''$ with $D''\equiv0,3\pmod4$, and $16D_1$ is not of this form, as $D_1$ is $2$-fundamental. Step~2 holds as written. In Step~3, for the kind P, $\bar W^\perp=\bar W$ by Lemma~\ref{lem:twoforms}(2), with one isotropic line; for the kind N1, $\bar z^\perp$ has $3=p+1$ isotropic lines by Lemma~\ref{lem:twospace}(2); for the kind Np, $1+2(1+e)$ by Lemma~\ref{lem:twospace}(3). For the overlattices in case~(a): for $j=0$, $4\mid q(u)$ on the isotropic line of $\bar U$ by Lemma~\ref{lem:twoforms}(2), as $16D_1/4\equiv0\pmod4$, and $q(u)$ is odd otherwise; for $j=1$, Lemma~\ref{lem:twoforms}(2) applied to the form $q/2$, of odd content and determinant $4D_1$, gives one isotropic line. In case~(b), for the kind P, $q(z)$ is even only on the isotropic line of $\bar W$, and then $4\mid q(z)$ and $2\mid\bil(z,w)$, by Lemma~\ref{lem:twoforms}(2), as $D_1\equiv0,3\pmod4$; the kind SC is as written, with Lemma~\ref{lem:twoforms}(3); for the kinds N1 and Np, $q(z_s)\equiv q(z)+2s\,\bil(z,w)\pmod4$, and the counts follow as written, with $\bil(z,w)$ and $q(z)$ as in the kind Np above. Step~4 holds as written, with Lemma~\ref{lem:twospace}(4); in its case~(c), $\bar U'$ is not totally isotropic, as its form has $1+c\le2$ isotropic lines by Lemma~\ref{lem:twoforms}(1) and~(2).
+
+\emph{Propositions~\ref{prop:higherinert} and~\ref{prop:highersplit}.} In~(a) of the kinds, a saturated plane of level $j$ has content $2^m$ with $m\le j$, since otherwise $4^jD_1=4^mD''$ with $D''\equiv0,3\pmod4$, and $D_1$ would not be $2$-fundamental; and $m=0$ if $e=-1$, as in the proof of Proposition~\ref{prop:higherinert}: for $m\ge1$, $\bar U$ would be a totally isotropic plane by Lemma~\ref{lem:twoforms}(3), and there is none when $e=-1$. For $m=0$ and $j\ge1$, $\bar U$ has the one isotropic line of Lemma~\ref{lem:twoforms}(2), and for $m=1$ the form $q/2$ has odd content, so that Lemma~\ref{lem:twoforms}(1) or~(2) applies to it. The isotropic lines of $\bar W^\perp$ are counted as in Step~3 above, and $L/2L$ has $p^2+1$ or $(p+1)^2$ of them. For the overlattices: if $S$ is saturated of level $i\ge1$ with odd content, then $4\mid q(z)$ for $z$ with image on the isotropic line of $\bar S$, by Lemma~\ref{lem:twoforms}(2), as $4^iD_1/4\equiv0,3\pmod4$, and $q(z)$ is odd otherwise; if $S$ has level $0$ and $c=1$, then $\bil(z_0,w)$ is odd and $q(z_0+2yw)\equiv q(z_0)+2y\,\bil(z_0,w)\pmod4$; if $c=0$, $2\,\|\,q(z)$ on the isotropic line; and if the content of $S$ is even, $q(z+2y)\equiv q(z)\pmod4$ for $y\in S$, as $\bil(S,S)\subset2\Z$. The counts with the similitudes use Lemma~\ref{lem:twospace}(4) for the facts about $L/pL$, and Lemma~\ref{lem:twoforms}(1) and~(2) for the planes $\bar V'$ that are not totally isotropic. The generating functions are unchanged.
+\end{proof}
+
+Hence Corollary~\ref{cor:nonfund} holds at $p=2$ for every fundamental discriminant $-D_0<0$, with $c=\chiq{-D_0}(2)$ and $e=\chi(2)$: parts~(1) and~(2) as noted in Computation~\ref{comp:nonfund} (with the frames of Corollary~\ref{cor:eigen} and Remark~\ref{rem:mlines}(3) for~(2)), and part~(3) by its proof; for $e=1$ this includes $\mathcal M_2\gamma(g)=2a_2(g)\gamma(g)$. At $p=2$ the proof of part~(1) uses Proposition~\ref{prop:ptwo} and its proof; that of part~(2) uses Proposition~\ref{prop:ptwo}, Corollary~\ref{cor:eigen}(1) and, for $e=1$ and $c\neq0$, Remark~\ref{rem:mlines}(3) with the inputs that the proof of Corollary~\ref{cor:mlines} gives for its part~(1), namely Lemma~\ref{lem:mlines}, Corollary~\ref{cor:eigen}(1), Theorem~\ref{thm:forms}(1) and~(4), the statements of \cite[Ch.~2]{Langlands1980} listed for Proposition~\ref{prop:bccount}, and the lifting at a split place \cite[Ch.~1]{Langlands1980}; that of part~(3) uses Proposition~\ref{prop:ptwo}, Lemma~\ref{lem:bcgline}(1) (through Lemma~\ref{lem:eichler} at $p=2$) and Lemma~\ref{lem:gltwo}(4).
+
+\begin{rem}\label{rem:ptwo}\leavevmode
+\begin{enumerate}
+\item \emph{Which $D$ are covered.} Let $D=\mathfrak f^2D_1$ with $-D_1$ a fundamental discriminant, and $\mathfrak f=2^k\mathfrak f'$ with $\mathfrak f'$ odd. Then $\mathfrak f'^2D_1$ is $2$-fundamental, with the same $c$ as $D_1$, since $\mathfrak f'^2\equiv1\pmod8$. So $\ND D=\mathcal U_k\ND{\mathfrak f'^2D_1}$ with $p=2$, and the cases of even $\mathfrak f$ reduce to those of odd $\mathfrak f$ in Remark~\ref{rem:severalprimes}(2).
+\item \emph{What changes at $2$.} For odd $p$ the kinds of planes are read off from $\bil$ modulo $p$. At $2$, $\bil$ is alternating modulo $2$, and a plane whose determinant is divisible by $4$ has $\bil(U,U)\subset2\Z$; the kinds are read off from $q$ modulo $2$ and, on the isotropic line, modulo $4$. The counts come out the same.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:ptwo}
+The statement $\ND{4^kD_1}=\mathcal U_k\,\ND{D_1}$ was checked class by class in exact arithmetic, with the prediction fixed before the program was written, by a program that counts all planes of the determinants concerned and builds $A_2$ from the $2$-neighbours and $\mathcal M_2$ from the totally isotropic planes. The genera were $(d,r)=(5,11)$, $(5,19)$, $(13,3)$, $(29,7)$ and $(13,23)$, with $e=-1$ and $h=4$, $7$, $2$, $8$ and $25$, and $(17,19)$, $(73,3)$, $(97,3)$, $(41,23)$ and $(17,43)$, with $e=1$ and $h=26$, $8$, $10$, $115$ and $104$; the mass formula holds at each. The cases were every $2$-fundamental $D_1\le200$ for $k=1$, $D_1\le60$ for $k=2$, $D_1\le24$ for $k=3$ and $D_1\le8$ for $k=4$: $1130$ cases (genus, $D_1$, $k$), $643$ of them with counts that are not zero, and all of them hold. The rows of $A_2$ sum to $5$ for $e=-1$ and $9$ for $e=1$, and those of $\mathcal M_2$ sum to $0$ for $e=-1$ and $6$ for $e=1$. Also $A_2\mathcal M_2=\mathcal M_2A_2$, and every plane of $2$-fundamental determinant is $2$-saturated. With $-c$ in place of $c$, with $c=1$ in place of $c=0$ for even $D_1$, without the terms in $\mathcal M_2$, or with the constants of $p=3$, every case in which this changes the prediction failed ($213$, $220$, $256$ and $642$ cases). All ten genera have $r\equiv3\pmod4$. A second program, written separately from the first, with its prediction fixed before it was written, found no failure at the $1130$ cases and at $1134$ cases at ten genera of its own choice, six of them with $r\equiv1\pmod4$, with the same bounds and also $k=5$ at $D_1=3$ at four of them. These runs are not part of the package.
+\end{comp}

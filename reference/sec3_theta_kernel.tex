@@ -1,0 +1,238 @@
+\clearpage
+\section{The theta kernel}\label{sec:kernel}
+
+This section identifies the functions on the classes of $\Gen$ with Hilbert modular forms over $\Kf$ (Theorem~\ref{thm:forms}). It also shows which of them are relations among the theta series. Throughout, $\chi=\leg d\cdot$, and $A_p$ is the neighbour operator of Section~\ref{sec:dictionary}.
+
+\subsection{Theta series and the Eichler relation}\label{sec:eichler}
+
+For $L\in\Gen$ put $\theta_L(\tau)=\sum_{x\in L}e(q(x)\tau)=\sum_{n\ge0}r_L(n)e(n\tau)$, where $r_L(n)=\#\{x\in L:q(x)=n\}$. The lattice is even of rank $4$ and determinant $dr^2$ by Lemma~\ref{lem:space}(4). Its level is the least positive integer $N$ for which $N$ times the inverse even Gram matrix is even integral. At $p\nmid dr$ the lattice is unimodular, and at $2$ its dual is itself and is even. At $d$ the valuation of the determinant is one, so exactly one elementary divisor has valuation one. At $r$, under the first projection in the proof of Proposition~\ref{prop:dictionary}(1), the lattice is $O_r$ with the reduced norm. The norm reduces to the field norm on $O_r/\varpi O_r$. Its polar form is nondegenerate on that quotient, so the Gram matrix has rank two modulo $r$. Since the determinant has valuation two, the two nonunit elementary divisors each have valuation one. This gives level $dr$. The transformation law now gives $\theta_L\in M_2(\Gamma_0(dr),\chi)$ \cite[(16), p.~519, with the level on p.~514]{Schoeneberg1939}. See also \cite[Thm.~40.4.4 and \S40.4.5, p.~756]{Voight2021}.
+For a function $v$ on the classes put
+\[
+\Theta_v=\sum_{i=1}^h\frac{v(i)\,\theta_{L_i}}{|\Aut L_i|}\in M_2(\Gamma_0(dr),\chi).
+\]
+We call $v$ a \emph{theta relation} if $\Theta_v=0$. For a prime $p\nmid dr$, the Hecke operator $T_p$ on $M_2(\Gamma_0(dr),\chi)$ acts on coefficients by $(T_pa)(n)=a(pn)+\chi(p)\,p\,a(n/p)$, where $a(n/p)=0$ if $p\nmid n$.
+
+\begin{lem}\label{lem:eichler}
+Let $L\in\Gen$ and let $p\nmid dr$ be prime ($p=2$ included). Then
+\[
+\sum_{L'}\theta_{L'}=\bigl(T_p^2+(1-\chi(p))\,p\bigr)\,\theta_L ,
+\]
+the sum over the $p$-neighbours $L'$ of $L$. Hence $\Theta_{A_pv}=\bigl(T_p^2+(1-\chi(p))p\bigr)\Theta_v$ for every function $v$ on the classes.
+\end{lem}
+
+It is an identity of $q$-expansions and does not use the modularity of $\theta_L$.
+
+\begin{proof}
+Write $a(n)=r_L(n)$ and $N_0=1+(1+\chi(p))p+p^2$, which is the number of $p$-neighbours by Lemma~\ref{lem:neighbours}(1).
+
+\emph{The right side.} Applying the formula for $T_p$ twice gives, at $n\ge1$,
+\[
+\bigl(T_p^2+(1-\chi(p))p\bigr)a(n)=a(p^2n)+(1+\chi(p))\,p\,a(n)+p^2a(n/p^2)\quad\text{if }p\mid n,
+\]
+and $a(p^2n)+p\,a(n)$ if $p\nmid n$. Split $a(n)=a(n/p^2)+a^*(n)$, where $a^*(n)$ counts the $x\in L\smallsetminus pL$ with $q(x)=n$ and $a(n/p^2)$ counts those in $pL$. Then $a(p^2n)=a(n)+a^*(p^2n)$. So the right side is
+\[
+a^*(p^2n)+N_0\,a(n/p^2)+c(n)\,a^*(n),\qquad c(n)=\begin{cases}1+(1+\chi(p))p,&p\mid n,\\ 1+p,&p\nmid n.\end{cases}
+\]
+
+\emph{The left side.} Every $p$-neighbour satisfies $pL'\subset L$. So the left side counts pairs $(y,L')$ with $y\in L'$, $q(y)=n$ and $y\in\frac1pL$. Sort the $y$ as follows, using Lemma~\ref{lem:neighbours}(2) and~(3).
+\begin{itemize}
+\item $y\in pL$. Then $y$ lies in $L_\ell\subset L(\ell)$ for every isotropic line $\ell$: $N_0$ neighbours.
+\item $y\in L\smallsetminus pL$. Then $y\in L(\ell)$ if and only if $y\in L_\ell$, that is, $\ell\perp\bar y$ in $V=L/pL$. Let $W$ be a complement to $\langle\bar y\rangle$ in $\bar y^\perp$ when $\bar y\in\bar y^\perp$.
+  \begin{itemize}
+  \item If $q(\bar y)\neq0$ and $p$ is odd, $\bar y^\perp$ is a non-degenerate ternary space, with $p+1$ isotropic lines. If $q(\bar y)\neq0$ and $p=2$, then $\bar y^\perp=\langle\bar y\rangle\oplus W$, and $q(a\bar y+w)=a+q(w)$ for $a\in\F_2$. Exactly one $a$ makes each $w$ isotropic, so there are $4-1=3=p+1$ isotropic lines.
+  \item If $q(\bar y)=0$, then $\bar y^\perp=\langle\bar y\rangle\oplus W$ with $q(a\bar y+w)=q(w)$. The plane $W\cong\bar y^\perp/\langle\bar y\rangle$ is non-degenerate, and it is hyperbolic if and only if $V$ is, that is, if and only if $\chi(p)=1$. Its isotropic vectors number $2p-1$ or $1$. So the nonzero isotropic vectors of $\bar y^\perp$ number $p(2p-1)-1$ or $p-1$, and the isotropic lines $1+(1+\chi(p))p$.
+  \end{itemize}
+  Since $q(\bar y)=0$ if and only if $p\mid n$, the vector $y$ lies in $c(n)$ neighbours.
+\item $y\in\frac1pL\smallsetminus L$. Write $y=z/p$ with $z\in L\smallsetminus pL$ and $q(z)=p^2n$. By Lemma~\ref{lem:neighbours}(3), $y$ lies in exactly one neighbour.
+\end{itemize}
+So the left side is $N_0\,a(n/p^2)+c(n)\,a^*(n)+a^*(p^2n)$. At $n=0$ both sides equal $N_0$.
+
+\emph{The second statement.} By Lemma~\ref{lem:selfadjoint},
+\[
+\sum_i\frac{A_p(i,j)\,\theta_{L_i}}{|\Aut L_i|}=\frac1{|\Aut L_j|}\sum_iA_p(j,i)\,\theta_{L_i},
+\]
+and $\sum_iA_p(j,i)\theta_{L_i}$ is the sum of $\theta_{L'}$ over the $p$-neighbours $L'$ of $L_j$. Hence
+\[
+\Theta_{A_pv}=\sum_{i,j}\frac{A_p(i,j)v(j)\theta_{L_i}}{|\Aut L_i|}=\sum_j\frac{v(j)}{|\Aut L_j|}\bigl(T_p^2+(1-\chi(p))p\bigr)\theta_{L_j}.\qedhere
+\]
+\end{proof}
+
+\subsection{The forms}\label{sec:forms}
+
+A \emph{Hilbert newform} over $\Kf$ of parallel weight $2$ is the newform $F$ of a cuspidal automorphic representation $\pi_F$ of $\GL_2(\A_\Kf)$ whose components at the two real places are the discrete series of weight $2$. Its level is the conductor of $\pi_F$. For a prime $\mathfrak q$ of $\Kf$ where $\pi_F$ is unramified, $a_{\mathfrak q}(F)$ is the Hecke eigenvalue, normalised so that $|a_{\mathfrak q}(F)|\le2N\mathfrak q^{1/2}$ under the Ramanujan bound. We write $F^\sigma$ for the newform of $\pi_F\circ\sigma$. Let $g$ be a newform over $\Q$ of weight $2$ and character $\omega$. We say that $F$ is the \emph{base change} of $g$ if, for almost all primes $p$,
+\[
+a_{\mathfrak q}(F)=a_p(g)\ \ (p=\mathfrak q\mathfrak q'\text{ split}),\qquad a_{(p)}(F)=a_p(g)^2-2\omega(p)p\ \ (p\text{ inert}).
+\]
+For a Hilbert newform $F$ and a prime $p\nmid dr$ where $F$ is unramified put
+\[
+\lambda_p(F)=a_{\mathfrak q}(F)\,a_{\mathfrak q'}(F)\ \ (p=\mathfrak q\mathfrak q'\text{ split}),\qquad \lambda_p(F)=a_{(p)}(F)\ \ (p\text{ inert}).
+\]
+
+\begin{thm}\label{thm:forms}\leavevmode
+\begin{enumerate}
+\item The functions on $X$ are $\C\cdot1\oplus\bigoplus_F\C\,\phi_F$. Here $F$ runs over the Hilbert newforms over $\Kf$ of parallel weight $2$, level $r\OO_\Kf$ and trivial central character whose root number is $+1$. The function $\phi_F$ is an eigenfunction of $T_{\mathfrak q}$ with eigenvalue $a_{\mathfrak q}(F)$ for every prime $\mathfrak q\nmid r$, and $\sigma(\phi_F)$ spans $\C\phi_{F^\sigma}$. For each such $F$, the representation of $\DK^\times$ attached to $F$ has the components $\mu_1\circ\nrd$ at $\mathfrak p$ and $\mu_2\circ\nrd$ at $\mathfrak p'$. Here $\mu_1,\mu_2$ are unramified characters of $\Q_r^\times$ with $\mu_i(r)=\pm1$, and the root number of $F$ is $\mu_1(r)\mu_2(r)=1$.
+\item The functions on the classes of $\Gen$ are the constants, plus one line for each pair $\{F,F^\sigma\}$ with $F\neq F^\sigma$, plus at most one line for each $F$ with $F=F^\sigma$. We call it the line of $F$. On it, $A_p$ acts by $\lambda_p(F)$ for every prime $p\nmid dr$.
+\item Let $v$ lie in the line of $F$. If $F$ is not the base change of a newform with character $\chi$, then $v$ is a theta relation:
+\[
+\sum_i\frac{v(i)\,\theta_{L_i}}{|\Aut L_i|}=0 .
+\]
+\item Let $f\in S_2(\Gamma_0(r))$ be a newform. Its base change $\BC(f)$ is one of the newforms of (1), and $\BC(f)^\sigma=\BC(f)$. If a newform $F'$ of (1) has $\lambda_p(F')=\lambda_p(\BC(f))$ for almost all primes $p$, then $F'=\BC(f)$. Hence the functions on the classes of $\Gen$ on which every $A_p$, $p\nmid dr$, acts by $\lambda_p(\BC(f))$ form at most a line, the line of $\BC(f)$.
+\item Let $X'=\DK^\times\backslash\widehat{\DK}{}^\times/\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$, as in the proof of Proposition~\ref{prop:mass}, and let $R$ be the right translation by $w_r=(\varpi,\varpi^{-1})_r$ on the functions on $X'$. Then $R^2=1$, and the functions on $X$ are the functions on $X'$ fixed by $R$. The functions on $X'$ are $\C\cdot1\oplus\bigoplus_F\C\,\phi'_F$, where $F$ runs over the Hilbert newforms over $\Kf$ of parallel weight $2$, level $r\OO_\Kf$ and trivial central character, of either root number. As in (1), the representation of $\DK^\times$ attached to $F$ has the components $\mu_1\circ\nrd$ at $\mathfrak p$ and $\mu_2\circ\nrd$ at $\mathfrak p'$, with $\mu_1,\mu_2$ unramified and $\mu_i(r)=\pm1$. The operator $R$ acts on $\C\phi'_F$ by the root number $\mu_1(r)\mu_2(r)$ of $F$, and $\sigma(\phi'_F)$ spans $\C\phi'_{F^\sigma}$.
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:forms} uses the following results.
+\begin{itemize}
+\item For parts~(1), (2) and~(5) we use the global Jacquet--Langlands correspondence \cite[Thm.~1.4(a),(b), p.~6]{BadulescuRenard2010}, with \cite[Thm.~4.1]{BadulescuRenard2010} for compatibility, and the local constants \cite[Lemma~1.2(iii), Prop.~3.6, Cor.~5.14 and Thm.~5.15]{JacquetLanglands1970} for the root number. We also use Proposition~\ref{prop:dictionary}.
+\item Part~(3) requires several further results.
+  \begin{itemize}
+  \item the modularity of theta series \cite[(16), p.~519]{Schoeneberg1939};
+  \item the Eisenstein series and newforms of $M_2(\Gamma_0(dr),\chi)$ \cite[Thms.~5.9 and 5.10, p.~88, and Thm.~9.4, p.~162]{Stein2007};
+  \item the Ramanujan bound over $\Q$ at the primes not dividing the level \cite[Thm.~8.2, p.~302]{Deligne1974}, and over $\Kf$ at all finite places \cite[Thm.~1]{Blasius2006};
+  \item base change \cite[Ch.~2, local definition~(i) and property~c), global properties~A)--C) and E), and Lemma~11.7]{Langlands1980};
+  \item the poles of Rankin--Selberg $L$-functions \cite[Appendice, Corollaire, p.~667]{MoeglinWaldspurger1989}.
+  \end{itemize}
+\item Part (4) uses the citations for (1)--(3) and, in addition, \cite[Thm.~4.1.2, p.~90]{Ramakrishnan2000}, \cite[Thm.~3.3 and Lemma~3.9]{JacquetLanglands1970} and \cite[Prop.~2.8(2)]{LoefflerWeinstein2012}.
+\end{itemize}
+
+\begin{proof}
+\emph{(1).} The functions on $X$ are the automorphic forms on $\DK^\times$ with trivial central character that are invariant under $\widetilde U\widehat\Kf^\times$ and under $\DK^\times(\Kf\otimes\R)$. Since $\DK^\times\backslash\DK^\times(\A_\Kf)/\A_\Kf^\times$ is compact, they form a finite sum $\bigoplus_{\pi'}m(\pi')\,(\pi'_f)^{\widetilde U}$ over the automorphic representations $\pi'$ with trivial component at the real places. By \cite[Thm.~1.4(a),(b)]{BadulescuRenard2010}, $m(\pi')=1$. The representation $\pi=G(\pi')$ of $\GL_2(\A_\Kf)$ is a discrete series. It has $\pi_v\cong\pi'_v$ at the places $v\nmid r\infty$, and $|LJ_v|(\pi_v)=\pi'_v$ at $\mathfrak p,\mathfrak p'$ and the real places. The map $G$ is a bijection onto the discrete series that are compatible at these four places. By the classification recalled in \cite[p.~6]{BadulescuRenard2010}, a discrete series of $\GL_2$ is either cuspidal or of the form $\eta\circ\det$, and $G^{-1}(\eta\circ\det)=\eta\circ\nrd$.
+\begin{itemize}
+\item \emph{One-dimensional $\pi'$.} Let $\pi'=\eta\circ\nrd$ have a nonzero invariant vector. Then $\eta$ is trivial on $\nrd(\widehat\OO_{\DK}^\times)=\widehat\OO_\Kf^\times$ and on the totally positive elements of $\Kf\otimes\R$, and $\eta^2=1$. So $\eta$ is a quadratic character of $\mathrm{Cl}^+(\Kf)$, hence trivial by Lemma~\ref{lem:unitsK}(2). This gives the constants.
+\item \emph{Cuspidal $\pi$, the real places.} $\pi'_v$ is trivial, so $\pi_v$ is the discrete series of weight $2$.
+\item \emph{Primes $p\neq r$.} By Proposition~\ref{prop:dictionary}(1), the factor of $\widetilde U\widehat\Kf^\times$ at $p$ is $(\OD\otimes\Z_p)^\times\Kf_p^\times$, with $\OD\otimes\Z_p=M_2(\OO_{\Kf,p})$. So $\pi_v$, for $v\mid p$, has a nonzero invariant vector if and only if it is unramified, and the invariant vectors then form a line, on which $T_{\mathfrak q}$ acts by $a_{\mathfrak q}(F)$.
+\item \emph{The place $r$.} By Proposition~\ref{prop:dictionary}(1), $\widetilde U_r\Kf_r^\times$ is generated by $\Kf_r^\times$, $O_r^\times\times O_r^\times$ and $(\varpi,\varpi^{-1})$. Let $\pi'_{\mathfrak p}$ have a nonzero $O_r^\times$-invariant vector and trivial central character. Since $O_r^\times$ is normal in $B_r^\times$ and $B_r^\times/\Q_r^\times O_r^\times$ has order $2$, $\pi'_{\mathfrak p}=\mu_1\circ\nrd$ with $\mu_1$ unramified and $\mu_1^2=1$; likewise $\pi'_{\mathfrak p'}=\mu_2\circ\nrd$. The element $(\varpi,\varpi^{-1})$ acts on the line by $\mu_1(\nrd\varpi)\mu_2(\nrd\varpi)^{-1}=\mu_1(r)\mu_2(r)$. So the invariant vectors form a line if $\mu_1(r)\mu_2(r)=1$ and are zero otherwise. Since $\pi_{\mathfrak p}$ is generic, $\pi_{\mathfrak p}=\mathrm{St}\otimes\mu_1$, and likewise $\pi_{\mathfrak p'}=\mathrm{St}\otimes\mu_2$; so the conductor of $\pi$ is $r\OO_\Kf$.
+\item \emph{The root number.} It is $\prod_v\epsilon(\frac12,\pi_v,\psi_v)$. Since the central character is trivial, no factor depends on the choice of $\psi_v$. At a finite $v\nmid r$, $\pi_v$ is unramified, and $\epsilon_v=1$. At $\mathfrak p$ and $\mathfrak p'$, \cite[Prop.~3.6]{JacquetLanglands1970} gives $\epsilon=-\mu_1(r)$ and $-\mu_2(r)$. At a real place, the discrete series of weight $2$ is $\pi(\omega)$ for a character $\omega$ of $\C^\times$ with $m+n=1$ in the notation of \cite[Cor.~5.14]{JacquetLanglands1970}. For $\psi_v(x)=e^{2\pi ix}$ its constant is $\lambda(\C/\R,\psi_v)\,\epsilon(\frac12,\omega,\psi_v\circ\mathrm{tr}_{\C/\R})=i\cdot i^{m+n}=-1$, by \cite[Lemma~1.2(iii)]{JacquetLanglands1970} and the definition of $\epsilon(s,\pi(\omega),\psi_v)$ before \cite[Thm.~5.15]{JacquetLanglands1970}. So the root number is $\mu_1(r)\mu_2(r)$.
+\end{itemize}
+Conversely, let $F$ be a newform as in (1). Its components at $\mathfrak p$, $\mathfrak p'$ and the real places are square-integrable, hence compatible \cite[Thm.~4.1]{BadulescuRenard2010}, so $G^{-1}(\pi_F)$ exists, and it contributes the line $\C\phi_F$ by the computation above. Finally $\sigma$ carries $\pi'$ to $\pi'\circ\sigma$, which corresponds to $F^\sigma$.
+
+\emph{(2).} By Proposition~\ref{prop:dictionary}(4), the functions on the classes are the $\sigma$-invariant functions on $X$. If $F\neq F^\sigma$, then $\sigma$ swaps the lines $\C\phi_F$ and $\C\phi_{F^\sigma}$, and the invariant vectors in their sum form a line. If $F=F^\sigma$, then $\sigma$ acts on $\C\phi_F$ by a sign, and the invariant vectors form a line or zero. By Proposition~\ref{prop:dictionary}(6), $A_p$ acts on $\phi_F$ by $a_{\mathfrak q}(F)a_{\mathfrak q'}(F)$ or $a_{(p)}(F)$, and on $\phi_{F^\sigma}$ by the same number, since $a_{\mathfrak q}(F^\sigma)=a_{\mathfrak q'}(F)$.
+
+\emph{(3).} Fix $F$ and $v\neq0$ in the line of $F$, and let $S$ be the set of primes dividing $dr$. We use three facts about $L$-functions. Let $L=\log\frac1{s-1}$, and let $O(1)$ mean a function that stays bounded as $s\to1^+$.
+\begin{itemize}
+\item[(a)] For a cuspidal representation $\Pi$ of $\GL_2(\A_\Kf)$ with trivial central character whose components at the real places are discrete series of weight $2$, put
+\[
+S_\Pi(s)=\sum_{p\text{ split},\,p\notin S}\lambda_p(\Pi)\,p^{-1-s}.
+\]
+By \cite[Thm.~1]{Blasius2006}, $\Pi$ satisfies the Ramanujan bound at every finite place, so all its components are tempered. Expanding the Euler product, $\log L^S(s,\Pi\times\Pi^\sigma)=2S_\Pi(s)+O(1)$ for real $s>1$; the terms at the inert primes and the higher prime powers are $O(1)$ by the Ramanujan bound. By \cite[Appendice, Corollaire, p.~667]{MoeglinWaldspurger1989}, the complete $L$-function $L(s,\Pi\times\Pi^\sigma)$ is holomorphic at $s=1$ if $\Pi^\sigma\not\cong\Pi$, and has a simple pole there if $\Pi^\sigma\cong\Pi$; recall $\Pi^\vee\cong\Pi$. The local factors at the places in $S$ and at the real places are holomorphic at $s=1$, because the components there are tempered, and local factors have no zeros; so $L^S(s,\Pi\times\Pi^\sigma)$ behaves in the same way at $s=1$. Since $L^S(s,\Pi\times\Pi^\sigma)>0$ for real $s>1$, $S_\Pi(s)$ is bounded above as $s\to1^+$ if $\Pi^\sigma\not\cong\Pi$, and $S_\Pi(s)=\frac12L+O(1)$ if $\Pi^\sigma\cong\Pi$.
+\item[(b)] For a newform $g$ over $\Q$ of weight $2$ whose level is divisible only by primes in $S$, $\sum_{p\notin S}|a_p(g)|^2p^{-1-s}=\log L^S(s,g\times\bar g)+O(1)\le L+O(1)$ for real $s>1$. Indeed, the higher prime powers contribute $O(1)$ by \cite[Thm.~8.2, p.~302]{Deligne1974}; the complete $L$-function $L(s,g\times\bar g)$ has a simple pole at $s=1$ \cite[Appendice, Corollaire, p.~667]{MoeglinWaldspurger1989}; and $L^S(s,g\times\bar g)$ is $L(s,g\times\bar g)$ times the inverses of finitely many local factors, which are entire. Only this upper bound is used.
+\item[(c)] Since $\zeta_\Kf(s)=\zeta(s)\Lfun{\chi}{s}$ and $\zeta(s)$ have simple poles at $s=1$, $\sum_{p\text{ split}}p^{-s}=\frac12L+O(1)$ and $\sum_{p\text{ inert}}p^{-s}=\frac12L+O(1)$.
+\end{itemize}
+
+\emph{Step 0.} By (2) and Lemma~\ref{lem:eichler}, $\bigl(T_p^2+(1-\chi(p))p\bigr)\Theta_v=\lambda_p(F)\,\Theta_v$ for every prime $p\notin S$.
+
+\emph{Step 1: $\Theta_v$ is a cusp form.} The Hecke operators preserve the Eisenstein and cuspidal subspaces. The Eisenstein subspace of $M_2(\Gamma_0(dr),\chi)$ has a basis of the series $E_{2,\psi,\varphi}(q^t)$ of \cite[Thm.~5.9, p.~88]{Stein2007} with $(\psi,\varphi)=(1,\chi)$ or $(\chi,1)$ and $t\mid r$, since $\chi$ is primitive of conductor $d$. Their $T_p$-eigenvalues are $\psi(p)+\varphi(p)p$ \cite[Thm.~5.10, p.~88]{Stein2007}. In both cases $T_p^2+(1-\chi(p))p$ acts by $N_0=1+(1+\chi(p))p+p^2$. By the Ramanujan bound for $F$ \cite[Thm.~1]{Blasius2006}, $|\lambda_p(F)|\le4p<(p+1)^2$ if $p$ splits and $|\lambda_p(F)|\le2p<p^2+1$ if $p$ is inert. So $\lambda_p(F)\neq N_0$, and the Eisenstein component of $\Theta_v$ is zero.
+
+\emph{Step 2: a newform.} Suppose $\Theta_v\neq0$. The forms $g(t\tau)$, with $g$ a newform of level $M$, $d\mid M\mid dr$ and character $\chi$, and $t\mid dr/M$, form a basis of $S_2(\Gamma_0(dr),\chi)$, by the decomposition \cite[Thm.~9.4, p.~162]{Stein2007} restricted to the forms with character $\chi$. They are $T_p$-eigenforms with eigenvalue $a_p(g)$. Comparing coefficients in Step~0, some such $g$ satisfies
+\begin{equation}\label{eq:gmatch}
+a_p(g)^2+(1-\chi(p))\,p=\lambda_p(F)\qquad\text{for every prime }p\notin S .
+\end{equation}
+By \cite[Thm.~8.2, p.~302]{Deligne1974}, $a_p(g)=p^{1/2}(\alpha+\beta)$ with $|\alpha|=|\beta|=1$ and $\alpha\beta=\chi(p)$. Hence $\overline{a_p(g)}=\chi(p)a_p(g)$: $a_p(g)$ is real if $p$ splits and purely imaginary if $p$ is inert.
+
+\emph{Step 3: $F=F^\sigma$.} The newform $g$ is not dihedral with respect to $\Kf$. Indeed, a representation induced from a Hecke character of the real quadratic field $\Kf$ is a principal series at the real place, where $\Kf$ splits, while $g$ is a discrete series there. So by \cite[Ch.~2, A), and Lemma~11.7]{Langlands1980}, the base change $G$ of $g$ is cuspidal, and $G^\sigma\cong G$. Its central character is $\chi\circ N=1$, and it satisfies the Ramanujan bound because $g$ does. At a split $p\notin S$, $\lambda_p(G)=a_p(g)^2=\lambda_p(F)$ by \eqref{eq:gmatch}. So $S_F(s)=S_G(s)=\frac12L+O(1)$ by (a) for $G$, and (a) for $F$ gives $F^\sigma\cong F$.
+
+\emph{Step 4: the base change.} By \cite[Ch.~2, B), C)]{Langlands1980}, $F$ is the base change of a cuspidal representation $h$ of $\GL_2(\A_\Q)$, determined up to twisting by $\chi$. Its component at the real place is that of $F$, the discrete series of weight $2$, so $h$ comes from a newform of weight $2$. Its central character $\omega_h$ satisfies $\omega_h\circ N=1$ by \cite[Ch.~2, E)]{Langlands1980}, so $\omega_h\in\{1,\chi\}$. At $p\notin S$ the base change is unramified. At a split prime the components are unchanged. At an inert prime each unramified inducing character of the lift descends along the norm, by choosing its value on a uniformiser of $\Q_p$ to be a square root of its value on a uniformiser of the extension. These choices give a spherical descent to $\Q_p$ by \cite[Ch.~2, local definition~(i)]{Langlands1980}. All other descents differ on the inducing characters by characters trivial on the norm image, by local property~c) of the same chapter. These characters are unramified because the norm is onto on units. Thus $h_p$ is unramified in both cases. If $\omega_h=\chi$, then $F$ is the base change of a newform with character $\chi$. Suppose $\omega_h=1$. Then $\lambda_p(F)=a_p(h)^2$ if $p$ splits, and $\lambda_p(F)=a_p(h)^2-2p$ if $p$ is inert. With \eqref{eq:gmatch} and Step~2,
+\[
+|a_p(g)|^2=a_p(h)^2\ \ (p\text{ split}),\qquad |a_p(g)|^2=4p-a_p(h)^2\ \ (p\text{ inert}).
+\]
+By (a) for $F=F^\sigma$, $\sum_{p\text{ split}}a_p(h)^2p^{-1-s}=S_F(s)=\frac12L+O(1)$. By (b) for $h$, whose coefficients are real, $\sum_{p\notin S}a_p(h)^2p^{-1-s}\le L+O(1)$, so $\sum_{p\text{ inert}}a_p(h)^2p^{-1-s}\le\frac12L+O(1)$. With (c),
+\[
+\sum_{p\notin S}|a_p(g)|^2p^{-1-s}\ge\tfrac12L+\bigl(4\cdot\tfrac12L-\tfrac12L\bigr)+O(1)=2L+O(1).
+\]
+This contradicts (b) for $g$. So $\omega_h=\chi$ whenever $\Theta_v\neq0$, which proves (3).
+
+\emph{(4).} Put $G=\BC(f)$. As in Step~3, $f$ is not dihedral with respect to $\Kf$, so $G$ is cuspidal \cite[Ch.~2, A)]{Langlands1980}, and $G^\sigma\cong G$. Its components at the real places are the discrete series of weight $2$; at $\mathfrak p$ and $\mathfrak p'$ both are the component of $f$ at $r$, which is $\mathrm{St}\otimes\mu$ with $\mu$ unramified and $\mu^2=1$, by \cite[Prop.~2.8(2)]{LoefflerWeinstein2012} for exponent one and trivial central character. A form of conductor exponent one is locally twist-minimal: a ramified twist of a spherical principal series has both inducing characters ramified and conductor exponent at least two. At the other finite places the components are unramified, and the central character is trivial. So $G$ is a newform of (1), with root number $\mu(r)^2=1$. Let $F'$ be a newform of (1) with $\lambda_p(F')=\lambda_p(G)$ for almost all $p$. Enlarge $S$ by the finitely many primes where this fails; the sums in (a)--(c) change by $O(1)$.
+\begin{itemize}
+\item \emph{$F'^\sigma\cong F'$.} By (a) for $G$, $S_{F'}(s)=S_G(s)=\frac12L+O(1)$. So (a) for $F'$ gives $F'^\sigma\cong F'$.
+\item \emph{$F'$ is a base change.} As in Step~4, $F'$ is the base change of a newform $h$ of weight $2$ that is unramified outside $S$, with $\omega_h\in\{1,\chi\}$.
+\item \emph{$\omega_h=1$.} Suppose $\omega_h=\chi$. As in Step~2, $a_p(h)$ is real if $p$ splits and purely imaginary if $p$ is inert. Comparing $\lambda_p(F')=a_p(h)^2+(1-\chi(p))p$, as in \eqref{eq:gmatch} with $h$ in place of $g$, with $\lambda_p(G)$, which is $a_p(f)^2$ if $p$ splits and $a_p(f)^2-2p$ if $p$ is inert, gives
+\[
+|a_p(h)|^2=a_p(f)^2\ \ (p\text{ split}),\qquad |a_p(h)|^2=4p-a_p(f)^2\ \ (p\text{ inert}).
+\]
+By (a) for $G$, and then (b) for $f$,
+\[
+\sum_{p\text{ split}}a_p(f)^2p^{-1-s}=S_G(s)=\tfrac12L+O(1),\qquad \sum_{p\text{ inert}}a_p(f)^2p^{-1-s}\le\tfrac12L+O(1).
+\]
+With (c), $\sum_{p\notin S}|a_p(h)|^2p^{-1-s}\ge2L+O(1)$. This contradicts (b) for $h$.
+\item \emph{$h$ is a twist of $f$.} So $\omega_h=1$, the $a_p(h)$ are real, and comparing $\lambda_p$ gives $a_p(h)^2=a_p(f)^2$ for $p\notin S$. Since the central characters are trivial, $a_p^2$ determines the Satake parameters of the adjoint, so $\Ad(h_p)\cong\Ad(f_p)$ for $p\notin S$. By \cite[Thm.~4.1.2, p.~90]{Ramakrishnan2000}, $h\cong f\otimes\eta$ for a character $\eta$ with $\eta^2=1$. Hence $F'=G\otimes(\eta\circ N)$.
+\item \emph{$\eta\circ N=1$.} Let $\xi$ be the component of $\eta\circ N$ at a finite prime $\mathfrak q$ of $\Kf$, so that $F'_{\mathfrak q}\cong G_{\mathfrak q}\otimes\xi$. First let $\mathfrak q\nmid r$. Then $G_{\mathfrak q}=\pi(\nu_1,\nu_2)$ with $\nu_1,\nu_2$ unramified and unitary, by the Ramanujan bound for $f$. So $F'_{\mathfrak q}$ is the irreducible principal series $\pi(\nu_1\xi,\nu_2\xi)$ \cite[Thm.~3.3(i)]{JacquetLanglands1970}, and it has a nonzero vector fixed by $\GL_2(\OO_{\Kf,\mathfrak q})$, since $F'$ has level $r\OO_\Kf$. By \cite[Lemma~3.9 and its proof]{JacquetLanglands1970}, $\nu_1\xi$ is unramified, and so is $\xi$. Next let $\mathfrak q\in\{\mathfrak p,\mathfrak p'\}$. For a character $\nu$ of $\Q_r^\times$, $\mathrm{St}\otimes\nu$ is the special representation $\sigma(\nu\alpha^{1/2},\nu\alpha^{-1/2})$ of \cite[Thm.~3.3(ii)]{JacquetLanglands1970}, $\alpha=|\cdot|$; its $L$-factor is $1$ if $\nu$ is ramified, and $L(s,\nu\alpha^{1/2})\neq1$ if $\nu$ is unramified \cite[Prop.~3.6]{JacquetLanglands1970}. Now $F'_{\mathfrak q}\cong\mathrm{St}\otimes\mu\xi$, and by (1) and its proof $F'_{\mathfrak q}\cong\mathrm{St}\otimes\mu_i$ with $\mu_i$ unramified. Comparing $L$-factors, $\mu\xi$ is unramified, and so is $\xi$. So $\eta\circ N$ is unramified at every finite place: it is a character of order at most $2$ of $\mathrm{Cl}^+(\Kf)$, hence trivial by Lemma~\ref{lem:unitsK}(2), and $F'=G$.
+\end{itemize}
+Finally, by (2) the functions on the classes are the sum of the constants and of the lines of the newforms of (1), and $A_p$ acts on each summand by a scalar. On the constants it is the number $(p+1)^2$ or $p^2+1$ of $p$-neighbours, which differs from $\lambda_p(G)$ by the Ramanujan bound, as in Step~1; on the line of $F'$, or of a pair $\{F',F'^\sigma\}$, it is $\lambda_p(F')$. If $\lambda_p(F')=\lambda_p(G)$ for all $p\notin S$, then $F'=G$ by the above, and then $F'^\sigma=F'$. So the functions on which every $A_p$, $p\notin S$, acts by $\lambda_p(G)$ lie in the line of $G$.
+
+\emph{(5).} By Proposition~\ref{prop:dictionary}(1), $\widetilde U\widehat\Kf^\times$ is generated by $\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$ and $w_r$. The element $w_r$ normalises $\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$, because $\varpi$ normalises $O_r^\times$ and $\widehat\Kf^\times$ is central. So $R$ is defined, $X$ is the quotient of $X'$ by the right translation by $w_r$, and the functions on $X$ are the functions on $X'$ fixed by $R$. Moreover $w_r^2=(\varpi^2,\varpi^{-2})_r$ lies in $\Kf_r^\times(O_r^\times\times O_r^\times)$, so $R^2=1$. The decomposition is the proof of (1) with $\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$ in place of $\widetilde U\widehat\Kf^\times$. Only the bullet on the place $r$ changes: the $O_r^\times\times O_r^\times$-invariant vectors of $(\mu_1\circ\nrd)\otimes(\mu_2\circ\nrd)$ form a line for every pair $\mu_1,\mu_2$, and $(\varpi,\varpi^{-1})$ acts on it by $\mu_1(r)\mu_2(r)$, which is the root number by the bullet on the root number. The one-dimensional constituents give only the constants, as there, and $R$ fixes them. The statement on $\sigma$ follows as in (1).
+\end{proof}
+
+\begin{rem}\label{rem:bconce}
+For $F=F^\sigma$, Theorem~\ref{thm:forms}(2) leaves open whether $\sigma$ acts on $\C\phi_F$ by $+1$, that is, whether the line of $F$ exists. It exists for every such $F$. By Proposition~\ref{prop:bccount}(1) below, these $F$ are the base changes $\BC(f)$ of the newforms $f\in S_2(\Gamma_0(r))$ and $\BC(g)$ of the newforms $g$ of level $dr$ with character $\chi$; the line of $\BC(f)$ exists by Corollary~\ref{cor:normevery}(2), and that of $\BC(g)$ by Corollary~\ref{cor:plainlines}(2). Proposition~\ref{prop:bccount} below turns the existence of the lines into a count of classes, and Computation~\ref{comp:bccount} checks the count at $82$ genera, among them every genus of Computations~\ref{comp:signedcount} and~\ref{comp:types}. By Theorem~\ref{thm:forms}(4), no other line carries the eigenvalues $\lambda_p(\BC(f))$. Where the vector $\beta(f)$ of Theorem~\ref{thm:theta}(3) is not zero, no count is needed: by Corollary~\ref{cor:eigen}(1) it is an eigenvector of every $A_p$, $p\nmid dr$, with the eigenvalue $\mu_p(f)=\lambda_p(\BC(f))$, so it spans the line of $\BC(f)$. For such an $f$, Theorem~\ref{thm:forms}(3) applies to the line of $\BC(f)$. Indeed, the newforms with base change $\BC(f)$ are $f$ and $f\otimes\chi$ \cite[Ch.~2, C)]{Langlands1980}, and both have trivial character, so $\BC(f)$ is not the base change of a newform with character $\chi$.
+\end{rem}
+
+\begin{prop}\label{prop:bccount}
+Let $h_{\mathrm a}$ be the number of classes of $\Gen$ that have an improper automorphism. Put $n_1=\dim S_2(\Gamma_0(r))$, and let $n_2$ be the number of newforms of weight $2$, level $dr$ and character $\chi$; so $n_2=\dim S_2(\Gamma_0(dr),\chi)-2\dim S_2(\Gamma_0(d),\chi)$.
+\begin{enumerate}
+\item The newforms $F$ of Theorem~\ref{thm:forms}(1) with $F=F^\sigma$ are the base changes $\BC(f)$ of the newforms $f\in S_2(\Gamma_0(r))$ and the base changes $\BC(g)$ of the newforms $g$ of level $dr$ with character $\chi$. The newform $\BC(f)$ determines $f$. For $g$ we have $\bar g\neq g$, and $\BC(g')=\BC(g)$ if and only if $g'\in\{g,\bar g\}$. No $\BC(g)$ is a $\BC(f)$. So there are $n_1+\frac12n_2$ such $F$.
+\item Let $m$ be the number of these $F$ that have no line. Then $h_{\mathrm a}=1+n_1+\frac12n_2-2m$.
+\end{enumerate}
+In particular, every newform $F=F^\sigma$ of Theorem~\ref{thm:forms}(1) has a line if and only if $h_{\mathrm a}=1+n_1+\frac12n_2$.
+\end{prop}
+
+The proof of Proposition~\ref{prop:bccount} uses the citations for Theorem~\ref{thm:forms} and three statements of \cite[Ch.~2]{Langlands1980}: the definition of a lifting of an automorphic representation, by which its component at every place is a lifting of the component, with property~C) of these liftings; the definition~(i) of a lifting of a principal series over a local field, and property~c) of the local liftings. In the edition retypeset at the Institute for Advanced Study these are on pp.~13, 9 and~10. It also uses the conductor-one cases of \cite[Prop.~2.8(1)--(2)]{LoefflerWeinstein2012}.
+
+\begin{proof}
+\emph{(1).} Let $F$ be a newform of Theorem~\ref{thm:forms}(1) with $F=F^\sigma$. As in Step~4 of the proof of Theorem~\ref{thm:forms}(3), $F$ is the base change of a newform $h$ of weight $2$, determined up to the twist by $\chi$, which is unramified outside $dr$ and has character $\omega_h\in\{1,\chi\}$. The twist by $\chi$ does not change $\omega_h$. We look at $r$ and at $d$.
+\begin{itemize}
+\item \emph{The prime $r$.} It splits, so both components of $F$ above $r$ are the component $h_r$. By Theorem~\ref{thm:forms}(1), $h_r=\mathrm{St}\otimes\mu$ with $\mu$ unramified and $\mu^2=1$. So the conductor of $h$ has exponent $1$ at $r$.
+\item \emph{The prime $d$.} Let $\mathfrak d$ be the prime of $\Kf$ above $d$; then $\Kf_{\mathfrak d}$ is a ramified quadratic extension of $\Q_d$, and the component of $F$ at $\mathfrak d$ is an unramified principal series $\pi(\mu,\nu)$. The norm of the uniformizer $\sqrt d$ is $-d$, and the norm of a unit is a unit. So $\mu=\mu'\circ N$ and $\nu=\nu'\circ N$, where $\mu',\nu'$ are the unramified characters of $\Q_d^\times$ with $\mu'(d)=\mu(\sqrt d)$ and $\nu'(d)=\nu(\sqrt d)$. By definition~(i), $\pi(\mu,\nu)$ is a lifting of $\pi(\mu',\nu')$. Let $\chi_d$ be the component of $\chi$ at $d$; it is the character of $\Q_d^\times$ that belongs to $\Kf_{\mathfrak d}$. By property~c), every representation of $\GL_2(\Q_d)$ with the lifting $\pi(\mu,\nu)$ is $\pi(\mu'\chi_d^i,\nu'\chi_d^j)$ with $i,j\in\{0,1\}$. All four are irreducible principal series: $\pi(\mu,\nu)$ is a component of a cusp form, so $\mu\nu^{-1}$ is not $|\cdot|^{\pm1}$ on $\Kf_{\mathfrak d}^\times$; since $\chi_d\circ N=1$ and $|N(\cdot)|$ is the absolute value of $\Kf_{\mathfrak d}$, no $\mu'\chi_d^i(\nu'\chi_d^j)^{-1}$ is $|\cdot|^{\pm1}$ on $\Q_d^\times$. The component $h_d$ has the lifting $\pi(\mu,\nu)$. So $h_d=\pi(\nu_1,\nu_2)$, where each $\nu_i$ is unramified, or $\chi_d$ times an unramified character.
+\end{itemize}
+If $\omega_h=1$, then $\nu_1\nu_2=1$, so $\nu_1$ and $\nu_2$ are both unramified or both ramified. Hence exactly one of $h$ and $h\otimes\chi$ is unramified at $d$. It is a newform $f$ of level $r$ with trivial character, and $F=\BC(f)$. If $\omega_h=\chi$, then exactly one of $\nu_1,\nu_2$ is ramified, with conductor exponent $1$. Hence $h$ is a newform $g$ of level $dr$ with character $\chi$.
+
+Conversely, $\BC(f)$ is a newform of Theorem~\ref{thm:forms}(1) with $\BC(f)^\sigma=\BC(f)$, by Theorem~\ref{thm:forms}(4). Let $g$ be a newform of level $dr$ with character $\chi$. As in Step~3 of the proof of Theorem~\ref{thm:forms}(3), $g$ is not dihedral with respect to $\Kf$; that is, $g\otimes\chi\neq g$, and $G=\BC(g)$ is cuspidal with $G^\sigma\cong G$. Since $\bar g=g\otimes\chi$, also $\bar g\neq g$. The components of $G$ at the real places are the discrete series of weight $2$, its central character is $\chi\circ N=1$, and it is unramified above every $p\nmid dr$.
+\begin{itemize}
+\item At $d$, the component of $g$ has conductor exponent $1$ and a ramified central character. By \cite[Prop.~2.8(1)]{LoefflerWeinstein2012} it is $\pi(\nu,\nu'\chi_d)$ with $\nu,\nu'$ unramified. The base change is unramified at $\mathfrak d$.
+\item At $r$, the component has conductor exponent $1$ and unramified central character. By \cite[Prop.~2.8(2)]{LoefflerWeinstein2012} it is $\mathrm{St}\otimes\mu$ with $\mu$ unramified and $\mu(r)^2=\chi(r)=1$. Both components of $G$ above $r$ are $\mathrm{St}\otimes\mu$.
+\end{itemize}
+So $G$ has level $r\OO_\Kf$ and root number $\mu(r)^2=1$: it is a newform of Theorem~\ref{thm:forms}(1).
+
+Finally, the newforms with the same base change as $h$ are $h$ and $h\otimes\chi$ \cite[Ch.~2, C)]{Langlands1980}. For a newform $f$ of level $r$, the twist $f\otimes\chi$ has level $d^2r$; so $\BC(f)$ determines $f$. The two families are disjoint, because $\omega_h$ does not change under the twist. This proves (1); in particular $n_2$ is even.
+
+\emph{(2).} The involution $\sigma$ permutes $X$. So its trace on the functions on $X$ is the number of its fixed points, which is $h_{\mathrm a}$ by Proposition~\ref{prop:dictionary}(4). In the decomposition of Theorem~\ref{thm:forms}(1), $\sigma$ fixes the constants, it swaps $\C\phi_F$ and $\C\phi_{F^\sigma}$ if $F\neq F^\sigma$, and it acts on $\C\phi_F$ by a sign $s(F)$ if $F=F^\sigma$. So
+\[
+h_{\mathrm a}=1+\sum_{F=F^\sigma}s(F).
+\]
+By the proof of Theorem~\ref{thm:forms}(2), $F$ has a line if and only if $s(F)=1$. With (1), $h_{\mathrm a}-1=\bigl(n_1+\tfrac12n_2-m\bigr)-m$.
+\end{proof}
+
+\begin{comp}\label{comp:bccount}
+At each of $82$ genera, $h_{\mathrm a}=1+n_1+\frac12n_2$. So at each of them every newform $F=F^\sigma$ of Theorem~\ref{thm:forms}(1) has a line; in particular the line of $\BC(f)$ exists for every newform $f\in S_2(\Gamma_0(r))$. The equality holds at every genus by Corollary~\ref{cor:plainlines}(3); the computation does not use that proof.
+\begin{itemize}
+\item The genera have $r=11$ ($27$ fields), $17$ ($11$), $19$ ($13$), $23$ ($5$), $29$ ($5$), $31$ ($6$), $37$ ($2$), $67$ ($5$), $73$ ($1$), $89$ ($2$), $139$ ($2$), $179$ ($2$) and $389$ ($1$). They have $42{,}809$ classes in all; the largest, $(d,r)=(701,19)$, has $2740$.
+\item Examples of $(d,r)$: classes, $h_{\mathrm a}$, $n_1$, $n_2$. For $(5,11)$: $4$, $4$, $1$, $4$. For $(5,19)$: $7$, $6$, $1$, $8$. For $(53,11)$: $31$, $24$, $1$, $44$. For $(157,19)$: $356$, $120$, $1$, $236$. For $(41,37)$: $255$, $66$, $2$, $126$. For $(5,389)$: $715$, $130$, $32$, $194$.
+\item Two computations with separate programs. The first takes the classes from a neighbour enumeration (at $(5,389)$ from the stored classes of Computation~\ref{comp:curves}(1)), the automorphism groups from PARI \cite{PARI}, and $n_1$, $n_2$ from Sage \cite{Sage}; at $3{,}808$ classes the automorphism groups were found a second time by a search over short vectors. The second takes the classes from the $2$-neighbour enumeration of the package of Section~\ref{sec:package}, finds every automorphism with its determinant by its own search over short vectors, and computes $n_1$ from the genus of $X_0(r)$ and $n_2$ from the formula of Cohen and Oesterl\'e \cite{CohenOesterle1977}. Both check the mass of every genus. They agree on every number at all $82$ genera. At five of the genera, $(617,11)$, $(1109,11)$, $(1181,11)$, $(73,67)$ and $(89,67)$, the first computation was made without a dated prediction; the values of $h_{\mathrm a}$ that it found, $260$, $464$, $494$, $210$ and $254$, were then the dated prediction for the second.
+\end{itemize}
+These runs are not part of the package.
+\end{comp}
+
+\begin{question}\label{q:bccount}
+Is $h_{\mathrm a}=1+\dim S_2(\Gamma_0(r))+\frac12\bigl(\dim S_2(\Gamma_0(dr),\chi)-2\dim S_2(\Gamma_0(d),\chi)\bigr)$ for every $d$ and $r$? By Proposition~\ref{prop:bccount}, this holds if and only if every newform $F=F^\sigma$ of Theorem~\ref{thm:forms}(1) has a line, so that ``at most one line'' in Theorem~\ref{thm:forms}(2) becomes ``one line''.
+\end{question}
+
+Corollary~\ref{cor:plainlines}(3) answers Question~\ref{q:bccount}: every newform $F=F^\sigma$ of Theorem~\ref{thm:forms}(1) has a line, and the equality holds for every $d$ and $r$. The proof of this equality uses Theorem~\ref{thm:plainnorm}, for the base changes $\BC(g)$, and Corollary~\ref{cor:normevery}(2), for the $\BC(f)$.
+
+\begin{lem}\label{lem:fixedclasses}
+The involution $\sigma$ permutes the right ideal classes of $\OD$, and $h_{\mathrm a}$ is the number of classes that it fixes. The same holds for the left ideal classes of $\OD$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:fixedclasses} uses the citations for Theorem~\ref{thm:forms}(1) and~(5) and for Proposition~\ref{prop:dictionary}.
+
+\begin{proof}
+Let $\mathrm{Cl}=\DK^\times\backslash\widehat{\DK}{}^\times/\widehat{\OO}_{\DK}^\times$ be the set of right ideal classes of $\OD$, and let $X'$, $w_r$ and $R$ be as in Theorem~\ref{thm:forms}(5). Since $\sigma(\DK)=\DK$ and $\sigma(\widehat{\OO}_{\DK})=\widehat{\OO}_{\DK}$, $\sigma$ permutes $\mathrm{Cl}$ and $X'$.
+
+\emph{From $\mathrm{Cl}$ to $X'$.} The group $\mathrm{Cl}(\Kf)$ acts freely on $\mathrm{Cl}$, with orbit set $X'$ (proof of Proposition~\ref{prop:mass}). For an ideal $\mathfrak a$ of $\Kf$ we have $\sigma(x\mathfrak a)=\sigma(x)\sigma(\mathfrak a)$, and $\sigma(\mathfrak a)=\mathfrak a^{-1}$ in $\mathrm{Cl}(\Kf)$, since $\mathfrak a\,\sigma(\mathfrak a)=(N\mathfrak a)$. Let $y\in X'$ be fixed by $\sigma$, let $x\in\mathrm{Cl}$ lie over $y$, and write $\sigma(x)=x\mathfrak a_0$. Then $\sigma(x\mathfrak a)=x\mathfrak a_0\mathfrak a^{-1}$, so $x\mathfrak a$ is fixed if and only if $\mathfrak a^2=\mathfrak a_0$ in $\mathrm{Cl}(\Kf)$. The group $\mathrm{Cl}(\Kf)$, a quotient of $\mathrm{Cl}^+(\Kf)$, has odd order (Lemma~\ref{lem:unitsK}(2)), so exactly one point over $y$ is fixed. Hence $\sigma$ has as many fixed points on $\mathrm{Cl}$ as on $X'$.
+
+\emph{From $X'$ to $X$.} Since $\sigma$ exchanges the two factors of $\DK\otimes\Q_r=B_r\times B_r$, $\sigma(w_r)=w_r^{-1}$, and $R^2=1$ by Theorem~\ref{thm:forms}(5); so $\sigma$ commutes with $R$. The functions on $X'$ are the sum of the parts on which $R=1$ and $R=-1$, both stable under $\sigma$, and the first part is the space of functions on $X$. By Theorem~\ref{thm:forms}(5), the second part is $\bigoplus_F\C\,\phi'_F$ over the $F$ of root number $-1$, and $\sigma$ maps $\C\phi'_F$ onto $\C\phi'_{F^\sigma}$. If $F^\sigma=F$, then the representation attached to $F$ is isomorphic to its composite with $\sigma$, which exchanges the components at $\mathfrak p$ and $\mathfrak p'$; so $\mu_1=\mu_2$, and the root number is $\mu_1(r)^2=1$. So $\sigma$ fixes none of the lines of the second part, and its trace there is $0$.
+
+\emph{Conclusion.} Since $\sigma$ permutes $\mathrm{Cl}$, $X'$ and $X$, its traces on the functions are numbers of fixed points. So the number of fixed points on $\mathrm{Cl}$ is the number on $X'$, that is, the trace of $\sigma$ on the functions on $X'$; by the previous paragraph this is its trace on the functions on $X$, which is the number of fixed points on $X$. By Proposition~\ref{prop:dictionary}(4) that is $h_{\mathrm a}$. The conjugation $x\otimes k\mapsto\bar x\otimes k$ of $\DK=B\otimes\Kf$ maps the right ideals of $\OD$ to the left ideals and commutes with $\sigma$, which gives the statement for the left ideal classes.
+\end{proof}
+
+\begin{rem}\label{rem:hashimoto}
+A formula that contains the equality of Question~\ref{q:bccount} was announced by Hashimoto \cite[Theorem~1(ii), p.~100]{Hashimoto1977}. It gives the trace of a Brandt matrix composed with the action of $\sigma$, for a totally definite quaternion algebra that comes from a quaternion algebra over $\Q$ by extension of scalars to a totally real cyclic field of prime degree and prime conductor. The note states it without proof. In the case of this paper, that is, for the field $\Kf$, the algebra $\DK$, weight $2$ and the identity Brandt matrix, and with ``the essential part'' of the spaces of cusp forms in that statement read as the new part, it says that the number of ideal classes of $\OD$ fixed by $\sigma$ is $1+n_1+\frac12n_2$. By Lemma~\ref{lem:fixedclasses} this number is $h_{\mathrm a}$. So in this case the announced count is the equality of Question~\ref{q:bccount}, which holds by Corollary~\ref{cor:plainlines}(3); that proof does not use the announcement.
+\end{rem}

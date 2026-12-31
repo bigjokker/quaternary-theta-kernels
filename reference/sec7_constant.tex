@@ -1,0 +1,150 @@
+\subsection{The square of the constant}\label{sec:constant}
+
+Theorem~\ref{thm:allnewforms} gives the counts $\Bv{\beta(f)}{D}$ with the constant $\lambda_d(f)$ of Theorem~\ref{thm:kohnenline}(2). In this subsection we show that $\lambda_d(f)^2=\sqrt d\,\Lfun{f\otimes\chiq d}{1}/\Lfun f1$ for every newform $f$ of level $r$ with root number $+1$ and $\Lfun f1\neq0$. This is a consequence of a theorem of Sirolli and Tornar\'{\i}a~\cite[Thm.~B]{SirolliTornaria2021} on theta series with weight functions, once their weight functions are compared with the weights $\psi$ of Section~\ref{sec:signed}. With Corollary~\ref{cor:lambdasquare} it follows that the number $\kappa_f$ of Corollary~\ref{cor:normlaw} is $1$ whenever one suitable pair $(d,D)$ exists. This is a second route to Theorem~\ref{thm:normconstant}, which gives $\kappa_f=1$ for every $f$.
+
+We write $\chi=\chiq d$, and we use the notation of Section~\ref{sec:reduction}: $M=(\OO_0,q)$, the characters $\chi_p$, the number $\eta(g)$, and the maps $c_h\colon x\mapsto hxh^{-1}$. As there, $\psi_M\in\Psi(M)$ is fixed, and the other lattices of the genus carry the weights~\eqref{eq:canonweight}.
+
+\emph{The weight functions of~\cite{SirolliTornaria2021}.} We use~\cite[Sec.~4]{SirolliTornaria2021} with the field $\Q$, the level $(r)$, the weight $2$ (their $k=0$), the order $R=\OO_0$, their parameter $l$ equal to $d$, and their character $\chi$ trivial. For a finite idele $x=(x_p)$ of $B$ put
+\[
+\OO_x=B\cap\bigcap_p x_p^{-1}(\OO_0\otimes\Z_p)\,x_p,\qquad M_x=(\OO_x,q).
+\]
+This is their order $R_x$. On $B/\Q$ they use the form $\Delta(y)=(y-\bar y)^2$, with the bilinear form $\langle y,y'\rangle=\Delta(y+y')-\Delta(y)-\Delta(y')$. For $y\in B$,
+\begin{equation}\label{eq:deltanrd}
+\Delta(y)=-\nrd(2y-\trd y).
+\end{equation}
+Their weight function of type~I at the prime $d$~\cite[Sec.~4.1]{SirolliTornaria2021} depends on the choice of an element $z\in\OO_0\otimes\Z_d$ with $z\notin\Z_d+d\,(\OO_0\otimes\Z_d)$ and $d\mid\Delta(z)$. For $y\in\OO_0\otimes\Z_d$ it is
+\[
+w_d(y)=\begin{cases}0&\text{if }d\nmid\Delta(y)\text{ or }y\in\Z_d+d\,(\OO_0\otimes\Z_d),\\ \chi(-\langle y,z\rangle)&\text{if }d\mid\Delta(y)\text{ and }d\nmid\langle y,z\rangle,\\ \chi(\xi)&\text{if }d\mid\Delta(y)\text{ and }y-\xi z\in\Z_d+d\,(\OO_0\otimes\Z_d)\text{ with }\xi\in\Z_d^\times.\end{cases}
+\]
+Here $\chi$ on $\Z_d^\times$ is the Legendre symbol modulo $d$, which is the local component at $d$ of the character of $\Kf/\Q$; in their notation it is $\chi^l$ at $d$ for $l=d$, and their character $\chi$ is trivial. By~\cite[(4.11) and (4.13)]{SirolliTornaria2021}, the weight function that they attach to $x$ is
+\begin{equation}\label{eq:stwx}
+w_x(y)=\Bigl(\prod_p\chi_p(\nrd x_p)\Bigr)\,w_d\bigl(x_d\,y\,x_d^{-1}\bigr)\qquad(y\in\OO_x).
+\end{equation}
+Since $\Delta$ and $\langle\ ,\ \rangle$ do not change when an integer is added to an argument, $w_d$ and $w_x$ factor through the quotients by $\Z_d$ and by $\Z$; so $w_x$ is a function on $\OO_x/\Z$.
+
+\begin{lem}\label{lem:stweight}
+Put $\epsilon_0=\psi_M(z)$. Then $\epsilon_0=\pm1$, and for every finite idele $x$ of $B$ and every $y\in\OO_x$,
+\[
+\psi_{M_x}(y)=\epsilon_0\,w_x(y).
+\]
+\end{lem}
+
+The proof of Lemma~\ref{lem:stweight} uses Theorem~\ref{thm:signrule}, which is used only through~\eqref{eq:canonweight}.
+
+\begin{proof}
+\emph{The case $x=1$.} Let $y\in\OO_0\otimes\Z_d$ and $y^0=y-\trd(y)/2$. Then $q(y)=d\,\trd(y)^2/4+\nrd(y^0)$ and $\Delta(y)=(2y^0)^2=-4\nrd(y^0)$. Hence
+\[
+\Delta(y)\equiv-4\,q(y)\pmod d,\qquad \langle y,y'\rangle\equiv-4\,\bil(y,y')\pmod d .
+\]
+By the proof of Lemma~\ref{lem:weight}(1), $R(M)=\Z_d1\perp d\,\OO_{0,d}^0=\Z_d+d\,(\OO_0\otimes\Z_d)$. So $w_d$ is a function on $U(M)$. It vanishes at $0$ and outside $C(M)$, as $\psi_M$ does, and $\bar z\in C(M)$; in particular $\epsilon_0=\pm1$. Let $\bar y\in C(M)$.
+\begin{itemize}
+\item If $\bil(y,z)\not\equiv0\pmod d$, then $w_d(y)=\chi(4\,\bil(y,z))=\chi(\bil(y,z))=\psi_M(y)\,\psi_M(z)$ by Lemma~\ref{lem:weight}(3).
+\item If $\bil(y,z)\equiv0\pmod d$, then $\bar y$ and $\bar z$ are isotropic vectors of the non-degenerate ternary space $U(M)$ that are orthogonal to each other, so $\bar y=\xi\bar z$ with $\xi\in\F_d^\times$. Then $w_d(y)=\chi(\xi)=\psi_M(y)\,\psi_M(z)$ by Lemma~\ref{lem:weight}(2).
+\end{itemize}
+In both cases $\psi_M(y)=\epsilon_0\,w_d(y)$.
+
+\emph{The general case.} Let $g=(c_{x_p^{-1}})_p\in\mathrm O(V_{\A_f})$. Then $gM=M_x$. The spinor norm of $c_{x_p^{-1}}$ is $\nrd(x_p)^{-1}$ (Section~\ref{sec:reduction}), so $\eta(g)=\prod_p\chi_p(\nrd x_p)$, and $g_d^{-1}y=x_d\,y\,x_d^{-1}$. By~\eqref{eq:canonweight}, the case $x=1$ and~\eqref{eq:stwx},
+\[
+\psi_{M_x}(y)=\eta(g)\,\psi_M\bigl(x_d\,y\,x_d^{-1}\bigr)=\epsilon_0\Bigl(\prod_p\chi_p(\nrd x_p)\Bigr)w_d\bigl(x_d\,y\,x_d^{-1}\bigr)=\epsilon_0\,w_x(y).\qedhere
+\]
+\end{proof}
+
+\emph{The coefficients of their theta series.} The classes $x$ of $\widehat{\OO}_0^\times\backslash\widehat B^\times/B^\times$ correspond to the left ideal classes of $\OO_0$, and $\OO_x$ is the right order of the ideal of $x$. So $\OO_x$ is conjugate to $\OO_{t}$ for one type $t=t(x)$, each type occurs for $n_t$ classes, and the number $t_x=|\OO_x^\times/\{\pm1\}|$ of~\cite[Sec.~3]{SirolliTornaria2021} is $w_{t(x)}$. Their height pairing of two functions on types, viewed as functions of $x$, is $\ipS{\cdot}{\cdot}$.
+
+Let $D>0$. For the constant polynomial $1$, by~\cite[(5.2)]{SirolliTornaria2021} with their ideals $\mathfrak a=\mathfrak b=\Z$, the coefficient with index $-D$ of their series $\vartheta^{d,1}_{x,1}$ is the sum of $w_x(y)$ over the $y\in\OO_x/\Z$ with $\Delta(y)=-dD$. By Lemma~\ref{lem:seeds}(5) and~\eqref{eq:deltanrd}, $y\mapsto2y-\trd y$ is a bijection from $\OO_x/\Z$ onto $S(\OO_x)=\{y'\in\Z+2\OO_x:\trd y'=0\}$, with $\nrd(2y-\trd y)=-\Delta(y)$. Also $\psi_{M_x}\bigl((2y-\trd y)/2\bigr)=\psi_{M_x}(y)$, because $1\in R(M_x)$. By Lemma~\ref{lem:stweight} and~\eqref{eq:weightinv}, the coefficient is therefore $\epsilon_0\,\theta^{(d)}_{t(x)}(D)$, where $\theta^{(d)}_t(D)$ is the coefficient of $q^D$ in $\theta^{(d)}_t$. For their parameter $l=1$ the weight function is the characteristic function of the lattice~\cite[after (4.11)]{SirolliTornaria2021}, and the coefficient is $\theta_{t(x)}(D)$. Their theta maps~\cite[(5.10)]{SirolliTornaria2021} are $\vartheta^{l,1}(\phi)=\sum_x\vartheta^{l,1}_{x,\phi(x)}/t_x$. So for a function $e$ on types, viewed as a function of $x$,
+\begin{equation}\label{eq:stcoeff}
+\lambda\bigl(-D,\Z;\vartheta^{d,1}(e)\bigr)=2\,\epsilon_0\,T_{e,d}(D),\qquad \lambda\bigl(-D,\Z;\vartheta^{1,1}(e)\bigr)=2\,c_e(D),
+\end{equation}
+where $\lambda(-D,\Z;\cdot)$ is their notation for the coefficient with index $-D$.
+
+\begin{thm}\label{thm:twistvalue}
+Let $f$ be a newform of weight $2$ and level $r$ with root number $+1$.
+\begin{enumerate}
+\item There is a number $C(f)>0$ such that for every fundamental discriminant $-D<0$ with $\chiq{-D}(r)\neq1$,
+\begin{align*}
+\Lfun{f\otimes\chiq d}{1}\,\Lfun{f\otimes\chiq{-D}}{1}&=\epsilon_r(D)\,C(f)\,\frac{T_{f,d}(D)^2}{\sqrt{dD}},\\
+\Lfun{f}{1}\,\Lfun{f\otimes\chiq{-D}}{1}&=\epsilon_r(D)\,C(f)\,\frac{c_f(D)^2}{\sqrt{D}}.
+\end{align*}
+If $\chiq{-D}(r)=1$, then $T_{f,d}(D)=c_f(D)=0$.
+\item For every fundamental discriminant $-D<0$,
+\begin{equation}\label{eq:twistvalue}
+T_{f,d}(D)^2\,\Lfun f1=\sqrt d\,\Lfun{f\otimes\chiq d}{1}\,c_f(D)^2 .
+\end{equation}
+\item Suppose $\Lfun f1\neq0$. Then $c_f(D_1)\neq0$ for some fundamental $-D_1<0$, so that $T_{f,d}=\lambda_d(f)\,c_f$ by Theorem~\ref{thm:kohnenline}(2), and
+\[
+\lambda_d(f)^2=\frac{\sqrt d\,\Lfun{f\otimes\chiq d}{1}}{\Lfun f1}.
+\]
+In particular $T_{f,d}=0$ if and only if $\Lfun{f\otimes\chiq d}{1}=0$.
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:twistvalue} uses \cite[Thm.~B]{SirolliTornaria2021}, whose hypotheses are checked in the proof, and Lemma~\ref{lem:stweight}. Part~(3) uses in addition Theorem~\ref{thm:kohnenline}(2) and the theorem of Waldspurger that is quoted as~\cite[Thm.~6.9]{SirolliTornaria2021}. Computation~\ref{comp:constant} tests~(3). The second formula of~(1) is the formula of Gross~\cite[Prop.~13.5]{Gross1987}, which we have not checked in the original; the number of the proposition is the one given in~\cite[p.~4]{MRVT2007}.
+
+\begin{proof}
+\emph{The hypotheses of~\cite[Thm.~B]{SirolliTornaria2021}.} We read that paper in the form of its Section~9, where the field is $\Q$. That section also asks that $\Lfun{g\otimes\chi^l}{\frac12}\neq0$. This requirement serves their Theorem~9.2; it is not a hypothesis of their Theorem~B, and we do not use it. It fails for $l=d$ at the two pairs of Computation~\ref{comp:constant}(3) with $\rho_d(f)=0$. The algebra $B$ is ramified at $\infty$ and at $p=r$, and $R=\OO_0$ has discriminant $r$. Let $\epsilon_g(r)$ be the eigenvalue of the Atkin--Lehner involution on $g=f$. The sign of the functional equation of a newform of weight $2$ and level $r$ is $-\epsilon_g(r)$; this is~\cite[(1.2)]{SirolliTornaria2021} at the discriminant $1$, with $\epsilon_g(\infty)=-1$. So $\epsilon_g(r)=-1$. Take the function $\gamma$ with $\gamma(\infty)=-1$ and $\gamma(r)=-1$. Then:
+\begin{itemize}
+\item their condition~(9.1) holds: $\epsilon_g(r)\gamma(r)=1=(-1)\,\gamma(\infty)$;
+\item their parameter $l$ has to satisfy $\gamma(\infty)\,l<0$ and $\leg lr=-\gamma(r)=1$, and it may be $1$ or a prime $l\equiv1\pmod4$ different from $r$; so both $l=1$ and $l=d$ are allowed, the second because $r$ splits in $\Kf$;
+\item a weight function of type~II is needed only at a prime $q\mid N$ with $\gamma(q)\neq\epsilon_g(q)$; there is none, so their character is trivial, and the only weight function is that of type~I at $d$, for $l=d$;
+\item the discriminants of type $\gamma$ are the fundamental discriminants $-D<0$ with $\leg{-D}{r}=-1$ or $r\mid D$.
+\end{itemize}
+In the arXiv version that we read, the display in~\cite[Sec.~1.1]{SirolliTornaria2021} that defines the symbol $\leg\xi v$ gives the value $1$ to inert places and $-1$ to split places. We read it as the usual symbol, with the value $1$ at split places. This is the reading under which that section's convention $\leg{\xi^2}{v}=1$, its Proposition~3.6(a) and the introduction's $\leg D\infty=\operatorname{sgn}D$ hold.
+
+\emph{The quaternionic form.} Their form $\phi_g$ spans the line that $\widehat R^\times$ fixes in the representation of $\widehat B^\times$ attached to $g$ by the Jacquet--Langlands correspondence~\cite[p.~18]{SirolliTornaria2021}. So it is a function on the ideal classes with the Hecke eigenvalues of $f$ at every prime $p\neq r$. By Lemma~\ref{lem:genusone}(2), the functions with these eigenvalues form a line. By Section~\ref{sec:grossform}, $e_f$, viewed as a function of $x$, is one of them. So $e_f$ is a nonzero multiple of $\phi_g$. The line is defined over $\mathbb R$, since the Hecke eigenvalues are real, so we may take $\phi_g$ real and the multiple real; and the right side of their formula does not change when $\phi_g$ is replaced by a nonzero real multiple.
+
+\emph{(1).} For $-D$ of type $\gamma$, \cite[Thm.~B]{SirolliTornaria2021} with $l=d$ and with $l=1$ reads
+\[
+\Lfun{f\otimes\chiq l}{1}\,\Lfun{f\otimes\chiq{-D}}{1}=2^{\omega(D,r)}\,c_{0,(r)}\,\langle g,g\rangle\,\frac{1}{\sqrt{lD}}\cdot\frac{\lambda\bigl(-D,\Z;\vartheta^{l,1}(e_f)\bigr)^2}{\ipS{e_f}{e_f}} ,
+\]
+where $\omega(D,r)$ is $1$ if $r\mid D$ and $0$ otherwise, and $c_{0,(r)}\langle g,g\rangle>0$ depends only on $f$. Their $L$-functions have the centre $\frac12$, so their central values are ours at $1$. With~\eqref{eq:stcoeff} and $\epsilon_0^2=1$ these are the two formulas, with $C(f)=4\,c_{0,(r)}\langle g,g\rangle/\ipS{e_f}{e_f}$. If $\chiq{-D}(r)=1$, then $\chiq{-dD}(r)=1$ too, and $B$ contains no element of trace $0$ and reduced norm $D$ or $dD$, because $r$ does not split in a quadratic subfield of $B$; so both coefficients are empty sums.
+
+\emph{(2).} If $\chiq{-D}(r)=1$, both sides vanish by~(1). Otherwise multiply the first formula of~(1) by $\Lfun f1$ and the second by $\Lfun{f\otimes\chiq d}{1}$. The left sides are equal, and $\epsilon_r(D)\,C(f)/\sqrt D$ cancels.
+
+\emph{(3).} We need one discriminant $-D_1$ of type $\gamma$ with $\Lfun{f\otimes\chiq{-D_1}}{1}\neq0$. Fix a fundamental discriminant $-D_0<0$ with $\chiq{-D_0}(r)=-1$, and let $h$ be the newform of $f\otimes\chiq{-D_0}$. The sign of its functional equation is that of $f$ times $\chiq{-D_0}(-r)=(-1)(-1)$, so it is $+1$. By Waldspurger's theorem in the form~\cite[Thm.~6.9]{SirolliTornaria2021}, applied to $h$ and the places $\infty$ and $r$, there is a rational number $\xi>0$ that is a square in $\Q_r$, such that the twist of $h$ by the character of $\Q(\sqrt\xi)$ has a nonzero central value. Let $-D_1$ be the discriminant of $\Q(\sqrt{-D_0\xi})$. Then $-D_1<0$, $\chiq{-D_1}(r)=\chiq{-D_0}(r)=-1$, so $-D_1$ is of type $\gamma$, and $\Lfun{f\otimes\chiq{-D_1}}{1}\neq0$. By the second formula of~(1), $c_f(D_1)\neq0$. So $c_f\neq0$, Theorem~\ref{thm:kohnenline}(2) gives $T_{f,d}=\lambda_d(f)\,c_f$, and~\eqref{eq:twistvalue} at $D_1$ gives the value of $\lambda_d(f)^2$. The last statement follows.
+\end{proof}
+
+\begin{cor}\label{cor:normall}
+Let $f$ be a newform of weight $2$ and level $r$ with root number $+1$ and $\Lfun f1\neq0$.
+\begin{enumerate}
+\item For every fundamental discriminant $-D<0$,
+\[
+\Bv{\beta(f)}{D}^2=\epsilon_r(D)^2\,\frac{\sqrt d\,\Lfun{f\otimes\chiq d}{1}}{16\,\ipS{e_f}{e_f}^2\,\Lfun f1}\,c_f(D)^2\,c_f(dD)^2 .
+\]
+\item $\ipS{e_f}{e_f}^2\,\ipS{\beta(f)|_S}{e_f}^2\,\Lfun f1=4\,\tau_f^2\,\sqrt d\,\Lfun{f\otimes\chiq d}{1}$.
+\item Suppose that for one prime $d_1\equiv1\pmod4$ in which $r$ splits we have $\Lfun{f\otimes\chiq{d_1}}{1}\neq0$, and $c_f(D_1)\,c_f(d_1D_1)\neq0$ for one $D_1>3$ that is admissible or $r$-admissible for $d_1$. Then $\kappa_f=1$. Consequently, for every prime $d\equiv1\pmod4$ in which $r$ splits,
+\[
+\sum_i\frac{\beta_i(f)^2}{|\Aut L_i|}=\frac{d^2\,\Lfun{\Sym^2f\otimes\chiq d}{2}}{4\,\Lfun{\Sym^2f}{2}},
+\]
+$\beta(f)\neq0$, the functions on the classes with the Hecke eigenvalues of $\BC(f)$ form a line, and the identity of Theorem~\ref{conj:product} holds for every $v$ on this line and every fundamental discriminant $-D<0$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:normall} uses Theorems~\ref{thm:twistvalue} and~\ref{thm:allnewforms} and Corollary~\ref{cor:productlaw}, and for~(3) also Corollary~\ref{cor:normlaw}, Theorem~\ref{thm:norm} and Lemma~\ref{lem:symnonzero}.
+
+\begin{proof}
+\emph{(1)} is the square of the second formula of Theorem~\ref{thm:allnewforms}, with Theorem~\ref{thm:twistvalue}(3). \emph{(2)} is the square of Corollary~\ref{cor:productlaw}(1), with the same.
+
+\emph{(3).} At $d_1$, by~(1), the squared product law of Corollary~\ref{cor:normlaw}(3) holds for $v_{\mathrm{nat}}=\beta(f)/2$ at every admissible and $r$-admissible $D>3$, and $\Lfun f1\,\Lfun{f\otimes\chiq{d_1}}{1}\neq0$, $c_f(D_1)c_f(d_1D_1)\neq0$. By Corollary~\ref{cor:normlaw}, $\kappa_f=1$, that is, $C_f=1/(4\Lfun{\Sym^2f}{2})$, and $C_f$ does not depend on $d$. Theorem~\ref{thm:norm} gives the displayed norm at every $d$. Its right side is not zero by Lemma~\ref{lem:symnonzero}, so $\beta(f)\neq0$. The functions with the Hecke eigenvalues of $\BC(f)$ form at most a line (Theorem~\ref{thm:forms}(2) and~(4)), and $\beta(f)$ is one of them (Corollary~\ref{cor:eigen}). So they form a line, every $v$ on it is a multiple of $\beta(f)$, and Corollary~\ref{cor:productlaw}(2) applies.
+\end{proof}
+
+\begin{comp}\label{comp:constant}
+Corollary~\ref{cor:productlaw} and the constant were tested with the independent programs of Computation~\ref{comp:hecke}, at $28$ genera with $13$ levels $r\le139$ and $d\le53$, for every newform of root number $+1$: $44$ pairs of a genus and a Galois orbit of newforms, which stand for $97$ pairs of a genus and a newform. All identities were checked exactly in the coefficient field of $f$, for every fundamental $-D<0$ with $D\le D_{\max}$, where $D_{\max}$ is between $120$ and $600$; $D$ divisible by $d$ or by $r$ is included.
+\begin{enumerate}
+\item \emph{Corollary~\ref{cor:productlaw}(2).} $0$ failures at $4{,}456$ triples of a genus, an orbit and $D$; both sides are nonzero at $1{,}531$ of them. Of these triples, $91$ have $r\mid D$ ($70$ nonzero) and $394$ have $d\mid D$ ($120$ nonzero). Without the factor $\epsilon_r(D)$ the identity fails at exactly the $70$ nonzero triples with $r\mid D$, by the factor $2$.
+\item \emph{Corollary~\ref{cor:productlaw}(1)} holds at all $44$ pairs, and $T_{f,d}(n)=\lambda_d(f)\,c_f(n)$ at all $7{,}096$ pairs of an orbit and an index $n\le60$ or $n=dD$ tested. The first formula of Theorem~\ref{thm:allnewforms} has $0$ failures at the $4{,}456$ triples.
+\item \emph{Theorem~\ref{thm:twistvalue}(3).} The number $\rho_d(f)=\sqrt d\,\Lfun{f\otimes\chiq d}{1}/\Lfun f1$ was computed exactly in the coefficient field, by Birch's formula with modular symbols, and compared with $\lambda_d(f)^2$. At the $42$ pairs with $\rho_d(f)\neq0$, $\lambda_d(f)^2=\rho_d(f)$. They belong to $21$ orbits with $46$ newforms; $12$ of the orbits are not rational, at $r=23,31,43,67,71,73,89,109,113$ and $139$. At the other two pairs, the orbit of degree $2$ at $(d,r)=(17,67)$ and the rational newform at $(5,89)$, $\rho_d(f)=0$, $\lambda_d(f)=0$ and $\Bv{\beta(f)}{D}=0$ for every $D\le600$. Floating-point values of the $L$-functions at four of the orbits agree with the exact $\rho_d(f)$ to about $10^{-12}$.
+\item \emph{The hypothesis of Corollary~\ref{cor:normall}(3).} At each of the $44$ pairs there is an admissible or $r$-admissible $D>3$ with $c_f(D)c_f(dD)\neq0$. So the hypothesis holds for each of the $21$ orbits.
+\item \emph{$\tau_f=0$.} At the orbit of degree $2$ with $r=31$ and at the rational newforms with $r=73$, $109$ and $139$ we have $\tau_f=0$, $\lambda_d(f)\neq0$ and $\ipS{\beta(f)|_S}{e_f}=0$, and both sides of Corollary~\ref{cor:productlaw}(2) are zero; this is eight of the $44$ pairs.
+\end{enumerate}
+The comparison in~(3) was made before Theorem~\ref{thm:twistvalue} was written. These runs are not part of the package, and the numbers were not recomputed with our programs.
+\end{comp}
+
+\begin{rem}\label{rem:constant}\leavevmode
+\begin{enumerate}
+\item \emph{What the theorem adds.} Theorem~\ref{thm:allnewforms} and Corollary~\ref{cor:productlaw} give the counts with their signs, in terms of $\lambda_d(f)$. Theorem~\ref{thm:twistvalue}(3) gives $\lambda_d(f)^2$ as a ratio of central values. So Corollary~\ref{cor:normall}(1), the squared law, follows without the theorems of Section~\ref{sec:norm}, for every fundamental $-D$ and without a condition on $D$. Conversely, comparing it with Corollary~\ref{cor:normlaw} gives $\kappa_f=1$ (Corollary~\ref{cor:normall}(3)). This is the equality $\kappa=|\kappa_d|$ of Remark~\ref{rem:kappa}, and it carries out the route of Remark~\ref{rem:hecke}(5); the formula needed there is~\cite[Thm.~B]{SirolliTornaria2021}.
+\item \emph{The hypothesis of Corollary~\ref{cor:normall}(3).} It asks for one prime $d_1$ and one $D_1>3$, admissible or $r$-admissible for $d_1$, with $\Lfun{f\otimes\chiq{d_1}}{1}\,\Lfun{f\otimes\chiq{-D_1}}{1}\,\Lfun{f\otimes\chiq{-d_1D_1}}{1}\neq0$. We do not know a theorem that gives such a pair for every $f$ with $\Lfun f1\neq0$. For a given $f$ it is a finite computation, and it holds for the $46$ newforms of Computation~\ref{comp:constant}(3), for the $472$ newforms of Computation~\ref{comp:recipe}(3), and for the nine curves of Proposition~\ref{prop:kappaone}. Theorem~\ref{thm:normconstant} gives $\kappa_f=1$ without such a pair; where the pair exists, the two proofs of $\kappa_f=1$ are independent.
+\item \emph{The sign.} The sign of $\lambda_d(f)$ changes with the common sign of the weights of the genus. For two newforms $f$, $f'$ at the same genus, the sign of $\lambda_d(f)\lambda_d(f')$ does not depend on any choice. By Corollary~\ref{cor:coefd}, applied with $l$ and $\mathfrak e$ as in Proposition~\ref{prop:coefd} such that $c_f(l)\,c_{f'}(l)\neq0$, $\lambda_d(f)=\mathcal K(r,d,l)\,c^+_f(d)$ with $\mathcal K(r,d,l)$ independent of $f$; for $r\equiv3\pmod4$ and $\mathfrak e$ the Legendre symbol, $\mathcal K(r,d,l)=\pm1$, and the sign of $\lambda_d(f)\lambda_d(f')$ is that of $c^+_f(d)\,c^+_{f'}(d)$. We do not know a rule for the sign of $c^+_f(d)$.
+\item \emph{Forms with $\Lfun f1=0$.} Then $c_f(D)=0$ at every fundamental $-D$, and the first formula of Theorem~\ref{thm:twistvalue}(1) still gives $T_{f,d}(D)^2$. In Example~\ref{ex:seed389}, $c_e=0$ and $T_{e,5}\neq0$.
+\item \emph{Earlier formulas.} For prime level and weight $2$, the first formula of Theorem~\ref{thm:twistvalue}(1) is stated in~\cite[(3.1)]{MRVT2007}, where the proof is left to a later publication. The weight functions there~\cite[Def.~3.1 and Sec.~3.2]{MRVT2007} are defined as $w_x$ is, with the sign $\chi(\nrd x_i/\nrd I_i)$ for a generator $x_i$ of the ideal $I_i$ at $d$. According to~\cite[Sec.~9]{SirolliTornaria2021}, the construction of that paper agrees in this case with the one of~\cite{MRVT2007} and with a paper of Mao (Math.\ Z.\ 271 (2012)), which we have not read. We have compared our weights only with those of~\cite{SirolliTornaria2021}.
+\end{enumerate}
+\end{rem}

@@ -1,0 +1,267 @@
+\subsection{Powers of \texorpdfstring{$d$}{d}}\label{sec:dtower}
+
+In this subsection $D'\ge3$ with $D'\equiv0,3\pmod4$ and $d\nmid D'$; $-D'$ need not be a fundamental discriminant. Put $c=\leg{-D'}d$, so $c=\pm1$; since $d\equiv1\pmod4$, quadratic reciprocity gives $c=\chi(D')$, the number $\delta$ of Question~\ref{q:shiftclasses}. Corollary~\ref{cor:severalprimes}(2) gives $\ND{d^2D'}=(\mathcal M_d^2-c\,\mathcal M_d)\,\ND{D'}$, and Question~\ref{q:shiftclasses} asks whether $\ND{dD'}=\bigl((\mathcal M_d-c)\,\ND{D'}\bigr)^\dagger$. Here we find $\ND{d^aD'}$ for every $a$ (Theorem~\ref{thm:dtowerodd}); in particular the answer to Question~\ref{q:shiftclasses} is yes, for every $D'$ with $d\nmid D'$. Define polynomials $\mathcal Q^{(d)}_k(x,y)$ by
+\[
+\mathcal Q^{(d)}_0=1,\qquad\mathcal Q^{(d)}_1=x-y,\qquad\mathcal Q^{(d)}_{k+1}=x\,\mathcal Q^{(d)}_k-d\,\mathcal Q^{(d)}_{k-1},
+\]
+and $\mathcal Q^{(d)}_{-1}=\mathcal Q^{(d)}_{-2}=0$, and put, for $a\ge0$,
+\[
+\mathcal V_a(x)=\sum_{0\le i\le a/2}d^{\,i}\,\mathcal Q^{(d)}_{a-2i}(x,c).
+\]
+So $\mathcal V_0=1$, $\mathcal V_1=x-c$, $\mathcal V_2=x^2-cx$, $\mathcal V_3=x^3-cx^2-dx$ and $\mathcal V_4=x^4-cx^3-2dx^2+cdx+d^2$, and
+\[
+\sum_{k\ge0}\mathcal Q^{(d)}_k(x,c)\,X^k=\frac{1-cX}{1-xX+dX^2},\qquad\sum_{a\ge0}\mathcal V_a(x)\,X^a=\frac{1-cX}{(1-dX^2)(1-xX+dX^2)}.
+\]
+
+\emph{Kinds of planes.} We use the space $L/dL$, its radical $R(L)$, the set $\mathcal M_d(L)$ and the $d$-neighbours of Section~\ref{sec:dpart}, and the quotient $\mathcal E(L)=L/(L\cap dL^\#)$ of $L/dL$ by $R(L)$, a non-degenerate ternary space over $\F_d$. For $x\in L$ let $\bar x$ and $\hat x$ be its images in $L/dL$ and in $\mathcal E(L)$. A plane $U$ of $L$ is \emph{$d$-saturated} if its image $\bar U$ in $L/dL$ is a plane. Each plane $U$ lies in exactly one $d$-saturated plane $S$ with $[S:U]$ a power of $d$, namely the set of $x\in L$ with $d^kx\in U$ for some $k$; we call $S$ the saturation of $U$. A lattice of rank two over $\Z_d$ has $1+d+\dots+d^j$ sublattices of index $d^j$, and the determinant of $U$ is $[S:U]^2$ times that of $S$. So
+\begin{equation}\label{eq:dtowersat}
+\ND{d^aD'}=\sum_{0\le j\le a/2}(1+d+\dots+d^j)\,S_{a-2j},
+\end{equation}
+where $S_b(L)$ is the number of $d$-saturated planes of $L$ of determinant $d^bD'$; in particular $S_0=\ND{D'}$ and $S_1=\ND{dD'}$. A $d$-saturated plane $U$ of determinant $d^aD'$ with $a\ge1$ has a degenerate form on $\bar U$, and it is of exactly one of three kinds:
+\begin{itemize}
+\item[(R)] the form on $\bar U$ has rank one, and its radical is $R(L)$;
+\item[(P)] the form on $\bar U$ has rank one, and its radical is not $R(L)$;
+\item[(C)] the form on $\bar U$ is zero.
+\end{itemize}
+Let $N^{\mathrm R}_{dD'}(L)$ be the number of planes of $L$ of determinant $dD'$ and kind R (planes of determinant $dD'$ are $d$-saturated, as $d^2\nmid dD'$), and $N^{\mathrm C}_{d^bD'}(L)$ the number of $d$-saturated planes of $L$ of determinant $d^bD'$ and kind C. For $b=2$ and fundamental $-D'$ the kinds P and C are the kinds P and SC of Proposition~\ref{prop:dpart}.
+
+\begin{lem}\label{lem:dtowercount}
+Let $L\in\Gen$.
+\begin{enumerate}
+\item Planes of kind R have determinant $dD'$, and $d$-saturated planes of kind C have determinant $d^aD'$ with $a\ge2$.
+\item $(\mathcal M_d\ND{D'})(L)=N^{\mathrm C}_{d^2D'}(L)+(1+c)\,\ND{D'}(L)$.
+\item Let $a\ge2$. For a plane $W$ of $L$ let $n(W)$ be the number of $d$-neighbours of $L$ that contain $W$, and for a plane $U$ of $L$ let $o(U)$ be the number of points $\F_d\tilde z$ of the projective line of $U/dU$, with $z\in U$, such that $\bar z\neq0$, $\bar z\notin R(L)$, $\bil(z,U)\subset d\Z$ and $q(z)\in d^2\Z$. Then
+\[
+\sum_{L'}\ND{d^{a-2}D'}(L')=\sum_Uo(U)+\sum_Wn(W),
+\]
+the sums over the $d$-neighbours $L'$ of $L$, over the planes $U$ of $L$ of determinant $d^aD'$, and over the planes $W$ of $L$ of determinant $d^{a-2}D'$.
+\item Let $S$ be a $d$-saturated plane of $L$ of determinant $d^bD'$, and for $j\ge0$ let $o_j(S)$ and $n_j(S)$ be the sums of $o(U)$ and of $n(U)$ over the planes $U\subset S$ with $S/U$ cyclic of order $d^j$. Then $o(U)=0$ and $n(U)=d(d+1)$ for every plane $U\subset dS$, and $o_j(S)$ and $n_j(S)$ are as follows, where $[\,\cdot\,]$ is $1$ if the condition holds and $0$ otherwise:
+\begin{center}
+\begin{tabular}{lcccc}
+& $b=0$ & kind R & kind P & kind C\\[2pt]
+$o_0(S)$ & $0$ & $0$ & $[b\ge2]$ & $1+c\,[b=2]$\\
+$o_j(S)$, $j\ge1$ & $(1+c)\,d^{j-1}$ & $0$ & $d^j\,o_0(S)$ & $d^j\,o_0(S)$\\
+$n_0(S)$ & $0$ & $d(1+c)$ & $d$ & $d$\\
+$n_j(S)$, $j\ge1$ & $d^j(d+1)$ & $d^j(2d+1+cd)$ & $d^j(2d+1)$ & $d^j(2d+1)$
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:dtowercount} uses Lemma~\ref{lem:dsimilitude}, whose proof also gives the basis at $d$ used here.
+
+\begin{proof}
+We use the basis $x,y,w,z$ of $L_d$ from the proof of Lemma~\ref{lem:dsimilitude}: $q(x)=q(y)=0$, $\bil(x,y)=1$, the plane $\Z_dx+\Z_dy$, the vector $w$ and the vector $z$ are mutually orthogonal, $q(w)$ is a unit, $q(z)$ is $d$ times a unit, $q(w)\equiv q(z)/d$ modulo squares, $R(L)=\F_d\bar z$, and $\bil(z,L_d)\subset d\Z_d$. So $\mathcal E(L)$ is the hyperbolic plane on $\hat x,\hat y$ plus $\F_d\hat w$, with even Gram determinant $-2q(w)$. A non-degenerate binary space over $\F_d$ with even Gram determinant $m$ has $1+\leg{-m}d$ isotropic lines. If $u\in L$ and $\bar u$ spans $R(L)$, then $u\equiv sz$ modulo $dL_d$ with $s$ a unit, $\bil(u,L)\subset d\Z$, and $q(u)\equiv s^2q(z)\pmod{d^2}$, so $d\,\|\,q(u)$.
+
+\emph{(1).} Let $U$ be of kind R, with a basis $u,v$ such that $\bar u$ spans $R(L)$. Then $\bil(u,v)\in d\Z$, $q(v)$ is a unit and $d\,\|\,q(u)$, by the first paragraph of the proof, so $d$ divides the even Gram determinant $4q(u)q(v)-\bil(u,v)^2$ of $U$ exactly once. If $U$ is of kind C, then $\bil(U,U)\subset d\Z$, and $d^2$ divides the determinant.
+
+\emph{(2).} The left side is the number of pairs $(M,U)$ with $M\in\mathcal M_d(L)$ and $U$ a plane of $(M,q/d)$ of determinant $D'$, that is, a plane of $L$ of determinant $d^2D'$ with $\bar U\subset M/dL$. If $U$ is $d$-saturated, this means $\bar U=M/dL$; since $M/dL$ is totally isotropic, it holds for exactly one $M$ if $U$ is of kind C, by Lemma~\ref{lem:dsimilitude}(1), and for none if $U$ is of kind P. Otherwise $U$ has index $d$ in its saturation $S$, of determinant $D'$, so $\bar S$ is a plane with a non-degenerate form, and $\bar U$ is a line of $\bar S$; it is not $R(L)$, so $\bar U\subset M/dL$ for exactly one $M$ if $\bar U$ is isotropic and for none otherwise. The $d+1$ planes of index $d$ in $S$ correspond to the lines of $\bar S$, and $1+c$ of these are isotropic, since the even Gram determinant of $\bar S$ is $D'$ modulo $d$.
+
+\emph{(3).} The four conditions on $z$ in the definition of $o(U)$ depend only on the point $\F_d\tilde z$: the first two depend only on $\bar z$, and for a unit $\lambda$ and $u\in U$, if $\bil(z,U)\subset d\Z$, then $\bil(\lambda z+du,U)\subset d\Z$ and $q(\lambda z+du)=\lambda^2q(z)+\lambda d\,\bil(z,u)+d^2q(u)\equiv\lambda^2q(z)\pmod{d^2}$. Let $L'=\Z x'/d+L_{x'}$ be the $d$-neighbour at an isotropic line $\F_d\bar x'\neq R(L)$, so that $L\cap L'=L_{x'}$, and let $W'$ be a plane of $L'$ of determinant $d^{a-2}D'$. If $W'\subset L$, it is a plane $W$ of $L$ contained in $L'$; this gives the term $\sum_Wn(W)$. If not, $U=W'\cap L$ has index $d$ in $W'$, so it has determinant $d^aD'$. Let $u'\in W'\smallsetminus U$ and $z=du'$. Then $z\in U$, $\bar z$ spans $\F_d\bar x'$, $\bil(z,U)=d\,\bil(u',U)\subset d\Z$, $q(z)=d^2q(u')\in d^2\Z$, and $W'=U+\Z z/d$. The point $\F_d\tilde z$ of $U/dU$ is determined by $W'$, since $dW'/dU$ is a line, and it determines $L'$, the neighbour at $\F_d\bar z$. Conversely, if $z\in U$ has the four properties, then $z$ is a vector as in the definition of the $d$-neighbour $L'$ at $\F_d\bar z$, $U\subset L_z\subset L'$, and $U+\Z z/d$ is a plane of $L'$ of determinant $d^{a-2}D'$ whose intersection with $L$ is $U$, since $z/d\notin L$. This gives the term $\sum_Uo(U)$.
+
+\emph{(4), the planes $\bar S$.} If $b=0$, then $\bar S\cap R(L)=0$, $\hat S$ is a non-degenerate plane with $1+c$ isotropic points, and $\hat S^\perp$ is an anisotropic line. If $S$ is of kind R, with $u,v$ as in~(1), then $\bar S=R(L)+\F_d\bar v$, and $\hat v^\perp$ is a non-degenerate plane with $1+c$ isotropic points: modulo $d^2$, the determinant $dD'$ of $S$ is $4s^2q(z)q(v)$, so $q(v)\equiv D'q(z)/d\equiv D'q(w)$ modulo squares, and the even Gram determinant of $\hat v^\perp$ is $-2q(w)/(2q(v))\equiv-D'$ modulo squares, while $\leg{D'}d=c$. If $S$ is of kind P, then $\bar S\cap R(L)=0$, since otherwise the radical of $\bar S$ would be $R(L)$. Since $q(t)$ is a unit for some $t\in S$, locally at $d$ we have $S=\Z_ds_0\perp\Z_dt$ for some $s_0\in S$, and then $v_d(q(s_0))=b\ge1$; so $\hat S$ is a plane on which the form has rank one, with the isotropic radical $\F_d\hat s_0$, and $\hat S^\perp=\F_d\hat s_0$. If $S$ is of kind C, then $\bar S$ is totally isotropic, so $\bar S=R(L)+\F_d\bar x_0$ with $\hat x_0$ isotropic, by Lemma~\ref{lem:dsimilitude}(1); and $q/d$ is integral on $S$, with $q(u)/d$ a unit if $\bar u$ spans $R(L)$.
+
+\emph{(4), the values of $n$.} A plane $W$ lies in $L'$ if and only if $W\subset L_{x'}$, that is, $\bar x'\perp\bar W$. Each isotropic point of $\mathcal E(L)$ has above it $d$ isotropic lines of $L/dL$ other than $R(L)$, so $n(W)$ is $d$ times the number of isotropic points of $\mathcal E(L)$ orthogonal to $\hat W$. For $W=S$ this gives $n_0(S)$: $0$ if $b=0$; $d(1+c)$ for kind R; $d$ for kind P; and $d$ for kind C, since $\hat x_0^\perp$ has the radical $\F_d\hat x_0$ and rank one. If $S/W$ is cyclic of order $d^j\ge d$, then $W=\Z z_0+d^jS$ with $z_0\in S$ and $\bar z_0\neq0$; the $d^j+d^{j-1}$ such $W$ correspond to the points of the projective line over $\Z/d^j$, with $d^{j-1}$ of them above each point $\F_d\bar z_0$ of $\bar S$, and $n(W)$ depends only on $\F_d\bar z_0$: it is $d(d+1)$ if $\bar z_0\in R(L)$, and otherwise $d$ times the number of isotropic points orthogonal to $\hat z_0$. Sum over the $d+1$ points of $\bar S$. If $\bar S\cap R(L)=0$, an isotropic point is orthogonal to one point of $\bar S$, or to all $d+1$ if it lies in $\hat S^\perp$; this gives $n_j(S)=d^{j-1}\cdot d(d+1)$ if $b=0$, and $d^{j-1}\cdot d(2d+1)$ for kind P. For kinds R and C the point $R(L)$ gives $d(d+1)$, and the other $d$ points give $d(1+c)$ and $d$ each. If $W\subset dS$, then $\bar W=0$ and $n(W)=d(d+1)$.
+
+\emph{(4), the values of $o$.} For $U=S$ the projective line of $U/dU$ is that of $\bar S$, and $\bil(z,S)\subset d\Z$ says that $\bar z$ lies in the radical of $\bar S$. So $o_0(S)=0$ if $b=0$ and for kind R. For kind P, $\bar z\in\F_d\bar s_0$, and $q(s_0)\in d^2\Z$ if and only if $b\ge2$. For kind C, every $\bar z\neq0$ is in the radical, $\F_d\bar z\neq R(L)$ excludes one point, and $q(z)\in d^2\Z$ says that $\bar z$ is a zero of the form $q/d$ modulo $d$ on $\bar S$; this form has even Gram determinant $d^{b-2}D'$ and is not zero at $R(L)$, so it has $1+c$ zeros if $b=2$ and exactly one if $b\ge3$, none of them at $R(L)$. Now let $S/U$ be cyclic of order $d^j\ge d$, $U=\Z z_0+d^jS$, and let $t\in S$ complete $z_0$ to a basis of $S$ locally at $d$. The points of the projective line of $U/dU$ are $\F_d(z_0+\lambda d^jt)$ with $\lambda\in\F_d$, and $\F_dd^jt$, whose image in $L/dL$ is $0$. For $z=z_0+\lambda d^jt$ we have $\bar z=\bar z_0$; $\bil(z,U)\subset d\Z$ if and only if $\bar z_0$ is isotropic; and $q(z)\equiv q(z_0)+\lambda d^j\bil(z_0,t)\pmod{d^2}$. If $b=0$, the isotropic $\bar z_0$ form $1+c$ points; for $j=1$, $\bil(z_0,t)$ is a unit, so exactly one $\lambda$ qualifies; for $j\ge2$ and $c=1$, $S$ is a hyperbolic plane over $\Z_d$ on vectors $e,f$, the lifts of $\F_d\bar e$ are $\Z(e+\mu f)+d^jS$ with $d\mid\mu$, $\mu$ modulo $d^j$, and $q(e+\mu f)=\mu$, so $d^{j-2}$ of the $d^{j-1}$ lifts qualify, each with $d$ points. This gives $o_j(S)=(1+c)d^{j-1}$. For kind R no point of $\bar S$ other than $R(L)$ is isotropic, so $o_j(S)=0$. For kind P, $\bar z_0\in\F_d\bar s_0$, the lifts are $z_0=s_0+\mu t$ with $d\mid\mu$, and $\bil(s_0,t)=0$, so $q(z)\equiv q(s_0)\pmod{d^2}$ for every $\lambda$; this gives $d^{j-1}\cdot d$ if $b\ge2$ and $0$ if $b=1$. For kind C, $\bil(z_0,t)\in d\Z$, so $q(z)\in d^2\Z$ if and only if $\bar z_0$ is a zero of $q/d$ modulo $d$, which depends only on the point; this gives $d^{j-1}\cdot d\cdot o_0(S)$. Finally, if $U\subset dS$, then $\bar U=0$ and $o(U)=0$.
+\end{proof}
+
+\begin{thm}\label{thm:dtower}
+Let $\mathfrak S(X)=\sum_{a\ge0}S_a\,X^a$, a power series whose coefficients are functions on the classes of $\Gen$. Then
+\[
+\bigl(1-(\mathcal M_d^2-2d)X^2+d^2X^4\bigr)\,\mathfrak S(X)=(1-X^2)\Bigl(\bigl(1+(d-c\,\mathcal M_d)X^2\bigr)\ND{D'}+X\bigl(\ND{dD'}-c\,d\,X^2N^{\mathrm R}_{dD'}\bigr)\Bigr).
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:dtower} uses Lemma~\ref{lem:dsimilitude}, by Lemma~\ref{lem:dtowercount}.
+
+\begin{proof}
+Let $\mathfrak N(X)=\sum_a\ND{d^aD'}X^a$, so that $(1-X^2)(1-dX^2)\,\mathfrak N=\mathfrak S$ by~\eqref{eq:dtowersat}. Put $\mathfrak V=\mathfrak S-\ND{D'}-X\ND{dD'}$, the series of the $d$-saturated planes of determinant $d^aD'$ with $a\ge2$, and $\gamma=X^2/(1-dX^2)=\sum_{j\ge1}d^{j-1}X^{2j}$. By Lemma~\ref{lem:dsimilitude}(3) the left side of Lemma~\ref{lem:dtowercount}(3) is $\bigl((\mathcal M_d^2-d-1)\ND{d^{a-2}D'}\bigr)(L)$. Multiply Lemma~\ref{lem:dtowercount}(3) by $X^a$, sum over $a\ge2$, and evaluate the right side with Lemma~\ref{lem:dtowercount}(4), grouping the planes by their saturation $S$ and the index $d^j$. The planes inside $dL$ are the planes $dW_1$; they have $o=0$ and $n=d(d+1)$ by Lemma~\ref{lem:dtowercount}(4), and they give the last term $d(d+1)X^6\mathfrak N$ below. The kinds P and C have the same values of $n_j$, and the same values of $o_j$ except for kind C with $b=2$; for the planes of determinant $dD'$ we use $(1+c)N^{\mathrm R}_{dD'}+N^{\mathrm P}=\ND{dD'}+cN^{\mathrm R}_{dD'}$ and $(2d+1+cd)N^{\mathrm R}_{dD'}+(2d+1)N^{\mathrm P}=(2d+1)\ND{dD'}+cd\,N^{\mathrm R}_{dD'}$, where $N^{\mathrm P}=\ND{dD'}-N^{\mathrm R}_{dD'}$. This gives
+\begin{multline*}
+(\mathcal M_d^2-d-1)X^2\mathfrak N=\frac{\mathfrak V+cX^2N^{\mathrm C}_{d^2D'}}{1-dX^2}+(1+c)\gamma\ND{D'}+dX^2\mathfrak V+dX^3\bigl(\ND{dD'}+cN^{\mathrm R}_{dD'}\bigr)\\
++X^2\gamma\Bigl(d(d+1)\ND{D'}+dX\bigl((2d+1)\ND{dD'}+cd\,N^{\mathrm R}_{dD'}\bigr)+d(2d+1)\mathfrak V\Bigr)+d(d+1)X^6\mathfrak N.
+\end{multline*}
+Multiply by $1-dX^2$, substitute $(1-dX^2)\mathfrak N=\mathfrak S/(1-X^2)$ and $\mathfrak V=\mathfrak S-\ND{D'}-X\ND{dD'}$, and use $N^{\mathrm C}_{d^2D'}=(\mathcal M_d-1-c)\ND{D'}$ from Lemma~\ref{lem:dtowercount}(2) and $c^2=1$. Collecting terms gives
+\begin{multline*}
+\frac{X^2\bigl(\mathcal M_d^2-d-1-d(d+1)X^4\bigr)}{1-X^2}\,\mathfrak S=\bigl(1+dX^2+d(d+1)X^4\bigr)\mathfrak S\\
+-\bigl(1+(d-c\mathcal M_d)X^2\bigr)\ND{D'}-X\bigl(\ND{dD'}-cdX^2N^{\mathrm R}_{dD'}\bigr).
+\end{multline*}
+Multiplying by $1-X^2$ gives the theorem, since
+\[
+(1-X^2)\bigl(1+dX^2+d(d+1)X^4\bigr)-X^2\bigl(\mathcal M_d^2-d-1-d(d+1)X^4\bigr)=1-(\mathcal M_d^2-2d)X^2+d^2X^4.
+\]
+\end{proof}
+
+\begin{cor}\label{cor:dtower}\leavevmode
+\begin{enumerate}
+\item For every even $a\ge0$, $\ND{d^aD'}=\mathcal V_a(\mathcal M_d)\,\ND{D'}$ and $S_a=\bigl(\mathcal Q^{(d)}_a-\mathcal Q^{(d)}_{a-2}\bigr)(\mathcal M_d,c)\,\ND{D'}$.
+\item For odd $a$, $\ND{d^aD'}$ is determined by $\ND{dD'}$ and $N^{\mathrm R}_{dD'}$; for instance $\ND{d^3D'}=(\mathcal M_d^2-d)\,\ND{dD'}-c\,d\,N^{\mathrm R}_{dD'}$.
+\item The following are equivalent: (i) $\ND{d^aD'}=\bigl(\mathcal V_a(\mathcal M_d)\,\ND{D'}\bigr)^\dagger$ for every odd $a$; (ii) this holds for $a=1$ and $a=3$; (iii) $\ND{dD'}=\bigl((\mathcal M_d-c)\,\ND{D'}\bigr)^\dagger$ and $N^{\mathrm R}_{dD'}=\ND{D'}^\dagger$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:dtower} uses Theorem~\ref{thm:dtower}; (3) also uses Lemma~\ref{lem:dagger}.
+
+\begin{proof}
+Multiplying the numerator and the denominator by $1+xX+dX^2$ gives
+\[
+\frac{1-cX}{1-xX+dX^2}=\frac{1+(d-cx)X^2+X\bigl(x-c-cdX^2\bigr)}{1-(x^2-2d)X^2+d^2X^4}.
+\]
+\emph{(1).} The even part of Theorem~\ref{thm:dtower} says that $\bigl(1-(\mathcal M_d^2-2d)X^2+d^2X^4\bigr)\sum_{a\text{ even}}S_aX^a=(1-X^2)\bigl(1+(d-c\mathcal M_d)X^2\bigr)\ND{D'}$. By the display, the series $(1-X^2)\sum_{k\text{ even}}\mathcal Q^{(d)}_k(\mathcal M_d,c)\,\ND{D'}X^k$ satisfies the same identity; since $1-(\mathcal M_d^2-2d)X^2+d^2X^4$ has constant term $1$, the two series agree, which is the statement for $S_a$. The statement for $\ND{d^aD'}$ follows, since $\sum_a\ND{d^aD'}X^a=\mathfrak S/\bigl((1-X^2)(1-dX^2)\bigr)$.
+
+\emph{(2).} The odd part of Theorem~\ref{thm:dtower} determines $S_a$ for odd $a$ from $\ND{dD'}$ and $N^{\mathrm R}_{dD'}$, and then~\eqref{eq:dtowersat} determines $\ND{d^aD'}$. The coefficient of $X^3$ gives $S_3=(\mathcal M_d^2-2d-1)\ND{dD'}-cd\,N^{\mathrm R}_{dD'}$, and $\ND{d^3D'}=S_3+(1+d)S_1$.
+
+\emph{(3).} The map $v\mapsto v^\dagger$ commutes with $\mathcal M_d$: for $M\in\mathcal M_d(L)$ the lattice $J(M)$ of Section~\ref{sec:rpart}, formed with $q/d$, agrees with $J(L)$ at $r$ and with $M$ at every other prime, so, as in the proof of Corollary~\ref{cor:rpart}(3), the elements of $\mathcal M_d(L^\dagger)$ are the lattices $J(M)$ with $M\in\mathcal M_d(L)$, with the form $q/(rd)$. By the display, (i) says that $\sum_{a\text{ odd}}S_aX^a=(1-X^2)\,X\bigl(\mathcal M_d-c-cdX^2\bigr)\ND{D'}^\dagger\big/\bigl(1-(\mathcal M_d^2-2d)X^2+d^2X^4\bigr)$, and by Theorem~\ref{thm:dtower} this holds if and only if $\ND{dD'}-cdX^2N^{\mathrm R}_{dD'}=\bigl(\mathcal M_d-c-cdX^2\bigr)\ND{D'}^\dagger$, which is~(iii). Clearly (i) implies (ii). If (ii) holds, the case $a=1$ is the first statement of~(iii), and then, by~(2) and $\mathcal V_3=(x^2-d)(x-c)-cd$, the case $a=3$ says that $cd\,N^{\mathrm R}_{dD'}=cd\,\ND{D'}^\dagger$.
+\end{proof}
+
+\begin{lem}\label{lem:dtowerlevelone}
+Let $L\in\Gen$. Then $\ND{dD'}(L)=\bigl((\mathcal M_d-c)\,N^{\mathrm R}_{dD'}\bigr)(L)$. So the planes of $L$ of determinant $dD'$ and kind P number $\bigl((\mathcal M_d-1-c)\,N^{\mathrm R}_{dD'}\bigr)(L)$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:dtowerlevelone} uses Lemma~\ref{lem:dsimilitude}, whose proof gives the basis at $d$ used here.
+
+\begin{proof}
+A plane of determinant $dD'$ is $d$-saturated, since $d^2\nmid dD'$, so it is of kind R or P by Lemma~\ref{lem:dtowercount}(1). The number $\bigl(\mathcal M_dN^{\mathrm R}_{dD'}\bigr)(L)$ is the number of pairs $(M,U')$ with $M\in\mathcal M_d(L)$ and $U'$ a plane of $(M,q/d)$ of determinant $dD'$ and kind R. We show that each plane $S$ of $L$ of determinant $dD'$ gives $1+c$ such pairs if it is of kind R, and one if it is of kind P. Then $\mathcal M_dN^{\mathrm R}_{dD'}=(1+c)\,N^{\mathrm R}_{dD'}+\bigl(\ND{dD'}-N^{\mathrm R}_{dD'}\bigr)$, which is the lemma.
+
+\emph{The radical of $M$.} Let $M\in\mathcal M_d(L)$. Take the basis $x,y,w,z$ of $L_d$ of the proof of Lemma~\ref{lem:dsimilitude} with $M/dL=R(L)+\F_d\bar x$. Then $M_d$ has the basis $x,dy,z,dw$, and the radical $R(M)$ of $M/dM$ with the form $q/d$ is spanned by the class of $dw$ (proof of Lemma~\ref{lem:dsimilitude}(3)). For $v=\alpha x+\beta y+\gamma w+\delta z\in L_d$, the class of $dv$ in $M/dM$ is that of $\beta\,dy+\gamma\,dw$, and $v\in M_d$ if and only if $d$ divides $\beta$ and $\gamma$. Since $\beta=\bil(v,x)$, we get:
+\begin{itemize}
+\item[$(\ast)$] if $v\in L_d\smallsetminus M_d$, the class of $dv$ in $M/dM$ spans $R(M)$ if and only if $d\mid\bil(v,x)$.
+\end{itemize}
+Modulo $d$, $\bil(v,x)$ depends only on $\hat v$ and $\hat x$, as $\bil(L,L\cap dL^\#)\subset d\Z$. Here $\F_d\hat x$ is the isotropic point of $\mathcal E(L)$ that corresponds to $M$ by Lemma~\ref{lem:dsimilitude}(1), and every isotropic point of $\mathcal E(L)$ corresponds to exactly one $M$.
+
+\emph{The pairs.} Let $(M,U')$ be a pair as above, and let $S$ be the saturation of $U'$ in $L$, as defined before~\eqref{eq:dtowersat}. Since $d^2\nmid dD'$, the plane $U'$ is $d$-saturated in $(M,q/d)$; its saturation in $M$ is $S\cap M$, so $U'=S\cap M$. As $dS\subset dL\subset M$, we get $dS\subset U'$, so $[S:U']$ divides $d^2$. For the form $q$, $U'$ has determinant $d^3D'$ and $S$ has determinant $d^3D'/[S:U']^2$, so $[S:U']\neq d^2$.
+\begin{itemize}
+\item Suppose $[S:U']=1$. Then $\bar U'\subset M/dL$ is a plane, so $\bar U'=M/dL$, that is, $U'+dL=M$.
+\item The image of $U'$ in $M/dM$ is a plane. It spans $M/dM$ together with $dL/dM$, which is a plane as $[L:M]=d^2$, so it meets $dL/dM$ only in $0$.
+\item But $R(M)\subset dL/dM$. So the image of $U'$ does not contain $R(M)$, and $U'$ is not of kind R, a contradiction.
+\end{itemize}
+Hence $[S:U']=d$, and $S$ is a plane of $L$ of determinant $dD'$ with $[S:S\cap M]=d$. Conversely, if $S$ is such a plane and $M\in\mathcal M_d(L)$ has $[S:S\cap M]=d$, then $S\cap M$ has determinant $d^2\cdot dD'$ for $q$, so determinant $dD'$ for $q/d$. So the pairs are the pairs $(M,S\cap M)$, where $S$ is a plane of $L$ of determinant $dD'$, $[S:S\cap M]=d$, and $S\cap M$ is of kind R in $(M,q/d)$; here $S$ is the saturation of $S\cap M$, so distinct $(M,S)$ give distinct pairs. Since $S$ is $d$-saturated, $S\cap dL=dS$, so $(S\cap M)/dS\cong\bar S\cap(M/dL)$.
+
+\emph{Kind R.} Let $S$ be of kind R, with the basis $u,v$ of $S_d$ of the proof of Lemma~\ref{lem:dtowercount}(1): $\bar u$ spans $R(L)$, $q(v)$ is a unit, $\bil(u,v)\in d\Z_d$, and $d\,\|\,q(u)$ (first paragraph of that proof). Let $M\in\mathcal M_d(L)$.
+\begin{itemize}
+\item $u\in L\cap dL^\#\subset M$, and $v\notin M$, as $q$ is divisible by $d$ on $M$. So $S\cap M$ has the basis $u,dv$ locally at $d$, and $[S:S\cap M]=d$.
+\item For the form $q/d$, $q(u)/d$ is a unit, $\bil(u,dv)/d=\bil(u,v)\in d\Z_d$, and $q(dv)/d=d\,q(v)\in d\Z_d$. So the form on the image of $S\cap M$ in $M/dM$ has rank one, and its radical is spanned by the class of $dv$.
+\item By~$(\ast)$, this radical is $R(M)$ if and only if $\hat x\perp\hat v$, that is, if and only if the isotropic point of $\mathcal E(L)$ that corresponds to $M$ lies in $\hat v^\perp$.
+\end{itemize}
+As in the proof of Lemma~\ref{lem:dtowercount}(4), $\hat v^\perp$ is a non-degenerate plane with $1+c$ isotropic points. So $S$ gives $1+c$ pairs.
+
+\emph{Kind P.} Let $S$ be of kind P. As in the proof of Lemma~\ref{lem:dtowercount}(4), $\bar S\cap R(L)=0$, and $S_d=\Z_ds_0\perp\Z_dt$ with $q(t)$ a unit and $d\,\|\,q(s_0)$.
+\begin{itemize}
+\item Let $M\in\mathcal M_d(L)$. The form $q$ vanishes modulo $d$ on $\bar S\cap(M/dL)$, and $q(\alpha s_0+\beta t)\equiv\beta^2q(t)\pmod d$. So $\bar S\cap(M/dL)$ is $\F_d\bar s_0$ if $\bar s_0\in M/dL$, and $0$ otherwise.
+\item The line $\F_d\bar s_0$ is isotropic and is not $R(L)$, so by Lemma~\ref{lem:dsimilitude}(1) it lies in $M_0/dL$ for exactly one $M_0\in\mathcal M_d(L)$. For $M\neq M_0$ we get $[S:S\cap M]=d^2$.
+\item For $M_0$ the basis above has $\hat x\in\F_d\hat s_0$, and $S\cap M_0$ has the basis $s_0,dt$ locally at $d$. For the form $q/d$, $q(s_0)/d$ is a unit, $\bil(s_0,dt)/d=0$, and $q(dt)/d\in d\Z_d$. So the radical of the form on the image of $S\cap M_0$ in $M_0/dM_0$ is spanned by the class of $dt$.
+\item Here $t\notin M_0$, and $\bil(t,x)\equiv0\pmod d$, because $\hat x\in\F_d\hat s_0$ and $\bil(t,s_0)=0$. By~$(\ast)$ the radical is $R(M_0)$.
+\end{itemize}
+So $S$ gives one pair.
+\end{proof}
+
+\begin{lem}\label{lem:dtowercomplement}
+Let $L\in\Gen$. Call a plane $Y$ of $L$ \emph{saturated} if $(Y\otimes\Q)\cap L=Y$, and a plane $Y$ of $L^\dagger$ \emph{saturated} if $(Y\otimes\Q)\cap J(L)=Y$. Orthogonal complements are taken in $L\otimes\Q$.
+\begin{enumerate}
+\item Let $D''\ge1$ with $d\nmid D''$, and define the kinds of the planes of determinant $dD''$ as above, with $D''$ in place of $D'$. Then $U\mapsto U^\perp\cap J(L)$ is a bijection from the saturated planes of $L$ of determinant $dD''$ and kind R onto the saturated planes of $L^\dagger$ of determinant $D''$. Its inverse is $W\mapsto W^\perp\cap L$.
+\item $N^{\mathrm R}_{dD'}=\ND{D'}^\dagger$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:dtowercomplement} uses Lemma~\ref{lem:dagger} and Lemma~\ref{lem:dsimilitude}.
+
+\begin{proof}
+Write $\det Y$ for the determinant of a plane $Y$ of $L$, and $\det_{q/r}Y$ for the determinant of a plane $Y$ of $L^\dagger$, for the form $q/r$. For a plane of $J(L)$ and a prime $\ell\neq r$, the two have the same $\ell$-adic valuation.
+
+If $U$ is a saturated plane of $L$, then $W=U^\perp\cap J(L)$ is a saturated plane of $L^\dagger$, and $W^\perp\cap L=(U\otimes\Q)\cap L=U$. If $W$ is a saturated plane of $L^\dagger$, then $U=W^\perp\cap L$ is a saturated plane of $L$, and $U^\perp\cap J(L)=W$. So the two maps are inverse bijections between the saturated planes of $L$ and those of $L^\dagger$. Let $U$ be a saturated plane of $L$, and $W=U^\perp\cap J(L)$. We show:
+\begin{itemize}
+\item[(i)] $v_\ell(\det U)=v_\ell(\det_{q/r}W)$ for every prime $\ell\nmid dr$;
+\item[(ii)] $d\nmid\det_{q/r}W$ if and only if $d\,\|\,\det U$ and $U$ is of kind R;
+\item[(iii)] $v_r(\det U)=v_r(\det_{q/r}W)$.
+\end{itemize}
+
+\emph{(i).} Here $J(L)_\ell=L_\ell$, and $L_\ell$ is unimodular for $\bil$, as its determinant $dr^2$ is prime to $\ell$.
+\begin{itemize}
+\item As $U$ is saturated, $U_\ell$ is a direct summand of $L_\ell$. So every linear form on $U_\ell$ is $x\mapsto\bil(y,x)$ for some $y\in L_\ell$.
+\item Hence $y\mapsto\bil(y,\cdot)|_{U_\ell}$ maps $L_\ell$ onto the dual lattice of $U_\ell$, with kernel $W_\ell$. So $L_\ell/(U_\ell\perp W_\ell)$ is isomorphic to the quotient of the dual lattice of $U_\ell$ by $U_\ell$, a group of order $\ell^{v_\ell(\det U)}$.
+\item As $W$ is saturated and $W^\perp\cap L=U$, the same holds with $U$ and $W$ exchanged. So $v_\ell(\det U)=v_\ell(\det W)=v_\ell(\det_{q/r}W)$.
+\end{itemize}
+
+\emph{(ii).} Here $J(L)_d=L_d$, and $r$ is a unit at $d$.
+\begin{itemize}
+\item Suppose $d\,\|\,\det U$ and $U$ is of kind R. Take $u,v$ as in the proof of Lemma~\ref{lem:dtowercount}(1). Replacing $u$ by $u-\bigl(\bil(u,v)/2q(v)\bigr)v$ does not change $\bar u$, as $\bil(u,v)\in d\Z_d$, so we may assume $\bil(u,v)=0$.
+\item For $y\in L_d$, $\bil(y,u)\in d\Z_d$ because $\bar u\in R(L)$, and $v_d(2q(u))=1$, while $2q(v)$ is a unit. So the orthogonal projection $\bigl(\bil(y,u)/2q(u)\bigr)u+\bigl(\bil(y,v)/2q(v)\bigr)v$ of $y$ lies in $U_d$.
+\item Hence $L_d=U_d\perp W_d$, and $v_d(\det_{q/r}W)=v_d(dr^2)-v_d(\det U)=0$.
+\item Conversely, if $d\nmid\det_{q/r}W$, then $W_d$ is unimodular, so $L_d=W_d\perp U_d$ and $v_d(\det U)=v_d(dr^2)=1$.
+\item Then $L/dL$ is the orthogonal sum of $\bar U$ and the non-degenerate plane $\bar W$. So the radical $R(L)$ of $L/dL$ is the radical of the form on $\bar U$, and $U$ is of kind R.
+\end{itemize}
+
+\emph{(iii).} Write $J=J(L)_r$. By the proof of Lemma~\ref{lem:dagger}(1), $J/rL_r$ is the radical of $L_r/rL_r$, so $\bil(J,L_r)\subset r\Z_r$.
+\begin{itemize}
+\item Since $r$ is odd, $U_r$ has an orthogonal basis $e_1,e_2$. As $U$ is saturated, $e_i\notin rL_r$, so $v_r(q(e_i))\le1$ by Lemma~\ref{lem:dagger}(1). Let $k$ be the number of $i$ with $r\mid q(e_i)$. Then $v_r(\det U)=v_r\bigl(4q(e_1)q(e_2)\bigr)=k$.
+\item Let $y=\alpha_1e_1+\alpha_2e_2\in U_r\cap J$. Then $\bil(y,e_i)=2\alpha_iq(e_i)\in r\Z_r$, so $r\mid\alpha_i$ when $q(e_i)$ is a unit. Conversely, such $y$ have $r\mid q(y)$.
+\item So $U_r\cap J$ has the orthogonal basis $f_1,f_2$, with $f_i=re_i$ if $q(e_i)$ is a unit and $f_i=e_i$ otherwise. The valuation $v_r(q(f_i)/r)$ is $1$ in the first case and $0$ in the second, so $v_r\bigl(\det_{q/r}(U_r\cap J)\bigr)=2-k$.
+\item Let $y\in J$. In the orthogonal projection of $y$ to $U_r\otimes\Q_r$, the coefficient of $f_i$ is $\bil(y,f_i)/2q(f_i)$. In the first case this is $\bil(y,e_i)/2rq(e_i)$, and in the second it is $\bil(y,e_i)/2q(e_i)$ with $v_r(q(e_i))=1$. Since $\bil(y,e_i)\in r\Z_r$, it lies in $\Z_r$ in both cases.
+\item So $J=(U_r\cap J)\perp W_r$. By Lemma~\ref{lem:dagger}(2), $v_r(\det_{q/r}J)=v_r(dr^2)=2$, so $v_r(\det_{q/r}W)=2-(2-k)=k$.
+\end{itemize}
+
+\emph{(1).} Let $U$ be a saturated plane of $L$ of determinant $dD''$ and kind R, and $W=U^\perp\cap J(L)$. By~(i)--(iii), $\det_{q/r}W$ and $D''$ have the same $\ell$-adic valuation at every prime $\ell$, so $\det_{q/r}W=D''$. Conversely, let $W$ be a saturated plane of $L^\dagger$ of determinant $D''$, and $U=W^\perp\cap L$. By~(ii), $d\,\|\,\det U$ and $U$ is of kind R, and by~(i) and~(iii), $\det U=dD''$.
+
+\emph{(2).} Every plane $Y$ of $L$ lies in exactly one saturated plane, namely $(Y\otimes\Q)\cap L$, with some index $m$, and $\det Y$ is $m^2$ times the determinant of that plane. Conversely, a saturated plane contains, for each $m$, as many planes of index $m$ as $\Z^2$ has subgroups of index $m$. The same holds for $L^\dagger$.
+\begin{itemize}
+\item If $\det Y=dD'$, then $d\nmid m$, since $d^2\nmid dD'$. So $Y$ and its saturated plane have the same image in $L/dL$, and they are of the same kind.
+\item Hence $N^{\mathrm R}_{dD'}(L)$ is the sum, over the $m\ge1$ with $m^2\mid D'$, of the number of subgroups of index $m$ of $\Z^2$ times the number of saturated planes of $L$ of determinant $dD'/m^2$ and kind R.
+\item In the same way, $\ND{D'}(L^\dagger)$ is the same sum with the number of saturated planes of $L^\dagger$ of determinant $D'/m^2$ in place of the last number.
+\item These numbers agree by~(1) with $D''=D'/m^2$.
+\end{itemize}
+Since $L_i^\dagger\cong L_{i^\dagger}$, this is~(2).
+\end{proof}
+
+\begin{comp}\label{comp:dtowercomplement}
+Lemma~\ref{lem:dtowercomplement}(1) was checked plane by plane in exact arithmetic, with the prediction fixed before the run.
+\begin{itemize}
+\item The genera were $(d,r)=(13,3)$, $(13,17)$ and $(29,5)$, with $h=2$, $16$ and $6$.
+\item The cases were every class and every $D''\equiv0,3\pmod4$ with $d\nmid D''$ and $dD''\le1000$, $1000$ and $1500$, respectively: $798$ cases, of which $80$ have $r\mid D''$.
+\item For each saturated plane $U$ of $L$ of determinant $dD''$ and kind R, the program computed $U^\perp\cap J(L)$, in coordinates of $J(L)$.
+\end{itemize}
+In every case each image is a plane of $L^\dagger$ of determinant $D''$, the map is injective, and the number of these planes $U$ equals the number of saturated planes of $L^\dagger$ of determinant $D''$.
+\begin{itemize}
+\item Such planes exist in $183$ of the cases, $899$ planes in all.
+\item In $52$ of these $183$ cases $r\mid D''$, with $267$ planes in all.
+\item In $69$ of these $183$ cases $-D''$ is not a fundamental discriminant.
+\end{itemize}
+A second program, written separately and with its prediction fixed first, checked both lemmas lattice by lattice at $(d,r)=(5,11)$, $(13,3)$, $(17,19)$ and $(29,7)$, on a lattice $L_0$ of each genus, on $L_0^\dagger$, on the lattices $(M,q/d)$ with $M\in\mathcal M_d$ of these two, and on their images under $L\mapsto L^\dagger$: Lemma~\ref{lem:dtowerlevelone} in $228$ cases, and Lemma~\ref{lem:dtowercomplement} in $3292$ cases, with $7201$ planes. All hold. These runs are not part of the package.
+\end{comp}
+
+\begin{thm}[powers of $d$]\label{thm:dtowerodd}
+$\ND{dD'}=\bigl((\mathcal M_d-c)\,\ND{D'}\bigr)^\dagger$ and $N^{\mathrm R}_{dD'}=\ND{D'}^\dagger$. Hence, for every $a\ge0$,
+\[
+\ND{d^aD'}=\bigl(\mathcal V_a(\mathcal M_d)\,\ND{D'}\bigr)^{\dagger^a}\quad\text{and}\quad S_a=\Bigl(\bigl(\mathcal Q^{(d)}_a-\mathcal Q^{(d)}_{a-2}\bigr)(\mathcal M_d,c)\,\ND{D'}\Bigr)^{\dagger^a},
+\]
+where $v^{\dagger^a}$ is $v^\dagger$ for odd $a$ and $v$ for even $a$.
+\end{thm}
+
+The proof of Theorem~\ref{thm:dtowerodd} uses Lemma~\ref{lem:dsimilitude} and Lemma~\ref{lem:dagger}, by Lemmas~\ref{lem:dtowerlevelone} and~\ref{lem:dtowercomplement} and Corollary~\ref{cor:dtower}. It was formulated as a conjecture before these lemmas were proved, and tested in Computation~\ref{comp:dtower}.
+
+\begin{proof}
+By Lemma~\ref{lem:dtowercomplement}(2), $N^{\mathrm R}_{dD'}=\ND{D'}^\dagger$. By Lemma~\ref{lem:dtowerlevelone}, and since $v\mapsto v^\dagger$ commutes with $\mathcal M_d$ (proof of Corollary~\ref{cor:dtower}(3)), $\ND{dD'}=(\mathcal M_d-c)\,\ND{D'}^\dagger=\bigl((\mathcal M_d-c)\,\ND{D'}\bigr)^\dagger$. So~(iii) of Corollary~\ref{cor:dtower}(3) holds, which gives the formula for $\ND{d^aD'}$ for every odd $a$; by its proof, $\sum_{a\text{ odd}}S_aX^a$ is $(1-X^2)\,X\bigl(\mathcal M_d-c-cdX^2\bigr)\ND{D'}^\dagger\big/\bigl(1-(\mathcal M_d^2-2d)X^2+d^2X^4\bigr)$, which, by the generating function of the $\mathcal Q^{(d)}_k$ at the start of this subsection, is $(1-X^2)\sum_{k\text{ odd}}\mathcal Q^{(d)}_k(\mathcal M_d,c)\,\ND{D'}^\dagger X^k$, and this is the formula for $S_a$. For even $a$ both formulas are Corollary~\ref{cor:dtower}(1).
+\end{proof}
+
+The first statement answers Question~\ref{q:shiftclasses}, there for fundamental $-D'$. By the second statement, which is Lemma~\ref{lem:dtowercomplement}(2), the planes of determinant $dD'$ of kind R number $\ND{D'}^\dagger$, and by Lemma~\ref{lem:dtowerlevelone} those of kind P number $\bigl((\mathcal M_d-c-1)\,\ND{D'}\bigr)^\dagger$.
+
+\begin{rem}\label{rem:dtower}\leavevmode
+\begin{enumerate}
+\item \emph{Which $D$ are covered.} Let $D=\mathfrak f^2D_1$ with $\mathfrak f$ odd and $-D_1$ a fundamental discriminant, and let $d^j\,\|\,\mathfrak f$. If $d\nmid D_1$, then $D=d^{2j}D'$ with $D'=(\mathfrak f/d^j)^2D_1$ and $d\nmid D'$, and Corollary~\ref{cor:dtower}(1) gives $\ND D=\mathcal V_{2j}(\mathcal M_d)\,\ND{D'}$. If $d\mid D_1$, then $D=d^{2j+1}D'$ with $D'=(\mathfrak f/d^j)^2D_1/d$, and Theorem~\ref{thm:dtowerodd} gives $\ND D=\bigl(\mathcal V_{2j+1}(\mathcal M_d)\,\ND{D'}\bigr)^\dagger$. So the cases $d\mid\mathfrak f$ with $d\mid D_1$, and $d^2\mid\mathfrak f$, left open in Remark~\ref{rem:severalprimes}(2), are closed. Even $\mathfrak f$ is covered by Proposition~\ref{prop:ptwo}.
+\item \emph{How the formula was found.} On a tree in which every vertex has $d+1$ neighbours, let $T$ be the adjacency operator and $O$ a vertex or a line, that is, a path without ends; put $c=-1$ for a vertex and $c=1$ for a line. Then $\mathcal Q^{(d)}_n(T,c)$ applied to the indicator function of $O$ is the indicator function of the vertices at distance at most $n$ from $O$, as one checks by induction on $n$. On the tree of $\PGL_2$ over the completion $\Kf_{\mathfrak d}$ of $\Kf$ at the prime $\mathfrak d$ above $d$, with a uniformizer $\pi$, the vertices at distance at most $n$ from $O$ are the maximal orders containing $\OO_{\mathfrak d}+\pi^n\OO'$, where $\OO_{\mathfrak d}$ is the ring of integers of $\Kf_{\mathfrak d}$, $\OO'$ is that of $\Kf_{\mathfrak d}[t]/(t^2+D')$, and $O$ is a vertex or a line according as $c=-1$ or $c=1$ \cite[Prop.~2.4 and Prop.~4.1]{ArenasCarmona2013}. Corollary~\ref{cor:dtower}(1) says that, with $\mathcal M_d$ in place of $T$, the $d$-saturated planes of determinant $d^aD'$ for even $a$ are counted like the vertices at distance $a-1$ or $a$ from $O$. The formula was guessed from this reading, for every $a$, before Theorem~\ref{thm:dtower} was proved; the reading itself is not a proof.
+\item \emph{Odd $a$.} Lemma~\ref{lem:dtowercount} gives no relation for the planes of determinant $dD'$, since no plane has determinant $D'/d$. They are counted instead through the map $L\mapsto L^\dagger$, which changes $L$ only at $r$: by Lemma~\ref{lem:dtowercomplement}, the orthogonal complement in $J(L)$ takes the saturated planes of determinant $dD'$ and kind R to the saturated planes of $L^\dagger$ of determinant $D'$.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:dtower}\leavevmode
+\begin{enumerate}
+\item The formula $\ND{d^aD'}=\bigl(\mathcal V_a(\mathcal M_d)\,\ND{D'}\bigr)^{\dagger^a}$ for every $a$, and the formula for $S_a$, both as in Theorem~\ref{thm:dtowerodd}, were checked class by class in exact arithmetic, together with~\eqref{eq:dtowersat}. Their statements were fixed before the program was written and before Theorem~\ref{thm:dtower} was proved. The cases were every $D'$ as above with $D'$ and $d^aD'$ within the following bounds.
+\begin{itemize}
+\item $d=5$, at $(d,r)=(5,11)$, $(5,19)$ and $(5,31)$, with $h=4$, $7$ and $12$: $D'\le48$ and $5^aD'\le3000$, so $a\le2$ for all these $D'$, $a=3$ for $D'\le24$ and $a=4$ for $D'=3$, $4$. At $(5,59)$, with $h=31$: $D'\le20$ and $5^aD'\le12500$, so $a\le4$ for all these $D'$, and $a=5$ for $D'=3$, $4$.
+\item $d=13$, at $(13,23)$ and $(13,43)$, with $h=25$ and $55$: $D'\le4$ with $13^aD'\le9000$, and $D'\le7$ with $13^aD'\le15379$, so $a\le3$.
+\end{itemize}
+All $43$ cases with $a=3$ hold, $27$ of them with counts that are not zero. So do all $14$ cases with $a=4$ ($10$ not zero), both cases with $a=5$ (both not zero) and all cases with $a\le2$; for $a=1$ these include $26$ cases with $-D'$ not fundamental, $16$ of them not zero. At $d=13$ the counts are not zero only for $D'=3$, $4$ at $(13,23)$ and for $D'=4$ at $(13,43)$, all with $c=1$. With $-c$ in place of $c$, without $\dagger$ for odd $a$, or with $\mathcal Q^{(d)}_a$ in place of $\mathcal V_a$ for $a\ge3$, every case in which this changes the prediction failed ($129$, $68$ and $39$ cases).
+\item The two statements of Theorem~\ref{thm:dtowerodd}, and the count $\bigl((\mathcal M_d-c-1)\,\ND{D'}\bigr)^\dagger$ of the planes of determinant $dD'$ of kind P, were checked class by class in exact arithmetic before they were proved, with the statements fixed before the program was written. The genera were $(d,r)=(5,11)$, $(5,19)$, $(5,31)$, $(5,59)$, $(13,23)$, $(13,43)$, $(17,19)$ and $(37,11)$, with $h=4$, $7$, $12$, $31$, $25$, $55$, $26$ and $25$, and the cases every $D'$ as above with $D'\le60$, $80$, $80$, $60$, $24$, $40$, $40$ and $24$ respectively: $175$ cases, $100$ of them with counts that are not zero, of which $43$ have $c=-1$ and $36$ have $-D'$ not fundamental. All hold. With $\ND{D'}$ in place of $\ND{D'}^\dagger$ in the second statement, with $\bigl((\mathcal M_d-c)\,\ND{D'}\bigr)^\dagger-\ND{D'}$ in its place, or with $-c$ in place of $c$ in the count of kind P, every case in which this changes the prediction failed ($91$, $100$ and $100$ cases).
+\item The algebra in the proof of Theorem~\ref{thm:dtower} was checked with a computer algebra system, as an identity of rational functions in $X$, $\mathcal M_d$ and $d$ for $c=\pm1$. Lemma~\ref{lem:dtowercount}(2)--(4) were also turned into a recursion over $a$; its solution agrees with Corollary~\ref{cor:dtower}(1) for even $a\le12$, and with Corollary~\ref{cor:dtower}(2) and~(3) for odd $a\le11$: the case $a=3$ forces $N^{\mathrm R}_{dD'}=\ND{D'}^\dagger$ when $\ND{dD'}=\bigl((\mathcal M_d-c)\ND{D'}\bigr)^\dagger$, and then every odd $a\le11$ follows.
+\end{enumerate}
+At each genus the map $i\mapsto i^\dagger$ is an involution and commutes with $\mathcal M_d$. The programs take the class representatives and the lattice routines from the package (Section~\ref{sec:package}), and build $\mathcal M_d$ and the map $i\mapsto i^\dagger$ class by class with the routines of the earlier exact checks of Computation~\ref{comp:plaincountsdr}. These runs are not part of the package.
+\end{comp}

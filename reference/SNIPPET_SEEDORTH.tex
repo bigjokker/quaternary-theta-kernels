@@ -1,0 +1,70 @@
+\begin{lem}\label{lem:seedvec}
+Let $L\in\Gen$. Then $L$ contains a vector $z\in dL^\#$ with $q(z)=d$ if and only if $L$ is isometric to a seed class $M_t$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:seedvec} uses the cited results of~\cite{Voight2021}.
+
+\begin{proof}
+A seed class contains $z=1$ (Lemma~\ref{lem:seeds}(2)). Conversely, let $z\in L\cap dL^\#$ with $q(z)=d$. By Section~\ref{sec:genus} we may take $L$ to be a lattice in the space $(B,q)$, $q=\nrd+\frac{d-1}4\trd^2$, which contains $L_0=(\OO,q)$.
+
+\emph{Step 1.} Since $q(z)=q(1)$, Witt's theorem gives an isometry of $(B,q)$ that maps $z$ to $1$. So we may assume $z=1$.
+
+\emph{Step 2.} Fix a prime $p$ and put $M_p=\OO\otimes\Z_p$, with the form $q$. As $L\in\Gen$, there is an isometry $\tau\colon L\otimes\Z_p\to M_p$. Put $z'=\tau(1)$. Then $z'\in M_p\cap dM_p^\#$ and $q(z')=d$. Also $1\in M_p\cap dM_p^\#$, since $\bil(x,1)=d\trd(x)$. We claim that an isometry $\rho$ of $M_p$ maps $z'$ to $1$.
+
+Let $p$ be odd. For $u\in M_p\cap dM_p^\#$ we have $\bil(x,u)\in d\Z_p$ for all $x\in M_p$, and $q(u)=\bil(u,u)/2\in d\Z_p$. If $q(u)\in d\Z_p^\times$, then the reflection $s_u(x)=x-\bil(x,u)\,q(u)^{-1}u$ preserves $M_p$. The vectors $u_\pm=z'\pm1$ lie in $M_p\cap dM_p^\#$, and $q(u_+)+q(u_-)=2q(z')+2q(1)=4d$. So $q(u_+)$ or $q(u_-)$ lies in $d\Z_p^\times$. If $q(u_-)$ does, then $\rho=s_{u_-}$ maps $z'$ to $1$. Otherwise $s_{u_+}$ maps $z'$ to $-1$, and $\rho=s_1s_{u_+}$ maps $z'$ to $1$.
+
+Let $p=2$. The form $\bil$ is unimodular on $M_2$, because its determinant $dr^2$ is odd, and $q$ is integral. We show that for every $y\in M_2$ with $q(y)=d$ there are a decomposition $M_2=P\perp N$ and a basis $e,f$ of $P$ with
+\[
+q(ae+bf)=ab\ \ (a,b\in\Z_2),\qquad y=e+df ,
+\]
+and that the isometry class of $N$ does not depend on $y$. Applied to $y=z'$ and to $y=1$, this gives $\rho$.
+\begin{itemize}
+\item The vector $y$ is primitive, since $d$ is odd. So $\bil(y,w)=1$ for some $w\in M_2$. The plane $P_0=\Z_2y+\Z_2w$ has determinant $4d\,q(w)-1$, a unit. So $M_2=P_0\perp P_0^\perp$, and $\bil$ is unimodular on $P_0^\perp$.
+\item Let $f_1,f_2$ be a basis of $P_0^\perp$. Then $\bil(f_1,f_2)$ is odd. So one of $q(f_1)$, $q(f_2)$, $q(f_1+f_2)$ is odd. Adding that vector to $w$ if necessary, and changing $P_0$ accordingly, we may assume that $q(w)$ is even.
+\item Then the form $q(ay+bw)=da^2+ab+q(w)b^2$ of $P_0$ has discriminant $1-4d\,q(w)\equiv1\pmod 8$, a square in $\Z_2$. So the form has a nontrivial zero over $\Q_2$, and after scaling $P_0$ contains a primitive vector $e$ with $q(e)=0$. Choose $f\in P_0$ with $\bil(e,f)=1$, and replace $f$ by $f-q(f)e$. Then $q(ae+bf)=ab$.
+\item Write $y=a_0e+b_0f$. Then $a_0b_0=d$, so $a_0$ is a unit. Replace $(e,f)$ by $(a_0e,a_0^{-1}f)$. Then $y=e+df$. Put $P=P_0$ and $N=P_0^\perp$.
+\item Let $N$ be any unimodular plane over $\Z_2$ on which $q$ is integral, and write $q=ax^2+bxy+cy^2$ in a basis; $b$ is odd. If $ac$ is even, then the discriminant $b^2-4ac$ is again $\equiv1\pmod8$, and as in the third step $N$ has a basis in which $q=xy$. If $ac$ is odd, then $q=a\,\mathrm N(x+\theta y)$, where $\theta$ is a root of $X^2-(b/a)X+c/a$ and $\mathrm N$ is the norm of $\Z_2[\theta]$, the ring of integers of the unramified quadratic extension of $\Q_2$. As $a$ is the norm of a unit, $N$ is isometric to $(\Z_2[\theta],\mathrm N)$. The two cases are $\det N\equiv-1$ and $\det N\equiv3\pmod 8$. Since $\det N=-\det M_2$ up to the square of a unit, the class of $N$ is determined by $M_2$.
+\end{itemize}
+
+\emph{Step 3.} Now $\sigma_p=\rho\tau$ is an isometry from $L\otimes\Z_p$ onto $M_p$ with $\sigma_p(1)=1$. As in the proof of Lemma~\ref{lem:seeds}(3), it preserves $\trd$ and $\nrd$, and it is $x\mapsto\alpha x\alpha^{-1}$ or $x\mapsto\alpha\bar x\alpha^{-1}$ for some $\alpha\in(B\otimes\Q_p)^\times$. So $L\otimes\Z_p=\alpha^{-1}(\OO\otimes\Z_p)\alpha$ is a maximal order of $B\otimes\Q_p$.
+
+\emph{Step 4.} This holds for every $p$. So $L$, the intersection of $B$ with the lattices $L\otimes\Z_p$~\cite[Thm.~9.4.9, p.~145, and Lemma~9.5.3, p.~146, for the completions]{Voight2021}, is a ring that contains $1$: it is an order, and it is maximal~\cite[Lemma~10.4.3, p.~159, with Lemma~9.5.3]{Voight2021}. Hence $L=\beta\OO_t\beta^{-1}$ for some type $t$ and some $\beta\in B^\times$, and $x\mapsto\beta^{-1}x\beta$ is an isometry from $L$ onto $M_t$.
+\end{proof}
+
+By Lemma~\ref{lem:seedvec} and Lemma~\ref{lem:seeds}(1), (2), (4), exactly $T$ classes of $\Gen$ contain a vector $z\in dL^\#$ with $q(z)=d$; they are the seed classes, and each contains exactly two such vectors. So the hypothesis of Corollary~\ref{cor:seedcount} always holds.
+
+\begin{lem}\label{lem:seedorth}
+Let $v$ be a function on the classes of $\Gen$ with $\sum_iv(i)\,\theta_{L_i}/|\Aut L_i|=0$. Then
+\[
+\ipS{v|_S}{1}=\sum_t\frac{n_t\,v(M_t)}{w_t}=0 .
+\]
+In particular, this holds for every $v$ on the line of $\BC(f)$, for every newform $f\in S_2(\Gamma_0(r))$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:seedorth} uses Lemmas~\ref{lem:seeds} and~\ref{lem:seedvec}, the inversion formula~\cite[Thm.~4.1]{Borcherds1998}, the description of $\OO\otimes\Z_r$ in~\cite[Prop.~13.3.4, p.~205]{Voight2021} and, for the last sentence, Theorem~\ref{thm:forms}(3) and~\cite[Ch.~2, A)--C)]{Langlands1980}.
+
+\begin{proof}
+For a positive definite lattice $L$ of rank $4$ with $q(L)\subseteq\Z$, whose even Gram matrix has determinant $\det L=|L^\#/L|$, the inversion formula is $\theta_L(-1/\tau)=-\tau^2(\det L)^{-1/2}\,\theta_{L^\#}(\tau)$, where $\theta_{L^\#}(\tau)=\sum_{y\in L^\#}e(q(y)\tau)$. It is the coefficient of $e_0$ in~\cite[Thm.~4.1]{Borcherds1998} for the generator $S$, with $b^+=4$, $b^-=0$ and the polynomial $1$: the factor is $\tau^{b^+/2}=\tau^2$, and the Weil representation $\rho_L$ there satisfies $\rho_L(S)e_\gamma=-|L^\#/L|^{-1/2}\sum_{\delta}e(-\bil(\gamma,\delta))\,e_\delta$, so the coefficient of $e_0$ is $-|L^\#/L|^{-1/2}\sum_\gamma\theta_{L+\gamma}=-|L^\#/L|^{-1/2}\theta_{L^\#}$. All classes of $\Gen$ have determinant $dr^2$. So the hypothesis gives $\sum_iv(i)\,\theta_{L_i^\#}/|\Aut L_i|=0$, and the coefficient of $e(\tau/d)$ is
+\[
+\sum_i\frac{v(i)\,\#\{y\in L_i^\#:\ q(y)=1/d\}}{|\Aut L_i|}=0 .
+\]
+Let $L\in\Gen$ and $y\in L^\#$ with $q(y)=1/d$. We show $dy\in L$, one prime at a time.
+\begin{itemize}
+\item For $p\nmid dr$, $L\otimes\Z_p$ is unimodular, so $y\in L\otimes\Z_p$.
+\item For $p=d$, the $d$-part of the group $L^\#/L$ has order $d$, so $dy\in L\otimes\Z_d$.
+\item For $p=r$: as $r$ splits in $\Kf$, $d=\delta^2$ with $\delta\in\Z_r^\times$. The map $x\mapsto x+\frac{\delta-1}2\trd(x)$ is an isometry from $(B\otimes\Q_r,q)$ onto $(B\otimes\Q_r,\nrd)$, and it maps $\OO\otimes\Z_r$ onto itself. Since $\OO\otimes\Z_r=\{x:\nrd(x)\in\Z_r\}$~\cite[Prop.~13.3.4, p.~205]{Voight2021}, we get $L_0\otimes\Z_r=\{x:q(x)\in\Z_r\}$, and the same holds for every lattice of $\Gen$. As $q(y)=1/d\in\Z_r$, $y\in L\otimes\Z_r$.
+\end{itemize}
+So $y\mapsto dy$ is a bijection from $\{y\in L^\#:q(y)=1/d\}$ onto $\{z\in L\cap dL^\#:q(z)=d\}$. By Lemma~\ref{lem:seedvec} and Lemma~\ref{lem:seeds}(2), this set has two elements if $L$ is a seed class and is empty otherwise. Hence $\sum_t2\,v(M_t)/|\Aut M_t|=0$, which is $\ipS{v|_S}{1}=0$ by Lemma~\ref{lem:seeds}(3).
+
+For the last sentence: $\BC(f)$ is not the base change of a newform with character $\chi$, because such a newform would be $f$ or $f\otimes\chi$~\cite[Ch.~2, A)--C)]{Langlands1980}, and both have trivial character. So $v$ is a theta relation by Theorem~\ref{thm:forms}(3).
+\end{proof}
+
+\begin{cor}\label{cor:seedmult}
+Suppose that $B$ has two types of maximal orders. Then $v|_S=m_f(v)\,e_f$ for every $v$ on the line of $\BC(f)$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:seedmult} uses Lemma~\ref{lem:seedorth} and the orthogonality $\ipS{e_f}{1}=0$ noted in Section~\ref{sec:grossform}.
+
+\begin{proof}
+The functions on two types that are orthogonal to the constants for $\ipS{\ }{\ }$ form a line. It contains $e_f$, and it contains $v|_S$ by Lemma~\ref{lem:seedorth}.
+\end{proof}

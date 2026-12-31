@@ -1,0 +1,133 @@
+\subsection{The inert dyadic index}\label{sec:heckeinerttwo}
+
+\begin{thm}[The inert dyadic index]\label{thm:compositeheckeinerttwo}
+In the setting of Theorem~\ref{thm:compositeheckesquarefree}, suppose
+$d\equiv5\pmod8$. Define the sums at $n=2$ with adjacent maximal
+orders at $2$ on the right and with their Gross lattices for the
+membership of $y_2,y_1$, respectively. For fundamental $-D<0$,
+$A_0\in\frac12\Z$, $0<A_0<dD$ and $A_1=dD-A_0$, one has
+\[
+\ell^{(2)}(4A_0)=\lambda_r(A_1)\sigma(2A_1)
+ R^{(2)}(2A_0-2A_1).
+\]
+Both raw sums vanish at integral $A_0$. The parity and endpoint
+assertions of Theorem~\ref{thm:compositeheckesquarefree} hold at $n=2$.
+\end{thm}
+
+The proof uses the product weights and the comparisons
+away from the index prime in Theorem~\ref{thm:compositeheckesquarefree},
+Lemma~\ref{lem:compositeheckematch} with $m=2$, the local inputs of
+Lemmas~\ref{inert-l:model}, \ref{inert-l:criterion}, \ref{inert-l:rational},
+\ref{inert-l:match}(1) and (4), \ref{lem:overlap} and
+\ref{lem:orbitsumn}(1), (S-b) of Section~\ref{even-s:two}, and the proof
+of Proposition~\ref{inert-p:placep}(1).
+Through Theorem~\ref{thm:compositeheckesquarefree} this inherits
+\cite[Thm.~9.5, p.~397]{OMearaPollak1965}.
+
+\begin{proof}
+For a right term put $c=\trd(y_1\bar y_2)$. The inclusion
+$2\OO''_2\subset\OO'_2$ gives $2y_1\in S(\OO'_2)$, so the trace
+congruence of Section~\ref{even-s:two} gives $2c\equiv0\pmod{4\Z_2}$.
+The orders agree away from $2$, so $c\in2\Z$ and
+$A_0=(c+2dD)/4\in\frac12\Z$. The bounds, parity on the left and
+endpoint vanishings follow as in Lemma~\ref{lem:orbitsumn}(1).
+
+We use the following elementary tree observation over a dyadic local
+field $F_0$ with uniformiser $2$. For matrices $Z,Z'$ with integral
+characteristic polynomials, let $F(Z),F(Z')$ be the sets of classes of
+lattices with $Z\Lambda\subseteq\Lambda$ and $Z'\Lambda\subseteq\Lambda$,
+respectively. Integrality gives a stable lattice by adjoining its
+image, and the subtrees are convex because lattices on the path
+between two stable lattices are formed by sums and scalar multiples.
+If the subtrees meet, $\trd(ZZ')$ is integral. If they are disjoint at
+distance $\delta$, it has valuation $-\delta$. Indeed choose the
+nearest ends with bases $(e_1,e_2)$ and $(e_1,2^\delta e_2)$.
+The lower-left entry of $Z$ in the first basis is a unit since $Z$
+does not preserve the first step toward $F(Z')$. The upper-right
+entry of $Z'$ in the second basis is a unit by the same argument
+in reverse. Their product contributes a term of valuation $-\delta$
+to the trace, and every other term is integral.
+
+Put $\epsilon=1$ for $D$ odd and $\epsilon=0$ for $D$ even. For
+$Y^2=-D$ of trace zero, the Gross condition in Lemma~\ref{inert-l:criterion}
+is equivalent to stability under $Z=(Y+\epsilon)/2$.
+This holds over $\Q_2$ and over its unramified quadratic extension
+by the trace condition in the proof of Lemma~\ref{lem:overlap}.
+The polynomial of $Z$ has trace $\epsilon$ and integral constant term
+$m=(D+\epsilon^2)/4$. For another such matrix $Z'$ we have
+\[
+\trd(ZZ')=\nrd(Z-Z')-2m+\epsilon^2.
+\]
+
+On the left use $B'=B\otimes(d,2)$ and the same scalar-free tree
+description as in the proof of Proposition~\ref{inert-p:placep}(1).
+Indeed $x_0\sigma$ has scalar square and odd determinant valuation,
+so it inverts one edge and the lattices containing $x_0$ are precisely
+at its ends, with opposite signs. In the coordinates of
+the proof of Lemma~\ref{inert-l:rational}, the involution is the descent action
+$[m_0\sigma]$, and by~\eqref{inert-eq:WP} the plane condition uses
+$Y=\Psi_0(u+\sqrt d\,v)$. Descent interchanges $Y$ and
+$Y'=\Psi_0(u-\sqrt d\,v)$. For their normalised matrices
+$\nrd(Z-Z')=A_0/d$. If $A_0$ is integral, their subtrees meet by the
+tree observation. The intersection is invariant under the descent
+involution and contains both ends of its inverted edge, since it
+contains the path from any vertex of the intersection to its image.
+Both lattices then contribute with opposite signs, giving zero.
+
+On the right take $Y=y_1=u_R+w_R$ and $Y'=y_2/d=w_R-u_R$.
+Here $\nrd(Z-Z')=A_1/d$, so the subtrees again meet when $A_0$
+is integral. For fundamental $-D$, $\Z_2[Z]$ and $\Z_2[Z']$ are
+maximal quadratic orders, including the split case. Thus each
+subtree is a vertex, an edge, or a line according as the quadratic
+algebra is unramified, ramified or split. They have the same shape.
+There are finitely many contributing edges, since the order at the
+weighted end of any such edge contains $4u_R$ and $4w_R$ by the
+adjacency inclusion. These generate a full-rank order inside it.
+Inside their intersection, reversing the order of the two ends
+cancels each contribution. At each common vertex the two subtrees
+have the same degree, so they have equal numbers of incident edges
+leaving the intersection there. These contribute with opposite signs
+in the two directions. An edge joining vertices of the two subtrees
+outside their intersection, together with the paths to the intersection,
+would close a cycle. This proves the right vanishing.
+
+For strictly half-integral $A_0$, $v_2(A_1)=-1$ also. The two right
+subtrees are at distance one, both over $\Q_2$ and after unramified
+base change, by the trace valuation. The rational joining edge
+therefore remains the unique joining edge over $F=\Kf\otimes\Q_2$.
+When the global pairs match, $u_R\sigma(Z)u_R^{-1}=\epsilon-Z'$
+because $u_R$ and $w_R$ anticommute. Subtracting from the scalar
+$\epsilon$ preserves the stable subtree, so $[u_R\sigma]$ interchanges
+the two subtrees and inverts their joining edge. The proof of
+Lemma~\ref{inert-l:match}(1) is algebraic, and part~(4) uses
+the local formulas at every inert place. With the matching data of
+Lemma~\ref{lem:compositeheckematch} for $m=2$, both arguments apply
+at $2$. The joining edge is thus the left inverted edge in the
+transported coordinates. Of its two ends the left plane condition
+selects the one in $F(Z)$, while the sole right term is weighted at
+the end in $F(Z')$.
+Write $v_2$ also for the valuation of $F$ normalized by $v_2(2)=1$,
+so $v_2(N(\nu))=2v_2(\nu)$.
+Then $L_2=(-1)^{1+v_2(\nu)}R_2$ by Lemma~\ref{inert-l:match}(4).
+Lemma~\ref{lem:compositeheckematch} with $m=2$ gives
+$Q^2A_1N(\nu)=2$, so $v_2(Q)=1-v_2(\nu)$
+and the ratio is $(d,Q)_2$.
+
+For strictly half-integral $A_0$, $(d,2A_1)_2=1$ since $2A_1$ is a
+unit and $F/\Q_2$ is unramified. The left algebra is twisted at $2$
+and at $S(2)=\{q\mid d:(2/q)=-1\}$. This set has odd cardinality
+since $(2/d)=-1$.
+The products and the comparisons away from $2$ therefore apply
+with multiplier $2$ as in Theorem~\ref{thm:compositeheckesquarefree}.
+Put $T=\{v:(d,2A_1)_v=-1\}$. If only a left pair exists,
+an inert prime of $T$ outside $2$ gives ordinary left vanishing.
+At $q\in T\cap S(2)$, one has $(d,A_1)_q=1$ and
+Proposition~\ref{prop:compositeheckevanishq} applies with $m=2$.
+At $q\mid d$ in $T\setminus S(2)$, one has $(d,A_1)_q=-1$ and
+$2=s^2$ with $s\in\Z_q^\times$, so unit-square rescaling gives
+ordinary left vanishing. If only a right pair exists, a prime of $d$
+in $T$ kills the selector $\sigma(2A_1)$. Otherwise an inert prime of
+$T$ outside $2$ gives ordinary right vanishing. For matched pairs the dyadic
+ratio joins the other $(d,Q)_v$ factors in reciprocity, leaving
+$\lambda_r(A_1)$. This proves the stated formula.
+\end{proof}

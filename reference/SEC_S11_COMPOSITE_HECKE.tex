@@ -1,0 +1,215 @@
+\subsection{Hecke indices at squarefree quaternion discriminant}
+\label{sec:squarefree-level-hecke}
+
+Use the setting and weights of Section~\ref{sec:composite-level-orbits}.
+For squarefree \(n\) coprime to \(dN\), let \(\mathcal N_n(\OO_t)\)
+be the maximal orders \(\OO''\) with \([\OO_t:\OO_t\cap\OO'']=n\).
+The two local orders are adjacent at \(p\mid n\) and agree
+elsewhere. Patching these choices gives \(\prod_{p\mid n}(p+1)\)
+orders, counted as actual orders. In the definition of
+\(\ell_N(A)\) replace the condition \(q(x)=d\) by \(q(x)=dn\)
+to obtain \(\ell_N^{(n)}(A)\), keeping \(A=2Dq(x_P)\). Put
+\[
+ R_N^{(n)}(c)=\frac14\sum_t\frac1{|\Gamma_t|}
+ \sum_{\OO''\in\mathcal N_n(\OO_t)}
+ \sum_{\substack{y_2\in S_t,\ y_1\in(\Z+2\OO'')^0\\
+       \nrd y_1=D,\ \nrd y_2=d^2D,\ \trd(y_1\overline{y_2})=c}}
+       \psi_{M_t}(y_2/2).
+\]
+As before \(R_N^{(n)}(c)=R_N^{(n)}(-c)\).
+
+\begin{thm}[The split Hecke indices]
+\label{thm:squarefree-level-hecke}
+Suppose \(n\) is squarefree and every prime \(p\mid n\) is odd,
+coprime to \(dN\), and split in \(\Kf\). Let \(-D<0\) be
+fundamental. For \(A_0\in n^{-1}\Z\), \(0<A_0<dD\), put
+\(A_1=dD-A_0\) and \(c=2A_0-2A_1\). Then
+\begin{align}
+ \ell_N^{(n)}(2nA_0)&=\Lambda_N(A_1)R_N^{(n)}(c),
+      \label{eq:squarefree-level-hecke-oriented}\\
+ \ell_N^{(n)}(2nA_0)+\ell_N^{(n)}(2nA_1)
+    &=\bigl(\Lambda_N(A_1)+\Lambda_N(A_0)\bigr)R_N^{(n)}(c),
+      \label{eq:squarefree-level-hecke-reflected}
+\end{align}
+where \(\Lambda_N\) is extended to \(n^{-1}\Z\) by
+\(\Lambda_N(a)=\prod_{r\mid N}\mathbf1_{v_r(a)\ge1}\); since \(n\) is prime
+to \(N\), this agrees on integers with the definition in
+Theorem~\ref{thm:composite-level-orbit}.
+All other left terms and right terms outside this grid vanish,
+including the endpoints on both sides. On the support of
+\(R_N^{(n)}(c)\) the reflected multiplier has the three values
+described in Theorem~\ref{thm:composite-level-orbit}.
+\end{thm}
+
+The proof of Theorem~\ref{thm:squarefree-level-hecke} uses
+Theorems~\ref{thm:composite-level-weight}
+and~\ref{thm:composite-level-orbit} and the local inputs to
+Theorem~\ref{thm:heckeorbits}, namely Lemmas~\ref{lem:splitweights},
+\ref{lem:splitlocal}, \ref{lem:orbitsumn} and~\ref{lem:localproductn} and
+Proposition~\ref{prop:Tp}, with Lemma~\ref{lem:composite-level-dyadic}
+when \(2\mid N\). In particular the case
+\(d\equiv5\pmod8\) inherits
+\cite[Thm.~9.5, p.~397]{OMearaPollak1965}.
+
+\begin{proof}
+Each \(p\mid n\) is a global norm from \(\Kf\): the symbols
+\((d,p)_l\) are \(1\) at every place except possibly \(d\), and
+at \(d\) by reciprocity. The Hasse norm and Hasse--Schilling
+theorems, as in Lemma~\ref{lem:splitweights}, give a similitude
+\(\tau\) of factor \(n\) from an element of \((B\otimes\Kf)^\times\).
+All steps of the lattice and weight transport in that lemma apply.
+At \(l\nmid nd\) they use an integral similitude of unit factor
+\(n\). At a division prime \(r\mid N\), write the local quadratic
+form, after scaling the scalar coordinate by a unit square root of
+\(d\), as the reduced norm of \(B_r\). This change preserves its
+maximal order, also at \(r=2\). Left multiplication by a unit of
+reduced norm \(n\) then gives the required integral similitude,
+since unit norms from the unramified quadratic extension are
+surjective. The local weight factor there is \(1\). At \(d\) the
+calculation uses the same split quaternion algebra and the same
+unit-square similitude as before.
+
+Unfold the left count at the vector \(\tau(1)\). The projection
+invariant fixes an orthogonal trace-zero pair \(u,v\) up to the
+rational isometries fixing \(1\), with
+\(\nrd u=A_1/d\) and \(\nrd v=A_0/d^2\).
+The left stabiliser of the vector and plane has order \(4\), and
+the pulled-back plane in \(\tau^{-1}L\) must have determinant
+\(D/n^2\), by the scaling calculation of Lemma~\ref{lem:orbitsumn}.
+On the right the action by conjugation is transitive with trivial
+stabiliser on the fixed noncollinear pair \(y_1,y_2\). The ordered
+pair of orders contributes the mass of the first order's type.
+In fact the stabiliser of the first order is \(\Gamma_t\); dividing
+by its order counts each simultaneous conjugacy orbit once. Thus
+the respective unfolded products are \(4\ell_N^{(n)}(2nA_0)\) and
+\(4R_N^{(n)}(c)\), with the same weight convention on the two sides.
+
+At \(p\mid n\) the algebra \(B_p\) is split and \(n\in
+p\Z_p^\times\). The determinant condition \(D/n^2\) is the local
+condition of Lemma~\ref{lem:splitlocal} for an ordered adjacent pair.
+This lemma gives the same finite count on both sides of a matched
+pair, with no sign at \(p\) since \(p\) splits in \(\Kf\).
+At \(r\mid N\), the determinant condition on the pulled-back plane
+has the same valuation as \(D\), and the orders on the right
+agree. Lemma~\ref{lem:atr} and
+Lemma~\ref{lem:composite-level-dyadic} therefore give the left
+factor \(\mathbf1_{v_r(A_1)\ge1}\) and the right factor \(1\).
+The other local factors, including the factor at \(d\), are those
+in Lemma~\ref{lem:localproductn} and the proof of
+Theorem~\ref{thm:heckeorbits}.
+
+The right pair algebra is \(C=(-D,-A_0A_1)\), and the left pair
+algebra is \(C(d,A_1)\) in the Brauer group. If \((d,A_1)\) is
+trivial, both pairs exist or neither does. For existing pairs
+take \(w=v\rho\), with \(\rho\in\Q(u)\) of norm \(d\).
+The transfer signs outside \(nN\) multiply to \(1\), since they
+are the symbols of one rational number, trivial at \(nN\) and at
+infinity. If \((d,A_1)\) is nontrivial, reciprocity gives a prime
+\(l\nmid dnN\) with \(\chiq d(l)=-1\) and \(v_l(A_1)\) odd:
+the symbol \((d,A_1)_v\) is trivial at the real place, at the
+primes of \(N\), and at the primes \(p\mid n\) even when
+\(v_p(A_1)=-1\), since \(d\) is a square in each of these
+completions; and the prime \(d\) alone cannot account for a
+nontrivial Brauer class. The prime \(l\) may be \(2\) when
+\(d\equiv5\pmod8\). The vanishing of Proposition~\ref{prop:Tp},
+which covers \(p=2\), at \(l\) applies to each existing rational pair. This proves
+\eqref{eq:squarefree-level-hecke-oriented}.
+
+The left invariant is even, by \(A=2q(s_1l_2-s_2l_1)\).
+On the right \(n\OO''\subseteq\OO_t\) gives \(nc\in\Z\).
+At \(2\) the orders agree, and the trace calculation in
+Lemma~\ref{lem:orbitsum} gives \(c\equiv2D\pmod{4\Z_2}\),
+also when \(2\mid N\). Hence \((nc+2dnD)/4\in\Z\).
+The endpoint arguments of Lemma~\ref{lem:orbitsumn} use the
+distinct real and imaginary quadratic fields on the left,
+and \(y_2=\pm dy_1\) with the orders agreeing at \(d\) on the right.
+The argument therefore kills the endpoints here. Reflecting
+interchanges \(A_0,A_1\), which gives
+\eqref{eq:squarefree-level-hecke-reflected}. At primes of \(N\)
+both \(A_i\) are integral, and the division-algebra test of
+Theorem~\ref{thm:composite-level-orbit} applies to their sum \(dD\).
+\end{proof}
+
+\begin{thm}[A single inert prime in the index]
+\label{thm:squarefree-level-hecke-inert}
+The formulas and support statements of
+Theorem~\ref{thm:squarefree-level-hecke} hold also for \(n=p\) a
+prime inert in \(\Kf\) and coprime to \(dN\), including \(p=2\).
+In this case both raw signed sums vanish when \(A_0\) is integral.
+\end{thm}
+
+The proof of Theorem~\ref{thm:squarefree-level-hecke-inert} uses the weights and division factors of
+Section~\ref{sec:composite-level-orbits}, the matching and local
+inputs to Theorem~\ref{inert-t:inert} for odd \(p\), and those of
+Theorem~\ref{thm:compositeheckeinerttwo} and
+Proposition~\ref{inert-p:locd} for \(p=2\). For \(p=2\) the prime \(2\)
+is inert in \(\Kf\), so \(d\equiv5\pmod8\), and the proof uses
+\cite[Thm.~9.5, p.~397]{OMearaPollak1965}.
+
+\begin{proof}
+Put \(B'=B\otimes(d,p)\) in the Brauer group. The twisting algebra
+is ramified at \(p,d\), including \(p=2\) when \(d\equiv5\pmod8\).
+The similitude of factor \(p\) from \(V_{B'}\) to \(V_B\) is given
+by the Hasse invariant calculation of Lemma~\ref{inert-l:simil}.
+It depends on the change of local invariant from \(B\) to \(B'\)
+and the multiplier, so it applies at every place for this \(B\).
+The rational pair and lattice unfoldings are those above,
+with the left pair in \(B'\).
+
+At each \(r\mid N\) the twist is trivial and \(p\) is a unit.
+After a local algebra isomorphism \(B'_r\simeq B_r\), the integral
+similitude at a division prime used in the preceding proof
+identifies the pulled-back lattice genus with the original one.
+The determinant has the same valuation as \(D\). Hence the same
+division factors occur on both sides. At all other primes away
+from \(p,d\) the split or unramified transfer of
+Corollary~\ref{inert-c:transfer} and
+Proposition~\ref{inert-p:inertl} applies. The tree calculations
+there and at \(p,d\) use that \(B\) is split at these primes,
+as it is here.
+
+For integral \(A_0\) the left and right signed local sums at \(p\)
+vanish separately. For odd \(p\) this is
+Proposition~\ref{inert-p:placep}. For \(p=2\) the assertions are
+those of the proof of Theorem~\ref{thm:compositeheckeinerttwo}
+for the Gross lattices. There the right stable subtrees for
+\((Y+\epsilon)/2\), with \(Y=y_1\) or \(y_2/d\) and
+\(\epsilon\equiv D\pmod2\), meet when \(A_0\) is integral.
+The contributions of the ordered edges cancel by the opposite
+signs at adjacent vertices. The left intersection contains both
+ends of the descent edge, which again have opposite signs.
+
+In the remaining case \(v_p(A_0)=v_p(A_1)=-1\), so
+\((d,pA_1)_p=1\). Comparing the pair algebras \(C(d,A_1)\) and
+\(C\) with \(B'\) and \(B\) gives the obstruction \((d,pA_1)\).
+If it is nontrivial, a place with nontrivial symbol is an inert
+prime \(l\nmid dpN\) of odd \(v_l(A_1)\), by the same reciprocity
+argument as before. The ordinary local vanishing applies
+independently to both sides. If the obstruction is trivial, pair
+existence agrees on the two sides, and in the nonempty case the
+matching over \(\Kf\) gives \(Q\in\Q^\times\) as in
+Lemmas~\ref{inert-l:match} and~\ref{lem:compositeheckematch}.
+The local ratio outside \(N\) is \((d,Q)_l\). At odd \(p\) it is
+given by Proposition~\ref{inert-p:locp}, and at \(d\) by
+Proposition~\ref{inert-p:locd}. For \(p=2\) the strictly
+half-integral case has a unique joining edge for the two stable
+subtrees, with opposite ends selected on the two sides.
+The sign comparison there is
+\((-1)^{1+v_2(\nu)}=(d,Q)_2\) by
+\(Q^2A_1N_{\Kf/\Q}(\nu)=2\), as in
+Theorem~\ref{thm:compositeheckeinerttwo}. Its ramified-field
+comparison at \(d\) has ratio \((d,Q)_d\) since \(d\) is prime
+and \(\chiq d(-1)=1\): Proposition~\ref{inert-p:locd} is stated for
+odd \(p\), and its proof applies verbatim at \(p=2\), since \(2\) is a
+unit at \(d\) and \(\chiq d(2)=-1\).
+Reciprocity removes all these signs, including the trivial ones at
+\(N\), leaving the product \(\Lambda_N(A_1)\).
+
+For odd \(p\) the parity and endpoint argument above applies.
+For \(p=2\), \(2y_1\) belongs to the Gross lattice of the first
+order and has norm \(4D\). The trace computation in the proof of
+Theorem~\ref{thm:compositeheckeinerttwo} gives
+\(2c\equiv0\pmod{4\Z_2}\), and the other orders agree at all odd
+primes. Hence \(2A_0=(c+2dD)/2\) is integral. The endpoint and
+reflection arguments are then the same.
+\end{proof}

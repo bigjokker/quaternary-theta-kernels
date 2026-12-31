@@ -1,0 +1,106 @@
+\subsection{The count form at every discriminant}\label{sec:countall}
+
+Theorem~\ref{thm:count} is an identity at the fundamental discriminants. At the other discriminants its two sides need not agree, but a combination of the left sides at the discriminants $D/k^2$ equals the right side at $D$. Theorem~\ref{thm:alldet} gives the left sides in terms of the counts at fundamental discriminants, and the relations of the operators $T(p^2)$ give the coefficients of the forms $c_f$ in the same terms. Throughout this subsection, for $D\ge3$ with $D\equiv0,3\pmod4$ we write $D=\mathfrak f^2D_0$ with $-D_0$ a fundamental discriminant, and $\chiq d(k)=\leg kd$, so that $\chiq d(k)=0$ when $d\mid k$.
+
+\begin{thm}[count form at every discriminant]\label{thm:countall}
+Let $D\ge3$ with $D\equiv0,3\pmod4$.
+\begin{enumerate}
+\item The counts satisfy
+\[
+\sum_{k\mid\mathfrak f}\mu(k)\,k\,\chiq d(k)\,\Bv{\beta}{D/k^2}=\frac{\epsilon_r(D)}{16}\sum_t\frac{n_t}{w_t}\,\theta_t(D)\,\theta_t^{(d)}(dD).
+\]
+\item For every newform $f$ of level $r$ with root number $+1$,
+\[
+\sum_{k\mid\mathfrak f}\mu(k)\,k\,\chiq d(k)\,\Bv{\beta(f)}{D/k^2}=\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\]
+Equivalently,
+\[
+\Bv{\beta(f)}{D}=\sum_{j\mid\mathfrak f}j\,\chiq d(j)\,\epsilon_r(D/j^2)\,\frac{c_f(D/j^2)\,T_{f,d}(dD/j^2)}{4\,\ipS{e_f}{e_f}} .
+\]
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:countall} uses Theorems~\ref{thm:alldet}, \ref{thm:allnewforms} and~\ref{thm:vanish}, Remark~\ref{rem:alldet}(1), the second form of Theorem~\ref{thm:higherpowers}, Corollaries~\ref{cor:eigen}, \ref{cor:mlines} and~\ref{cor:rpart}, Proposition~\ref{prop:ptwo}, Remark~\ref{rem:nonfund}(1), the second decomposition in the proof of Proposition~\ref{prop:countform}, the relations~\eqref{eq:eichlerrel} and Lemma~\ref{lem:eichlertwo} with the matrices $K_n$ of Section~\ref{sec:splittools}, the identity $\theta_t(r^2N)=\theta_t(N)$ from the proof of Proposition~\ref{prop:nthsides}(2), and Lemma~\ref{lem:qprod} below; Proposition~\ref{prop:ptwo} and Lemma~\ref{lem:eichlertwo} are needed only when $2\mid\mathfrak f$. For $\mathfrak f=1$, part~(1) is Theorem~\ref{thm:count} and part~(2) is Theorem~\ref{thm:allnewforms}.
+
+\begin{lem}\label{lem:qprod}
+Let $p\ge2$ be an integer, and let $\mathcal Q_k(x,y)$ be defined by the recursion before Theorem~\ref{thm:higherpowers}, with $\mathcal Q_{-1}=0$. Then $\sum_{k\ge0}\mathcal Q_k(x,y)\,X^k=(1-yX)/(1-xX+pX^2)$, $\mathcal Q_k(x,y)=\mathcal Q_k(x,0)-y\,\mathcal Q_{k-1}(x,0)$, and for $m,n,\alpha\ge0$
+\begin{align*}
+\mathcal Q_m(x,0)\,\mathcal Q_n(x,0)&=\sum_{i=0}^{\min(m,n)}p^i\,\mathcal Q_{m+n-2i}(x,0),\\
+\sum_{i=0}^{\alpha}p^i\,\mathcal Q_{2\alpha-2i}(x,y)&=\mathcal Q_\alpha(x,y)\,\mathcal Q_\alpha(x,0),\qquad
+\sum_{i=0}^{\alpha}p^i\,\mathcal Q_{2\alpha+1-2i}(x,y)=\mathcal Q_\alpha(x,0)\,\mathcal Q_{\alpha+1}(x,y).
+\end{align*}
+\end{lem}
+
+\begin{proof}
+The generating function follows from $(1-xX+pX^2)\sum_k\mathcal Q_k(x,y)X^k=\mathcal Q_0+(\mathcal Q_1-x\,\mathcal Q_0)X=1-yX$, and it gives the second formula. Write $P_k=\mathcal Q_k(x,0)$. The first identity holds for $n=0$, and for $n=1\le m$ it is the recursion $xP_m=P_{m+1}+p\,P_{m-1}$. If it holds for $n-1$ and $n$, where $1\le n<m$, then
+\[
+P_mP_{n+1}=x\,P_mP_n-p\,P_mP_{n-1}=\sum_{i=0}^{n}p^i\,x\,P_{m+n-2i}-\sum_{i=0}^{n-1}p^{i+1}P_{m+n-1-2i},
+\]
+and $x\,P_{m+n-2i}=P_{m+n+1-2i}+p\,P_{m+n-1-2i}$ (here $m+n-2i\ge1$) turns this into $\sum_{i=0}^{n+1}p^iP_{m+n+1-2i}$. By induction and symmetry the first identity holds for all $m,n$. For the other two write $\mathcal Q_k(x,y)=P_k-yP_{k-1}$ and use the first:
+\[
+\mathcal Q_\alpha(x,y)\,P_\alpha=P_\alpha^2-y\,P_{\alpha-1}P_\alpha=\sum_{i=0}^{\alpha}p^i\bigl(P_{2\alpha-2i}-y\,P_{2\alpha-2i-1}\bigr),
+\]
+since the term $i=\alpha$ of the second sum is $P_{-1}=0$; and $P_\alpha\,\mathcal Q_{\alpha+1}(x,y)=P_\alpha P_{\alpha+1}-y\,P_\alpha^2=\sum_{i=0}^{\alpha}p^i\bigl(P_{2\alpha+1-2i}-y\,P_{2\alpha-2i}\bigr)$.
+\end{proof}
+
+For a prime $p$ we write $\mathcal Q^{(p)}_k$ for the polynomials $\mathcal Q_k$ of $p$; for $p=d$ these are the $\mathcal Q^{(d)}_k$ of Section~\ref{sec:dtower}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:countall}]
+\emph{Reduction to~(2).} By the proof of Proposition~\ref{prop:countform}, $\beta=\sum_f\beta(f)$, the sum over all newforms of level $r$, and $\beta(f)$ lies on the line of $\BC(f)$. If the root number of $f$ is $-1$, then $\Bv{\beta(f)}{D'}=0$ for every $D'$, by Theorem~\ref{thm:vanish}. The second decomposition in that proof uses only the definitions of $c_f$ and $T_{f,d}$, the orthogonality of $1$ and the functions $e_f$, and Lemma~\ref{lem:eisvanish}, which holds for every $n$; so it holds at every $D$:
+\[
+\frac{\epsilon_r(D)}{16}\sum_t\frac{n_t}{w_t}\,\theta_t(D)\,\theta_t^{(d)}(dD)=\sum_f\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}},
+\]
+the sum over the newforms of root number $+1$. Hence~(1) is the sum of the identities~(2) over $f$. For fixed $D_0$ the two forms of~(2) are identities between functions of $\mathfrak f$, and they are equivalent by M\"obius inversion: $k\mapsto k\,\chiq d(k)$ is completely multiplicative, so the inverse of $k\mapsto\mu(k)\,k\,\chiq d(k)$ under Dirichlet convolution is $j\mapsto j\,\chiq d(j)$.
+
+From now on $f$ has root number $+1$, so $a_r(f)=1$.
+
+\emph{The coefficients of $c_f$.} We have $c_f=\frac12\ipS{e_f}{\theta}$, where $\theta=(\theta_t)_t$, and $K_p$ is self-adjoint with $K_pe_f=a_p(f)\,e_f$ for every prime $p\neq r$ (Section~\ref{sec:splittools}). So the relations~\eqref{eq:eichlerrel} for odd $p\neq r$ and Lemma~\ref{lem:eichlertwo} for $p=2$ give, for every prime $p\neq r$ and every $N\ge1$ with $N\equiv0,3\pmod4$,
+\begin{equation}\label{eq:cfrel}
+c_f(p^2N)+\leg{-N}p\,c_f(N)+p\,c_f(N/p^2)=a_p(f)\,c_f(N),
+\end{equation}
+where $c_f(N/p^2)=0$ if $p^2\nmid N$; moreover $c_f(n)=0$ if $n\equiv1,2\pmod4$, by Lemma~\ref{lem:eichlertwo}. Also $c_f(r^2N)=c_f(N)$ for every $N\ge1$, since $\theta_t(r^2N)=\theta_t(N)$ (proof of Proposition~\ref{prop:nthsides}(2)). Now let $p\neq r$ be a prime, let $-N_0$ be a fundamental discriminant, let $m\ge1$ be prime to $p$, and put $u_k=c_f(p^{2k}m^2N_0)$ and $c=\chiq{-N_0}(p)$. At $N=m^2N_0$ the symbol in~\eqref{eq:cfrel} is $c$, as $p\nmid m$ (for $p=2$ also because $m^2\equiv1\pmod8$), and $c_f(N/p^2)=0$: if $p$ is odd, $p^2\nmid N$; if $p=2$ and $N_0$ is odd, $4\nmid N$; if $p=2$ and $4\mid N_0$, then $N/4\equiv N_0/4\equiv1,2\pmod4$. At $N=p^{2k}m^2N_0$ with $k\ge1$ the symbol is $0$. So $u_1=(a_p(f)-c)\,u_0$ and $u_{k+1}=a_p(f)\,u_k-p\,u_{k-1}$ for $k\ge1$, that is, $u_k=\mathcal Q^{(p)}_k(a_p(f),c)\,u_0$. Taking the primes of $\mathfrak f$ one at a time, we get
+\begin{equation}\label{eq:cfprod}
+c_f(\mathfrak f^2N_0)=c_f(N_0)\prod_{p\mid\mathfrak f,\ p\neq r}\mathcal Q^{(p)}_{v_p(\mathfrak f)}\bigl(a_p(f),\chiq{-N_0}(p)\bigr).
+\end{equation}
+
+\emph{The right side of~(2).} Write $D_0=d^\delta D^*$ and $\mathfrak f=d^\alpha r^\beta\mathfrak f_0$ as in Theorem~\ref{thm:alldet}, with $D_0$ in the place of $D_1$, put $a=2\alpha+\delta$ and $k_p=v_p(\mathfrak f_0)$, for every prime $p$ put $c_p=\chiq{-D^*}(p)$, so that $c_d$ is the symbol $c=\chiq{-D^*}(d)$ of Theorem~\ref{thm:alldet}, and for primes $p\neq d$ put $e_p=\chiq d(p)$, so that $\chiq{-dD^*}(p)=e_pc_p$ (also at $p=2$, since $d\equiv1\pmod4$). Since $d\equiv1\pmod4$ and $d\nmid D^*$, $-dD^*$ is a fundamental discriminant; so the discriminant $-dD$ has the fundamental part $-dD^*$ and the conductor $\mathfrak f$ if $\delta=0$, and $-D^*$ and $d\mathfrak f$ if $\delta=1$. By~\eqref{eq:cfprod} for $D$ and for $dD$, in both cases
+\[
+c_f(D)\,c_f(dD)=c_f(D^*)\,c_f(dD^*)\;\Gamma_d\prod_{p\mid\mathfrak f_0}\mathcal Q^{(p)}_{k_p}(a_p(f),c_p)\,\mathcal Q^{(p)}_{k_p}(a_p(f),e_pc_p),
+\]
+where $\Gamma_d=\mathcal Q^{(d)}_\alpha(a_d(f),c_d)\,\mathcal Q^{(d)}_\alpha(a_d(f),0)$ if $\delta=0$ and $\Gamma_d=\mathcal Q^{(d)}_\alpha(a_d(f),0)\,\mathcal Q^{(d)}_{\alpha+1}(a_d(f),c_d)$ if $\delta=1$. Moreover $\epsilon_r(D)=E_r\,\epsilon_r(D^*)$, where $E_r=2$ if $\beta\ge1$ and $r\nmid D_0$, and $E_r=1$ otherwise. If $c_f\neq0$, then $T_{f,d}=\lambda_d(f)\,c_f$ (Theorem~\ref{thm:allnewforms}); so the right side of~(2) at $D$ is $E_r\,\Gamma_d\prod_{p\mid\mathfrak f_0}\mathcal Q^{(p)}_{k_p}(a_p(f),c_p)\,\mathcal Q^{(p)}_{k_p}(a_p(f),e_pc_p)$ times the right side at $D^*$.
+
+\emph{The left side of~(2).} For $k\mid\mathfrak f$ with $d\nmid k$, the discriminant $D/k^2=(\mathfrak f/k)^2D_0$ has the same $D_0$, $D^*$, $\delta$ and $\alpha$ as $D$. By Theorem~\ref{thm:alldet} and Remark~\ref{rem:alldet}(1), $\Bv{\beta(f)}{D/k^2}$ is $\Bv{\beta(f)}{D^*}$ times the product of the eigenvalues on $\beta(f)$ of the factors that Theorem~\ref{thm:alldet} attaches to $D/k^2$. These eigenvalues are as follows.
+\begin{itemize}
+\item By Corollary~\ref{cor:mlines}(1) and~(3), $\mathcal M_d\beta(f)=a_d(f)\,\beta(f)$ and $\beta(f)^\dagger=\beta(f)$. So $\dagger^a\mathcal V_a(\mathcal M_d)$ acts by $\mathcal V_a(a_d(f))$, and the factor $\Sigma$ for $r^{\beta'}$ acts by $\sigma_{\beta'}$, where $\sigma_m=s_m+s_{m-1}$ if $r\nmid D_0$ and $\sigma_m=s_m$ if $r\mid D_0$ (Corollary~\ref{cor:rpart}); we put $\sigma_{-1}=0$.
+\item For $p\mid\mathfrak f_0$, the factor $\mathcal U^{(p)}$ for $D/k^2$ is the operator $\mathcal U_{k'}$ with $k'=v_p(\mathfrak f/k)$, and it acts by $\mathcal R_{k'}(x_1,x_2)$ with $x_1=x_2=a_p(f)$. For odd $p$ this is the second form of Theorem~\ref{thm:higherpowers} with $F=\BC(f)$: by Remark~\ref{rem:nonfund}(1), $a_{\mathfrak q}(F)=a_{\mathfrak q'}(F)=a_p(f)$ if $e_p=1$, and $\lambda_p(F)+2p=a_p(f)^2$ if $e_p=-1$. For $p=2$ the same holds by Proposition~\ref{prop:ptwo}, by which Lemma~\ref{lem:mlines}(4) holds at $p=2$ if $e_2=1$, so that $\mathcal M_2\beta(f)=2a_2(f)\,\beta(f)$ as in the proof of Corollary~\ref{cor:mlines}(1), and by the lifting at the unramified prime $2$, which is described as at the other primes in Remark~\ref{rem:nonfund}(1). By the definition of $\mathcal R_{k'}$ this eigenvalue is
+\[
+R^{(p)}_{k'}=\sum_{j=0}^{k'}(e_pp)^j\,\mathcal Q^{(p)}_{k'-j}(a_p(f),c_p)\,\mathcal Q^{(p)}_{k'-j}(a_p(f),e_pc_p),\qquad R^{(p)}_{-1}=0.
+\]
+\end{itemize}
+The left side of~(2) is a sum over the squarefree $k\mid\mathfrak f$ with $d\nmid k$, and $\chiq d(r)=1$, $\chiq d(p)=e_p$. So it is the product of $\Bv{\beta(f)}{D^*}$ and the factors
+\[
+\sigma_\beta-r\,\sigma_{\beta-1},\qquad\mathcal V_a(a_d(f)),\qquad R^{(p)}_{k_p}-e_pp\,R^{(p)}_{k_p-1}\quad(p\mid\mathfrak f_0).
+\]
+
+\emph{Comparison.} The sum that defines $R^{(p)}_{k}$ telescopes:
+\[
+R^{(p)}_{k}-e_pp\,R^{(p)}_{k-1}=\mathcal Q^{(p)}_{k}(a_p(f),c_p)\,\mathcal Q^{(p)}_{k}(a_p(f),e_pc_p).
+\]
+By Lemma~\ref{lem:qprod} for $\mathcal Q^{(d)}$, with $c=c_d$ as in Theorem~\ref{thm:alldet},
+\[
+\mathcal V_{2\alpha}(x)=\sum_{i=0}^{\alpha}d^i\,\mathcal Q^{(d)}_{2\alpha-2i}(x,c)=\mathcal Q^{(d)}_\alpha(x,c)\,\mathcal Q^{(d)}_\alpha(x,0),\qquad
+\mathcal V_{2\alpha+1}(x)=\mathcal Q^{(d)}_\alpha(x,0)\,\mathcal Q^{(d)}_{\alpha+1}(x,c),
+\]
+so $\mathcal V_a(a_d(f))=\Gamma_d$. Since $s_m-r\,s_{m-1}=1$ for $m\ge0$, the factor at $r$ is $1$ if $r\mid D_0$ or $\beta=0$, and $1+1=2$ if $r\nmid D_0$ and $\beta\ge1$; it is $E_r$. So the left side of~(2) at $D$ is $E_r\,\Gamma_d\prod_{p\mid\mathfrak f_0}\mathcal Q^{(p)}_{k_p}(a_p(f),c_p)\,\mathcal Q^{(p)}_{k_p}(a_p(f),e_pc_p)$ times $\Bv{\beta(f)}{D^*}$, and $\Bv{\beta(f)}{D^*}$ is the right side of~(2) at $D^*$ by Theorem~\ref{thm:allnewforms}, as $-D^*$ is a fundamental discriminant. This proves~(2) when $c_f\neq0$. If $c_f=0$, the right side of~(2) is $0$, and so is the left side: $\Bv{\beta(f)}{D^*}=0$ by Theorem~\ref{thm:allnewforms}, and every term of the left side is a multiple of it.
+\end{proof}
+
+\begin{comp}\label{comp:countall}
+Part~(1) was tested in exact arithmetic before the proof was written, with the statement fixed first. The counts $\Bv{\beta}{D'}$ were computed from all planes of each determinant, with the signed counts $\beta_L$ taken with frames carried along $2$-neighbours as in Theorem~\ref{thm:signrule}, and the right sides from the series $\theta_t$ and $\theta_t^{(d)}$ of the seed classes. The genera were $(d,r)=(5,11)$ with $D\le6000$, $(5,19)$ with $D\le5000$, and $(13,23)$, $(17,19)$, $(13,17)$ and $(5,29)$ with $D\le200$; at the last two $r\equiv1\pmod4$. There are $2{,}303$ pairs (genus, $D$) with $\mathfrak f>1$, $737$ of them with a nonzero side, and the identity holds at all of them. Among the $737$, $71$ have $d\mid\mathfrak f$ ($21$ of them with $d^3\mid D$), $13$ have $r\mid\mathfrak f$ ($11$ of them with $r\nmid D_0$), $476$ have $2\mid\mathfrak f$, and $84$ have at least two primes in $\mathfrak f$. The identity fails, in every case where the change alters it, without the sum over $k$, with $\chiq d(k)$ replaced by $1$, with the weight $k$ replaced by $1$, and with $\epsilon_r(D_0)$ in place of $\epsilon_r(D)$. A second program, written separately from the first, with its prediction fixed before it was written, computes both sides from the definitions. Part~(1) holds at all the $7{,}950$ pairs (genus, $D$) of its runs, at $(5,11)$ and $(5,19)$ with $D\le6000$, $(13,23)$ with $D\le600$, $(13,17)$ and $(17,19)$ with $D\le900$, $(5,29)$ with $D\le1200$, and $(17,67)$, where there are $226$ classes, with $D\le300$; $3{,}106$ of these pairs have $\mathfrak f>1$, and $1{,}015$ of those have a nonzero side. These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:countall}\leavevmode
+\begin{enumerate}
+\item \emph{Orbits.} Summed over $A$, the identity of Computation~\ref{comp:after}(3) is part~(1), just as Theorem~\ref{thm:count} is the sum over $A$ of Theorem~\ref{thm:orbits}(1): the sum of $L_{D'}(A)$ over $A$ is $2\Bv{\beta}{D'}$, and the sum of $R_D(c)$ over $c$ is $\frac18\sum_tn_t\,\theta_t(D)\,\theta_t^{(d)}(dD)/w_t$. Theorem~\ref{thm:alldorbit}(1) proves the identity for each orbit. The argument above gives a separate proof of the summed identity.
+\item \emph{The heuristic for the higher powers.} The second form of~(2) is the supposition from which the formula of Theorem~\ref{thm:higherpowers} was found (Remark~\ref{rem:higherpowers}(1)); for $\mathfrak f=p$ it is Remark~\ref{rem:nonfund}(2). For a function $v$ on the line of $\BC(f)$ both forms hold with the factor $\ip v{\beta(f)}/\ip{\beta(f)}{\beta(f)}$ on the right, as in Theorem~\ref{thm:productlaw}(2).
+\end{enumerate}
+\end{rem}

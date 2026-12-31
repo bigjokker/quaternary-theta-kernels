@@ -1,0 +1,42 @@
+\subsection{All determinants}\label{sec:alldet}
+
+The laws of this section, put together, express the count at every determinant through the counts at fundamental discriminants prime to $d$.
+
+\begin{thm}[all determinants]\label{thm:alldet}
+Let $D\ge3$ with $D\equiv0,3\pmod4$, and write $D=\mathfrak f^2D_1$ with $-D_1$ a fundamental discriminant. Write $\mathfrak f=d^\alpha r^\beta\mathfrak f_0$ with $\mathfrak f_0$ prime to $dr$, and $D_1=d^\delta D^*$ with $\delta\in\{0,1\}$ and $d\nmid D^*$, and put $a=2\alpha+\delta$. Then $-D^*$ is a fundamental discriminant, and
+\[
+\ND D=\Sigma\,\dagger^a\,\mathcal V_a(\mathcal M_d)\prod_{p\mid\mathfrak f_0}\mathcal U^{(p)}\;\ND{D^*},
+\]
+where
+\begin{itemize}
+\item for each prime $p\mid\mathfrak f_0$, $\mathcal U^{(p)}$ is the operator $\mathcal U_k$ defined before Theorem~\ref{thm:higherpowers}, for $p$, with $k=v_p(\mathfrak f_0)$ and $c=\chiq{-D^*}(p)$, and for $p=2$ it is that of Proposition~\ref{prop:ptwo};
+\item $\mathcal V_a$ is as in Theorem~\ref{thm:dtowerodd}, with $c=\chiq{-D^*}(d)$, and $\dagger$ is the operator $v\mapsto v^\dagger$; since $\dagger$ is an involution (Lemma~\ref{lem:dagger}(2)), $\dagger^a$ is $\dagger$ for odd $a$ and the identity for even $a$, as in Theorem~\ref{thm:dtowerodd};
+\item $\Sigma=s_\beta+s_{\beta-1}\dagger$ if $r\nmid D_1$, and $\Sigma=s_\beta$ if $r\mid D_1$, with $s_m$ as in Proposition~\ref{prop:rpart}.
+\end{itemize}
+These operators commute with each other.
+\end{thm}
+
+The proof of Theorem~\ref{thm:alldet} uses Proposition~\ref{prop:rpart}, Theorem~\ref{thm:dtowerodd}, Propositions~\ref{prop:higherinert}, \ref{prop:highersplit} and~\ref{prop:ptwo}, and, for the commutation, Theorem~\ref{thm:forms}(2), Remark~\ref{rem:nonfund}(1), Lemma~\ref{lem:mlines}(4) and, for $\mathcal M_2$, Proposition~\ref{prop:ptwo}.
+
+\begin{proof}
+A fundamental discriminant is a product of prime discriminants, and the prime discriminant at $d$ is $d$, as $d\equiv1\pmod4$. So $-D^*$ is a fundamental discriminant. In particular $p^2\nmid D^*$ for every odd prime $p$, and $D^*$ is $2$-fundamental.
+
+\emph{The primes $p\mid\mathfrak f_0$.} Let $p_1<\dots<p_t$ be these primes, $k_i=v_{p_i}(\mathfrak f_0)$, $D_0'=D^*$ and $D_i'=(p_1^{k_1}\cdots p_i^{k_i})^2D^*$. For each $i$, $D_{i-1}'=m^2D^*$ with $m$ prime to $p_i$. So $p_i^2\nmid D_{i-1}'$ if $p_i$ is odd, $D_{i-1}'$ is $2$-fundamental if $p_i=2$, as $m^2\equiv1\pmod8$, and in both cases the symbol $c$ of $D_{i-1}'$ at $p_i$ is $\chiq{-D^*}(p_i)$. So Propositions~\ref{prop:higherinert} and~\ref{prop:highersplit}, for odd $p_i$, and Proposition~\ref{prop:ptwo}, for $p_i=2$, give $\ND{D_i'}=\mathcal U^{(p_i)}\ND{D_{i-1}'}$. Hence $\ND{\mathfrak f_0^2D^*}=\mathcal U^{(p_t)}\cdots\mathcal U^{(p_1)}\ND{D^*}$.
+
+\emph{The prime $d$.} Here $\mathfrak f_0^2D^*\ge3$, $\mathfrak f_0^2D^*\equiv0,3\pmod4$, $d\nmid\mathfrak f_0^2D^*$, and $\leg{-\mathfrak f_0^2D^*}d=\chiq{-D^*}(d)$. So Theorem~\ref{thm:dtowerodd} gives $\ND{d^a\mathfrak f_0^2D^*}=\bigl(\mathcal V_a(\mathcal M_d)\ND{\mathfrak f_0^2D^*}\bigr)^{\dagger^a}$.
+
+\emph{The prime $r$.} If $r\nmid D_1$, then $D=r^{2\beta}D'$ with $D'=d^a\mathfrak f_0^2D^*$ prime to $r$, and Proposition~\ref{prop:rpart}(2) gives $\ND D=s_\beta\ND{D'}+s_{\beta-1}\ND{D'}^\dagger$; for $\beta=0$ this reads $\ND D=\ND{D'}$. If $r\mid D_1$, then $r\,\|\,D^*$, $D=r^{2\beta+1}D'$ with $rD'=d^a\mathfrak f_0^2D^*$ and $r\nmid D'$, and Proposition~\ref{prop:rpart}(3) gives $\ND D=s_\beta\ND{rD'}$.
+
+\emph{Commutation.} By Theorem~\ref{thm:forms}(2) the space of functions on the classes is the direct sum of the constants and the lines of the newforms $F$, and every $A_p$ acts on each line by a scalar; on the constants it acts by a scalar by Remark~\ref{rem:nonfund}(1). By Lemma~\ref{lem:mlines}(4), and for $\mathcal M_2$ by Proposition~\ref{prop:ptwo}, so do $\mathcal M_p$, $\mathcal M_d$ and $v\mapsto v^\dagger$. So all of them commute, and so do the polynomials in them above. Read with the factors $\mathcal U^{(p)}$ applied first, in increasing order of $p$, then $\dagger^a\mathcal V_a(\mathcal M_d)$, then $\Sigma$, as in the steps above, the formula does not use the commutation.
+\end{proof}
+
+\begin{comp}\label{comp:alldet}
+Theorem~\ref{thm:alldet} was checked class by class in exact arithmetic, with the statement fixed before the program was written. The program counts all planes of each determinant, builds $A_p$ from the $p$-neighbours, $\mathcal M_p$ from the totally isotropic planes, $\mathcal M_d$ from the lattices $(M,q/d)$, and the map $L\mapsto L^\dagger$ from $J(L)$, and applies the operators of the theorem to $\ND{D^*}$. The genera were $(d,r)=(5,11)$, $(13,3)$ and $(29,7)$, with $h=4$, $2$ and $8$, and $(17,19)$ and $(73,3)$, with $h=26$ and $8$; so $e=\chi(2)$ is $-1$ at the first three and $1$ at the last two, and both cases of Proposition~\ref{prop:ptwo} occur. The mass formula holds at each genus. The cases were every $D\le700$ with $D\equiv0,3\pmod4$: $1750$ cases (genus, $D$), $1015$ of them with counts that are not zero, $403$ of these with $\mathfrak f>1$, and all of them hold. Each of the following changes made every case in which it changes the prediction fail: $s_\beta+s_{\beta-1}$ in place of $\Sigma$ ($34$ cases); no $\dagger^a$ for odd $a$ ($53$); $-c$ in place of $c$ in $\mathcal V_a$ ($78$); $-c$ in place of $c$ in every $\mathcal U^{(p)}$ ($80$); and the operator $\mathcal U^{(2)}$ for the other value of $e$ ($197$). Applying the operators in the reverse order changed no prediction. These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:alldet}\leavevmode
+\begin{enumerate}
+\item \emph{Eigenvectors.} Let $v$ be constant, or lie on the line of a newform $F$. Then $\Bv vD$ is $\Bv v{D^*}$ times the product of the eigenvalues of the factors on $v$. Indeed $A_p$, $\mathcal M_p$ and $\mathcal M_d$ are self-adjoint (Remark~\ref{rem:severalprimes}(1), and for $\mathcal M_2$ Proposition~\ref{prop:ptwo}), and so is $v\mapsto v^\dagger$, as in the proof of Corollary~\ref{cor:rpart}. For the factor at $p$ the eigenvalue is $\mathcal R_k(x_1,x_2)$ of Theorem~\ref{thm:higherpowers}; by Lemma~\ref{lem:mlines}(4), $\dagger^a\mathcal V_a(\mathcal M_d)$ acts on the line of $F$ by $\mu_1(r)^a\,\mathcal V_a(a_{\mathfrak d}(F))$ and on the constants by $\mathcal V_a(d+1)$; and for $\Sigma$ the eigenvalue is that of Corollary~\ref{cor:rpart}.
+\item \emph{The counts at fundamental discriminants.} On the lines of the base changes the counts $\ND{D^*}$ are given by the results listed in Remark~\ref{rem:severalprimes}(2). Since $d\nmid D^*$, Propositions~\ref{prop:plaincountsd} and~\ref{prop:plaincountsdr} are not needed.
+\end{enumerate}
+\end{rem}

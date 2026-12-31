@@ -1,0 +1,182 @@
+\subsection{The place \texorpdfstring{$d$}{d} when \texorpdfstring{$d$}{d} divides \texorpdfstring{$A_0A_1$}{A0A1}}\label{sec:Td}
+
+Proposition~\ref{prop:Tdgeneric} is Statement~$(\mathrm T_d)$ for the left pairs with $d\nmid A_0A_1$. Here we prove it for all other left pairs (Proposition~\ref{prop:Td}); so $(\mathrm T_d)$ holds without exception. We first describe the two sums in a form that can be evaluated (Lemmas~\ref{lem:leftd} and~\ref{lem:rightd}).
+
+\emph{Notation.} We use the notation of Section~\ref{sec:reduction}. For a left pair $(u,v)$ or a right pair $(u,w)$ at $d$ put $a_0=v_d(A_0)$ and $a_1=v_d(A_1)$. Since $A_0+A_1=dD'$ with $D'\in\Z_d$, the prime $d$ divides $A_0$ exactly when it divides $A_1$. For $x\in\Q_d^\times$ let $\chi^*(x)=\chi(d^{-v_d(x)}x)$. This is the character $x\mapsto(d,x)_d$ of $\Q_d^\times$, and $\chi^*(-1)=1$.
+
+Let $e_1,e_2$ be the standard basis of $\Q_d^2$, $e_{ij}$ the matrix units, $h=e_{11}-e_{22}$, and $\Lambda_k=\Z_de_1\oplus d^k\Z_de_2$ for $k\in\Z$, as in the proof of Proposition~\ref{prop:Tdgeneric}; then $\omega(\Lambda_k,\Lambda_k)=d^k\Z_d$. Let $a=\alpha h+\beta e_{12}+\gamma e_{21}\in\operatorname{End}(\Lambda_k)$ with $\alpha\in d\Z_d$. The reduction of $a$ is nilpotent and not zero exactly when one of $d^k\beta$, $d^{-k}\gamma$ is a unit and the other lies in $d\Z_d$, and then
+\begin{equation}\label{eq:kappaline}
+\kappa_{\Lambda_k}(a)=\chi(d^k\beta)\quad\text{if }d^k\beta\in\Z_d^\times,\qquad\kappa_{\Lambda_k}(a)=\chi(d^{-k}\gamma)\quad\text{if }d^{-k}\gamma\in\Z_d^\times :
+\end{equation}
+take $x=d^ke_2$ in the first case and $x=e_1$ in the second, and use $\chi(-1)=1$.
+
+\emph{Edges.} For two adjacent vertices, given by lattices $\Lambda\supset\Lambda'\supset d\Lambda$, let $E=\operatorname{End}(\Lambda)\cap\operatorname{End}(\Lambda')$ be the order of the edge and
+\[
+\mathfrak r(E)=\{x\in B_d:\ x\Lambda\subset\Lambda',\ x\Lambda'\subset d\Lambda\}
+\]
+its radical. For $\Lambda_0\supset\Lambda_0'=d\Z_de_1\oplus\Z_de_2$ these are $E_0$ and $\mathfrak r(E_0)=\bigl(\begin{smallmatrix}d\Z_d&d\Z_d\\ \Z_d&d\Z_d\end{smallmatrix}\bigr)$, and every edge is conjugate to this one. So $\mathfrak r(E)$ is a two-sided ideal of $E$ that contains $dE$, and $\trd(x)\in d\Z_d$ for $x\in\mathfrak r(E)$. An element $z$ with $\trd z=0$ and $v_d(\nrd z)=1$ lies in the radical of exactly one edge: as in the proof of Lemma~\ref{lem:edge}, $F=\Q_d[z]$ is a ramified quadratic field with uniformiser $z$, the vertices whose orders contain $z$ are the classes of $\OO_F$ and $z\OO_F$, and $z$ maps $\OO_F$ onto $z\OO_F$ and $z\OO_F$ onto $d\OO_F$.
+
+\begin{lem}\label{lem:leftd}
+Let $(u,v)$ be a left pair at $d$. For $a\in\Q_d$ put
+\begin{equation}\label{eq:za}
+z_a=(u+a)\,v^{-1}.
+\end{equation}
+\begin{enumerate}
+\item The element $z_a$ has trace $0$, and $\tfrac12[z_a,v]=u$. We have $z_a^2\in d\,(1+d\Z_d)$ exactly when $a\in\Z_d$ and $a^2\equiv-D'\pmod{d^{a_0}}$. In this case $z_a$ lies in the radical of exactly one edge; we write $E_a$ for the order of this edge.
+\item We have
+\[
+S^L_d(u,v)=\sum_a\kappa_\Lambda(z_a),
+\]
+the sum over the residue classes $a$ modulo $d^{a_0}$ with $a^2\equiv-D'\pmod{d^{a_0}}$, $dv\in E_a$ and $v\notin E_a$; here $\Lambda$ is an end of $E_a$. For such a class, $E_a$ and the class of $z_a$ modulo $dE_a$ do not depend on the representative $a$.
+\end{enumerate}
+\end{lem}
+
+Of Lemma~\ref{lem:localgenus}(2) the proof uses only that $L(E,z)$ depends on $z$ modulo $dE$.
+
+\begin{proof}
+(1) The element $v^{-1}=-v/\nrd v$ is a multiple of $v$, so $\trd(v^{-1})=0$ and $\trd(uv^{-1})=0$, because $u$ and $v$ are orthogonal. Since $vuv^{-1}=-u$, we get $[z_a,v]=(u+a)-v(u+a)v^{-1}=2u$. Further $\nrd z_a=(\nrd u+a^2)/\nrd v=d\,(A_1+da^2)/A_0$ and $z_a^2=-\nrd z_a$. So $z_a^2\in d(1+d\Z_d)$ exactly when $(A_0+A_1+da^2)/A_0=d\,(D'+a^2)/A_0$ lies in $d\Z_d$, that is, when $a^2+D'\in A_0\Z_d$. As $D'\in\Z_d$ and $a_0\ge0$, this means $a\in\Z_d$ and $a^2\equiv-D'\pmod{d^{a_0}}$. Then $v_d(\nrd z_a)=1$, and the last statement was shown above.
+
+(2) By definition, $S^L_d(u,v)$ is the sum of the $\kappa_\Lambda(z)$ over the lattices $L(E,z)$ with $dv\in E$ and $u-\frac12[z,v]\in\mathfrak r(E)$.
+
+\emph{Edges with $v\in E$.} Then $[z,v]\in\mathfrak r(E)$ for every $z\in\mathfrak r(E)$, so the condition is $u\in\mathfrak r(E)$ and does not involve $z$. If it holds, all $d-1$ lattices $L(E,z)$ of this edge occur in the sum. After a conjugation $E=E_0$, and they are the $L(E_0,z_b)$, $b\in(\Z/d)^\times$, with $\kappa_{\Lambda_0}(z_b)=\chi(c)=\chi(b)$ (proof of Lemma~\ref{lem:localgenus}); by~\eqref{eq:kappaconj} the conjugation multiplies all these numbers by one sign. So the terms of such an edge add up to $\pm\sum_b\chi(b)=0$.
+
+\emph{Edges with $dv\in E$ and $v\notin E$.} Put $V=dv$; it lies in $E^0$ and not in $dE^0$. We claim that
+\begin{equation}\label{eq:bracketimage}
+\bigl\{\tfrac12[e,V]:\ e\in E^0\bigr\}=\bigl\{r\in\mathfrak r(E):\ \trd r=0,\ \trd(rV)=0\bigr\}.
+\end{equation}
+We may take $E=E_0$. Then $E^0$ has the basis $h,\,de_{12},\,e_{21}$, and the elements of trace $0$ of $\mathfrak r(E)$ have the basis $dh,\,de_{12},\,e_{21}$. For $e=x'h+y'de_{12}+t'e_{21}$ and $V=xh+y\,de_{12}+te_{21}$,
+\[
+\tfrac12[e,V]=\tfrac12(y't-t'y)\,dh+(x'y-y'x)\,de_{12}+(t'x-x't)\,e_{21},
+\]
+and for $r=m_1dh+m_2de_{12}+m_3e_{21}$ we have $\trd(rV)=d\,(2m_1x+m_3y+m_2t)$. The vector $(x,y,t)\in\Z_d^3$ is not divisible by $d$. So the vectors $(y't-t'y,\ t'x-x't,\ x'y-y'x)$ with $(x',y',t')\in\Z_d^3$, which are the vector products with $(x,y,t)$, are exactly the vectors $(c_1,c_2,c_3)\in\Z_d^3$ with $c_1x+c_2y+c_3t=0$. This is~\eqref{eq:bracketimage}, with $(c_1,c_2,c_3)=(2m_1,m_3,m_2)$.
+
+Now let $L(E,z)$ be a lattice of the sum with $v\notin E$, and $r_0=u-\frac12[z,v]\in\mathfrak r(E)$. Then $\trd r_0=0$, and $\trd(r_0v)=0$ because $\trd(uv)=0$ and $\trd([z,v]v)=\trd(zv^2)-\trd(vzv)=0$. By~\eqref{eq:bracketimage} there is $e\in E^0$ with $r_0=\frac12[e,V]$. The element $z'=z+de$ satisfies $\frac12[z',v]=\frac12[z,v]+\frac12[e,V]=u$. The elements of trace $0$ that commute with $v$ are the multiples of $v$, that is, of $v^{-1}$; so by~(1), $z'=z_a$ for some $a\in\Q_d$. Since $z_a\equiv z\pmod{dE}$, we have $L(E,z)=L(E,z_a)$ by Lemma~\ref{lem:localgenus}(2), and $z_a\in\mathfrak r(E)$. Moreover $z_a^2-z^2=d\,(ze+ez)+d^2e^2$, where $ze+ez=\trd(ze)\in d\Z_d$ and $e^2=-\nrd e\in\Z_d$; so $z_a^2\in d(1+d\Z_d)$. By~(1), $a\in\Z_d$, $a^2\equiv-D'\pmod{d^{a_0}}$ and $E=E_a$.
+
+Conversely let $a$ be as in~(1), with $dv\in E_a$ and $v\notin E_a$. Then $L(E_a,z_a)$ is one of the lattices of Lemma~\ref{lem:localgenus}(2), and $u-\frac12[z_a,v]=0$; so it occurs in the sum.
+
+Let $a,a'$ be two such numbers. We have $z_a-z_{a'}=(a-a')v^{-1}=-(a-a')\,dA_0^{-1}\,V$. If $a\equiv a'\pmod{d^{a_0}}$, this lies in $dE_a\subset\mathfrak r(E_a)$; so $z_{a'}\in\mathfrak r(E_a)$, hence $E_{a'}=E_a$, and the two lattices are equal. If the two lattices are equal, then $E_a=E_{a'}$ and $z_a-z_{a'}\in dE_a$, because $L(E,z)$ determines $E$ and $z$ modulo $dE$: its elements of trace $0$ form $E^0$, we have $E=\Z_d+E^0$, and its elements of trace $2/d$ form the class $(1+z)/d+E^0$. As $V\in E_a\smallsetminus dE_a$, this gives $(a-a')/A_0\in\Z_d$. So the lattices of the sum with $v\notin E$ correspond to the classes $a$ of the statement, and the lattices with $v\in E$ contribute $0$.
+\end{proof}
+
+\begin{lem}\label{lem:rightd}
+Let $(u,w)$ be a right pair at $d$ with $d\mid A_1$. For a vertex $\Lambda'$ with $\omega(\Lambda',\Lambda')=d^k\Z_d$ let $\bar\omega$ be the reduction of $d^{-k}\omega$ on $\Lambda'/d\Lambda'$, and write $\bar x$ for the reduction of $x\in\operatorname{End}(\Lambda')$. Then
+\[
+S^R_d(u,w)=\chi(2)\sum_{\Lambda'}\ \sum_{l}\ \chi\bigl(\bar\omega(\bar u\,\xi,\xi)\bigr),
+\]
+where $\Lambda'$ runs over the vertices with $u,w\in\operatorname{End}(\Lambda')$, $l$ runs over the lines of $\Lambda'/d\Lambda'$ that are stable under $\bar u+\bar w$ and not stable under $\bar u$, and $\xi$ is a generator of $l$. The number $\bar\omega(\bar u\,\xi,\xi)$ is not $0$, because $l$ is not stable under $\bar u$; its class modulo squares depends neither on the generator $\xi$ nor on the lattice chosen in the class of $\Lambda'$.
+\end{lem}
+
+\begin{proof}
+Put $y_1=u+w$, $y'=w-u$ and $U=du$. By definition $S^R_d(u,w)=\sum_\Lambda\kappa_\Lambda(dy')$, over the vertices $\Lambda$ with $y_1,dy'\in\operatorname{End}(\Lambda)$. The element $dy'$ has trace $0$ and norm $d^2D'$; so its reduction on $\Lambda/d\Lambda$ is nilpotent, and it is zero exactly when $y'\in\operatorname{End}(\Lambda)$. Call $\Lambda$ \emph{active} if $y_1,dy'\in\operatorname{End}(\Lambda)$ and $y'\notin\operatorname{End}(\Lambda)$; only the active vertices have nonzero terms.
+
+Let $\Lambda$ be active. Then $U=\frac12(dy_1-dy')$ lies in $\operatorname{End}(\Lambda)$ and $U\equiv-\frac12\,dy'$ modulo $d\operatorname{End}(\Lambda)$. So the reduction of $U$ is nilpotent and not zero, and $\kappa_\Lambda(dy')=\kappa_\Lambda(-2U)=\chi(2)\,\kappa_\Lambda(U)$. Put $\Lambda'=U\Lambda+d\Lambda$; then $\Lambda\supsetneq\Lambda'\supsetneq d\Lambda$. Since $U^2=-d^2\nrd u=-dA_1$ and $d\mid A_1$, we get $U\Lambda'=-dA_1\Lambda+dU\Lambda\subset d\Lambda'$, that is, $u\in\operatorname{End}(\Lambda')$. Next $y_1U=U(u-w)=-Uy'$, because $u$ commutes with $U$ and $w$ anticommutes with it; and $dy'\Lambda\subset\Lambda'$, because $dy'\equiv-2U$. So $y_1U\Lambda=-u\,(dy'\Lambda)\subset u\Lambda'\subset\Lambda'$, and $y_1\,d\Lambda\subset d\Lambda\subset\Lambda'$. Hence $y_1\in\operatorname{End}(\Lambda')$ and $w=y_1-u\in\operatorname{End}(\Lambda')$. The line $l=d\Lambda/d\Lambda'$ of $\Lambda'/d\Lambda'$ is stable under $\bar y_1$, because $y_1\in\operatorname{End}(\Lambda)$. It is not stable under $\bar u$: otherwise $u\in\operatorname{End}(\Lambda)$ and $y'=y_1-2u\in\operatorname{End}(\Lambda)$.
+
+Conversely let $\Lambda'$ be a vertex with $u,w\in\operatorname{End}(\Lambda')$, $l$ a line as in the statement, and $\Lambda_l\subset\Lambda'$ its preimage. Then $y_1\in\operatorname{End}(\Lambda_l)$, and $dy'\Lambda_l\subset d\Lambda'\subset\Lambda_l$. If $y'$ were in $\operatorname{End}(\Lambda_l)$, so would be $u=\frac12(y_1-y')$. So $\Lambda_l$ is active. Since $l$ is not stable under $\bar u$, we have $u\Lambda_l+\Lambda_l=\Lambda'$, that is, $U\Lambda_l+d\Lambda_l=d\Lambda'$. Since the preimage of $l=d\Lambda/d\Lambda'$ is $d\Lambda$, which represents the vertex $[\Lambda]$, the two constructions are inverse to each other, and the active vertices correspond to the pairs $(\Lambda',l)$.
+
+It remains to compute the term of $\Lambda_l$. We have $\omega(\Lambda_l,\Lambda_l)=d^{k+1}\Z_d$. Let $x\in\Lambda_l$ be a lift of $\xi$. Then $ux\in\Lambda'\smallsetminus\Lambda_l$, so $Ux=d\,ux\notin d\Lambda_l$, and
+\[
+\kappa_{\Lambda_l}(U)=\chi\bigl(d^{-k-1}\omega(Ux,x)\bigr)=\chi\bigl(d^{-k}\omega(ux,x)\bigr)=\chi\bigl(\bar\omega(\bar u\,\xi,\xi)\bigr).\qedhere
+\]
+\end{proof}
+
+\begin{prop}\label{prop:Td}
+Let $(u,v)$ be a left pair at $d$ with $d\mid A_0A_1$, and let $\rho\in\Q_d[u]$ have norm $d$. Then
+\[
+S^R_d(u,v\rho)=(d,\mathfrak q(\rho))_d\,S^L_d(u,v).
+\]
+Moreover:
+\begin{enumerate}
+\item if $a_0\ge2$ and $a_1\ge2$, then $v_d(D')=1$ and both sums are $0$;
+\item if $a_0=a_1=1$ and $d\mid D'$, then both sums are $\pm1$;
+\item in all other cases $d\nmid D'$, and both sums have the absolute value $\tfrac12\bigl(1+\chi(-D')\bigr)\bigl(1+\chi^*(A_0)\bigr)$.
+\end{enumerate}
+Consequently, by Proposition~\ref{prop:Tdgeneric}, Statement~$(\mathrm T_d)$ holds.
+\end{prop}
+
+\begin{proof}
+\emph{Reductions.} As in the proof of Proposition~\ref{prop:Tdgeneric}: two left pairs with the same $A_0,A_1$ are conjugate; conjugation by $g$ multiplies both sums by $\chi^*(\det g)$, by~\eqref{eq:kappaconj}, and does not change $\mathfrak q$; and by Lemma~\ref{lem:rhochoice} it suffices to treat one $\rho$, another $\rho$ changing $S^R_d$ only by a sign. So for each pair of invariants we may choose $u$, $v$ and $\rho$. We write $w=v\rho$.
+
+If $a_0\neq a_1$, then $v_d(A_0+A_1)=\min(a_0,a_1)$, and if $a_0,a_1\ge2$, then $v_d(D')\ge1$. Since $v_d(D')\le1$, this leaves the following cases: $a_0,a_1\ge2$ with $v_d(D')=1$ (Case~I); $a_1=1$; or $a_0=1$ and $a_1\ge2$, where $d\nmid D'$. Cases~II and~III treat the last two, according to the parity of $a_1$.
+
+\emph{Case I: $a_0\ge2$ and $a_1\ge2$.} Since $v_d(D')=1$, the number $-D'$ is not a square modulo $d^2$. So there is no class $a$ in Lemma~\ref{lem:leftd}(2), and $S^L_d(u,v)=0$. For the right side we use Lemma~\ref{lem:rightd}. Let $\Lambda'$ be a vertex with $u,w\in\operatorname{End}(\Lambda')$. The maps $\bar u$, $\bar w$ and $\bar u+\bar w$ have trace $0$ and the determinants $A_1/d$, $A_0/d$ and $D'$ modulo $d$, which are $0$; so they are nilpotent. Suppose that a line $l=\F_d\xi$ is stable under $\bar u+\bar w$ and not under $\bar u$. A nilpotent map annihilates every line that it stabilises, so $\bar w\xi=-\bar u\xi$. The vector $\eta=\bar u\xi$ is not in $l$, so $\xi,\eta$ is a basis; and $\bar u\eta=\bar u^2\xi=0$, $\bar w\eta=\bar w\bar u\xi=-\bar u\bar w\xi=\bar u^2\xi=0$. Hence $\bar w=-\bar u$, that is, $u+w\in d\operatorname{End}(\Lambda')$ and $D'=\nrd(u+w)\in d^2\Z_d$, a contradiction. So there is no such line, and $S^R_d(u,w)=0$.
+
+\emph{Case II: $a_1$ is odd, and $a_0=1$ or $a_1=1$.} The algebra $\Q_d[u]$ is $\Q_d[X]/(X^2+\nrd u)$, and $-\nrd u=-A_1/d$ has the even valuation $a_1-1$. If it were not a square, $\Q_d[u]$ would be the unramified quadratic extension of $\Q_d$, in which no element has norm $d$. So $-\nrd u=s^2$ with $s\in\Q_d^\times$ and $v_d(s)=m:=(a_1-1)/2$. The elements of trace $0$ that anticommute with $h$ are the $\beta e_{12}+\gamma e_{21}$, of norm $-\beta\gamma$. So we may take
+\[
+u=s\,h,\qquad v=e_{12}-\frac{A_0}{d^2}\,e_{21},\qquad\rho=d\,e_{11}+e_{22},\qquad w=v\rho=e_{12}-\frac{A_0}{d}\,e_{21}.
+\]
+Then $\mathfrak q(\rho)=-\trd(\rho u)=-(d-1)s$, so $(d,\mathfrak q(\rho))_d=\chi^*(s)$, and $D'=A_0/d-s^2$.
+
+\emph{The left sum.} We have $v^{-1}=e_{21}-(d^2/A_0)\,e_{12}$ and
+\[
+z_a=(a-s)\,e_{21}+\beta\,e_{12},\qquad\beta=-\frac{(a+s)\,d^2}{A_0}.
+\]
+Let $a\in\Z_d$ with $a^2\equiv-D'\pmod{d^{a_0}}$. Then $(a-s)(a+s)\equiv-A_0/d\pmod{d^{a_0}}$, so
+\[
+v_d(a-s)+v_d(a+s)=a_0-1,\qquad\chi^*(a-s)\,\chi^*(a+s)=\chi^*(A_0).
+\]
+Put $k=v_d(a-s)-1$. Then $v_d(\beta)=-k$, and $z_a$ maps $\Lambda_k$ onto $\Lambda_{k+1}$ and $\Lambda_{k+1}$ onto $d\Lambda_k$. So $E_a$ is the order of the edge $\Lambda_k\supset\Lambda_{k+1}$, and by~\eqref{eq:kappaline}
+\[
+\kappa_{\Lambda_k}(z_a)=\chi(d^k\beta)=\chi^*(a+s)\,\chi^*(A_0)=\chi^*(a-s).
+\]
+The element $v$ maps $\Lambda_j$ onto $d^j\Z_de_1\oplus d^{a_0-2}\Z_de_2$. So $v\in\operatorname{End}(\Lambda_j)$ exactly when $0\le j\le a_0-2$, and $dv\in\operatorname{End}(\Lambda_j)$ exactly when $-1\le j\le a_0-1$. Hence $dv\in E_a$ exactly when $-1\le k\le a_0-2$, and $v\in E_a$ exactly when $0\le k\le a_0-3$. The conditions of Lemma~\ref{lem:leftd}(2) therefore hold exactly when $k=-1$ or $k=a_0-2$, and
+\begin{equation}\label{eq:Lsum}
+S^L_d(u,v)=\sum_a\chi^*(a-s),
+\end{equation}
+the sum over the classes $a$ modulo $d^{a_0}$ with $a^2\equiv-D'\pmod{d^{a_0}}$ and $v_d(a-s)\in\{0,\ a_0-1\}$.
+
+\emph{The right sum for $a_1=1$.} Now $s$ is a unit. A lattice that is stable under $h$ is the sum of its intersections with $\Q_de_1$ and $\Q_de_2$; so the vertices whose orders contain $u$ are the $\Lambda_j$. The element $w$ maps $\Lambda_j$ onto $d^j\Z_de_1\oplus d^{a_0-1}\Z_de_2$, so the vertices of Lemma~\ref{lem:rightd} are $\Lambda_0,\dots,\Lambda_{a_0-1}$. In the basis $f_1=e_1$, $f_2=d^je_2$ of $\Lambda_j$ we have $\bar\omega(f_1,f_2)=1$, $\bar u=s\,h$ and $\bar w=c_1e_{12}+c_2e_{21}$, where $c_1=1$ for $j=0$ and $c_1=0$ otherwise, and $c_2=-A_0/d^{a_0}$ for $j=a_0-1$ and $c_2=0$ otherwise. A line that is not stable under $\bar u$ is spanned by $\xi=f_1+tf_2$ with $t\neq0$. Since $(\bar u+\bar w)\xi=(s+c_1t)f_1+(c_2-st)f_2$, it is stable under $\bar u+\bar w$ exactly when
+\[
+c_1t^2+2st-c_2=0,\qquad\text{and}\qquad\bar\omega(\bar u\,\xi,\xi)=2st .
+\]
+Let $a_0=1$. The only vertex is $\Lambda_0$, and the equation is $(t+s)^2\equiv s^2-A_0/d=-D'\pmod d$; $t=0$ is not a solution. In~\eqref{eq:Lsum} the condition on $v_d(a-s)$ is that $a\not\equiv s$, which holds for every solution. So $a=t+s$ identifies the lines with the classes of~\eqref{eq:Lsum}, the term of a line is $\chi(2)\chi(2st)=\chi(s)\,\chi(a-s)$, and
+\[
+S^R_d(u,w)=\chi(s)\,S^L_d(u,v).
+\]
+If $d\mid D'$, there is one class, $a\equiv0$, and $S^L_d(u,v)=\chi(s)$. If $d\nmid D'$, there are $1+\chi(-D')$ classes; if these are the classes of $b$ and $-b$, then $\chi(b-s)\chi(-b-s)=\chi(s^2+D')=\chi^*(A_0)$, so $|S^L_d(u,v)|=1+\chi^*(A_0)$.
+
+Let $a_0\ge2$. Then $D'\equiv-s^2$, so $d\nmid D'$ and $\chi(-D')=1$. For $j=0$ the equation is $t^2+2st=0$, with the solution $t=-2s$ and the term $\chi(2)\chi(-4s^2)=\chi(2)$. For $j=a_0-1$ it is $2st=-A_0/d^{a_0}$, with the term $\chi(2)\chi^*(A_0)$. For $0<j<a_0-1$ it is $2st=0$, without a solution $t\neq0$. So $S^R_d(u,w)=\chi(2)\bigl(1+\chi^*(A_0)\bigr)$. On the left, let $s_1\in\Z_d$ with $s_1^2=-D'$ and $s_1\equiv s\pmod d$. The classes with $a^2\equiv-D'$ are $\pm s_1$. Since $(s_1-s)(s_1+s)=-A_0/d$ and $s_1+s\equiv2s$, we have $v_d(s_1-s)=a_0-1$ and $\chi^*(s_1-s)=\chi^*(A_0)\chi(2s)$; and $-s_1-s\equiv-2s$ is a unit. By~\eqref{eq:Lsum}, $S^L_d(u,v)=\chi(2s)\bigl(1+\chi^*(A_0)\bigr)$, and again $S^R_d(u,w)=\chi(s)\,S^L_d(u,v)$.
+
+\emph{The right sum for $a_1\ge3$.} Now $a_0=1$, $m\ge1$, and $D'\equiv A_0/d\pmod d$ is a unit with $\chi(-D')=\chi^*(A_0)$. If $\chi(-D')=-1$, there is no class in~\eqref{eq:Lsum}; and for every vertex $\Lambda'$ the map $\bar u+\bar w$ has trace $0$ and determinant $D'$, so it stabilises no line. Both sums are $0$. Let $\chi(-D')=1$, and $\epsilon\in\Z_d^\times$ with $\epsilon^2=-A_0/d$. In~\eqref{eq:Lsum} the classes are $a\equiv\pm\epsilon$, and $a-s\equiv\pm\epsilon$; so $S^L_d(u,v)=2\chi(\epsilon)$. The vectors $g_\pm=e_1\pm\epsilon e_2$ satisfy $wg_\pm=\pm\epsilon g_\pm$ and $ug_\pm=s\,g_\mp$. As $\epsilon\not\equiv-\epsilon$, the vertices whose orders contain $w$ are the classes of the lattices $M_j=\Z_dg_+\oplus d^j\Z_dg_-$, and $uM_j\subset M_j$ exactly when $-m\le j\le m$. In the basis $f_1=g_+$, $f_2=d^jg_-$ of $M_j$ we have $\bar\omega(f_1,f_2)=-2\epsilon$, $\bar w=\epsilon h$, and $\bar u=c_1e_{12}+c_2e_{21}$ with $c_1=d^{-m}s$ for $j=-m$, $c_2=d^{-m}s$ for $j=m$, and $c_1,c_2=0$ otherwise. For $-m<j<m$ we have $\bar u=0$, and there is no line. For $j=m$ the lines not stable under $\bar u$ are spanned by $\xi=f_1+tf_2$; such a line is stable under $\bar u+\bar w$ exactly when $t=c_2/(2\epsilon)$, and $\bar\omega(\bar u\,\xi,\xi)=c_2\,\bar\omega(f_2,f_1)=2\epsilon c_2$. For $j=-m$ they are spanned by $\xi=tf_1+f_2$, with $t=-c_1/(2\epsilon)$ and $\bar\omega(\bar u\,\xi,\xi)=c_1\,\bar\omega(f_1,f_2)=-2\epsilon c_1$. These are two vertices, because $m\ge1$, and each term is $\chi(2)\chi(2\epsilon)\chi^*(s)$. So
+\[
+S^R_d(u,w)=2\chi(\epsilon)\,\chi^*(s)=\chi^*(s)\,S^L_d(u,v).
+\]
+
+\emph{Case III: $a_1$ is even and $a_0=1$.} Write $\rho=\rho_0+\rho_1u$; then $\rho_0^2+\rho_1^2\nrd u=d$, where $\rho_1^2\nrd u$ has odd valuation and $\rho_0^2$ has even valuation. So $\rho_0\in d\Z_d$, and $\nrd u=d\,\rho_1^{-2}(1-\rho_0^2/d)=d\,c^2$ with $c\in\Q_d^\times$, because $1+d\Z_d$ consists of squares. Here $v_d(c)=m:=a_1/2-1\ge0$. Put $\pi=e_{21}-d\,e_{12}$; then $\pi^2=-d$ and $h\pi=-\pi h$. The elements of trace $0$ that anticommute with $\pi$ are the $xh+y\,\pi h$, of norm $-x^2-dy^2$. For $u=c\pi$ the element $v$ is one of them, and its norm $A_0/d^2$ has valuation $-1$; so $v_d(y)=-1$, $x\in\Z_d$, and $-x^2-dy^2=-dy^2(1+x^2/(dy^2))=-g_1^2/d$ with $g_1\in\Z_d^\times$. Hence $A_0=-d\,g_1^2$, and we may take
+\[
+u=c\,\pi,\qquad v=\frac{g_1}d\,\pi h=g_1e_{12}+\frac{g_1}d\,e_{21},\qquad\rho=\pi,\qquad w=v\pi=g_1h .
+\]
+Then $\mathfrak q(\rho)=-\trd(\pi u)=2cd$, so $(d,\mathfrak q(\rho))_d=\chi(2)\chi^*(c)$; and $D'=c^2d-g_1^2\equiv-g_1^2$, so $d\nmid D'$ and $\chi(-D')=\chi^*(A_0)=1$.
+
+\emph{The left sum.} The classes with $a^2\equiv-D'\pmod d$ are $a\equiv\pm g_1$. We have $v^{-1}=(d/g_1)\,e_{12}+(1/g_1)\,e_{21}$ and
+\[
+z_a=-\frac{cd}{g_1}\,h+\frac{ad}{g_1}\,e_{12}+\frac a{g_1}\,e_{21}.
+\]
+This element maps $\Lambda_0$ into $\Lambda_0'$ and $\Lambda_0'$ into $d\Lambda_0$, so $E_a=E_0$ for both classes, and $\kappa_{\Lambda_0}(z_a)=\chi(a/g_1)=1$ by~\eqref{eq:kappaline}. Also $dv=d\,g_1e_{12}+g_1e_{21}$ lies in $E_0$, and $v$ does not. By Lemma~\ref{lem:leftd}, $S^L_d(u,v)=2$.
+
+\emph{The right sum.} The vertices whose orders contain $w=g_1h$ are the $\Lambda_j$, and $u\Lambda_j=d^{m+j+1}\Z_de_1\oplus d^m\Z_de_2$ lies in $\Lambda_j$ exactly when $-m-1\le j\le m$. In the basis $f_1=e_1$, $f_2=d^je_2$ we have $\bar\omega(f_1,f_2)=1$, $\bar w=g_1h$ and $\bar u=c_1e_{12}+c_2e_{21}$ with $c_1=-d^{-m}c$ for $j=-m-1$, $c_2=d^{-m}c$ for $j=m$, and $c_1,c_2=0$ otherwise. As before there is no line for $-m-1<j<m$. For $j=m$ the line is spanned by $\xi=f_1+tf_2$ with $t=c_2/(2g_1)$, and $\bar\omega(\bar u\,\xi,\xi)=c_2\,\bar\omega(f_2,f_1)=-c_2$. For $j=-m-1$ it is spanned by $\xi=tf_1+f_2$ with $t=-c_1/(2g_1)$, and $\bar\omega(\bar u\,\xi,\xi)=c_1\,\bar\omega(f_1,f_2)=c_1$. These are two vertices, and each term is $\chi(2)\chi^*(c)$. So
+\[
+S^R_d(u,w)=2\chi(2)\chi^*(c)=(d,\mathfrak q(\rho))_d\,S^L_d(u,v).
+\]
+
+\emph{The sizes.} Part~(1) is Case~I. Part~(2) is Case~II with $a_0=a_1=1$ and $d\mid D'$. In the remaining cases the absolute values found are $1+\chi^*(A_0)$ for $a_1=1$, $a_0\ge2$, where $\chi(-D')=1$; $\tfrac12(1+\chi(-D'))(1+\chi^*(A_0))$ for $a_0=a_1=1$; and $1+\chi(-D')$ for $a_0=1$, $a_1\ge2$, where $\chi^*(A_0)=\chi(-D')$. All three are the number in~(3).
+\end{proof}
+
+\begin{comp}\label{comp:Td}
+Statement $(\mathrm T_d)$ and the sizes of Proposition~\ref{prop:Td} were also checked by enumeration, with a program that was written from the definitions before the proofs of this subsection and does not use the criterion of Lemma~\ref{lem:wedge}, Lemma~\ref{lem:leftd} or Lemma~\ref{lem:rightd}. For a left pair it lists the lattices $L(E,z)$ of all edges whose orders contain $dv$ and $d^2uv$, with all $d-1$ classes $z$; every lattice of the left sum is among them, by Lemma~\ref{lem:localgenus}(2) and the condition of Lemma~\ref{lem:wedge}(3), which gives $d^2uv=d\,r_0V-\tfrac12A_0z-\tfrac12VzV\in E$ for $V=dv$ and $r_0=u-\tfrac12[z,v]$. It decides whether $\det(L\cap P)\in D'\Z_d^\times$ by linear algebra in $L$, and computes $\omega_d(L;1)$ from the definition, with an explicit isometry $g$, $gM_d=L$, and the spinor norm of $g$ from a decomposition into symmetries. For the right pair it lists the vertices whose orders contain $u+w$ and $d(w-u)$ and computes $\omega_d$ from~\eqref{eq:psiM}. Both lists are found completely, by a search in the tree inside a convex set. The pairs are random rational pairs with a random $\rho$, sorted by $(v_d(A_0),v_d(A_1),v_d(D'))$, in exact rational arithmetic. The enumeration adds up the values of $\omega_d$, on the right at the element $\tfrac12d(w-u)$; so by Lemma~\ref{lem:localgenus}(2) its two sums are $\chi(2)\,S^L_d$ and $\chi(2)\,S^R_d$. In $(\mathrm T_d)$ this factor is on both sides; in (3) and~(4) below the comparison is made with it.
+\begin{enumerate}
+\item $d=5,13,17$, valuations up to $5$ (up to $4$ for $d=17$): $3{,}760$ triples in $17$ classes; $d=29,37,41,53$, valuations up to $3$: $1{,}440$ triples in $9$ classes; $d=29,37$, valuations up to $4$: $312$ triples in $13$ classes; $d=29,37,41$, valuations up to $4$: $1{,}950$ triples in $13$ classes. Statement $(\mathrm T_d)$ holds at all $7{,}462$ triples; $3{,}324$ of them have nonzero sums, and at $1{,}699$ of these the symbol $(d,\mathfrak q(\rho))_d$ is $-1$. The absolute values are those of Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td} at every triple.
+\item At the $2{,}870$ triples of Proposition~\ref{prop:Td}(1) the left sum is $0$ although the set of lattices is not empty in general: the number of lattices found is $0$ or $k(d-1)$ with $1\le k\le4$, as it must be by the proof of Lemma~\ref{lem:leftd}(2), where they are full families of $d-1$ lattices on edges with $v\in E$. At the other $4{,}592$ triples the number of lattices is at most $2$, in accordance with Remark~\ref{rem:Td}(3).
+\item The values of $S^L_d$ and $S^R_d$ in the three normal forms of the proofs were compared with this enumeration at $192$ triples for $d=5,13$; with the factor $\chi(2)$ they agree.
+\item The sums of Lemma~\ref{lem:leftd}(2) and Lemma~\ref{lem:rightd} were computed as they are stated, for random triples that are not in a normal form, and compared with the enumeration: $1{,}720$ triples for $d=5,13,17$ in the $17$ classes of~(1), of which $1{,}480$ have $d\mid A_1$ and were used for Lemma~\ref{lem:rightd}. With the factor $\chi(2)$, both lemmas give the values of the enumeration at every triple; $725$ of the triples have nonzero sums. For each class $a$ the program also checked that $\kappa_\Lambda(z_a)$ is the same at both ends of $E_a$ and does not depend on the representative of the class.
+\item A second program was written separately, without use of the first. It starts from the definitions of $S^L_d$ and $S^R_d$ in Section~\ref{sec:reduction}; so it computes neither $\det(L\cap P)$ nor $\omega_d$. By a search in the tree it finds all vertices whose orders contain $du$ and $dv$, and all whose orders contain $du$ and $dw$. On every edge between vertices of the first set it tests the $d-1$ classes $z$ against the condition $u-\frac12[z,v]\in\mathfrak r(E)$, and at every vertex of the second set whose order contains $u+w$ it computes the term $\kappa_\Lambda(d(w-u))$. The pairs are random rational pairs, conjugated by a random rational matrix, so that none is in a normal form of the proofs. At $7{,}868$ pairs for $d=5,13,17$ (valuations up to $5$, $4$ and $4$) and $d=29,37,41,53$ (valuations up to $3$) it tested Statement $(\mathrm T_d)$, the absolute values of Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td}, both parts of Lemma~\ref{lem:leftd} and Lemma~\ref{lem:rightd} as they are stated, and the counts of Remark~\ref{rem:Td}(3). There is no failure; $3{,}510$ of the pairs have nonzero sums, and at $1{,}678$ of these the symbol is $-1$. Of the pairs, $1{,}928$ are in Case~I, where $49{,}632$ lattices were found, all of them in full families; at the other $5{,}940$ pairs no lattice lies in a family.
+\end{enumerate}
+These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:Td}
+\leavevmode
+\begin{enumerate}
+\item \emph{What is proved.} With Propositions~\ref{prop:Tdgeneric} and~\ref{prop:Td}, the hypothesis $(\mathrm T_d)$ of Theorem~\ref{thm:reduction} holds for every $d$. So the conclusions of that theorem hold for every $d$; they give Theorems~\ref{thm:orbits} and~\ref{thm:count}, whose proofs are completed in Section~\ref{sec:theorems}.
+\item \emph{The sizes.} For a left pair at $d$ with an element $\rho$, the two sums have the absolute value $E_d(A_0,A_1)$ of Section~\ref{sec:orbits}, with one change: for $d\mid A_0A_1$ and $d\nmid D'$ the value is $\tfrac12(1+\chiq{-D'}(d))(1+\chi^*(A_0))$, which is $E_d(A_0,A_1)$ when $\chi^*(A_0)=1$ and $0$ otherwise. For $d\mid D'$ it is $1$ when $v_d(A_0A_1)\le2$ and $0$ otherwise.
+\item \emph{The shape of the two sets.} Let $d\mid A_0A_1$. By Lemma~\ref{lem:rightd} the vertices with a nonzero term in $S^R_d$ lie at distance $1$ from the set of vertices whose orders contain $u$ and $w$. In Cases~II and~III of the proof this set is a geodesic, and they are attached to its two ends, or to its only vertex. The lattices $L(E_a,z_a)$ of Lemma~\ref{lem:leftd}(2) lie on one or two edges. In each of these cases the two sets have the same number of elements, at most two, and the terms on the right are the terms on the left multiplied by $(d,\mathfrak q(\rho))_d$. The remaining lattices of the left sum form full families of $d-1$ lattices on one edge, and each family has the sum $0$; in Case~I there are no others. Such a family lies on an edge with $v\in E$ and $u\in\mathfrak r(E)$ (proof of Lemma~\ref{lem:leftd}(2)). Then $\nrd v=A_0/d^2$ lies in $\Z_d$ and $\nrd u=A_1/d$ lies in $d\Z_d$, that is, $a_0\ge2$ and $a_1\ge2$. So families occur only in Case~I, and in Cases~II and~III the lattices of the left sum are exactly the $L(E_a,z_a)$.
+\end{enumerate}
+\end{rem}

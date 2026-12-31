@@ -1,0 +1,208 @@
+\subsection{The signed counts at the seed classes}\label{sec:seedlaw}
+
+In this subsection $f$ runs over all newforms of level $r$, rational or not and of either root number, and the frames are those of Corollary~\ref{cor:eigen}. By that corollary $g_L=\sum_f\beta(f)(L)\,f$ for every class $L$ of $\Gen$. We compute the functions $\beta(f)$ at the seed classes $M_t$. The result, Theorem~\ref{thm:seedlaw}, has one hypothesis, called (N) below. It holds at the thirteen genera with $r\le179$ of Computation~\ref{comp:seedlaw} and fails at $r=389$ (Example~\ref{ex:seed389}).
+
+\emph{Notation.} By Section~\ref{sec:grossform}, the functions on types have a basis, orthogonal for $\ipS{\ }{\ }$, that consists of the constant function $1$ and of one eigenfunction $e_g$ of the Brandt matrices for each newform $g$ of level $r$ with root number $+1$. Here $g$ runs over all these newforms. We take $e_g$ with values in the field of coefficients of $g$, which is totally real, and such that $e_{\sigma g}=\sigma\circ e_g$ for every embedding $\sigma$ of that field. We write $\mathcal E$ for the set of these functions $e_g$. For a function $u$ on types put
+\[
+c_u=\frac12\sum_t\frac{n_t\,u(t)}{w_t}\,\theta_t,\qquad T_{u,d}=\frac12\sum_t\frac{n_t\,u(t)}{w_t}\,\theta_t^{(d)} ,
+\]
+so that $c_{e_f}=c_f$ and $T_{e_f,d}=T_{f,d}$ in the notation of Sections~\ref{sec:grossform} and~\ref{sec:twisted}. For a power series $h=\sum_{n\ge0}a(n)q^n$ with $a(n)=0$ unless $n\equiv0,3\pmod4$, put
+\[
+U(h)=\sum_{n\ge0}a(n)\sum_{\substack{m\in\Z\\ m\equiv n\ (2)}}q^{(m^2+n)/4}.
+\]
+This is a power series in $q$, and its coefficient of $q^N$ is $\sum_{m\in\Z,\ m^2\le4N}a(4N-m^2)$. For a maximal order $\OO'$ of $B$ write $\Theta_{\OO'}=\sum_{x\in\OO'}q^{\nrd x}$.
+
+\begin{lem}\label{lem:umap}
+For every type $t$,
+\[
+\Theta_{\OO_t}=U(\theta_t)\qquad\text{and}\qquad g_{M_t}=U\bigl(\theta_t^{(d)}\bigr).
+\]
+\end{lem}
+
+\begin{proof}
+For $x\in\OO_t$ put $m=\trd x$ and $y=2x-m$. Then $y\in S_t$ and $\nrd y=4\nrd x-m^2$ (Lemma~\ref{lem:seeds}(5)), so $\nrd x=(m^2+\nrd y)/4$ and $m\equiv\nrd y\pmod2$. Conversely, let $y\in S_t$ and $m\in\Z$. By Lemma~\ref{lem:seeds}(5), $y=2x'-\trd x'$ with $x'\in\OO_t$, and $(y+m)/2=x'+(m-\trd x')/2$ lies in $\OO_t$ exactly when $m\equiv\trd x'\equiv\nrd y\pmod2$. So $x\mapsto(m,y)$ is a bijection from $\OO_t$ onto the pairs $(m,y)\in\Z\times S_t$ with $m\equiv\nrd y\pmod2$. This gives the first identity.
+
+For the second, $q(x)=\nrd x+\frac{d-1}4m^2=(dm^2+\nrd y)/4$, and $\psi_{M_t}(x)=\psi_{M_t}(y/2)$, because $x-y/2=m/2$ has image $0$ in $U(M_t)$, as in the proof of Lemma~\ref{lem:seedtwist}. If this weight is not $0$, then $d\mid\nrd y$, and $q(x)/d=(m^2+n)/4$ with $n=\nrd(y)/d$; moreover $m\equiv n\pmod2$ because $d$ is odd. So
+\[
+g_{M_t}=\sum_{\substack{y\in S_t\\ d\mid\nrd y}}\psi_{M_t}(y/2)\sum_{\substack{m\in\Z\\ m\equiv\nrd(y)/d\ (2)}}q^{(m^2+\nrd(y)/d)/4}=U\bigl(\theta_t^{(d)}\bigr).\qedhere
+\]
+\end{proof}
+
+\begin{prop}\label{prop:seedpair}
+Let $u$ be a function on types.
+\begin{enumerate}
+\item $\displaystyle\sum_t\frac{n_t\,u(t)}{w_t}\,g_{M_t}=2\,U(T_{u,d})$.
+\item $\displaystyle\sum_f\ipS{\beta(f)|_S}{u}\,f=2\,U(T_{u,d})$.
+\item $\ipS{\beta(f)|_S}{1}=0$ for every newform $f$.
+\end{enumerate}
+\end{prop}
+
+Proposition~\ref{prop:seedpair} follows directly for (1), uses Corollary~\ref{cor:eigen} for (2), and uses Corollary~\ref{cor:eigen} and Lemma~\ref{lem:eisvanish} for (3).
+
+\begin{proof}
+(1) follows from Lemma~\ref{lem:umap}, because $U$ is linear. (2) follows from (1) and $g_{M_t}=\sum_f\beta(f)(M_t)\,f$. For (3) take $u=1$: by Lemma~\ref{lem:eisvanish}, $T_{1,d}=0$, and the newforms are linearly independent.
+\end{proof}
+
+Proposition~\ref{prop:seedpair}(2) contains Lemma~\ref{lem:seedtwist}: the coefficient of $q$ in $U(h)$ is $a(4)+2a(3)+2a(0)$.
+
+\emph{The hypothesis, and the numbers $\lambda_d(e)$.} The hypothesis is
+\begin{itemize}
+\item[(N)] $c_e\neq0$ for every $e\in\mathcal E$.
+\end{itemize}
+We also use a name for the statement of Theorem~\ref{thm:kohnenline}(2):
+\begin{itemize}
+\item[(K)] For every $e\in\mathcal E$ with $c_e\neq0$ there is a number $\lambda_d(e)$ with $T_{e,d}=\lambda_d(e)\,c_e$.
+\end{itemize}
+The number $\lambda_d(e)$ is determined by $e$. It lies in the field of coefficients of the newform of $e$, because $c_e$ and $T_{e,d}$ have their coefficients in that field. Put $\lambda_d(e)=0$ when $c_e=0$, and define a matrix $X$ on types by
+\begin{equation}\label{eq:seedX}
+X(t,t')=\frac{n_{t'}}{w_{t'}}\sum_{e\in\mathcal E}\lambda_d(e)\,\frac{e(t)\,e(t')}{\ipS ee}.
+\end{equation}
+For a function $u$ on types write $(Xu)(t)=\sum_{t'}X(t,t')u(t')$. Then
+\[
+Xu=\sum_{e\in\mathcal E}\lambda_d(e)\,\frac{\ipS eu}{\ipS ee}\,e .
+\]
+So $X1=0$ and $Xe=\lambda_d(e)\,e$ for $e\in\mathcal E$; the matrix $X$ is self-adjoint for $\ipS{\ }{\ }$, and it commutes with the Brandt matrices on types. Its entries are rational: an embedding $\sigma$ carries $c_e$ and $T_{e,d}$ to $c_{\sigma\circ e}$ and $T_{\sigma\circ e,d}$, so the terms of~\eqref{eq:seedX} for the conjugates $\sigma\circ e$ of one $e$ are the conjugates of one number.
+
+\emph{Eichler's expansion.} For a newform $f$, let $e_f$ be a nonzero function on the left ideal classes of $\OO$ with the eigenvalues of $f$ under the Brandt matrices; it is unique up to a factor. For root number $+1$ it is constant on the classes of each type and is the function of Section~\ref{sec:grossform}. For root number $-1$ it changes sign when the two classes of a type are exchanged, and it vanishes at a class that is alone in its type. In both cases $e_f^2$ is a function on types, and we put $\nu_f=\ipS{e_f^2}{1}$, the sum of $e_f(i)^2/w_i$ over the left ideal classes $i$. Eichler's expansion of the theta series of a maximal order is
+\begin{equation}\label{eq:eichlerexp}
+\Theta_{\OO_t}=1+\frac{24}{r-1}\sum_{n\ge1}\sigma'(n)\,q^n+2\sum_f\frac{e_f(t)^2}{\nu_f}\,f,\qquad\sigma'(n)=\sum_{m\mid n,\ r\nmid m}m .
+\end{equation}
+In the language of supersingular elliptic curves in characteristic $r$ this is contained in~\cite[Sec.~3]{Emerton2002}; Remark~\ref{rem:eichlerexp} gives the pages and the three lines that lead from there to~\eqref{eq:eichlerexp}.
+
+\begin{thm}[signed counts at the seed classes]\label{thm:seedlaw}
+Assume \textup{(N)}, and let $X$ be the matrix~\eqref{eq:seedX}. Then, for every type $t$:
+\begin{enumerate}
+\item $\theta_t^{(d)}=\sum_{t'}X(t,t')\,\theta_{t'}$;
+\item $g_{M_t}=\sum_{t'}X(t,t')\,\Theta_{\OO_{t'}}$;
+\item $\beta_{M_t}=2\sum_{t'}X(t,t')\,w_{t'}$;
+\item for every newform $f$ of level $r$, of either root number,
+\[
+\beta(f)(M_t)=\frac2{\nu_f}\sum_{t'}X(t,t')\,e_f(t')^2 .
+\]
+\end{enumerate}
+\end{thm}
+
+Parts~(1)--(3) of Theorem~\ref{thm:seedlaw} use Lemma~\ref{lem:eisvanish} and Theorem~\ref{thm:kohnenline}(2). Part~(4) also uses Corollary~\ref{cor:eigen} and the expansion~\eqref{eq:eichlerexp} with the sources of Remark~\ref{rem:eichlerexp}. In all parts (N) is a hypothesis; it is discussed in Remark~\ref{rem:seedhyp}.
+
+In words: $X$ is the operator $\Lambda_d$ on functions on types with $\Lambda_d1=0$ and $\Lambda_de=\lambda_d(e)e$, and (4) says that $\beta(f)|_S=2\,\Lambda_d(e_f^2)/\nu_f$. Part (3) says that $\beta|_S=2\,\Lambda_d(w)$ for the function $w\colon t\mapsto w_t$. Pairing (3) with $e_f$, for $f$ of root number $+1$, gives $\ipS{\beta|_S}{e_f}=2\lambda_d(e_f)\sum_tn_te_f(t)$, as in Lemma~\ref{lem:seedtwist}. Parts (1) and (2) contain no eigenvector and no number field: the matrix $X$ is rational, and when the series $\theta_t$ are linearly independent it is the only matrix that carries the vector $(\theta_t)_t$ to $(\theta_t^{(d)})_t$. At $(d,r)=(5,89)$ this is the matrix $X$ of Computation~\ref{comp:twisted}; there the series $\theta_t$ are linearly independent, so (N) holds.
+
+\begin{proof}
+For a family $(F_t)_t$ of power series, indexed by the types, and a function $u$ on types write $\ipS uF=\sum_tn_tu(t)F_t/w_t$. Since $1$ and $\mathcal E$ form an orthogonal basis of the functions on types,
+\begin{equation}\label{eq:seedcomplete}
+F_t=\frac{\ipS1F}{\ipS11}+\sum_{e\in\mathcal E}\frac{\ipS eF}{\ipS ee}\,e(t)\qquad\text{for every type }t .
+\end{equation}
+
+\emph{(1).} Take $F=(\theta_t^{(d)})_t$. Then $\ipS1F=2T_{1,d}=0$ by Lemma~\ref{lem:eisvanish}. For $e\in\mathcal E$, (N) and (K) give $\ipS eF=2T_{e,d}=2\lambda_d(e)c_e=\lambda_d(e)\,\ipS e{\theta}$, where $\theta=(\theta_t)_t$. So by~\eqref{eq:seedcomplete} and~\eqref{eq:seedX},
+\[
+\theta_t^{(d)}=\sum_{e\in\mathcal E}\lambda_d(e)\,\frac{\ipS e\theta}{\ipS ee}\,e(t)=\sum_{t'}X(t,t')\,\theta_{t'} .
+\]
+
+\emph{(2).} Apply $U$ to (1) and use Lemma~\ref{lem:umap}.
+
+\emph{(3).} Compare the coefficients of $q$ in (2). On the left it is $\beta_{M_t}$. On the right, the coefficient of $q$ in $\Theta_{\OO_{t'}}$ is $|\OO_{t'}^\times|=2w_{t'}$.
+
+\emph{(4).} Insert~\eqref{eq:eichlerexp} into (2). The first two terms of~\eqref{eq:eichlerexp} do not depend on $t'$, and $\sum_{t'}X(t,t')=0$. So
+\[
+g_{M_t}=\sum_f\Bigl(\frac2{\nu_f}\sum_{t'}X(t,t')\,e_f(t')^2\Bigr)f .
+\]
+On the other hand $g_{M_t}=\sum_f\beta(f)(M_t)\,f$, and the newforms are linearly independent.
+\end{proof}
+
+\begin{prop}[without hypothesis (N)]\label{prop:seedgeneral}
+Let $\mathcal E_0$ be the set of the $e\in\mathcal E$ with $c_e=0$.
+\begin{enumerate}
+\item For every type $t$,
+\[
+\theta_t^{(d)}=\sum_{t'}X(t,t')\,\theta_{t'}+\sum_{e\in\mathcal E_0}\frac{2\,e(t)}{\ipS ee}\,T_{e,d},\qquad
+g_{M_t}=\sum_{t'}X(t,t')\,\Theta_{\OO_{t'}}+\sum_{e\in\mathcal E_0}\frac{2\,e(t)}{\ipS ee}\,U(T_{e,d}).
+\]
+\item For all $a,b\ge0$,
+\[
+\sum_t\frac{n_t}{w_t}\,\theta_t^{(d)}(a)\,\theta_t(b)=\sum_t\frac{n_t}{w_t}\,\theta_t^{(d)}(b)\,\theta_t(a).
+\]
+\item For every $n\ge0$,
+\[
+\sum_t\frac{n_t}{w_t}\,\beta_{M_t}\,\theta_t(n)=2\sum_tn_t\,\theta_t^{(d)}(n).
+\]
+\item If $e\in\mathcal E_0$, then $\ipS{e_f^2}{e}=0$ for every newform $f$.
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:seedgeneral} uses Lemma~\ref{lem:eisvanish} and Theorem~\ref{thm:kohnenline}(2) for (1)--(3), and the expansion~\eqref{eq:eichlerexp} for (4), which does not use that theorem.
+
+\begin{proof}
+\emph{(1).} As in the proof of Theorem~\ref{thm:seedlaw}(1); the terms of~\eqref{eq:seedcomplete} with $e\in\mathcal E_0$ are now $2e(t)T_{e,d}/\ipS ee$, and these $e$ do not occur in~\eqref{eq:seedX}. The second identity follows by applying $U$.
+
+\emph{(2).} By~\eqref{eq:seedcomplete} for the numbers $F_t=\theta_t(b)$, and by Lemma~\ref{lem:eisvanish},
+\[
+\sum_t\frac{n_t}{w_t}\,\theta_t^{(d)}(a)\,\theta_t(b)=\sum_{e\in\mathcal E}\frac{4\,T_{e,d}(a)\,c_e(b)}{\ipS ee}.
+\]
+If $c_e\neq0$, then $T_{e,d}(a)c_e(b)=\lambda_d(e)c_e(a)c_e(b)$ is symmetric in $a$ and $b$. If $c_e=0$, the term is $0$ for all $a,b$.
+
+\emph{(3).} By Lemma~\ref{lem:seedtwist}, $\beta_{M_t}=\theta_t^{(d)}(4)+2\theta_t^{(d)}(3)$. By (2) with $a\in\{3,4\}$ and $b=n$, the left side is $\sum_tn_t\theta_t^{(d)}(n)\bigl(\theta_t(4)+2\theta_t(3)\bigr)/w_t$. By~\eqref{eq:units}, $\theta_t(4)+2\theta_t(3)=2(w_t-1)$; this holds for every $r$, being the coefficient of $q$ in Lemma~\ref{lem:umap}: $|\OO_t^\times|=2+\theta_t(4)+2\theta_t(3)$, and $\sum_tn_t\theta_t^{(d)}(n)/w_t=0$ by Lemma~\ref{lem:eisvanish}.
+
+\emph{(4).} By Lemma~\ref{lem:umap} and~\eqref{eq:eichlerexp}, for every function $u$ on types with $\ipS u1=0$,
+\begin{equation}\label{eq:Ucu}
+U(c_u)=\frac12\sum_t\frac{n_t\,u(t)}{w_t}\,\Theta_{\OO_t}=\sum_f\frac{\ipS{e_f^2}{u}}{\nu_f}\,f .
+\end{equation}
+If $c_e=0$, every coefficient on the right vanishes.
+\end{proof}
+
+By Proposition~\ref{prop:seedgeneral}(4), the functions $e_f^2$ have no component on an $e\in\mathcal E_0$. Nor has the function $w\colon t\mapsto w_t$: $\ipS ew=\sum_tn_te(t)$ is the coefficient of $q$ in $U(c_e)$, which is $0$ when $c_e=0$. So the right sides of Theorem~\ref{thm:seedlaw}(3) and~(4) have no component on such an $e$, whatever value is given to $\lambda_d(e)$, while by Proposition~\ref{prop:seedpair}(2) the left sides have the component given by $U(T_{e,d})$. Thus parts~(2) and~(4) of Theorem~\ref{thm:seedlaw} hold without (N) exactly when $U(T_{e,d})=0$ for every $e\in\mathcal E_0$, and part~(3) exactly when $T_{e,d}(4)+2T_{e,d}(3)=0$ for every $e\in\mathcal E_0$. Part~(1) holds without (N) exactly when $T_{e,d}=0$ for every $e\in\mathcal E_0$, by Proposition~\ref{prop:seedgeneral}(1), since the functions $e\in\mathcal E_0$ are linearly independent. Example~\ref{ex:seed389} shows that these conditions can fail.
+
+\begin{rem}[Eichler's expansion]\label{rem:eichlerexp}
+We indicate how~\eqref{eq:eichlerexp} follows from~\cite[Sec.~3]{Emerton2002}. There $X$ is the free $\Z$-module on the supersingular elliptic curves $E_i$ in characteristic $r$, with $\langle x_i,x_j\rangle=w_i\delta_{ij}$, where $2w_i=|\Aut E_i|$. By the Deuring correspondence~\cite[Cor.~42.3.7, p.~792]{Voight2021}, the curves $E_i$ correspond to the left ideal classes of $\OO$, and the ring of endomorphisms of $E_i$ is the right order $\OO_i$ of the class, with the degree as reduced norm.
+\begin{itemize}
+\item $\langle T_nx_i,x_i\rangle$ is half the number of $x\in\OO_i$ with $\nrd x=n$~\cite[Lemma~3.8, p.~689]{Emerton2002}, and the operators $T_n$ are self-adjoint~\cite[Cor.~3.9]{Emerton2002}.
+\item $X\otimes\Q$ is free of rank one over the Hecke algebra of $M_2(\Gamma_0(r))$ tensored with $\Q$~\cite[Thm.~3.1(iii) and Cor.~3.2, p.~688]{Emerton2002}. So $X\otimes\C$ has an orthogonal basis of eigenvectors $v_F$, one for each normalised eigenform $F=\sum a_n(F)q^n$ of $M_2(\Gamma_0(r))$, with $T_nv_F=a_n(F)v_F$ for every $n\ge1$. These $F$ are the newforms and the Eisenstein series.
+\item The eigenvector of the Eisenstein series is $\sum_ix_i/w_i$, with $a_n=\sigma'(n)$~\cite[Def.~3.12 and Lemma~3.13, p.~690]{Emerton2002}, and $\sum_i1/w_i=(r-1)/12$~\cite[Prop.~3.15(vi), p.~691]{Emerton2002}.
+\end{itemize}
+Put $e_F(i)=\langle v_F,x_i\rangle$. Then $\langle v_F,v_F\rangle=\sum_ie_F(i)^2/w_i=\nu_F$ and $x_i=\sum_Fe_F(i)\,v_F/\nu_F$, so
+\[
+\#\{x\in\OO_i:\nrd x=n\}=2\langle T_nx_i,x_i\rangle=2\sum_Fa_n(F)\,\frac{e_F(i)^2}{\nu_F}\qquad(n\ge1).
+\]
+This is~\eqref{eq:eichlerexp}. The functions that are constant on the classes of each type form a Hecke-stable subspace (Section~\ref{sec:grossform}). Its orthogonal complement consists of the functions that change sign when the two classes of a type are exchanged and vanish at the classes that are alone in their type; it is Hecke-stable because the $T_n$ are self-adjoint. Each eigenline lies in one of the two subspaces, which gives the statement on $e_f^2$ made before~\eqref{eq:eichlerexp}. The same expansion, for an arbitrary order and for the operators prime to the level, can be read off~\cite[Secs.~1.1--1.3]{PacettiTornaria2007}.
+\end{rem}
+
+\begin{rem}[the hypothesis]\label{rem:seedhyp}\leavevmode
+\begin{enumerate}
+\item \emph{On \textup{(N)}.} If the series $\theta_1,\dots,\theta_T$ are linearly independent, then (N) holds. By Gross's formula (Section~\ref{sec:grossform}), $c_{e_g}(D)=0$ for every fundamental $-D$ when $\Lfun g1=0$. So (N) is tied to the nonvanishing of $\Lfun g1$ for the newforms $g$ of level $r$ with root number $+1$; by Computation~\ref{comp:seedlaw}(1) these central values do not vanish at the prime levels $r<389$. By~\eqref{eq:Ucu} with $u=e_g$, the coefficient of $g$ in $U(c_{e_g})$ is $\tau_g/\ipS{e_g}{e_g}$; so $c_{e_g}=0$ forces $\tau_g=0$.
+\item \emph{On \textup{(K)}.} This is Theorem~\ref{thm:kohnenline}(2). Its proof shows that $c_e$ and $T_{e,d}$ are cusp forms in Kohnen's space of level $4r$ (Proposition~\ref{prop:kohnenspace}), and that they are eigenfunctions of the operators $T(p^2)$, $p\nmid2dr$, with the eigenvalues of the newform of $e$ (Corollary~\ref{cor:twistedeigen}); by Kohnen's theorem~\cite[Sec.~4, p.~47]{Kohnen1982} such forms make up a line. Computation~\ref{comp:seedlaw}(2) tests (K) directly.
+\item The number $\lambda_d(e)$ is determined by (K) only when $c_e\neq0$; its value $0$ when $c_e=0$ is a convention. In Lemma~\ref{lem:seedtwist} and Computation~\ref{comp:twisted} the number $\lambda_d$ is $\lambda_d(e_f)$.
+\end{enumerate}
+\end{rem}
+
+\begin{example}\label{ex:seed37}
+Let $(d,r)=(41,37)$. There are two types, with $w=(1,1)$ and $n=(1,2)$, and two newforms, $37b$ of root number $+1$ and $37a$ of root number $-1$. Here $e_{37b}=(2,-1)$ on types, with $\ipS{e_{37b}}{e_{37b}}=6$; on the three classes $e_{37a}=(0;1,-1)$, so $e_{37a}^2=(0,1)$ on types and $\nu_{37a}=2$. Theorem~\ref{thm:seedlaw}(4) gives
+\[
+\beta(37b)|_S=\frac{\lambda}3\,(2,-1),\qquad\beta(37a)|_S=-\frac{\lambda}3\,(2,-1),\qquad\lambda=\lambda_{41}(e_{37b}),
+\]
+and $\beta|_S=0$, in agreement with (3), since $w$ is constant. In the computation $\lambda=-3$ for one of the two global signs of the frames, and the coefficients of $37b$ and $37a$ in $(g_{M_t})_t$ are $(-2,1)$ and $(2,-1)$. So $\beta(37a)$ does not vanish at the seed classes, although $\Bv{\beta(37a)}{D}=0$ for every $D$ by Theorem~\ref{thm:vanish}.
+\end{example}
+
+\begin{example}[hypothesis (N) fails]\label{ex:seed389}
+Let $(d,r)=(5,389)$; there are $22$ types. Let $g$ be the rational newform of level $389$ with root number $+1$, and $e=e_g$, scaled to coprime integers, so that $\ipS ee=40$. The following was computed.
+\begin{itemize}
+\item $c_e(n)=0$ for every $n\le600$. By Proposition~\ref{prop:kohnenspace}, $c_e$ is a modular form of weight $3/2$ on $\Gamma_0(4r)$, and by~\eqref{eq:jdef} its fourth power is a modular form of weight $6$ on $\Gamma_0(4r)$. A nonzero form of weight $6$ on that group vanishes at the cusp $\infty$ to order at most $[\SL_2(\Z):\Gamma_0(4r)]/2=1170$. So a nonzero $c_e$ would vanish at $\infty$ to order at most $292.5$, and $c_e=0$. So (N) fails.
+\item $T_{e,5}(n)\neq0$ at $n=3,8,12,15,23,27,31,32,39,40$, and $2T_{e,5}(4)+4T_{e,5}(3)=16$. So $\ipS{\beta|_S}{e}=16$ by Proposition~\ref{prop:seedpair}, whereas the right side of Theorem~\ref{thm:seedlaw}(3) is orthogonal to $e$. The signed counts $\beta_{M_t}$ are $4$ at one type, where $e=2$, $-4$ at one type, where $e=-2$, and $0$ at the other twenty.
+\item On the other eigenlines $c_{e'}\neq0$, so $\mathcal E_0=\{e\}$. The second identity of Proposition~\ref{prop:seedgeneral}(1) holds at all $22$ types for the coefficients of $q^m$ with $m\le150$: there the difference $g_{M_t}-\sum_{t'}X(t,t')\Theta_{\OO_{t'}}$ is $e(t)\,U(T_{e,5})/20$.
+\end{itemize}
+The twisted series of $g$ is therefore not $0$ although Gross's form of $g$ is, and the signed counts at the seed classes see it.
+\end{example}
+
+\begin{comp}\label{comp:seedlaw}
+The statements of this subsection were tested in exact arithmetic, by programs written for this project. These runs are not part of the package.
+\begin{enumerate}
+\item \emph{Hypothesis \textup{(N)} in terms of central values.} For each of the $72$ prime levels $r\le389$ with $S_2(\Gamma_0(r))\neq0$, the ratio $L(A,1)/\Omega_A$ was computed as an exact rational number for every simple factor $A$ of $J_0(r)$ of root number $+1$. It vanishes for exactly one factor: the elliptic curve of conductor $389$. The central value of one newform of $A$ vanishes only if those of all its conjugates do.
+\item \emph{The fourteen genera.} These are $(d,r)=(5,11)$, $(13,17)$, $(5,19)$, $(13,23)$, $(5,29)$, $(5,31)$, $(41,37)$, $(17,67)$, $(29,67)$, $(37,67)$, $(17,89)$, $(5,139)$, $(5,179)$ and $(5,389)$. The series $g_{M_t}$ and $\Theta_{\OO_t}$ were computed to $N$ terms and the ternary series to $4N$ terms, with $N=60$ for $d=5$, except $N=150$ at $(5,389)$, $N=40$ for $d=13,17$, and $N=30$ for $d=29,37,41$. In this range:
+  \begin{itemize}
+  \item Lemma~\ref{lem:umap} and Lemma~\ref{lem:eisvanish} hold at all fourteen genera.
+  \item The functions on types were split into blocks, the kernels of the irreducible factors of the characteristic polynomial of the Brandt matrix at $3$. At the thirteen genera with $r\le179$ the map $u\mapsto c_u$ is injective on every block, which is (N). At $(5,389)$ it is injective on every block except the line of Example~\ref{ex:seed389}.
+  \item On each of the $20$ blocks other than the constants on which $u\mapsto c_u$ is injective, the series $T_{u,d}$ lie in the span of the series $c_{u'}$ of the block, and the operator $\Lambda$ defined by $T_{u,d}=c_{\Lambda u}$ commutes with the Brandt matrices at five primes. Each block has the dimension of its factor, so the Brandt matrix at $3$ has distinct eigenvalues on it, and $\Lambda$ is diagonal in the eigenfunctions. This is (K) in the range computed.
+  \item Theorem~\ref{thm:seedlaw}(2) holds at the thirteen genera with $r\le179$, and it fails at $(5,389)$ by the term of Proposition~\ref{prop:seedgeneral}(1).
+  \item The matrix $X$ is self-adjoint for $\ipS{\ }{\ }$ and kills the constants at all fourteen genera.
+  \item At the ten genera with $r\le179$ that have a rational newform $f$ of root number $+1$, the coefficient of $f$ in $\Theta_{\OO_t}$ is $2e_f(t)^2/\ipS{e_f}{e_f}$, as in~\eqref{eq:eichlerexp}, and Theorem~\ref{thm:seedlaw}(4) holds for $f$.
+  \end{itemize}
+\item For the rational newforms $f$ of root number $+1$, and for one choice of the global sign of the frames at each genus, $\lambda_d(e_f)$ is $-5$ at $(5,11)$, $4$ at $(13,17)$, $3$ at $(5,19)$, $-3$ at $(41,37)$, $5$ at $(17,67)$, $-3$ at $(29,67)$, $1$ at $(37,67)$, $-2$ at $(17,89)$, and $1$ at $(5,139)$ and at $(5,179)$. At $(17,67)$ the matrix $X$ vanishes on the two-dimensional block.
+\end{enumerate}
+\end{comp}

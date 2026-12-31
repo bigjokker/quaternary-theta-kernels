@@ -1,0 +1,110 @@
+\subsection{Planes of determinant \texorpdfstring{$d^2D_0$}{d squared D0}}\label{sec:dpart}
+
+In this subsection $-D_0<0$ is a fundamental discriminant with $d\nmid D_0$, and $c=\chiq{-D_0}(d)$, so $c=\pm1$. The planes of $L\in\Gen$ of determinant $d^2D_0$ are of the four kinds of Section~\ref{sec:nonfund}, with $d$ in place of $p$; we call them P, SC, N1 and Nd, and we use the numbers $B^k_v(d^2D_0)$ defined there.
+
+Since $d$ divides the determinant $dr^2$ of $L$ exactly once, $L_d$ is the orthogonal sum of a unimodular lattice of rank~$3$ and a lattice of rank one on which $q$ is $d$ times a unit. So the quadratic space $L/dL$ over $\F_d$ has a radical $R(L)$ of dimension one, and its quotient by $R(L)$ is a non-degenerate ternary space, with $d+1$ isotropic lines. The preimage of $R(L)$ in $L$ is $L\cap dL^\#$. Let $\mathcal M_d(L)$ be the set of lattices $M$ with $dL\subset M\subset L$ for which $M/dL$ is a totally isotropic plane of $L/dL$, and define $\mathcal M_d(i,j)$ and $\mathcal M_dv$ as for $\mathcal M_p$ in Section~\ref{sec:nonfund}. For an isotropic line $\F_d\bar x$ of $L/dL$ other than $R(L)$, the vector $x$ can be chosen with $q(x)\equiv0\pmod{d^2}$, since $\bil(x,L)\not\subset d\Z$; the \emph{$d$-neighbour} of $L$ at this line is $\Z x/d+L_x$, where $L_x=\{y\in L:\bil(x,y)\equiv0\pmod d\}$, and it does not depend on the choice of $x$. Let $A_d(i,j)$ be the number of $d$-neighbours of $L_i$ isometric to $L_j$, and $(A_dv)(i)=\sum_jA_d(i,j)\,v(j)$. Finally $U_d\sum_na(n)e(n\tau)=\sum_na(dn)e(n\tau)$.
+
+\begin{lem}\label{lem:dsimilitude}
+Let $L\in\Gen$.
+\begin{enumerate}
+\item The totally isotropic planes of $L/dL$ are the planes $R(L)+\F_d\bar x$ with $\bar x$ isotropic and $\bar x\notin R(L)$. So $\mathcal M_d(L)$ has $d+1$ elements, and $(M,q/d)\in\Gen$ for each of them.
+\item $\mathcal M_d$ is self-adjoint for $\ip\cdot\cdot$.
+\item $L$ has $d(d+1)$ $d$-neighbours, each of them in $\Gen$, and $\mathcal M_d^2=A_d+(d+1)$, where $d+1$ stands for $d+1$ times the identity.
+\item $\sum_{M\in\mathcal M_d(L)}\theta_{(M,q/d)}=U_d\theta_L+d\,\theta_{(L\cap dL^\#,\,q/d)}$ and $U_d\theta_{(L\cap dL^\#,\,q/d)}=\theta_L$. Hence
+\[
+\sum_jU_d\,\mathcal M_d(i,j)\,\theta_{L_j}=U_d^2\theta_{L_i}+d\,\theta_{L_i}.
+\]
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:dsimilitude} uses the local classification and local--global comparison used in Lemma~\ref{lem:similitude}(1).
+
+\begin{proof}
+\emph{A basis at $d$.} Let $\bar x\in L/dL$ be isotropic with $\bar x\notin R(L)$. Since $\bil(x,L_d)=\Z_d$, Hensel's lemma gives $x\in L_d$ in the class $\bar x$ with $q(x)=0$, and then $y\in L_d$ with $q(y)=0$ and $\bil(x,y)=1$. The hyperbolic plane $\Z_dx+\Z_dy$ is unimodular, so it splits off, and its complement has a basis $w,z$ with $\bil(w,z)=0$, $q(w)$ a unit and $q(z)$ equal to $d$ times a unit. The even Gram determinant of $L_d$ is $-4q(w)q(z)$, which is $dr^2$ up to squares; since $-1$ is a square modulo $d$, $q(w)\equiv q(z)/d$ modulo squares. Here $R(L)=\F_d\bar z$.
+
+\emph{(1).} The image of a totally isotropic plane in the quotient by $R(L)$ is totally isotropic, so it is a line (the quotient is a non-degenerate ternary space, and the kernel $R(L)$ is a line), and the plane contains $R(L)$. Each isotropic line of the quotient gives one such plane, so there are $d+1$. Let $M\in\mathcal M_d(L)$, with $M/dL=R(L)+\F_d\bar x$, and take the basis above. Then $M_d$ has the basis $x,dy,z,dw$, on which $q/d$ is the hyperbolic plane on $x,dy$, then $q(z)/d$, a unit, and $d\,q(w)$; since $q(w)\equiv q(z)/d$ modulo squares, $(M_d,q/d)\cong L_d$. At a prime $\ell\neq d$, $(M_\ell,q/d)=(L_\ell,d^{-1}q)$, which is isometric to $L_\ell$: for odd $\ell$ the Jordan components of $L_\ell$ have even rank, so scaling by a unit changes none of them, and at $\ell=2$ the argument of Lemma~\ref{lem:similitude}(1) applies. So $(M,q/d)$ is locally isometric to $L$ everywhere, and it lies in $\Gen$ by the Hasse--Minkowski theorem.
+
+\emph{(2).} If $M\in\mathcal M_d(L)$, then $dL\in\mathcal M_d((M,q/d))$, since $dL/dM$ is a plane on which $q/d$ and $\bil/d$ vanish modulo $d$, and $(dL,q/d^2)\cong(L,q)$. So the relation is symmetric, and the proof of Lemma~\ref{lem:selfadjoint} applies.
+
+\emph{(3).} An isotropic vector of $L/dL$ lies in $R(L)$ or projects to an isotropic vector of the quotient, so the isotropic lines other than $R(L)$ are the $d$ lines other than $R(L)$ in each of the $d+1$ planes of~(1); there are $d(d+1)$ of them. Fix $M$ with $M/dL=R(L)+\F_d\bar x$ and the basis above. In $M/dM$ with the form $q/d$ the radical is spanned by the class of $dw$, and the isotropic lines of the quotient by it are spanned by $x$, by $dy$, and by $x_k=kx-(q(z)/(dk))\,dy+z$ for $k\in(\Z/d)^\times$; indeed $q(x_k)=-q(z)+q(z)=0$. So the $d+1$ elements of $\mathcal M_d((M,q/d))$ are $dM+\Z dw+\Z dy=dL$, $dM+\Z dw+\Z x$, and $dM+\Z dw+\Z x_k$. Here $L_x=L_{x_k}=\Z x+\Z dy+\Z w+\Z z$ locally at $d$, and $q(x)=q(x_k)=0$. So $d^{-1}(dM+\Z dw+\Z x)=\Z x/d+L_x$ is the $d$-neighbour of $L$ at $\F_d\bar x$, and $d^{-1}(dM+\Z dw+\Z x_k)$ is the $d$-neighbour at $\F_d(k\bar x+\bar z)$. The line $\F_d\bar x$ and the $d-1$ lines $\F_d(k\bar x+\bar z)$ give all $d$ lines in $M/dL$ other than $R(L)$. The corresponding neighbours are distinct because their images after multiplication by $d$ are distinct elements of $\mathcal M_d((M,q/d))$. Each line other than $R(L)$ lies in exactly one plane of~(1). So the pairs $(M,M')$ with $M\in\mathcal M_d(L)$, $M'\in\mathcal M_d((M,q/d))$ and $M'\neq dL$ correspond one-to-one to the $d$-neighbours $L'=d^{-1}M'$ of $L$. Moreover $(L',q)\cong(M',q/d^2)$, which lies in $\Gen$ by~(1) applied to $(M,q/d)\in\Gen$. The $d+1$ pairs with $M'=dL$ give $(dL,q/d^2)\cong L$. Hence $\mathcal M_d^2=A_d+(d+1)$.
+
+\emph{(4).} The coefficient of $e(n\tau)$ in the first sum is the number of pairs $(M,u)$ with $M\in\mathcal M_d(L)$, $u\in M$ and $q(u)=dn$. If $u\in L\cap dL^\#$, then $u$ lies in all $d+1$ lattices $M$. Otherwise $\bar u$ is isotropic and $\bar u\notin R(L)$, and $u$ lies only in the $M$ with $M/dL=R(L)+\F_d\bar u$. So the coefficient is $r_L(dn)+d\,\#\{u\in L\cap dL^\#:q(u)=dn\}$, which is the coefficient of the right side. For the second identity, write $u\in L\cap dL^\#$ locally at $d$ as $u=du'+sz$ with $u'\in L_d$, $s\in\Z_d$. Then $\bil(u',z)\in d\Z_d$, so $q(u)/d=d\,q(u')+s\bil(u',z)+s^2q(z)/d\equiv s^2q(z)/d\pmod d$. Hence $d\mid q(u)/d$ if and only if $d\mid s$, that is, $u\in dL$, and $\sum_{u\in dL}e(q(u)\tau/d^2)=\theta_L$. The last identity follows by applying $U_d$ to the first one at $L=L_i$, since $\sum_{M\in\mathcal M_d(L_i)}\theta_{(M,q/d)}=\sum_j\mathcal M_d(i,j)\,\theta_{L_j}$.
+\end{proof}
+
+\begin{prop}\label{prop:dpart}\leavevmode
+\begin{enumerate}
+\item For every $L\in\Gen$,
+\begin{gather*}
+N^{\mathrm{N1}}(L)=(d-c)\,\ND{D_0}(L),\qquad N^{\mathrm{Nd}}(L)=(1+c)\,\ND{D_0}(L),\\
+N^{\mathrm{SC}}(L)+N^{\mathrm{Nd}}(L)=\sum_{M\in\mathcal M_d(L)}\ND{D_0}\bigl((M,q/d)\bigr),\\
+N^{\mathrm P}(L)+(1+c)\,N^{\mathrm{SC}}(L)+N^{\mathrm{Nd}}(L)=\sum_{L'}\ND{D_0}(L'),
+\end{gather*}
+the last sum over the $d$-neighbours $L'$ of $L$.
+\item Let $v$ be a function on the classes with $\mathcal M_dv=\lambda v$. Then
+\begin{align*}
+B^{\mathrm P}_v(d^2D_0)&=\bigl(\lambda^2-(1+c)\lambda+c-d\bigr)\,\Bv v{D_0},&B^{\mathrm{SC}}_v(d^2D_0)&=(\lambda-1-c)\,\Bv v{D_0},\\
+B^{\mathrm{N1}}_v(d^2D_0)&=(d-c)\,\Bv v{D_0},&B^{\mathrm{Nd}}_v(d^2D_0)&=(1+c)\,\Bv v{D_0}.
+\end{align*}
+In particular $\Bv v{d^2D_0}=(\lambda^2-c\lambda)\,\Bv v{D_0}$, and the saturated planes contribute $(\lambda^2-c\lambda-d-1)\,\Bv v{D_0}$.
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:dpart} uses Lemma~\ref{lem:dsimilitude}(1)--(3) and the binary counts in the proof of Proposition~\ref{prop:nonfund}.
+
+\begin{proof}
+\emph{(1).} The counts of N1 and Nd are those of the proof of Proposition~\ref{prop:nonfund} for $p\nmid D_0$, with $d$ in place of $p$: they use only the binary space $W/dW$ of a plane $W$ of determinant $D_0$, which is non-degenerate with $1+c$ isotropic lines. Write $\bar U$ for the image of a plane $U$ in $L/dL$.
+
+\emph{The pairs $(M,W')$} with $M\in\mathcal M_d(L)$ and $W'$ a plane of $(M,q/d)$ of determinant $D_0$. Each $W'$ is a plane of $L$ of determinant $d^2D_0$ whose form has content $d$, so of kind SC or Nd. For $U$ of kind SC, $\bar U$ is a totally isotropic plane, so $U$ lies in exactly one $M$, namely $U+dL$. Let $U=\Z z'+d\Z w'$ be of kind Nd, inside $W=\Z z'+\Z w'$ of determinant $D_0$ with $q(z')\equiv0\pmod d$. Then $\bar U=\F_d\bar z'$, and $\bar z'\notin R(L)$: otherwise $d$ would divide $\bil(z',w')$ and $q(z')$, hence $D_0=4q(z')q(w')-\bil(z',w')^2$. So $\bar z'$ lies in exactly one plane of Lemma~\ref{lem:dsimilitude}(1), and $U$ in exactly one $M$. So the number of pairs is $N^{\mathrm{SC}}(L)+N^{\mathrm{Nd}}(L)$.
+
+\emph{The pairs $(L',W')$} with $L'$ a $d$-neighbour of $L$ and $W'$ a plane of $L'$ of determinant $D_0$. We follow the proof of Proposition~\ref{prop:nonfund}. Let $L'=\Z x/d+L_x$.
+\begin{itemize}
+\item If $W'\subset L_x$, then $W'$ is a plane of $L$ with $\bar x\perp\bar W'$. Since $\bar W'$ is non-degenerate, $L/dL=\bar W'\perp\bar W'^{\perp}$, and the radical $R(L)$ lies in $\bar W'^{\perp}$. So $\bar W'^\perp$ is a binary space with the radical $R(L)$, and its only isotropic line is $R(L)$, which has no $d$-neighbour. So no pair is of this type.
+\item If $W'\not\subset L_x$, then $U=W'\cap L$ is a plane of $L$ of determinant $d^2D_0$ and index $d$ in $W'$. As in the proof of Proposition~\ref{prop:nonfund}, the pairs with $W'\cap L=U$ correspond to the integral overlattices $U+\Z u/d$ not contained in $L$, and then $\bar u$ is isotropic, $u\notin dL$, and $L'$ is the neighbour at $\F_d\bar u$. This requires $\bar u\notin R(L)$. For $u\in L\cap dL^\#$ with $u\notin dL$ we have $d\,\|\,q(u)$ (proof of Lemma~\ref{lem:dsimilitude}(4)), so $U+\Z u/d$ is not integral; hence the condition $\bar u\notin R(L)$ holds for every integral overlattice. The counts per kind are those of the proof of Proposition~\ref{prop:nonfund}: one pair for P, $1+c$ for SC, one for Nd (here $d\nmid D_0$), and none for N1.
+\end{itemize}
+So $\sum_{L'}\ND{D_0}(L')=N^{\mathrm P}(L)+(1+c)N^{\mathrm{SC}}(L)+N^{\mathrm{Nd}}(L)$.
+
+\emph{(2).} Sum the identities of~(1) with the weights $v(i)/|\Aut L_i|$. By Lemma~\ref{lem:dsimilitude}(2), the right side of the third gives $\ip{v}{\mathcal M_d\ND{D_0}}=\ip{\mathcal M_dv}{\ND{D_0}}=\lambda\Bv v{D_0}$. By Lemma~\ref{lem:dsimilitude}(3), $A_d$ is self-adjoint and $A_dv=(\lambda^2-d-1)v$, so the right side of the fourth gives $(\lambda^2-d-1)\Bv v{D_0}$. This gives the four formulas, using $c^2=1$, and their sum.
+\end{proof}
+
+\begin{cor}\label{cor:dpart}\leavevmode
+\begin{enumerate}
+\item $\Bv 1{d^2D_0}=(d+1)(d+1-c)\,\Bv 1{D_0}$. The saturated planes contribute $(d+1)(d-c)\,\Bv 1{D_0}$, and those of kind P contribute $d(d-c)\,\Bv 1{D_0}$.
+\item Let $g$ be a newform of weight $2$, level $dr$ and character $\chi$. Then $\mathcal M_d\gamma(g)=2\,\mathrm{Re}\,a_d(g)\,\gamma(g)$, and $B_g(d^2D_0)=2\,\mathrm{Re}\,a_d(g)\bigl(2\,\mathrm{Re}\,a_d(g)-c\bigr)B_g(D_0)$.
+\item Let $f$ be a newform of level $r$. If $\mathcal M_d\beta(f)=a_d(f)\beta(f)$, then $\Bv{\beta(f)}{d^2D_0}=\bigl(a_d(f)^2-c\,a_d(f)\bigr)\Bv{\beta(f)}{D_0}$.
+\end{enumerate}
+\end{cor}
+
+Corollary~\ref{cor:dpart}(1) follows directly. Part~(2) uses Corollary~\ref{cor:plainlines}(4), $U_dg=a_d(g)\,g$ \cite[p.~222]{AtkinLi1978}, \cite[Thm.~3(i), p.~295]{Li1975}, and $|a_d(g)|^2=d$ \cite[Thm.~3(ii), p.~295]{Li1975}; (3) is a conditional statement. Its hypothesis holds by Corollary~\ref{cor:mlines}(1), which is proved with Hecke operators in Section~\ref{sec:mlines}; before that proof it was checked by computation (Computation~\ref{comp:dpart}).
+
+\begin{proof}
+\emph{(1).} $\lambda=d+1$ for $v=1$, the number of the $M$.
+
+\emph{(2).} Let $v$ be a function on the classes with $\ip v1=0$. Multiply the last identity of Lemma~\ref{lem:dsimilitude}(4) by $v(i)/|\Aut L_i|$ and sum over $i$. Since $\mathcal M_d(i,j)/|\Aut L_i|=\mathcal M_d(j,i)/|\Aut L_j|$ (Lemma~\ref{lem:dsimilitude}(2)), the left side becomes $U_d\Theta_{\mathcal M_dv}$, so
+\[
+U_d\Theta_{\mathcal M_dv}=U_d^2\Theta_v+d\,\Theta_v .
+\]
+Here $\ip{\mathcal M_dv}1=\ip v{\mathcal M_d1}=(d+1)\ip v1=0$. By Corollary~\ref{cor:plainlines}(4), $\Theta_v=\sum_g\ip v{\gamma(g)}\,g$ and $\Theta_{\mathcal M_dv}=\sum_g\ip v{\mathcal M_d\gamma(g)}\,g$, the sums over the newforms $g$ of level $dr$ with character $\chi$. Each of them satisfies $U_dg=a_d(g)\,g$ \cite[p.~222]{AtkinLi1978}, \cite[Thm.~3(i), p.~295]{Li1975}, and distinct newforms are linearly independent. Comparing the coefficients of $g$ gives
+\[
+a_d(g)\,\ip v{\mathcal M_d\gamma(g)}=\bigl(a_d(g)^2+d\bigr)\ip v{\gamma(g)}.
+\]
+Since $a_d(g)\overline{a_d(g)}=d$, we have $a_d(g)\neq0$ and $(a_d(g)^2+d)/a_d(g)=a_d(g)+\overline{a_d(g)}=2\,\mathrm{Re}\,a_d(g)$, so $\mathcal M_d\gamma(g)-2\,\mathrm{Re}\,a_d(g)\,\gamma(g)$ is orthogonal to every $v$ with $\ip v1=0$. It is also orthogonal to $1$: $\ip 1{\gamma(g)}=0$, as $\Theta_1$ lies in the Eisenstein subspace, and $\ip1{\mathcal M_d\gamma(g)}=(d+1)\ip1{\gamma(g)}$. As $\ip\cdot\cdot$ is non-degenerate, $\mathcal M_d\gamma(g)=2\,\mathrm{Re}\,a_d(g)\,\gamma(g)$, and Proposition~\ref{prop:dpart}(2) gives the count.
+
+\emph{(3).} Proposition~\ref{prop:dpart}(2) with $\lambda=a_d(f)$.
+\end{proof}
+
+\begin{rem}\label{rem:dpart}\leavevmode
+\begin{enumerate}
+\item The factor in Proposition~\ref{prop:dpart}(2) is $\lambda(\lambda-c)$. For $v=1$ the kind P gives $d(d-c)$, the value at $e=0$ of the factor $(p-c)(p-ce)$ of Corollary~\ref{cor:nonfund}(1).
+\item The identities of Proposition~\ref{prop:dpart}(1) hold lattice by lattice, so no eigenvector is needed for them, and the weighted formulas of~(2) hold for every eigenvector of $\mathcal M_d$, not only for $1$, $\beta(f)$ and $\gamma(g)$.
+\item For $d\mid D_0$ the plane $W/dW$ of a plane $W$ of determinant $D_0$ has a radical line, and whether it lies in $R(L)$ depends on the embedding of $W$, not only on $W$; so the count of the pairs $(M,W')$ need not be a fixed multiple of $\ND{D_0}(L)$. Section~\ref{sec:dtower} treats this case, and the determinants $d^aD'$ for every $a$, by another count (Theorem~\ref{thm:dtowerodd}).
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:dpart}\leavevmode
+\begin{enumerate}
+\item Proposition~\ref{prop:dpart} and Lemma~\ref{lem:dsimilitude}(1)--(3) were checked in exact arithmetic, with the formulas fixed before the run, at the genera $(d,r)=(5,11)$, $(5,19)$, $(17,19)$ and $(37,11)$, with $4$, $7$, $26$ and $25$ classes. The program builds the lattices $M$ and the $d$-neighbours of every class, identifies their classes, and confirms that $\mathcal M_d$ has $d+1$ and $A_d$ has $d(d+1)$ entries in each row, that $\mathcal M_d$ is self-adjoint and that $\mathcal M_d^2=A_d+(d+1)$. It then counts the planes of determinant $D_0$ and $d^2D_0$ of every class by kind, for every fundamental $-D_0$ with $d\nmid D_0$ and $D_0\leq60$, $60$, $20$ and $4$ respectively. Part~(1) holds at all $42$ pairs of a genus and a $D_0$, for every class, and no plane of another kind occurs. Part~(2) holds for $v=1$ and $v=\beta(f)$ at all $84$ cases, $46$ of them with $\Bv v{D_0}\neq0$. In all four genera $\mathcal M_d\beta(f)=a_d(f)\beta(f)$, with $a_d(f)=1$, $3$, $-3$ and $3$.
+\item The two identities of Lemma~\ref{lem:dsimilitude}(4) were checked coefficient by coefficient, with the identities fixed before the run, for every class of the same four genera: the first for $n\leq30$, $30$, $8$ and $3$ ($675$ coefficients), the second for $n\leq6$, $6$, $1$ and $0$ ($154$ coefficients). All agree.
+\item A separate program, written without the formulas, fitted the rule $\Bv v{d^2D_0}=(\lambda^2-c\lambda)\,\Bv v{D_0}$ at seven genera, with $\lambda=d+1$, $a_d(f)$ and $2\,\mathrm{Re}\,a_d(g)$ for $v=1$, $\beta(f)$ and $\gamma(g)$; it held at $58$, $48$ and $165$ fitted cases and at $24$, $19$ and $67$ further cases.
+\end{enumerate}
+These runs are not part of the package. Not tested: $\gamma(g)$ in the first program, $d\mid D_0$, and $d^{2m}D_0$ with $m\geq2$.
+\end{comp}

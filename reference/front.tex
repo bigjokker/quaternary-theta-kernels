@@ -1,0 +1,130 @@
+\thispagestyle{empty}
+\noindent{\sffamily\color{accent} NUMBER THEORY\hfill REFERENCE EDITION\quad 0.2.0}\par
+\vspace{4pt}
+{\color{ink}\hrule height 1.25pt}
+\vspace{23pt}
+\noindent{\fontsize{20.74}{25}\selectfont\bfseries\color{ink}%
+ Sublattice counts on quaternary\\
+ theta kernels and central values\\
+ of base-change $L$-functions\par}
+\vspace{11pt}
+\noindent{\large bigjokker}\hfill{\small 31 December 2026}\par
+\vspace{18pt}
+\noindent\textbf{Abstract.}
+A weighted sum of theta series may vanish at every coefficient while the same weights give nonzero counts of rank-two sublattices.
+We study this phenomenon in a genus of positive definite quaternary lattices of determinant $dr^2$ constructed from a maximal quaternion order.
+Here $d\equiv1\pmod4$ is prime and $r$ is an odd prime that splits in $\Q(\sqrt d)$.
+For a weight-two newform $f$ of level $r$ and root number $+1$, let $v$ lie on the line of its base change.
+When $L(f,1)\ne0$, the weighted count at each fundamental discriminant $-D<0$ satisfies
+\[
+ B_v(D)=\epsilon_r(D)\,\kappa_d(v)\,c_f(D)c_f(dD),
+ \qquad \epsilon_r(D)=
+ \begin{cases}2&r\mid D,\\1&r\nmid D.\end{cases}
+\]
+The coefficients $c_f$ come from Gross's form of weight $3/2$.
+The constant is independent of $D$, and its square is given by central values.
+When $L(f,1)=0$, these counts vanish.
+
+The proof compares signed counts orbit by orbit and uses Hecke operators to separate the newforms.
+A sum over divisors of the conductor extends the identity to nonfundamental discriminants.
+We also give norm formulas, extensions to composite discriminants and applications to elliptic curves over real quadratic fields.
+\par\vfill
+{\color{rulegray}\hrule}
+\vskip 7pt
+\noindent{\small\color{ink}%
+\textbf{Reading this edition.} Start with the four lattices on page~\pageref{guide:four}.
+The guide on page~\pageref{guide:map} gives a route through the proofs.
+The companion article treats the signed law separately.
+The verification programs and their scope are described in Section~\ref{sec:package}.
+\par}
+\clearpage
+
+\phantomsection\label{guide:four}\pdfbookmark[1]{Four lattices and a sign}{four}
+\section*{Four lattices and a sign}
+Take $d=5$ and $r=11$. The genus has four classes. In the order of Table~\ref{tab:605}, their automorphism groups have orders $16,16,24,24$.
+Give the classes the weights $v=(2,2,-3,-3)$, dividing each coordinate by the order of the corresponding group.
+The resulting weights are $(1,1,-1,-1)/8$.
+
+For every $n$ the first two lattices together have as many vectors of norm $n$ as the last two together.
+Their theta series therefore cancel with these weights.
+Does the cancellation persist for rank-two sublattices?
+
+\medskip
+\noindent Write $N_i$ for the number of rank-two sublattices of determinant $D$ in class $i$, numbering the classes from $0$.
+We now count sublattices, with no choice of basis or orientation.
+\[
+ B_v(D)=\frac{N_0+N_1-N_2-N_3}{8}.
+\]
+\begin{center}
+\begin{tabular}{@{}r@{\qquad}rrrr@{\qquad}rrr@{}}
+\toprule
+$D$&$N_0$&$N_1$&$N_2$&$N_3$&$B_v(D)$&$c(D)$&$c(5D)$\\
+\midrule
+3&0&0&0&1&$-1/8$&1&1\\
+4&0&1&0&0&$1/8$&$-1$&1\\
+11&1&1&0&0&$1/4$&$-1$&1\\
+12&0&2&0&3&$-1/8$&$-1$&$-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $D=3$ only the fourth lattice contributes.
+The two columns on the right come from half the difference of the two ternary theta series in Example~\ref{ex:605}. For fundamental $-D$, they give the signed count $-\epsilon_{11}(D)c(D)c(5D)/8$.
+
+\medskip
+\noindent\textbf{Why the prime matters.}
+At $4$ and $11$ the two coefficient pairs are identical.
+The counts differ by a factor of two because $11$ divides the second determinant.
+This is the local factor in Theorem~\ref{thm:productlaw}.
+
+\medskip
+\noindent\textbf{Why the conductor matters.}
+The discriminant $-12=2^2(-3)$ has conductor $2$, and $\chi_5(2)=-1$.
+Theorem~\ref{thm:countall} gives the corrected comparison
+\[
+ B_v(12)+2 B_v(3)=-\frac18-\frac28=-\frac38
+                 =-\frac18\,c(12)c(60).
+\]
+The matrices and a hand calculation appear in Section~\ref{sec:ex605}.
+The program \file{check_605.py} computes all four rows using exterior products.
+\clearpage
+
+\phantomsection\label{guide:map}\pdfbookmark[1]{Guide to the reference edition}{map}
+\section*{Guide to the reference edition}
+\newcommand{\road}[2]{\noindent\hyperref[#1]{\makebox[2em][l]{\ref*{#1}}#2}\dotfill\pageref{#1}\par}
+\begingroup\setlength{\parskip}{1.5pt}
+\road{sec:intro}{Introduction and principal results}
+\road{sec:genus}{The genus and its frame}
+\road{sec:kernel}{The theta kernel}
+\road{sec:central}{Sublattice counts and central values}
+\road{sec:signed}{The eigenvector as a signed count}
+\road{sec:norm}{The norm law}
+\road{sec:product}{The product law}
+\road{sec:composited}{The orbit law at composite discriminant}
+\road{sec:compositehecke}{Hecke orbits and genera at composite discriminant}
+\road{sec:examples}{Examples and elliptic curves}
+\road{sec:computations}{Computations and verification}
+\noindent\hyperref[guide:refs]{References}\dotfill\pageref{guide:refs}\par
+\endgroup
+\medskip
+\noindent\textbf{To follow the signed law.}
+Read Theorem~\ref{thm:productlaw} first.
+Theorem~\ref{thm:forms} locates the line.
+Theorem~\ref{thm:signrule} makes the local signs compatible and
+Corollary~\ref{cor:normevery} shows that the vector spans the line.
+Theorems~\ref{thm:orbits} and~\ref{thm:heckeorbits} compare the signed counts.
+Theorem~\ref{thm:allnewforms} separates the newforms.
+Theorem~\ref{thm:twistvalue} determines the square of the constant.
+
+\medskip
+\noindent\textbf{To change the discriminant.}
+Theorem~\ref{thm:alldet} works with the count operators.
+Theorem~\ref{thm:alldorbit} gives the conductor identity on each orbit, and Theorem~\ref{thm:countall} gives its sum.
+When $d$ itself is composite, start again with Theorem~\ref{thm:compositeB}.
+
+\medskip
+\noindent\textbf{To check the applications.}
+Theorem~\ref{thm:vanish} gives a vanishing implication.
+Theorem~\ref{thm:admissible} tests a nonzero vector in one block.
+Read the extra hypothesis of Corollary~\ref{cor:converse} before attempting the converse.
+The evidence for individual curves and for twisted periods is in Section~\ref{sec:examples}.
+\clearpage

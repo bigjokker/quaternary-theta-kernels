@@ -1,0 +1,117 @@
+\subsection{Signed orbits at a split Eichler prime}
+\label{sec:eichlersignedorbits}
+
+Keep the setting and weights of Theorem~\ref{thm:compositeA}.
+Let $\ell\nmid dr$ be an odd prime split in $\Kf$. On the left,
+consider lattices in the genus of $(R,q_d)$ for an Eichler order
+$R$ of level $\ell$ in $B$. Mark the two unimodular parents at
+$\ell$ in order. A parent agrees with the lattice away from
+$\ell$. Either parent gives the inherited weight on the lattice,
+since the spinor character at $\ell$ is trivial. Write
+$\ell_{\mathrm{Eich}}(A)$ for the signed sum of
+Section~\ref{sec:hecke} at index one on these marked classes, using
+the automorphism group of the marked lattice.
+
+On the right take the $B^\times$-conjugacy classes of ordered
+edges $\mathfrak e=(\OO_0,\OO_1)$ of maximal orders, adjacent at
+$\ell$ and equal elsewhere. Put $R_{\mathfrak e}=\OO_0\cap\OO_1$ and
+let $\Gamma_{\mathfrak e}$ be the stabilizer of the ordered edge
+in $B^\times/\Q^\times$. Write $R_{\mathrm{Eich}}(c)$ for the sum of
+the right pairs from Section~\ref{sec:hecke} with both $y_i$ in
+$S(R_{\mathfrak e})=(\Z+2R_{\mathfrak e})^0$, using the weight
+$\psi_{(\OO_0,q_d)}(y_2/2)$ and prefactor $1/(4|\Gamma_{\mathfrak e}|)$
+for each marked class.
+
+\begin{thm}[Orbit identity at split Eichler level]
+\label{thm:eichlersignedorbits}
+Let $-D<0$ be fundamental and let $A_0,A_1$ be positive integers
+with $A_0+A_1=dD$. Then
+\[
+ \ell_{\mathrm{Eich}}(2A_0)=
+ \lambda_r(A_1)\mathbf1_{\ell\mid A_1}\sigma(A_1)
+ R_{\mathrm{Eich}}(2A_0-2A_1).
+\]
+The left coefficients have even indices and vanish at the endpoints.
+The right trace has $A_0=(c+2dD)/4\in\Z$ and the two endpoint
+coefficients vanish.
+\end{thm}
+
+The proof uses the product weights and the index-one
+local comparisons of Theorem~\ref{thm:compositeB}, as used in the proof of Theorem~\ref{thm:compositeheckesquarefree},
+with the split matrix and conjugacy arguments of Lemma~\ref{lem:splitlocal}.
+
+\begin{proof}
+At $\ell$ take a unit square root $\varsigma$ of $d$ and use the
+determinant coordinates of Lemma~\ref{lem:splitlocal}. For the standard
+ordered edge use the lattices $\Z_\ell^2$ and
+$\Z_\ell e_1+\ell\Z_\ell e_2$. Their order intersection is the
+matrices with lower-left entry divisible by $\ell$. Under a determinant
+isometry the standard order becomes $aRb^{-1}$, since the adjugate
+preserves $R$. Its two unimodular parents are the images of the
+two endpoint orders. They are exactly the two unimodular overlattices,
+because the discriminant module of $R$ is a split plane over
+$\mathbb F_\ell$ and its isotropic lines give the overlattices.
+If the transformed lattice contains $1$ in the original quaternion
+coordinates, it contains $\varsigma$ in determinant coordinates.
+For both standard endpoint lattices $\Lambda_i$ this says
+$b\Lambda_i\subseteq a\Lambda_i$. As the isometry has
+$\det a=\det b$, both inclusions are equalities. Thus the unfolded
+marked lattices containing $1$ are exactly the ordered Eichler
+edges. Conjugacy transports the following calculation to any edge.
+
+For orthogonal trace-zero $u,v$ as in Lemma~\ref{lem:orbitsum},
+the two exterior-square components have representatives
+$Y_L=u+\varsigma v$ and $Y_R=u-\varsigma v$.
+In the basis $e_{11},e_{12},\ell e_{21},e_{22}$ of the standard
+order the two diagonal wedge generators are proportional by units
+to $(h,-h)$ and $(\ell h,\ell h)$ with $h=e_{11}-e_{22}$.
+The four other wedges independently give the allowed off-diagonal entries
+in both components. Hence the image of the exterior square is exactly the sublattice of index $\ell$ in $R^0\times R^0$ of
+pairs whose upper diagonal entries sum to
+zero modulo $\ell$: the six generators lie in it and span it. Intrinsically this says that their diagonal
+characters on the common residual flag line sum to zero.
+Reversing the edge changes the sign of both characters.
+The determinant condition of the plane is equivalent to membership
+in this exterior-square lattice. Indeed the saturated intersection
+with the plane supplies a primitive exterior-square generator, and
+a bivector with squared norm $D$ cannot be divisible by $\ell$ in
+that lattice since $v_\ell(D)\leq1$.
+
+Under the split match $w=\varsigma v$ the two components are
+$y_1$ and $-y_2/d$. Thus the extra condition says that $y_1$ and
+$y_2/d$ act identically on the residual flag line. For a pair in
+$R^0\times R^0$ this is equivalent to
+$u=(y_1-y_2/d)/2$ lying in the radical of the Eichler order.
+Modulo $\ell$ the norm of a trace-zero triangular matrix is minus
+the square of its diagonal entry. Since $\nrd u=A_1/d$, the
+condition is exactly $\ell\mid A_1$. Conjugacy as in the proof
+of Lemma~\ref{lem:splitlocal}(3) gives the same matching for any
+choice of the norm-$d$ multiplier in the algebra of $u$.
+There is no local sign at $\ell$. The sums are finite since a
+contributing endpoint $\OO_0$ is a maximal order containing both of the
+noncommuting generators of the pair (they lie in $S(\OO_0)\subset\OO_0$) and each such endpoint has
+finitely many adjacent orders.
+
+For the global unfolding, the stabilizer of the interior vector
+and plane has order $4$ as before. It acts on the marked lattices,
+so the left mass unfolds to one quarter of the local product.
+On the right the stabilizer of the fixed interior pair in
+$B^\times/\Q^\times$ is trivial, so the prefactor
+$1/(4|\Gamma_{\mathfrak e}|)$ gives the same normalization. Indeed, by orbit and stabilizer, the sum of $1/|\Gamma_{\mathfrak e}|$ over the classes of ordered edges with first endpoint of type $t$ is $1/|\Gamma_t|$ times the sum over the $\ell+1$ orders adjacent to $\OO_t$, where $\Gamma_t=N(\OO_t)/\Q^\times$; and $1/(4|\Gamma_t|)=n_t/(8w_t)=1/|\Aut M_t|$ is the weight of the type in the index-one right sum.
+Outside $\ell$ the local factors are those at index one.
+If both rational pairs exist, the transfer symbols cancel by
+reciprocity and the factor at $r$ is $\lambda_r(A_1)$.
+If a pair has no partner, a place with $(d,A_1)_v=-1$ lies
+away from $\ell$ and the same index-one local vanishing or
+the selector $\sigma(A_1)$ applies. This proves the formula.
+The parity and endpoint arguments of the index-one law still apply
+since the right orders at $2$ and at primes of $d$ are unchanged,
+and the adelic stabilizer argument on the left may use its
+sign-changing element away from $\ell$.
+\end{proof}
+
+The two maps to maximal level keep either endpoint. Their simultaneous
+membership tests give $R^0\times R^0$ in the exterior-square calculation.
+The flag-line condition selects an index-$\ell$ submodule there.
+Thus the additional condition is a comparison of the two actions
+on the edge. Each map separately forgets it.

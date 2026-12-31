@@ -1,0 +1,112 @@
+\subsection{Planes at the prime \texorpdfstring{$r$}{r}}\label{sec:rpart}
+
+A plane of $L\in\Gen$ is a sublattice of rank two, and its determinant is that of its even Gram matrix. For $L\in\Gen$ put
+\[
+J(L)=\{x\in L:\ r\mid q(x)\},\qquad L^\dagger=\bigl(J(L),\,q/r\bigr),
+\]
+and write $s_m=1+r+\dots+r^m$ for $m\ge0$ and $s_{-1}=0$.
+
+\begin{lem}\label{lem:dagger}
+Let $L\in\Gen$.
+\begin{enumerate}
+\item $J(L)$ is a lattice, and $rL\subset J(L)\subset L$ with $[L:J(L)]=r^2$. If $x\in L\smallsetminus rL$, then $r^2\nmid q(x)$.
+\item $L^\dagger$ is locally isometric to $L$ at every prime, so $L^\dagger$ is isometric to a lattice of $\Gen$. Moreover $(L^\dagger)^\dagger=(rL,q/r^2)\cong L$, and $\Aut L^\dagger=\Aut L$.
+\item $\theta_{L^\dagger}=U_r\theta_L$, where $U_r\sum_na(n)e(n\tau)=\sum_na(rn)e(n\tau)$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:dagger} uses the description of $L_r$ by the integral reduced norm in the proof of Theorem~\ref{thm:plaincounts} (the valuation ring of the quaternion division algebra, \cite[Prop.~13.3.4]{Voight2021}), and the local classification and local--global comparison used in Lemma~\ref{lem:similitude}(1).
+
+\begin{proof}
+\emph{(1).} The condition $r\mid q(x)$ concerns only the completion at $r$. The space $V'_r$ is anisotropic and $L_r$ is its maximal lattice, $L_r=\{x\in V'_r:q(x)\in\Z_r\}$, as in the proof of Theorem~\ref{thm:plaincounts}. So $x\in rL_r$ if and only if $q(x/r)\in\Z_r$, that is, $r^2\mid q(x)$. Let $x,y\in L_r$ with $r\mid q(x)$ and $r\mid q(y)$. If $r\nmid\bil(x,y)$, the binary form $q(sx+ty)$ has the discriminant $\bil(x,y)^2-4q(x)q(y)$, which is a nonzero square modulo $r$ and so a square in $\Z_r$; then this form is isotropic over $\Q_r$, which is impossible. So $r\mid\bil(x,y)$, and $J(L)_r$ is a lattice. The same argument shows that $J(L)_r/rL_r$ is the radical of the quadratic space $L_r/rL_r$ over $\F_r$, since $\bil(x,x)=2q(x)$. The quotient of $L_r/rL_r$ by its radical is anisotropic, because an isotropic vector of it would lie in the radical. An anisotropic space over $\F_r$ has dimension at most $2$, so the radical has dimension at least $2$. It has dimension at most $2$, since $r^3$ does not divide the determinant $dr^2$ of $L$. Hence $[L:J(L)]=r^2$.
+
+\emph{(2).} At $r$: by the proof of~(1), the unimodular component of a Jordan splitting of $L_r$ has rank $2$, and since $r^2$ exactly divides the determinant, $L_r=U\perp R$ with $U$ unimodular of rank $2$ and $R$ of rank $2$ with $(R,q/r)$ unimodular. The binary space $U/rU$ is the quotient by the radical, so it is anisotropic. So is $R/rR$ with the form $q/r$: a vector $y\in R\smallsetminus rR$ with $r\mid q(y)/r$ would have $r^2\mid q(y)$, against~(1). Now $J(L)_r=rU\perp R$, so $L^\dagger_r\cong(R,q/r)\perp(U,rq)$, while $L_r=U\perp(R,q/r)^{(r)}$, where ${}^{(r)}$ multiplies the form by $r$. A unimodular binary $\Z_r$-lattice represents every unit, so it is isometric to $x^2+ay^2$, where $a$ is its determinant up to squares; if it is anisotropic modulo $r$, then $-a$ is a non-square, which fixes the class of $a$. Hence $U\cong(R,q/r)$, and $L^\dagger_r\cong L_r$. At a prime $\ell\neq r$, $L^\dagger_\ell=(L_\ell,r^{-1}q)$. For odd $\ell$ the Jordan components of $L_\ell$ have odd rank at $\ell=d$ and even rank otherwise, and $r$ is a square in $\Z_d^\times$ because $\leg rd=\leg dr=1$; so scaling by the unit $r^{-1}$ changes no Jordan component. At $\ell=2$, $L_2$ is an orthogonal sum of copies of $H=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $A=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$, and $uH\cong H$, $uA\cong A$ for every unit $u$: use $(x,y)\mapsto(ux,y)$ on $H$, and on $A$, the norm form of the unramified quadratic extension of $\Q_2$, multiplication by an element of norm $u$. So $L^\dagger$ is locally isometric to $L$ everywhere, and by the Hasse--Minkowski theorem $L^\dagger$ is isometric to a lattice of $\Gen$. By~(1), $J(L^\dagger)=\{x\in L:r^2\mid q(x)\}=rL$, and $x\mapsto x/r$ is an isometry from $(rL,q/r^2)$ onto $L$. An isometry of $L$ preserves $J(L)$, so $\Aut L\subset\Aut L^\dagger$; applied to $L^\dagger$, this gives $\Aut L^\dagger\subset\Aut(rL)=\Aut L$.
+
+\emph{(3).} $\theta_{L^\dagger}(\tau)=\sum_{x\in L,\ r\mid q(x)}e\bigl(q(x)\tau/r\bigr)=\sum_nr_L(rn)\,e(n\tau)$.
+\end{proof}
+
+By Lemma~\ref{lem:dagger}(2) there is an involution $i\mapsto i^\dagger$ of the classes with $L_i^\dagger\cong L_{i^\dagger}$, and $|\Aut L_{i^\dagger}|=|\Aut L_i|$. For a function $v$ on the classes put $v^\dagger(i)=v(i^\dagger)$.
+
+\begin{prop}\label{prop:rpart}
+Let $D'\ge1$ with $r\nmid D'$, and let $L\in\Gen$.
+\begin{enumerate}
+\item $\ND{rD'}(L)=\ND{rD'}(L^\dagger)$.
+\item $\ND{r^{2m}D'}(L)=s_m\,\ND{D'}(L)+s_{m-1}\,\ND{D'}(L^\dagger)$ for $m\ge1$.
+\item $\ND{r^{2m+1}D'}(L)=s_m\,\ND{rD'}(L)$ for $m\ge0$.
+\end{enumerate}
+If $\leg{-D'}r=1$, then $\ND{r^{2m}D'}(L)=0$ for all $m\ge0$. If $-D'$ is a fundamental discriminant, the saturated planes of $L$ of determinant $r^2D'$ are those of the term $\ND{D'}(L^\dagger)$ in~(2); the form $q$ is divisible by $r$ on each of them.
+\end{prop}
+
+The proof of Proposition~\ref{prop:rpart} uses Lemma~\ref{lem:dagger}.
+
+\begin{proof}
+Call a plane $P$ of $L$ \emph{$r$-saturated} if $(P\otimes\Q_r)\cap L_r=P_r$.
+
+\emph{Step 1.} Let $P$ be $r$-saturated. Then $v_r(\det P)\le2$, and if $v_r(\det P)=2$, then $q$ is divisible by $r$ on $P$, so that $P\subset J(L)$. Indeed, choose a basis $e_1,e_2$ of $P_r$ with $\bil(e_1,e_2)=0$. As $P_r$ is a direct summand of $L_r$, neither $e_i$ lies in $rL_r$, so $v_r(q(e_i))\le1$ by Lemma~\ref{lem:dagger}(1). The determinant of $P$ is $4q(e_1)q(e_2)$ up to a unit, so $v_r(\det P)=v_r(q(e_1))+v_r(q(e_2))\le2$, with equality only if $r$ divides $q(e_1)$ and $q(e_2)$, hence $q$ on $P_r$.
+
+\emph{Step 2.} Every plane $P$ lies in a unique $r$-saturated plane $P^{(r)}$ with $[P^{(r)}:P]$ a power of $r$, namely the plane with $P^{(r)}_r=(P\otimes\Q_r)\cap L_r$ and $P^{(r)}_\ell=P_\ell$ for $\ell\neq r$. If $[P^{(r)}:P]=r^j$, then $\det P=r^{2j}\det P^{(r)}$. Conversely, an $r$-saturated plane has exactly $s_j$ sublattices of index $r^j$, the number of subgroups of index $r^j$ of $\Z^2$, and each of them has it as its $r$-saturated plane. Write $N^{(r)}_E(L)$ for the number of $r$-saturated planes of determinant $E$. Then, for $k\ge0$,
+\[
+\ND{r^kD'}(L)=\sum_{0\le j\le k/2}s_j\,N^{(r)}_{r^{k-2j}D'}(L),
+\]
+and by Step~1 only the $j$ with $k-2j\in\{0,1,2\}$ contribute. A plane whose determinant is divisible by $r$ at most once is $r$-saturated. So $N^{(r)}_{D'}=\ND{D'}$ and $N^{(r)}_{rD'}=\ND{rD'}$, which gives~(3), and~(2) follows from
+\[
+N^{(r)}_{r^2D'}(L)=\ND{D'}(L^\dagger).
+\]
+
+\emph{Step 3.} We prove this identity. By Step~1, an $r$-saturated plane $P$ of determinant $r^2D'$ lies in $J(L)$, and $(P,q/r)$ is a plane of $L^\dagger$ of determinant $D'$. Conversely, let $Q$ be a plane of $L^\dagger$ of determinant $D'$; with the form $q$ it is a plane of $L$ of determinant $r^2D'$. Suppose $x\in Q_r\smallsetminus rQ_r$ and $x/r\in L_r$. Then $q(x)/r=r\,q(x/r)\equiv0\pmod r$, so $x$ spans an isotropic line of the binary space $Q_r/rQ_r$ with the form $q/r$, which is non-degenerate because $r\nmid D'$. If $\leg{-D'}r=-1$, this space is anisotropic, so no such $x$ exists and $Q$ is $r$-saturated in $L$; the two maps are inverse to each other. If $\leg{-D'}r=1$, a plane of determinant $D'$ is isotropic over $\Q_r$, so $\ND{D'}(L^\dagger)=0$ as in Remark~\ref{rem:plaincounts}(4), and by the first part also $N^{(r)}_{r^2D'}(L)=0$.
+
+\emph{Step 4.} We prove~(1). Let $P$ be a plane of determinant $rD'$. With $e_1,e_2$ as in Step~1, we may take $r\nmid q(e_1)$ and $v_r(q(e_2))=1$. Since $q(ae_1+be_2)\equiv a^2q(e_1)\pmod r$, we get $P_r\cap J(L)_r=\Z_r\,re_1+\Z_r\,e_2$. So $P\cap J(L)$ has index $r$ in $P$, and $(P\cap J(L),q/r)$ has the determinant $r^2\cdot rD'/r^2=rD'$. The same construction for $L^\dagger$ takes a plane $Q$ of $L^\dagger$ to $Q\cap J(L^\dagger)=Q\cap rL$ with the form $q/r^2$. For $Q=P\cap J(L)$ this is $P\cap rL=rP$, as $P$ is $r$-saturated; under the isometry $x\mapsto x/r$ of Lemma~\ref{lem:dagger}(2) it is $P$. Applied to $L^\dagger$, the same argument shows that the composite in the other order is the identity. So $P\mapsto(P\cap J(L),q/r)$ is a bijection from the planes of $L$ of determinant $rD'$ onto those of $L^\dagger$.
+
+\emph{The last statements.} If $\leg{-D'}r=1$, then $\ND{D'}=0$ on all of $\Gen$, as in Step~3, and~(2) gives the vanishing. Let $-D'$ be fundamental. A plane of determinant $r^2D'$ that is not saturated lies with some index $k>1$ in a plane of determinant $r^2D'/k^2$. If the plane is $r$-saturated, then $r\nmid k$, and $-D'/k^2\equiv-r^2D'/k^2\pmod 8$ would be a discriminant, which is impossible for a fundamental $-D'$. So a plane of determinant $r^2D'$ is saturated if and only if it is $r$-saturated, and by Steps~1 and~3 these are the planes of the term $\ND{D'}(L^\dagger)$, with $q$ divisible by $r$ on each.
+\end{proof}
+
+\begin{cor}\label{cor:rpart}
+Let $D'\ge1$ with $r\nmid D'$, and let $v$ be a function on the classes with $v^\dagger=\pm v$. Then $\Bv v{rD'}=\pm\Bv v{rD'}$, so that $\Bv v{rD'}=0$ if $v^\dagger=-v$, and for $m\ge1$
+\[
+\Bv v{r^{2m}D'}=(s_m\pm s_{m-1})\,\Bv v{D'},\qquad \Bv v{r^{2m+1}D'}=s_m\,\Bv v{rD'}.
+\]
+Moreover:
+\begin{enumerate}
+\item $1^\dagger=1$;
+\item $\gamma(g)^\dagger=a_r(g)\,\gamma(g)$ for every newform $g$ of weight $2$, level $dr$ and character $\chi$, and $a_r(g)=\pm1$;
+\item $\beta(f)^\dagger=\pm\beta(f)$ for every newform $f\in S_2(\Gamma_0(r))$, and $\beta(f)^\dagger=\beta(f)$ if $\Bv{\beta(f)}D\neq0$ for some $D$ with $v_r(D)=1$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:rpart} uses Lemma~\ref{lem:dagger}, together with, for~(2), Corollary~\ref{cor:plainlines}(4), \cite[p.~222]{AtkinLi1978} and \cite[Thm.~3(i) and~(iii), p.~295]{Li1975}, and, for~(3), Theorem~\ref{thm:forms}(4) and Corollary~\ref{cor:normevery}(2). The sign in~(3) is the root number: $\beta(f)^\dagger=a_r(f)\,\beta(f)$ by Corollary~\ref{cor:mlines}(3).
+
+\begin{proof}
+By Proposition~\ref{prop:rpart}(1) and Lemma~\ref{lem:dagger}(2),
+\[
+\Bv v{rD'}=\sum_i\frac{v(i)\,\ND{rD'}(L_{i^\dagger})}{|\Aut L_i|}=\sum_j\frac{v(j^\dagger)\,\ND{rD'}(L_j)}{|\Aut L_j|}=\Bv{v^\dagger}{rD'},
+\]
+and the same substitution in Proposition~\ref{prop:rpart}(2) and~(3) gives the two formulas. Part~(1) is clear.
+
+\emph{(2).} By Lemma~\ref{lem:dagger}(3) and Corollary~\ref{cor:plainlines}(4),
+\[
+\frac{\Theta_1}{M}+\sum_g\gamma_{L^\dagger}(g)\,g=\theta_{L^\dagger}=U_r\theta_L=\frac{U_r\Theta_1}{M}+\sum_g\gamma_L(g)\,U_rg .
+\]
+Here $U_r\Theta_1=\sum_i\theta_{L_i^\dagger}/|\Aut L_i|=\Theta_1$ by Lemma~\ref{lem:dagger}(2). Since $g$ is a newform and $r$ divides its level, $U_rg=a_r(g)\,g$ \cite[p.~222]{AtkinLi1978}, \cite[Thm.~3(i), p.~295]{Li1975}. The newforms are linearly independent, so $\gamma_{L^\dagger}(g)=a_r(g)\gamma_L(g)$ for every $L$. Moreover $a_r(g)^2=\chi(r)=1$ \cite[Thm.~3(iii), p.~295]{Li1975}.
+
+\emph{(3).} If $L'$ is a $p$-neighbour of $L$ with $p\neq r$, then $J(L')$ and $J(L)$ agree at every prime other than $p$, and at $p$ they are $L'_p$ and $L_p$. So $L'^\dagger$ is a $p$-neighbour of $L^\dagger$, every $p$-neighbour of $L^\dagger$ arises in this way by Lemma~\ref{lem:dagger}(2), and $v\mapsto v^\dagger$ commutes with $A_p$ for every $p\nmid dr$. Hence $\beta(f)^\dagger$ has the same eigenvalues as $\beta(f)$, and it lies in the line of $\BC(f)$ by Theorem~\ref{thm:forms}(4). That line is $\C\beta(f)$ by Corollary~\ref{cor:normevery}(2), so $\beta(f)^\dagger=c\,\beta(f)$, and $c^2=1$ because $i\mapsto i^\dagger$ is an involution. If $\Bv{\beta(f)}D\neq0$ for some $D$ with $v_r(D)=1$, then $c=1$ by the first statement.
+\end{proof}
+
+\begin{rem}\label{rem:rpart}\leavevmode
+\begin{enumerate}
+\item For a fundamental $-D_0$ with $r\nmid D_0$, Corollary~\ref{cor:rpart} gives $\Bv v{r^2D_0}=(r+1\pm1)\,\Bv v{D_0}$ when $v^\dagger=\pm v$. The non-saturated planes contribute $(r+1)\,\Bv v{D_0}$ and the saturated ones $\pm\Bv v{D_0}$. So $B_g(r^2D_0)=(r+1+a_r(g))\,B_g(D_0)$ on the line of $\BC(g)$, and $\Bv 1{r^2D_0}=(r+2)\,\Bv 1{D_0}$.
+\item For $a_r(g)=-1$, Corollary~\ref{cor:rpart} gives $B_g(D)=0$ for every $D$ with $v_r(D)=1$, also when $-D$ is not fundamental or $d\mid D$. For fundamental $-D$ with $d\nmid D$ this is the vanishing in Proposition~\ref{prop:plaincountsr}(1).
+\item Let $f$ have root number $+1$. By Theorem~\ref{thm:productlaw}(2) the condition in Corollary~\ref{cor:rpart}(3) holds if $c_f(D)\,T_{f,d}(dD)\neq0$ for one fundamental $-D$ with $r\mid D$. In the genera of Computation~\ref{comp:rpart}, $\Bv{\beta(f)}D\neq0$ for several $D$ with $v_r(D)=1$, and $\beta(f)^\dagger=\beta(f)$ there. By Corollary~\ref{cor:mlines}(3), $\beta(f)^\dagger=a_r(f)\,\beta(f)$ for every newform $f$ of level $r$.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:rpart}
+Proposition~\ref{prop:rpart} and Corollary~\ref{cor:rpart} were checked in exact arithmetic, with their statements fixed before the runs, at the genera $(d,r)=(5,11)$, $(37,11)$, $(53,11)$, $(5,19)$ and $(17,19)$, class by class. At each genus the map $i\mapsto i^\dagger$ was computed from $J(L_i)$; it is an involution that preserves $|\Aut L_i|$, and $\beta(f)^\dagger=\beta(f)$. Here $f$ is the curve of conductor $11$ or $19$, with $a_r(f)=1$. The ranges were as follows.
+\begin{itemize}
+\item Part~(1), with the planes sorted by saturation and content: every $D=rD_1\equiv0,3\pmod4$ with $r\nmid D_1$ and $D\le330$ ($r=11$) or $D\le380$ ($r=19$), $65$ cases. In each genus $\Bv{\beta(f)}D\neq0$ for several of these $D$.
+\item Part~(2) with $m=1$: every $D'\equiv0,3\pmod4$ with $r\nmid D'$ and $D'\le28$ ($r=11$) or $D'\le16$ ($r=19$), fundamental or not, $55$ cases. For fundamental $-D'$ the saturated planes were counted separately.
+\item Part~(3) with $m=1$: $D'=1$ at four genera and $D'=4$ at $(5,11)$, that is $D=1331$, $5324$ and $6859$; $5$ cases.
+\item The vanishing: every $D\le200$ with $D\equiv0,3\pmod4$, $r\nmid D$ and $\leg{-D}r=1$, $222$ cases.
+\item The formulas for $\Bv vD$, $v=1$ and $v=\beta(f)$, at the $55$ determinants of part~(2) and the $5$ of part~(3): $120$ cases.
+\end{itemize}
+No case failed. An earlier run, with fundamental $-D_0$ and $\gcd(D_0,dr)=1$, had checked part~(2) with $m=1$ at the same genera ($70$ cases). A program written separately, without these statements, fitted $\Bv v{r^2D_0}/\Bv v{D_0}$ for $v=1$, $\beta(f)$ and $\gamma(g)$ at six genera, for fundamental $-D_0$ with $\gcd(D_0,dr)=1$, $\chiq{-D_0}(r)=-1$ and $D_0\le60$ ($237$ cases). It found $r+2$, $r+1+a_r(f)$ and $r+1+a_r(g)$, and for the saturated planes alone $1$, $a_r(f)$ and $a_r(g)$, as in Remark~\ref{rem:rpart}(1); this held at the $87$ cases with $60<D_0\le100$, computed after the fit was fixed. There $a_r(f)=1$ for every $f$, so the two values $1$ and $a_r(f)$ were not distinguished. A second program, written separately and with its predictions fixed before the run, checked Lemma~\ref{lem:dagger} and Proposition~\ref{prop:rpart} class by class at the five genera above and at $(d,r)=(13,3)$, $(37,3)$, $(61,3)$, $(29,7)$, $(37,7)$, $(53,7)$ and $(13,43)$, $193$ classes in all. Part~(1) was checked with the planes sorted by Gram form and saturation index, a form $T$ of $L$ being matched with the form $q/r$ on $\{v:r\mid T(v)\}$ in $L^\dagger$; part~(2) for $m=1$, and at $r=3$ also for $m=2,3$; part~(3) for $m=1$, and at $r=3$ also for $m=2$. No case failed. The second program, with its prediction fixed before the run, found everything predicted also at $(d,r)=(5,29)$, $(13,17)$ and $(5,61)$, where $r\equiv1\pmod4$, with the Gram matrix of Lemma~\ref{lem:space}(4) for a maximal order of $B$ as the seed: part~(1) for $rD'\le1740$, $1700$ and $2440$, and part~(2) with $m=1$ for $r^2D'\le5046$ and $5780$ at the first two genera. There $\beta(f)^\dagger=a_r(f)\,\beta(f)$ for the rational newforms $f$ of level $17$, with $a_{17}(f)=1$, and $61$, with $a_{61}(f)=-1$, and $\Bv{\beta(f)}{61D'}=0$ at the $20$ discriminants $61D'\le2440$. Not tested: part~(3) for $r\equiv1\pmod4$; $m\ge2$ for $r\ge7$; $m\ge4$ in part~(2) and $m\ge3$ in part~(3). These runs are not part of the package.
+\end{comp}

@@ -1,0 +1,66 @@
+\emph{The neighbour matrix on types.} Let $p\nmid r$ be a prime. For types $t,t'$ let $K_p(t,t')$ be the number of maximal orders $\OO'$ of type $t'$ with $[\OO_t:\OO_t\cap\OO']=p$. There are $p+1$ such orders for each $t$, so the rows of $K_p$ sum to $p+1$. The matrix $K_p$ gives the action of the Brandt matrix at $p$ on the functions on types (Section~\ref{sec:grossform}), and it is self-adjoint for $\ipS{\ }{\ }$. Indeed, $B^\times$ acts by conjugation on the pairs $(\OO,\OO')$ of maximal orders with $[\OO:\OO\cap\OO']=p$, and this condition is symmetric in $\OO$ and $\OO'$. Count the classes of the pairs with $\OO$ of type $t$ and $\OO'$ of type $t'$, each class with the weight $1/|\mathrm{Stab}/\Q^\times|$. Starting from $\OO=\OO_t$ the count is $K_p(t,t')/|N(\OO_t)/\Q^\times|$, and starting from $\OO'=\OO_{t'}$ it is $K_p(t',t)/|N(\OO_{t'})/\Q^\times|$. Since $|N(\OO_t)/\Q^\times|=2w_t/n_t$ (proof of Lemma~\ref{lem:seeds}), this is $K_p(t,t')\,n_t/w_t=K_p(t',t)\,n_{t'}/w_{t'}$. For a function $h=\sum_na(n)q^n$ put
+\[
+h\,|\,T(p^2)=\sum_n\Bigl(a(p^2n)+\leg{-n}{p}a(n)+p\,a(n/p^2)\Bigr)q^n ,
+\]
+the Hecke operator of weight $3/2$ and trivial character at a prime $p\nmid2r$; here $a(n/p^2)=0$ if $p^2\nmid n$.
+
+\begin{lem}[Hecke relation]\label{lem:twistedhecke}
+Let $p$ be a prime not dividing $2dr$, and let the weights $\psi_{M_t}$ be those of the frames of Corollary~\ref{cor:eigen}. Then, for every type $t$,
+\[
+\sum_{t'}K_p(t,t')\,\theta_{t'}^{(d)}=\theta_t^{(d)}\,|\,T(p^2)\qquad\text{and}\qquad\sum_{t'}K_p(t,t')\,\theta_{t'}=\theta_t\,|\,T(p^2).
+\]
+\end{lem}
+
+The proof of Lemma~\ref{lem:twistedhecke} uses Theorem~\ref{thm:signrule}. The second relation is Eichler's and uses no weight; it and its proof hold for every odd prime $p\neq r$, the prime $p=d$ included. The point of the first is that it has the same shape: the sign $\chi(p)$ of the sign rule cancels the factor $\leg dp$ of $\leg{-dn}{p}$.
+
+\begin{proof}
+Fix $t$ and write $\OO=\OO_t$, $S=S_t$, $M=M_t$ and $\psi=\psi_{M_t}$. For a maximal order $\OO'$ write $S'=\{y\in\Z+2\OO':\trd y=0\}$ and $M'=(\OO',\qd)$. Let $\OO'$ run over the $p+1$ maximal orders with $[\OO:\OO\cap\OO']=p$.
+
+\emph{The orders.} We have $\OO'_\ell=\OO_\ell$ for every prime $\ell\neq p$. Identify $\OO_p$ with $\mathrm{End}(\Lambda)$ for $\Lambda=\Z_p^2$. Then the orders $\OO'_p$ are the rings $\mathrm{End}(\Lambda')$ for the $p+1$ lattices $p\Lambda\subset\Lambda'\subset\Lambda$ of index $p$, and $\Lambda'$ is given by the line $\Lambda'/p\Lambda$ of $\Lambda/p\Lambda$. Since $p$ is odd, $S_p$ and $S'_p$ are the elements of trace $0$ of $\OO_p$ and $\OO'_p$. Three facts follow.
+\begin{itemize}
+\item[(a)] $pS'\subseteq S$: for $z\in\mathrm{End}(\Lambda')$ we have $pz\Lambda\subseteq z\Lambda'\subseteq\Lambda$.
+\item[(b)] Let $y\in S\smallsetminus pS$ and $N=\nrd y$. Then $y\in S'$ if and only if the line $\Lambda'/p\Lambda$ is stable under the reduction $\bar y$. This reduction is a nonzero matrix of trace $0$ and determinant $N$, so it has $1+\leg{-N}{p}$ stable lines. An element $pz$ of $pS$ lies in all $p+1$ lattices $S'$, because $pz\Lambda'\subseteq p\Lambda\subseteq\Lambda'$.
+\item[(c)] Let $z\in S\smallsetminus pS$ with $p^2\mid\nrd z$. Then $z/p$ lies in exactly one $S'$. Indeed $\bar z$ is nilpotent and nonzero, with kernel a line $\ell_0$. If $z\Lambda'\subseteq p\Lambda'$, then $\bar z$ kills $\Lambda'/p\Lambda$, so $\Lambda'/p\Lambda=\ell_0$. Conversely, take a basis $(e_1,e_2)$ of $\Lambda$ with $\bar e_1$ spanning $\ell_0$. Then $z=\left(\begin{smallmatrix}pa&b\\pc&-pa\end{smallmatrix}\right)$ in this basis, with $b$ a unit, and $\nrd z=-p^2a^2-pbc\in p^2\Z_p$ gives $p\mid c$. So $z$ maps $\Lambda'=\Z_pe_1+p\Z_pe_2$ into $p\Lambda'$.
+\end{itemize}
+A vector $y'$ of $S'$ lies either in $S$ or in $S'\smallsetminus S$; in the second case $z=py'$ lies in $S\smallsetminus pS$ by~(a), and $\nrd z=p^2\nrd y'$.
+
+\emph{The weights.} The lattices $M$ and $M'$ lie in $\Gen$ and are $p$-neighbours, because $M\cap M'=\OO\cap\OO'$ has index $p$ in both. So $M'_d=M_d$, and $\psi$ is a weight on $M'$ (Lemma~\ref{lem:neighbours}(4)). Let $\psi'$ be the weight of $M'$ that an isometry onto the representative $M_{t'}$ carries to $\psi_{M_{t'}}$. By the choice of the frames in Corollary~\ref{cor:eigen} (Theorem~\ref{thm:signrule}(2)),
+\[
+\psi'=\chi(p)\,\psi\qquad\text{on }M_d=M'_d ,
+\]
+and by Theorem~\ref{thm:signrule}(1) the choice of the isometry does not matter. An isometry of $M'$ onto $M_{t'}$ maps the seed vectors $\pm1$ to $\pm1$ (Lemma~\ref{lem:seeds}), hence $y=2x-\trd(x)$ to $2x'-\trd(x')$ for the image $x'$ of $x$, and $S'$ onto $S_{t'}$. So $\sum_{y'\in S',\ \nrd y'=dn}\psi'(y'/2)=\theta_{t'}^{(d)}(n)$ when $\OO'$ has type $t'$. By Lemma~\ref{lem:weight}(2), $\psi(px)=\chi(p)\psi(x)$ for $x\in M_d$.
+
+\emph{The count.} Let $N=dn$ with $n\ge0$, and put
+\[
+A(m)=\sum_{y\in S,\ \nrd y=m}\psi(y/2),\qquad\Sigma=\sum_{\OO'}\ \sum_{y'\in S',\ \nrd y'=N}\psi'(y'/2),
+\]
+for $m\in d\Z$, with $A(m)=0$ if $m$ is not an integer. We compute $\Sigma$.
+\begin{itemize}
+\item \emph{$y'\notin S$.} By~(c) the pairs $(\OO',y')$ of this kind correspond to the $z\in S\smallsetminus pS$ with $\nrd z=p^2N$, by $z=py'$. The weight is $\psi'(y'/2)=\chi(p)\psi(y'/2)=\psi(z/2)$. The vectors $z\in pS$ with $\nrd z=p^2N$ contribute $\chi(p)A(N)$ to $A(p^2N)$. So these pairs give $A(p^2N)-\chi(p)A(N)$.
+\item \emph{$y'=y\in S\smallsetminus pS$.} By~(b), $y$ lies in $1+\leg{-N}{p}$ lattices $S'$, each time with weight $\chi(p)\psi(y/2)$. The vectors of $pS$ of reduced norm $N$ contribute $\chi(p)A(N/p^2)$ to $A(N)$. So these pairs give
+\[
+\chi(p)\Bigl(1+\leg{-N}{p}\Bigr)\bigl(A(N)-\chi(p)A(N/p^2)\bigr).
+\]
+\item \emph{$y'=py_0\in pS$.} There are $p+1$ lattices $S'$, each time with weight $\chi(p)\psi(py_0/2)=\psi(y_0/2)$. So these pairs give $(p+1)A(N/p^2)$.
+\end{itemize}
+The sum is
+\begin{align*}
+\Sigma&=A(p^2N)+\chi(p)\leg{-N}{p}A(N)+\Bigl(p-\leg{-N}{p}\Bigr)A(N/p^2)\\
+&=A(p^2N)+\chi(p)\leg{-N}{p}A(N)+p\,A(N/p^2),
+\end{align*}
+because $\leg{-N}{p}=0$ when $p^2\mid N$, and $A(N/p^2)=0$ otherwise. Now $A(dm)=\theta_t^{(d)}(m)$, and $\chi(p)\leg{-dn}{p}=\chi(p)^2\leg{-n}{p}=\leg{-n}{p}$ since $\chi(p)=\leg dp$. This is the first relation; for $n=0$ both sides are $0$, because $\psi(0)=0$. The same count, for every integer $N\ge0$, divisible by $d$ or not, with the weight $1$ in place of $\psi$ and $\psi'$ and $1$ in place of $\chi(p)$, gives the second; for $N=0$ it reads $p+1=1+0+p$.
+\end{proof}
+
+\begin{cor}\label{cor:twistedeigen}
+Let $g$ be a function on types with $K_pg=a_p\,g$ for a prime $p\nmid2dr$. Then
+\[
+c_g\,|\,T(p^2)=a_p\,c_g\qquad\text{and}\qquad T_{g,d}\,|\,T(p^2)=a_p\,T_{g,d},
+\]
+where $c_g=\frac12\sum_tn_tg(t)\,\theta_t/w_t$ and $T_{g,d}=\frac12\sum_tn_tg(t)\,\theta_t^{(d)}/w_t$. In particular, for a newform $f$ of level $r$ with root number $+1$, the series $c_f$ and $T_{f,d}$ are eigenfunctions of every $T(p^2)$, $p\nmid2dr$, with the eigenvalue $a_p(f)$ of $f$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:twistedeigen} uses the same inputs as Lemma~\ref{lem:twistedhecke}, proved using Theorem~\ref{thm:signrule}. The statement for $c_g$ uses only the second relation of the lemma, which uses no weight. The last sentence is the case $g=e_f$, by $K_pe_f=a_p(f)\,e_f$, which Section~\ref{sec:grossform} obtains as in the proof of Theorem~\ref{thm:forms}(1).
+
+\begin{proof}
+$T_{g,d}\,|\,T(p^2)=\frac12\ipS{g}{\theta^{(d)}|T(p^2)}=\frac12\ipS{g}{K_p\theta^{(d)}}=\frac12\ipS{K_pg}{\theta^{(d)}}=a_p\,T_{g,d}$, by Lemma~\ref{lem:twistedhecke} and because $K_p$ is self-adjoint; here $\theta^{(d)}$ is the vector $(\theta_t^{(d)})_t$ and the pairing is taken coefficient by coefficient. The same argument applies to $c_g$.
+\end{proof}

@@ -1,0 +1,311 @@
+\clearpage
+\section{The product law}\label{sec:product}
+
+\noindent\textbf{From a count to a signed formula.}
+We first introduce the seed classes and state the identity with the cubic moment $\tau_f$ (Theorem~\ref{conj:product}). Theorem~\ref{thm:count} compares two signed counts before individual newforms are separated. Its proof reduces to an identity on each orbit. The Hecke operators then separate the newforms, leading to Theorem~\ref{thm:allnewforms}. For the resulting formula on the whole line, including the case $\tau_f=0$, see Theorem~\ref{thm:productlaw}.
+
+Throughout the introductory calculations we take a newform $f\in S_2(\Gamma_0(r))$ with rational coefficients and root number $+1$. When an elliptic curve is used, $E$ is optimal for $X_0(r)$. The curves in the computations are $11a1$, $17a1$, $19a1$, $37b1$, $67a1$, $73a1$, $89b1$, $139a1$ and $179a1$. The Tamagawa numbers and analytic orders of $\Sha$ refer to their quadratic twists. By Corollary~\ref{cor:normevery}, the line of $\BC(f)$ exists. Theorems~\ref{conj:product} and~\ref{thm:productlaw} apply also to forms with nonrational coefficients.
+
+\subsection{Seed classes}\label{sec:seeds}
+
+Let $\OO_1,\dots,\OO_T$ represent the conjugacy classes (types) of maximal orders of $B$. For each type put
+\begin{itemize}
+\item $w_t=|\OO_t^\times|/2$;
+\item $n_t\in\{1,2\}$, the number of left ideal classes of $\OO$ whose right order is conjugate to $\OO_t$.
+\end{itemize}
+Then $n_t=2/[N(\OO_t):\Q^\times\OO_t^\times]$, where $N(\OO_t)$ is the normaliser of $\OO_t$ in $B^\times$~\cite[Lemma~17.4.13, p.~283, and Prop.~18.5.10, p.~306]{Voight2021}. Eichler's mass formula~\cite[Thm.~25.1.1, p.~415]{Voight2021}, summed over the classes of each type, gives $\sum_t n_t/w_t=(r-1)/12$. The \emph{seed class} of type $t$ is
+\[
+M_t=(\OO_t,q),\qquad q=\nrd+\tfrac{d-1}4\trd^2 .
+\]
+In particular $L_0=M_t$ for the type of $\OO$.
+
+\begin{lem}\label{lem:seeds}
+Let $d\ge5$.
+\begin{enumerate}
+\item $M_t$ lies in $\Gen$.
+\item The vectors $z\in M_t\cap dM_t^\#$ with $q(z)=d$ are $z=\pm1$.
+\item Every isometry of $M_t$ has the form $x\mapsto\pm\alpha x\alpha^{-1}$ or $x\mapsto\pm\alpha\bar x\alpha^{-1}$ with $\alpha\in N(\OO_t)$. Hence $|\Aut M_t|=8w_t/n_t$.
+\item $M_s$ and $M_t$ are isometric only if $s=t$.
+\item The map $x\mapsto 2x-\trd x$ is an isomorphism from $M_t/\Z\cdot1$ onto Gross's ternary lattice $S_t=\{y\in\Z+2\OO_t:\trd y=0\}$~\cite{Gross1987} (see~\cite[Sec.~3.1]{MRVT2007}). It carries the form $N(x)=4q(x)-\bil(x,1)^2/d$ to $\nrd$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:seeds} uses the cited results of~\cite{Voight2021}.
+
+\begin{proof}
+The bilinear form of $q$ is $\bil(x,y)=\trd(x\bar y)+\frac{d-1}2\trd(x)\trd(y)$. So $\bil(x,1)=d\trd(x)$, and $N(x)=4\nrd(x)-\trd(x)^2$.
+
+(1) At every prime $p$ the completions $\OO_{t,p}$ and $\OO_p$ are conjugate in $(B\otimes\Q_p)^\times$~\cite[Cor.~10.5.5, p.~161, and Prop.~13.3.4, p.~205]{Voight2021}. Conjugation preserves $\nrd$ and $\trd$, hence $q$.
+
+(2) We first show $M_t\cap dM_t^\#=\Z+dM_t$.
+\begin{itemize}
+\item Since $d\ne r$, $\OO_t\otimes\Z_d\cong M_2(\Z_d)$.
+\item Modulo $d$, $\bil(x,x)\equiv-\tfrac12\bigl(\trd(x)^2-4\nrd(x)\bigr)$. This is a multiple of the discriminant form. On $M_2(\F_d)=\F_d\oplus\sltwo(\F_d)$ its radical is $\F_d\cdot1$.
+\item So $x\in M_t$ satisfies $\bil(x,M_t)\subset d\Z$ exactly when $x\in\Z+dM_t$.
+\end{itemize}
+Now let $z=k+dy$ with $k\in\Z$ and $y\in\OO_t$. Put $T=\trd y$ and $\delta=\nrd y-T^2/4$. Then $\delta\ge0$ because $B$ is definite, and $4\delta\in\Z$. A short computation gives
+\[
+q(z)=d\bigl((k+dT/2)^2+d\delta\bigr).
+\]
+So $q(z)=d$ forces $d\delta\le1$, hence $4\delta\le4/d<1$ and $\delta=0$. Then $y$ is a rational scalar, so $y\in\Z$, $z\in\Z$ and $z^2=1$.
+
+(3) Let $\varphi$ be an isometry of $M_t$. It preserves $M_t\cap dM_t^\#$, so $\varphi(1)=\pm1$ by (2); replacing $\varphi$ by $-\varphi$ we may assume $\varphi(1)=1$.
+\begin{itemize}
+\item Then $\trd\varphi(x)=\bil(\varphi x,1)/d=\trd x$. Since $q=\nrd+\frac{d-1}4\trd^2$, also $\nrd\varphi(x)=\nrd x$.
+\item So $\varphi$ extends to an isometry of $(B,\nrd)$ fixing $1$. It preserves $B^0=1^\perp$.
+\item Every isometry of the ternary space $(B^0,\nrd)$ is $\pm(x\mapsto\alpha x\alpha^{-1})$ for some $\alpha\in B^\times$~\cite[Prop.~4.5.10, p.~57, with (4.5.3), p.~55]{Voight2021}. On $B^0$, $-\alpha x\alpha^{-1}=\alpha\bar x\alpha^{-1}$.
+\item So $\varphi$ is $x\mapsto\alpha x\alpha^{-1}$ or $x\mapsto\alpha\bar x\alpha^{-1}$ on $B$. Since $\bar\OO_t=\OO_t$, $\varphi(\OO_t)=\OO_t$ means $\alpha\in N(\OO_t)$.
+\end{itemize}
+Conversely, all these maps are isometries of $M_t$. They are pairwise distinct for $\alpha\in N(\OO_t)/\Q^\times$, since $B$ is not commutative and $\varphi(1)=1\ne-1$. Hence
+\[
+|\Aut M_t|=4\,|N(\OO_t)/\Q^\times|=4\,[N(\OO_t):\Q^\times\OO_t^\times]\,w_t=8w_t/n_t .
+\]
+
+(4) An isometry $M_s\to M_t$ fixing $1$ is, as in (3), the restriction of $x\mapsto\alpha x\alpha^{-1}$ or $x\mapsto\alpha\bar x\alpha^{-1}$. In both cases $\OO_t=\alpha\OO_s\alpha^{-1}$, so $s=t$.
+
+(5) Take $x\in\OO_t$. Then $2x-\trd x\in\Z+2\OO_t$ has trace $0$, and $\nrd(2x-\trd x)=4\nrd x-\trd(x)^2=N(x)$. The map is onto $S_t$: an element $a+2y$ of trace $0$ has $a=-\trd y$. Its kernel is $\Q\cap\OO_t=\Z$.
+\end{proof}
+
+\begin{cor}\label{cor:seedcount}
+Suppose that exactly $T$ classes of $\Gen$ contain a vector $z$ with $z\in dL^\#$ and $q(z)=d$. Then these are the seed classes.
+\end{cor}
+
+The proof of Corollary~\ref{cor:seedcount} uses the same inputs as Lemma~\ref{lem:seeds}.
+
+\begin{proof}
+By Lemma~\ref{lem:seeds}(1), (2) and (4), the seed classes are $T$ distinct classes of $\Gen$, and each contains such a vector.
+\end{proof}
+
+Our programs locate the seed classes this way. In every genus used in this paper, the number of such classes equals the type number $T$, as it must by Lemma~\ref{lem:seedvec}. The type of a seed class can be read off its ternary lattice. For $r>3$, $\theta_t(3)$ is the number of units of order $6$ in $\OO_t$ and $\theta_t(4)$ the number of units of order $4$. So
+\begin{equation}\label{eq:units}
+2\theta_t(4)+4\theta_t(3)=4(w_t-1),
+\end{equation}
+where $\theta_t(n)=\#\{y\in S_t:\nrd y=n\}$. Indeed, $4\nrd x-\trd(x)^2=4$ forces $\trd x$ even, and then $x-\trd(x)/2$ is a unit of order $4$. Similarly, $4\nrd x-\trd(x)^2=3$ forces $\trd x$ odd, and then $x$ is a unit of order $6$ up to an integer.
+
+\subsection{Gross's form and its sign}\label{sec:grossform}
+
+The Brandt matrices act on the functions on left ideal classes. The functions that are constant on the ideal classes of each type form a Hecke-stable subspace. On it, the constants and the newforms of level $r$ with root number $+1$ occur, each once; this follows as in the proof of Theorem~\ref{thm:forms}(1), with $B$ and $\Q$ in place of $\DK$ and $\Kf$. We write $e_f$ for the eigenfunction of $f$, viewed as a function on types and scaled to coprime integers. On functions $x,y$ on types put
+\[
+\ipS{x}{y}=\sum_t\frac{n_t\,x(t)\,y(t)}{w_t}=\sum_t\frac{8\,x(t)\,y(t)}{|\Aut M_t|}.
+\]
+The second expression uses Lemma~\ref{lem:seeds}(3). Since the series $\theta_t$ below are built from the ternary lattices $S_t$, we note that the isometry group $\mathrm{O}(S_t)$ has order $4w_t/n_t$, half of $|\Aut M_t|$. Indeed, as in the proof of Lemma~\ref{lem:seeds}(3), every isometry of $S_t$ is $y\mapsto\pm\alpha y\alpha^{-1}$ with $\alpha\in B^\times$. It preserves $\{x\in B:\trd x\in\Z,\ 2x-\trd x\in S_t\}=\OO_t+\frac12\Z$. No element of $\OO_t+\frac12+\Z$ has integral reduced norm, so $\alpha\OO_t\alpha^{-1}\subseteq\OO_t$, and $\alpha\in N(\OO_t)$. Eigenfunctions of different eigenvalues are orthogonal, so in particular $\ipS{e_f}{1}=0$. \emph{Gross's form} of $f$ is
+\[
+c_f=\frac12\sum_t\frac{n_t\,e_f(t)}{w_t}\,\theta_t=4\sum_t\frac{e_f(t)}{|\Aut M_t|}\,\theta_t=\sum_{n\ge1}c_f(n)\,q^n ,\qquad \theta_t=\sum_{y\in S_t}q^{\nrd y}.
+\]
+Up to the factor $\frac12$, this is the form of weight $3/2$ that Gross attaches to $e_f$~\cite{Gross1987}. Gross's formula~\cite[Prop.~13.5]{Gross1987} expresses $c_f(D)^2$, for fundamental $-D$, as a positive multiple of $\sqrt D\,\Lfun{f}{1}\Lfun{f\otimes\chiq{-D}}{1}$. We have not seen~\cite{Gross1987} itself and follow the statement in~\cite[Sec.~3, (3.1)]{MRVT2007}; the formula is context only, and no proof in this paper rests on it. Changing the sign of $e_f$ changes the sign of $c_f$.
+
+\begin{lem}\label{lem:orient}
+For $r>3$,
+\[
+2c_f(4)+4c_f(3)=2\sum_t n_t\,e_f(t),
+\]
+twice the sum of $e_f$ over the left ideal classes.
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:units},
+\[
+2c_f(4)+4c_f(3)=\frac12\sum_t\frac{n_te_f(t)}{w_t}\,4(w_t-1)=2\sum_tn_te_f(t)-2\,\ipS{e_f}{1}.
+\]
+The last term vanishes.
+\end{proof}
+
+\begin{defn}\label{defn:oriented}
+Suppose $\sum_tn_te_f(t)\neq0$. We call $e_f$ \emph{oriented} if $\sum_tn_te_f(t)>0$, equivalently $2c_f(4)+4c_f(3)>0$.
+\end{defn}
+
+For $r=11$ and $r=19$ there are two types, each with one ideal class, and one cusp form, so $e_f$ is proportional to $(w_+,-w_-)$, where $w_+>w_-$. In both cases $e_f$ is oriented when it is positive at the type with the larger unit group. The sum $\sum_tn_te_f(t)$ can vanish: it does at $r=37$ and $r=73$ (Section~\ref{sec:moretypes}). Orientation is used only for $r=11$ and $19$; Theorem~\ref{conj:product} below does not need it.
+
+\subsection{The product law}\label{sec:conj}
+
+For a function $v$ on the classes of $\Gen$, write $v|_S$ for the function $t\mapsto v(M_t)$ on types. Put
+\[
+\tau_f=\sum_t\frac{n_t\,e_f(t)^3}{w_t}=\sum_t\frac{8\,e_f(t)^3}{|\Aut M_t|},\qquad m_f(v)=\frac{\ipS{v|_S}{e_f}}{\ipS{e_f}{e_f}} .
+\]
+Thus $\tau_f$ is the sum of $e_f(i)^3/w_i$ over the left ideal classes $i$. For $r\mid D$ put $\epsilon_r(D)=2$, and $\epsilon_r(D)=1$ otherwise.
+
+\begin{thm}[product law]\label{conj:product}
+Let $f$ be as above, and let $v$ lie on the line of $\BC(f)$. For every fundamental discriminant $-D<0$,
+\[
+\tau_f\,\Bv{v}{D}=\epsilon_r(D)\,\frac{\ipS{v|_S}{e_f}}{8}\,c_f(D)\,c_f(dD).
+\]
+\end{thm}
+
+Theorem~\ref{thm:productlaw} proves Theorem~\ref{conj:product} in Section~\ref{sec:lawproved}, also for newforms whose coefficients are not rational. The identity was first found numerically, and the computations of the present section were made before the proof. If $\tau_f\neq0$, the theorem says that $\Bv{v}{D}=\epsilon_r(D)\,\kappa_d\,c_f(D)\,c_f(dD)$ with
+\[
+\kappa_d=\frac{\ipS{v|_S}{e_f}}{8\,\tau_f}.
+\]
+
+The seed classes are exactly the classes with a vector as in Corollary~\ref{cor:seedcount}, and for $v$ on the line of $\BC(f)$ the restriction $v|_S$ is orthogonal to the constants.\par\input{SNIPPET_SEEDORTH.tex}
+
+\begin{rem}\label{rem:conjform}
+\leavevmode
+\begin{enumerate}
+\item Both sides are linear in $v$ and homogeneous of degree $3$ in $e_f$. So the statement does not depend on the scaling of $e_f$, and in particular not on its sign.
+\item \emph{Two types.} Let $r=11$ or $r=19$, and write $M_\pm$ for the seed classes of the types with $w_+>w_-$. With $e_f$ oriented and scaled to coprime integers, $e_f=(w_+,-w_-)$, that is $(3,-2)$ and $(2,-1)$. Then $\tau_f=w_+^2-w_-^2=w_++w_-=\ipS{e_f}{e_f}$, since $w_+-w_-=1$. So the product law says $\kappa_d=m_f(v)/8$ with $m_f(v)=\bigl(v(M_+)-v(M_-)\bigr)/(w_++w_-)$, that is
+\[
+\Bv{v}{D}=\epsilon_r(D)\,\frac{v(M_+)-v(M_-)}{8(w_++w_-)}\,c(D)\,c(dD),\qquad c=\tfrac12(\theta_+-\theta_-).
+\]
+As there are two types, $v|_S$ is a multiple of $e_f$ (Corollary~\ref{cor:seedmult}). For $r=11$ this gives $v(M_+)=-\frac32v(M_-)$. Since $L_0=M_-$, the product law then reads $\Bv{v}{D}=-\frac1{16}\epsilon_{11}(D)\,v(L_0)\,c(D)c(dD)$. For $r=19$, $L_0=M_+$, since $\OO$ contains the unit $i$ of order $4$; there the product law reads $\Bv{v}{D}=\frac1{16}\epsilon_{19}(D)\,v(L_0)\,c(D)c(dD)$. Both forms hold at all $63$ genera of Computation~\ref{comp:product}(1) where $E\otimes\chiq d$ has analytic rank zero (Computation~\ref{comp:product}(2)).
+\item \emph{Other levels.} For two types with one ideal class each, $\tau_f=\ipS{e_f}{e_f}\sum_tn_te_f(t)$ for every scaling of $e_f$. For $e_f=(w_+,-w_-)$ the sum is $w_+-w_-$. It is $1$ at $r=11$ and $19$, but $2$ at $r=17$, where $w=(3,1)$. There $\tau_f=2\ipS{e_f}{e_f}$, and the constant of the product law is half of $m_f(v)/8$; Computation~\ref{comp:types} confirms the product law there. For more types the identity fails. At the levels $r=67$ and $179$ of Computation~\ref{comp:types}, $\tau_f=3$ while $\ipS{e_f}{e_f}=5$ and $9$, and $v|_S$ is not a multiple of $e_f$ at four of these five fields (it is at $(17,67)$). There the constant $m_f(v)/8$ is wrong, and the product law holds. At $r=139$ and $r=73$, $\tau_f=0$ and $\ipS{v|_S}{e_f}=0$ at the fields computed. The product law then reads $0=0$ and does not give $\kappa_d$, although $\Bv{v}{D}$ factors with one constant $\kappa_d\neq0$ there too.
+\item \emph{Absolute values.} For admissible and $r$-admissible $D$, and when $\Lfun f1\neq0$, Theorem~\ref{thm:squared} shows that $|\Bv{v}{D}|=\kappa\,\epsilon_r(D)\,|c_f(D)c_f(dD)|$ for a number $\kappa\ge0$ that does not depend on $D$, and it gives $\kappa^2$ in terms of $\ip vv$ and $\Lfun{f\otimes\chiq d}{1}$ (Remark~\ref{rem:kappa}). Its proof uses Waldspurger's period formula over $\Kf$ and over $\Q$ (Lemmas~\ref{lem:walds} and~\ref{lem:localratio}). Computation~\ref{comp:normlaw} checks the formula for $\kappa^2$ numerically, also at levels with several types. The cited theorems give neither the sign of $\Bv{v}{D}$ nor the equality $\kappa=|\ipS{v|_S}{e_f}/(8\tau_f)|$ of Theorem~\ref{conj:product}; both come from its proof (Remark~\ref{rem:lawproved}(1)). Remark~\ref{rem:shape} compares the shapes of the two sides.
+\item \emph{Two periods.} In the notation of Gross and Kudla, $e_f(i)=w_i\lambda_i(f)$ and $\tau_f=\sum_iw_i^2\lambda_i(f)^3$. Their formula~\cite[Cor.~11.3, p.~200]{GrossKudla1992} applies to $f\otimes f\otimes f$ and the algebra $B$, since $r$ is prime and $a_r(f)=1$ (the root number of $f$ is $+1$). It shows that $\tau_f=0$ exactly when $\Lfun{f\otimes f\otimes f}{2}=0$. By~\cite[(11.8), p.~201]{GrossKudla1992}, $\Lfun{f\otimes f\otimes f}{2}=\Lfun{\Sym^3f}{2}\Lfun{f}{1}^2$. So, if $\Lfun f1\neq0$, as for all curves here, $\tau_f=0$ exactly when $\Lfun{\Sym^3f}{2}=0$. If $\Lfun f1=0$, then $\tau_f=0$~\cite[Cor.~11.5, p.~201]{GrossKudla1992}. This agrees with Computation~\ref{comp:types}: $\tau_f=0$ for $139a$ and $73a$, where $\Lfun{\Sym^3f}{2}$ vanishes numerically, and $\tau_f\neq0$ for the other seven curves. The number $\ipS{v|_S}{e_f}$ is a period of $\BC(f)$ on $\SO(V)$ against $e_f$ on $\SO(B^0)=B^\times/\Q^\times$, the stabiliser of the seed vectors. Remark~\ref{rem:shape} explains why $\Lfun{\Sym^3f}{2}$ should also divide its square and cancel in $\kappa_d$, and why the ratio that remains has the shape of Theorem~\ref{thm:squared}. That explanation is a heuristic.
+\item \emph{Vanishing.} If $\Lfun{f\otimes\chiq d}{1}=0$, Theorem~\ref{thm:vanish} gives $\Bv{v}{D}=0$ for all $D$, since $\Lfun{\BC(f)}{\frac12}=\Lfun{f}{1}\Lfun{f\otimes\chiq d}{1}$. In every such case we computed, $\ipS{v|_S}{e_f}=0$ as well (Computation~\ref{comp:product}(3), and $(d,r)=(5,89)$, $(157,17)$ and $(293,17)$ in Computation~\ref{comp:types}).
+\end{enumerate}
+\end{rem}
+
+\subsection{Evidence}\label{sec:evidence}
+
+\begin{comp}\label{comp:product}
+All statements below are exact computations with the classes of $\Gen$, the counts $\ND{D}$ and the ternary lattices $S_t$. The analytic ranks in~(3) and the analytic orders of Sha in~(4) are numerical.
+\begin{enumerate}
+\item \emph{The factorisation.} Write $\Bv{v}{D}=\kappa_d\,\epsilon_r(D)\,c(D)\,c(dD)$, with one constant $\kappa_d$ for each genus. This holds at every fundamental $-D$ with $D\le300$ and $d\nmid D$, in all $68$ genera with $r=11$ and $d<1200$ ($45$ genera) or $r=19$ and $d<600$ ($23$ genera), that is, for every $d$ in these ranges that satisfies the standing hypotheses. No exception was found. A second program confirms it for $r=11$ at the eighteen fields of~(2), at every fundamental $-D$ with $D\le400$ and $d\nmid D$, including the factor $2$ at the $D$ divisible by $11$. At $d=5$ a third program confirms the identity of~(2), with its sign, at all $509$ fundamental $-D$ with $D\le2000$ and $5\nmid D$.
+\item \emph{The constant.} $\kappa_d=m_f(v)/8$, which is the value of Theorem~\ref{conj:product} for these $r$ (Remark~\ref{rem:conjform}(2)). This was checked at eighteen fields for $r=11$,
+\[
+d\in\{5,37,53,157,181,257,269,397,401,421,433,521,617,641,653,1093,1109,1181\},
+\]
+with $D\le400$, and at five fields for $r=19$, $d\in\{73,101,137,149,701\}$, with $D\le300$. In the forms $\kappa_d=-v(L_0)/16$ for $r=11$ and $\kappa_d=v(L_0)/16$ for $r=19$ of Remark~\ref{rem:conjform}(2), it holds at all $63$ genera of~(1) where $E\otimes\chiq d$ has analytic rank zero ($41$ with $r=11$ and $22$ with $r=19$).
+\item \emph{Zeros.} Over the genera of~(1) and~(2) together, $m_f(v)=0$ exactly at the fields where $E\otimes\chiq d$ has analytic rank two: $d=401,421,617,1109$ for $r=11$, and $d=157,701$ for $r=19$. At these fields $\Bv{v}{D}=0$ on the whole range.
+\item \emph{Size.} Take $r=11$, and let $v_{\mathrm{nat}}=\beta/2$ be the natural normalisation of the line (Section~\ref{sec:signedcomp}). Then $m_f(v_{\mathrm{nat}})^2=c_d\cdot\Shaan(E\otimes\chiq d)$ at all fourteen rank-zero fields of~(2), where $c_d$ is the Tamagawa number of $E\otimes\chiq d$ at $d$. For $v$ primitive, that is with coprime integer values, the same holds at twelve of them; see Table~\ref{tab:seed11}. At $d=653$ and $1093$, $v_{\mathrm{nat}}=\pm5v$, $m_f(v)^2=1$ and $c_d\,\Shaan=25$. These are the two rank-zero fields where $5$, the order of the torsion of $E$, divides $\Shaan$. At the other twelve, $v$ is congruent to a constant function modulo $5$ and $v_{\mathrm{nat}}=\pm v$. For $r=19$, $m_f(v_{\mathrm{nat}})^2=c_d\cdot\Shaan(E\otimes\chiq d)$ at the four rank-zero fields $d=73,101,137,149$, where both sides are $1$, $4$, $1$, $9$; at $149$, $v_{\mathrm{nat}}=\pm3v$.
+\end{enumerate}
+The programs of Section~\ref{sec:package} check the product law again at five genera, two of them with $r=19$, for $D\le400$ (Table~\ref{tab:lawcheck}). They do not use the programs that produced the ranges above.
+\end{comp}
+
+The ranges above have $d\nmid D$, because the identity was first stated in that form: the theorems of Sections~\ref{sec:central} and~\ref{sec:norm} concern admissible and $r$-admissible $D$, which are prime to $d$, and they also assume $D\equiv3\pmod4$ and $D>3$. At the five genera of Table~\ref{tab:lawcheck}, the formula of Theorem~\ref{conj:product} also holds at all $56$ fundamental $-D$ with $D\le400$ and $d\mid D$, and $20$ of these have $\Bv{v}{D}\neq0$. The same holds at the few such $D$ in the eighteen fields of Computation~\ref{comp:product}(2) that were tested. Theorem~\ref{thm:productlaw} covers these $D$.
+
+\begin{table}[!htbp]
+\centering
+\caption{The seed coordinate for $11a$: $|m_f(v)|$ for primitive $v$, against $c_d\,\Shaan(E\otimes\chiq d)$.}\label{tab:seed11}
+\small
+\begin{tabular}{@{}l*{14}{c}@{}}
+\toprule
+$d$ & $5$ & $37$ & $53$ & $157$ & $181$ & $257$ & $269$ & $397$ & $433$ & $521$ & $641$ & $1181$ & $653$ & $1093$\\
+\midrule
+$|m_f(v)|$ & $1$ & $1$ & $2$ & $3$ & $3$ & $2$ & $4$ & $2$ & $1$ & $3$ & $1$ & $6$ & $1$ & $1$\\
+$c_d\,\Shaan$ & $1$ & $1$ & $4$ & $9$ & $9$ & $4$ & $16$ & $4$ & $1$ & $9$ & $1$ & $36$ & $25$ & $25$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+At $d=401,421,617,1109$ both rows are $0$.
+\end{table}
+
+\subsection{Other levels}\label{sec:moretypes}
+
+Among the primes $r\equiv3\pmod4$ below $300$, the levels with a newform of rational coefficients and root number $+1$ are $r=11$, $19$, $67$, $139$ and $179$, with the curves $11a$, $19a$, $67a$, $139a$ and $179a$. Among the primes $r\equiv1\pmod4$ below $300$ they are $r=17$, $37$, $73$, $89$, $109$, $113$ and $233$, with the curves $17a$, $37b$, $73a$, $89b$, $109a$, $113a$ and $233a$ (from Cremona's tables as included in Sage~\cite{Sage}). For $r=67$, $139$ and $179$, $B$ has $4$, $9$ and $13$ types and $6$, $12$ and $16$ left ideal classes; for $r=17$, $37$, $73$ and $89$ it has $2$, $2$, $4$ and $7$ types and $2$, $3$, $6$ and $8$ left ideal classes.
+
+\begin{comp}\label{comp:types}
+Take the levels and fields of Table~\ref{tab:types}: $r=67$, $139$, $179$, and $r=17$, $37$, $73$, $89$. The eigenfunction $e_f$ on types, with the numbers $n_t$, was computed with the Brandt modules of Sage~\cite{Sage}; for $r\equiv1\pmod4$ so was the maximal order $\OO$ that gives $L_0$. All other statements are exact computations with the classes of $\Gen$, as in Section~\ref{sec:algorithms}, except that the analytic rank in~(5) and the analytic orders of Sha in~(6) are numerical. At each field:
+\begin{enumerate}
+\item the $2$-neighbour classes have the mass of Proposition~\ref{prop:mass}; the line of $\BC(f)$ is one-dimensional, and $v$ is its primitive generator;
+\item exactly $T$ classes contain a vector as in Corollary~\ref{cor:seedcount}, $T$ the type number. Each is matched to one type by an isometry of its lattice $S_t$ with Gross's ternary lattice of the type, and $|\Aut M_t|=8w_t/n_t$;
+\item $c_f$ has integer coefficients, and it is an eigenform of the Hecke operators $T(p^2)$ of weight $3/2$ for $p=3,5,7$, with eigenvalues $a_p(f)$, for $n\le d\cdot300/p^2$;
+\item at every fundamental $-D$ with $D\le300$ and $d\nmid D$, $\Bv{v}{D}=\epsilon_r(D)\,\kappa_d\,c_f(D)\,c_f(dD)$ with one constant $\kappa_d$, and $\Bv{v}{D}=0$ wherever $c_f(D)c_f(dD)=0$;
+\item Theorem~\ref{conj:product} holds at all these $D$. At $r=67$ and $179$, at the nine fields with $r=17$ where $E\otimes\chiq d$ has analytic rank zero, and at $(17,89)$, $\tau_f\ne0$ and $\kappa_d=\ipS{v|_S}{e_f}/(8\tau_f)$, while $\kappa_d\ne m_f(v)/8$. At $(41,37)$, for $e_f=(2,-1)$ as in the program (Definition~\ref{defn:oriented} does not apply, since $\sum_tn_te_f(t)=0$), $\tau_f=\ipS{e_f}{e_f}$ and the two constants agree. At $(5,89)$, $(157,17)$ and $(293,17)$, $E\otimes\chiq d$ has analytic rank two, $\Bv vD=0$ at all these $D$, and $\ipS{v|_S}{e_f}=0$; at $(5,89)$, $\Lfun{E\otimes\chiq5}{1}=0$ exactly (Computation~\ref{comp:signedcount}(3)), and at $(157,17)$ and $(293,17)$ even $v|_S=0$. At $r=139$ and $r=73$, $\tau_f=0$ and $\ipS{v|_S}{e_f}=0$; at $r=73$ even $v|_S=0$;
+\item \emph{size}: let $c_d$ be as in Computation~\ref{comp:product}(4). At $r=17$, where $S_2(\Gamma_0(17))$ is one-dimensional, take $v_{\mathrm{nat}}=\beta/2$ as in Computation~\ref{comp:signedcount}(4). Then $m_f(v_{\mathrm{nat}})^2=c_d\cdot\Shaan(E\otimes\chiq d)$ at the nine rank-zero fields: both sides are $4$, $16$, $4$, $4$, $4$, $16$, $4$, $4$, $16$ at $d=13,53,89,101,137,149,229,257,281$, where $c_d=4$ and $E\otimes\chiq d$ has a point of order $2$. At $d=229$, $257$ and $281$ the values of $\kappa_d$, of $m_f(v_{\mathrm{nat}})^2$ and of the factor between $\beta$ and $v$ were predicted before they were computed, and so was the vanishing of $\Bv vD$ and of $v|_S$ at $d=293$. At the other levels take $v$ primitive. At the fields with $r=67$, $139$ and $179$, and at $(41,37)$, $(8\kappa_d)^2=c_d\cdot\Shaan(E\otimes\chiq d)$. At $r=67$, $m_f(v)^2=\frac9{25}c_d\cdot\Shaan(E\otimes\chiq d)$ instead. At $(17,89)$ and $(37,73)$, where $E\otimes\chiq d$ has a point of order $2$, $c_d=4$ and $\Shaan(E\otimes\chiq d)=1$, while $(8\kappa_d)^2=\frac14$. At the ten genera of Computation~\ref{comp:signedcount}(5), the vector $\beta(f)/2$ satisfies neither $m_f(\beta(f)/2)^2=c_d\cdot\Shaan(E\otimes\chiq d)$ nor $(8\kappa_d(\beta(f)/2))^2=c_d\cdot\Shaan(E\otimes\chiq d)/|E\otimes\chiq d(\Q)_{\mathrm{tors}}|^2$. The second identity holds at all ten for $\deg(\varphi_E)\,\beta(f)/2$, where $\varphi_E\colon X_0(r)\to E$ is the modular parametrisation; $\deg(\varphi_E)=5$, $6$, $9$, $5$, $2$ and $3$ for $67a1$, $139a1$, $179a1$, $89b1$, $37b1$ and $73a1$ (computed with PARI~\cite{PARI}). The factor $\deg(\varphi_E)$ was found from $(17,67)$, $(5,139)$, $(5,179)$ and $(17,89)$; at the other six genera the values of $k$ were predicted from it before they were computed.
+\end{enumerate}
+The formula of the product law also holds at all fundamental $-D$ with $D\le300$ and $d\mid D$ (at $r=139$, at $r=73$ and at $(5,89)$ trivially). A second program, written independently, confirms every row of Table~\ref{tab:types} except the four with $r=17$ and $d>200$, including $\tau_f$, $\ipS{v|_S}{e_f}$ and $\kappa_d$, up to the sign of $v$ at $r=139$ and $r=73$. It finds $e_f$ from the neighbour operators on types, without Brandt modules, and its control run at $(5,11)$ agrees with Example~\ref{ex:605}. The program behind Computation~\ref{comp:product}(1) finds the same $\tau_f$, $\ipS{v|_S}{e_f}$ and $\kappa_d$ at the three fields with $r=67$ and at all eleven fields with $r=17$. For $67a$ it confirms the product law also at $d=73$ and $89$ ($h=2122$ and $2512$), with $\ipS{v|_S}{e_f}=15$ and $21$ and $\kappa_d=5/8$ and $7/8$; there too $(8\kappa_d)^2=c_d\cdot\Shaan(E\otimes\chiq d)$, which is $25$ and $49$. It finds $e_f$ from the relations $T(p^2)$ of the ternary series. Numerically, with PARI~\cite{PARI}, $\Lfun{\Sym^3f}{2}$ is $1.1402$, $1.2010$, $3.0301$, $1.2060$, $2.3986$, $0.3103$ and $0.8489$ for $11a$, $19a$, $67a$, $179a$, $17a$, $37b$ and $89b$. For $139a$ and $73a$ the root number of $\Sym^3f$ is $+1$ and $\Lfun{\Sym^3f}{s}$ vanishes numerically to order two at $s=2$.
+\end{comp}
+
+\begin{table}[!htbp]
+\centering
+\caption{Checks of Theorem~\ref{conj:product} at the levels of Section~\ref{sec:moretypes}, for fundamental $-D$ with $D\le300$ and $d\nmid D$. The values refer to the primitive $v$ and the $e_f$ of the programs. The column $\kappa_d$ is the constant of the factorisation in Computation~\ref{comp:types}(4); when $\tau_f\neq0$ it equals $\ipS{v|_S}{e_f}/(8\tau_f)$. Replacing $v$ by $-v$ changes the signs of $\ipS{v|_S}{e_f}$, $\kappa_d$ and $m_f(v)/8$; replacing $e_f$ by $-e_f$ changes the signs of $\tau_f$, $\ipS{v|_S}{e_f}$ and $m_f(v)/8$ and leaves $\kappa_d$ unchanged. At $(5,89)$, $(157,17)$ and $(293,17)$, $\Bv vD=0$ at every such $D$. The eleven fields with $r=17$ are all the $d<300$ that satisfy the standing hypotheses.}\label{tab:types}
+\small
+\begin{tabular}{@{}c c c r c c r c c r@{}}
+\toprule
+$f$ & $T$ & $d$ & $h$ & $\ipS{e_f}{e_f}$ & $\tau_f$ & $\ipS{v|_S}{e_f}$ & $\kappa_d$ & $m_f(v)/8$ & $D$ (nonzero)\\
+\midrule
+$67a$ & $4$ & $17$ & $226$ & $5$ & $3$ & $15$ & $5/8$ & $3/8$ & $88\ (32)$\\
+$67a$ & $4$ & $29$ & $325$ & $5$ & $3$ & $9$ & $3/8$ & $9/40$ & $90\ (32)$\\
+$67a$ & $4$ & $37$ & $515$ & $5$ & $3$ & $3$ & $1/8$ & $3/40$ & $90\ (33)$\\
+$139a$ & $9$ & $5$ & $121$ & $6$ & $0$ & $0$ & $-1/8$ & $0$ & $78\ (29)$\\
+$139a$ & $9$ & $13$ & $452$ & $6$ & $0$ & $0$ & $1/8$ & $0$ & $85\ (33)$\\
+$179a$ & $13$ & $5$ & $183$ & $9$ & $3$ & $-3$ & $-1/8$ & $-1/24$ & $78\ (28)$\\
+$179a$ & $13$ & $13$ & $781$ & $9$ & $3$ & $3$ & $1/8$ & $1/24$ & $85\ (33)$\\
+\midrule
+$17a$ & $2$ & $13$ & $16$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $85\ (29)$\\
+$17a$ & $2$ & $53$ & $64$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $92\ (30)$\\
+$17a$ & $2$ & $89$ & $174$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $93\ (31)$\\
+$17a$ & $2$ & $101$ & $142$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $94\ (34)$\\
+$17a$ & $2$ & $137$ & $312$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $94\ (34)$\\
+$17a$ & $2$ & $149$ & $244$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $94\ (36)$\\
+$17a$ & $2$ & $157$ & $302$ & $4$ & $8$ & $0$ & $0$ & $0$ & $94\ (0)$\\
+$17a$ & $2$ & $229$ & $522$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $94\ (33)$\\
+$17a$ & $2$ & $257$ & $740$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $94\ (31)$\\
+$17a$ & $2$ & $281$ & $904$ & $4$ & $8$ & $4$ & $1/16$ & $1/8$ & $94\ (34)$\\
+$17a$ & $2$ & $293$ & $564$ & $4$ & $8$ & $0$ & $0$ & $0$ & $94\ (0)$\\
+$37b$ & $2$ & $41$ & $255$ & $6$ & $6$ & $6$ & $1/8$ & $1/8$ & $91\ (37)$\\
+$73a$ & $4$ & $37$ & $612$ & $6$ & $0$ & $0$ & $-1/16$ & $0$ & $90\ (28)$\\
+$89b$ & $7$ & $5$ & $54$ & $10$ & $8$ & $0$ & $0$ & $0$ & $78\ (0)$\\
+$89b$ & $7$ & $17$ & $372$ & $10$ & $8$ & $4$ & $1/16$ & $1/20$ & $88\ (28)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The seed coordinate as a twisted Gross coefficient}\label{sec:twisted}
+
+For a seed class $M_t$, the weight $\psi_{M_t}$ of Section~\ref{sec:signed} defines a twisted ternary series
+\[
+\theta_t^{(d)}=\sum_{\substack{y\in S_t\\ \nrd y\equiv0\ (d)}}\psi_{M_t}\!\bigl(y/2\bigr)\,q^{\nrd(y)/d}.
+\]
+Here $y/2\in\OO_t\otimes\Z_d$ is read in $U(M_t)$, where its image is isotropic. Series of this kind were used by Mao, Rodriguez-Villegas and Tornar\'{\i}a~\cite{MRVT2007} to compute central values of real quadratic twists. Put $T_{f,d}=\frac12\sum_t n_te_f(t)\,\theta_t^{(d)}/w_t$, built from $e_f$ exactly as $c_f$ is.
+
+\begin{lem}\label{lem:seedtwist}
+For every type $t$,
+\[
+\beta_{M_t}=\theta_t^{(d)}(4)+2\,\theta_t^{(d)}(3).
+\]
+Hence, if $T_{f,d}=\lambda_d\,c_f$ for a number $\lambda_d$, then $\ipS{\beta|_S}{e_f}=2\lambda_d\sum_tn_te_f(t)$.
+\end{lem}
+
+\begin{proof}
+Let $x\in\OO_t$ with $q(x)=d$, and put $y=2x-\trd x\in S_t$. Then $\nrd y=4\nrd x-\trd(x)^2=d\,(4-\trd(x)^2)$, so $\trd x\in\{0,\pm1,\pm2\}$.
+\begin{itemize}
+\item If $\trd x=\pm2$, then $y=0$ and $x=\pm1$. The vector $1$ lies in $M_t\cap dM_t^\#$ (Lemma~\ref{lem:seeds}(2)), so its image in $U(M_t)$ is $0$, and $\psi_{M_t}(\pm1)=0$.
+\item The $x$ with $\trd x=0$ correspond to the $y\in S_t$ with $\nrd y=4d$, by $x=y/2$. Indeed such a $y$ is $2x'-\trd x'$ with $\trd x'$ even, and then $y/2=x'-\trd(x')/2\in\OO_t$.
+\item For each sign, the $x$ with $\trd x=\pm1$ correspond to the $y\in S_t$ with $\nrd y=3d$, by $x=(y\pm1)/2$. Indeed such a $y$ is $2x'-\trd x'$ with $\trd x'$ odd.
+\end{itemize}
+In all cases $x-y/2\in\frac12\Z$, which has image $0$ in $U(M_t)$ because $2$ is a unit of $\Z_d$, so $\psi_{M_t}(x)=\psi_{M_t}(y/2)$. Summing $\psi_{M_t}(x)$ over the $x$ with $q(x)=d$ gives the first statement. For the second, multiply by $n_te_f(t)/w_t$ and sum over $t$: the left side becomes $\ipS{\beta|_S}{e_f}$ and the right side $2\bigl(T_{f,d}(4)+2T_{f,d}(3)\bigr)=2\lambda_d\bigl(c_f(4)+2c_f(3)\bigr)$, which is $2\lambda_d\sum_tn_te_f(t)$ by Lemma~\ref{lem:orient}.
+\end{proof}
+
+\begin{comp}\label{comp:twisted}
+Take $r=11$ with $d=5,37,53$, and $r=19$ with $d=73,101,137,149$. Here $S_2(\Gamma_0(r))$ is one-dimensional, so by Corollary~\ref{cor:eigen} the signed count $\beta_L=\sum_{q(x)=d}\psi_L(x)$ spans the line of $\BC(f)$; put $v=\beta/2$, and let $e_f$ be oriented (Definition~\ref{defn:oriented}). The weights $\psi_{M_t}$ are taken with the frames of that corollary, so that $v$ and $T_{f,d}$ change sign together when all frames are changed. At each of these fields:
+\begin{itemize}
+\item $T_{f,d}=\lambda_d\,c_f$, coefficient by coefficient, at every index up to a bound between $3{,}414$ and $70{,}679$ depending on the field;
+\item $\lambda_d=\ipS{v|_S}{e_f}$, as Lemma~\ref{lem:seedtwist} requires, since $\sum_tn_te_f(t)=1$ here;
+\item $\Bv{v}{D}=\epsilon_r(D)\,c_f(D)\,T_{f,d}(dD)/(8\ipS{e_f}{e_f})$ at every fundamental $-D$ prime to $d$ up to a bound between $22$ and $200$ depending on the field. For oriented $e_f$, $\ipS{e_f}{e_f}=\tau_f$ (Remark~\ref{rem:conjform}(2)), so this is the form with $8\tau_f$.
+\end{itemize}
+At $d=401$ ($r=11$) and $d=157,701$ ($r=19$), where $E\otimes\chiq d$ has analytic rank two, every $\theta_t^{(d)}$ vanishes up to the bound of the field.
+At $(d,r)=(5,89)$ there are seven types. The functions on them are the Eisenstein line, the line of $89b$ and one five-dimensional Galois orbit of newforms with root number $+1$. There the vector $\Theta_5=(\theta^{(5)}_t)_t$ equals $X\Theta_1$, with $\Theta_1=(\theta_t)_t$, for one rational matrix $X$, at every index up to $284{,}855$. The matrix $X$ is a polynomial in the Brandt matrix at $3$. It kills the Eisenstein line and the form $89b$, and it is invertible on the five-dimensional orbit.
+\end{comp}
+
+In the last form of Computation~\ref{comp:twisted}, the coefficients $c_f$ and $T_{f,d}$ are built from the same function $e_f$. Their product does not depend on the sign of $e_f$, and neither does $\ipS{e_f}{e_f}$, so this form of the identity is free of the orientation. By Lemma~\ref{lem:seedtwist}, the second statement of Computation~\ref{comp:twisted} follows from the first. So the third statement carries the whole content of Theorem~\ref{conj:product} for $v=\beta/2$, sign included. More precisely, let $r=11$, $17$ or $19$, so that $\tau_f=\ipS{e_f}{e_f}\sum_tn_te_f(t)\neq0$ (Remark~\ref{rem:conjform}(3)). Then $c_f\neq0$ by Lemma~\ref{lem:orient}, and $T_{f,d}=\lambda_d\,c_f$ for a number $\lambda_d$ by Theorem~\ref{thm:kohnenline}(2) below. So Theorem~\ref{conj:product} for $v=\beta/2$ is equivalent to
+\[
+\Bv vD=\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{8\,\ipS{e_f}{e_f}}
+\]
+for every fundamental $-D$ with $d\nmid D$. In this form neither $\tau_f$ nor the orientation appears, and both sides change sign together when all frames are changed. The identity in this form is proved in Corollary~\ref{cor:newforms}.
+
+\input{SNIPPET_TWISTED_HECKE.tex}
+\input{SNIPPET_KOHNEN_SPACE.tex}
+
+\subsection{Linear forms of the question}\label{sec:linear}
+
+The cited theorems determine $|\Bv{v}{D}|$ (Remark~\ref{rem:conjform}(4)) but not its sign. The proof of Theorem~\ref{conj:product} in Section~\ref{sec:hecke} rests on an identity that is linear in $\Bv{v}{D}$, the count form of Section~\ref{sec:countform}. Here we record one more identity of this kind, and one candidate that the computations rule out.
+
+\emph{Geodesic periods.} Kohnen's theorem~\cite[Thm.~3, p.~241]{Kohnen1985} applies to the pair of indices $(dD,D)$, since $-D$ is a fundamental discriminant; it has no condition at $r$. (The condition that $r$ is inert in $\Q(\sqrt{-D})$ belongs to his Corollary~1, p.~242, which ties $c_f(D)^2$ to $\Lfun{f\otimes\chiq{-D}}{1}$.) It gives $c_f(D)\,c_f(dD)$ as a fixed multiple of a sum of cycle integrals of $f$ over the closed geodesics of discriminant $dD^2$, twisted by the genus character of $-D$. By Proposition~\ref{prop:gross}, $\Bv{v}{D}$ is a sum of the values of $v$ over the Gross points of $\Kf(\sqrt{-D})$. So Theorem~\ref{conj:product}, with Kohnen's theorem, identifies a sum over CM points on the quaternionic side with a sum of geodesic periods. The proof in Section~\ref{sec:hecke} does not use this identification.
+
+\emph{Products of twisted central values.} A seesaw for the dual pairs $(\SL_2,\mathrm O(V))$ and $(\SL_2\times\SL_2,\mathrm O(P)\times\mathrm O(P^\perp))$ suggests writing $\Bv{v}{D}$ as a linear combination, over the characters $\mu$ modulo $d$, of the numbers
+\[
+R_\mu(D)=\sqrt D\,\Lfun{f\otimes\mu}{1}\,\Lfun{f\otimes\mu\chiq{-D}}{1}.
+\]
+Computation~\ref{comp:seesaw} shows that no such combination with constant weights exists for $11a$ at $d=5$.
+
+\begin{comp}\label{comp:seesaw}
+Take $f=11a$ and $d=5$, so that $\mu$ runs over the four characters modulo $5$. The values $R_\mu(D)$ were computed exactly, up to one constant for each $\mu$, from the modular symbols of $11a$ by Birch's formula. The test used the $509$ fundamental $-D$ with $D\le2000$ and $5\nmid D$. The following hold.
+\begin{enumerate}
+\item Choose the constants so that $R_1(D)=c_f(D)^2/5$ and $R_{\chiq5}(D)=c_f(5D)^2$ at $D=3$. Then these two identities hold at every such $D$, with both right sides doubled when $11\mid D$. For the function $v$ of Example~\ref{ex:605}, $\Bv{v}{D}=-\frac18\epsilon_{11}(D)\,c_f(D)\,c_f(5D)$, and hence $\Bv{v}{D}^2=\frac{5}{64}R_1(D)R_{\chiq5}(D)$, at every such $D$.
+\item There are no weights $a_\mu$, independent of $D$, with $\Bv{v}{D}=\sum_\mu a_\mu R_\mu(D)$ at the $467$ such $D$ prime to $11$. The weights that fit at $D=3,4,7,31$ fail at $309$ of them.
+\item The same holds with $a_\mu$ replaced by $a_\mu\bar\mu(D)$, and with each $R_\mu(D)$ replaced by $\Lfun{f\otimes\mu}{1}\Lfun{f\otimes\mu\chiq{-D}}{1}/\Lfun{\mu^2\chiq{-D}}{1}$.
+\item There are no weights that depend only on $D$ modulo $5$, $\chiq{-D}(2)$ and $\chiq{-D}(11)$.
+\end{enumerate}
+The tests do not exclude weights that depend on $D$ in other ways, for example through the class groups of $\Q(\sqrt{-D})$ and $\Q(\sqrt{-5D})$. They also say nothing about seesaw identities with terms of another shape.
+\end{comp}

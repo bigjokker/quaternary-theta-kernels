@@ -1,0 +1,57 @@
+\subsection{The product law for the whole line}\label{sec:lawproved}
+
+Corollary~\ref{cor:productlaw} proves the identity of Theorem~\ref{conj:product} for the multiples of the signed count $\beta(f)$. By Corollary~\ref{cor:normevery}, $\beta(f)$ is never zero, so its multiples are all the vectors of the line of $\BC(f)$. Hence the identity holds on the whole line, for every fundamental $-D$; this proves Theorem~\ref{conj:product}.
+
+\begin{thm}[product law]\label{thm:productlaw}
+Let $f\in S_2(\Gamma_0(r))$ be a newform of root number $+1$, let $d\equiv1\pmod4$ be a prime in which $r$ splits, and let $v$ be a function on the classes of $\Gen$ that lies on the line of $\BC(f)$. Let $-D<0$ be a fundamental discriminant.
+\begin{enumerate}
+\item The identity of Theorem~\ref{conj:product} holds:
+\[
+\tau_f\,\Bv vD=\epsilon_r(D)\,\frac{\ipS{v|_S}{e_f}}{8}\,c_f(D)\,c_f(dD).
+\]
+\item More precisely, $v=\dfrac{\ip v{\beta(f)}}{\ip{\beta(f)}{\beta(f)}}\,\beta(f)$, with $\ip{\beta(f)}{\beta(f)}=\dfrac{d^2\,\Lfun{\Sym^2f\otimes\chi}{2}}{4\,\Lfun{\Sym^2f}{2}}$, and
+\[
+\Bv vD=\epsilon_r(D)\,\frac{\ip v{\beta(f)}}{\ip{\beta(f)}{\beta(f)}}\cdot\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\]
+Here $\ip\cdot\cdot$ is the bilinear mass pairing.
+\item If $\Lfun f1\neq0$, then $\Bv vD=\epsilon_r(D)\,\kappa_d(v)\,c_f(D)\,c_f(dD)$ with a number $\kappa_d(v)$ that does not depend on $D$:
+\begin{align*}
+\kappa_d(v)&=\frac{\lambda_d(f)}{4\,\ipS{e_f}{e_f}}\cdot\frac{\ip v{\beta(f)}}{\ip{\beta(f)}{\beta(f)}},\\
+\kappa_d(v)^2&=\frac{\ip vv\,\Lfun{f\otimes\chi}{1}\,\Lfun{\Sym^2f}{2}}{4\,d^{3/2}\,\ipS{e_f}{e_f}^2\,\Lfun f1\,\Lfun{\Sym^2f\otimes\chi}{2}} .
+\end{align*}
+If $\Lfun f1=0$, then $c_f(D)=0$ and $\Bv vD=0$.
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:productlaw} uses Corollary~\ref{cor:productlaw}, Theorem~\ref{thm:allnewforms}, Corollary~\ref{cor:normevery} and Theorem~\ref{thm:normconstant}; part~(3) also uses Theorem~\ref{thm:twistvalue}. Through these it rests on Theorem~\ref{thm:signrule} and on the cited results named there.
+
+\begin{proof}
+By Corollary~\ref{cor:normevery}(1) and~(2), the line of $\BC(f)$ is $\C\beta(f)$, so $v=c\,\beta(f)$ with $c=\ip v{\beta(f)}/\ip{\beta(f)}{\beta(f)}$, and the norm of $\beta(f)$ is given by Theorem~\ref{thm:normconstant}. Both sides of~(1) are linear in $v$, so (1) follows from Corollary~\ref{cor:productlaw}(2), and (2) from Theorem~\ref{thm:allnewforms}.
+
+(3) Let $\Lfun f1\neq0$. By Theorem~\ref{thm:twistvalue}(3), $c_f\neq0$, $T_{f,d}=\lambda_d(f)\,c_f$ and $\lambda_d(f)^2=\sqrt d\,\Lfun{f\otimes\chi}{1}/\Lfun f1$. So (2) gives the formula for $\kappa_d(v)$, and
+\[
+\kappa_d(v)^2=\frac{c^2\,\lambda_d(f)^2}{16\,\ipS{e_f}{e_f}^2},\qquad c^2=\frac{\ip vv}{\ip{\beta(f)}{\beta(f)}}=\frac{4\,\ip vv\,\Lfun{\Sym^2f}{2}}{d^2\,\Lfun{\Sym^2f\otimes\chi}{2}} .
+\]
+If $\Lfun f1=0$, then $c_f(D)=0$ for every fundamental $-D<0$ by Theorem~\ref{thm:twistvalue}(1), and $\Bv vD=0$ by~(2).
+\end{proof}
+
+\begin{rem}\label{rem:lawproved}\leavevmode
+\begin{enumerate}
+\item \emph{The two constants.} The number $\kappa_d(v)^2$ of Theorem~\ref{thm:productlaw}(3) is the number $\kappa^2$ of Remark~\ref{rem:kappa}. So the constant of the squared law of Section~\ref{sec:norm} is the absolute value of the constant of the product law, for every real $v$ on the line; this is the equality that Remark~\ref{rem:kappa} left open. Theorem~\ref{thm:productlaw} adds the sign: one constant $\kappa_d(v)$ serves all $D$.
+\item \emph{Two derivations of the square.} The formula for $\kappa_d(v)^2$ was obtained above from Theorem~\ref{thm:twistvalue}, which rests on~\cite{SirolliTornaria2021}. It also follows without that theorem, whenever $c_f(D)\,c_f(dD)\neq0$ for one admissible or $r$-admissible $D>3$: by Theorem~\ref{thm:productlaw}(2) and Theorem~\ref{thm:allnewforms}, $\Bv vD=\epsilon_r(D)\kappa_d(v)c_f(D)c_f(dD)$ for all $D$, and Theorem~\ref{thm:squared} gives the square at this $D$; here $\Lfun f1\neq0$, because $c_f(D)c_f(dD)\neq0$ (Lemma~\ref{lem:walds} over $\Q$, as in the proof of Theorem~\ref{thm:squared}). In the same way Corollary~\ref{cor:lambdasquare}, with $\kappa_f=1$ from Theorem~\ref{thm:normconstant}, gives $\lambda_d(f)^2\,\Lfun f1=\sqrt d\,\Lfun{f\otimes\chi}{1}$ under this hypothesis on $D$. So the value of $\lambda_d(f)^2$ is reached by two different routes: one through the formula of~\cite{SirolliTornaria2021}, the other through Lemma~\ref{lem:walds} over $\Kf$ and over $\Q$, the inner product formula of~\cite{GanQiuTakeda2014} and Theorem~\ref{thm:normconstant}. Proposition~\ref{prop:twistgross} is a third route, for the discriminants named there.
+\item \emph{What the theorem does not give.} The sign of $\lambda_d(f)$ depends on the choice of the weights, which is one sign for the genus. For two newforms $f,f'$ of the same level the sign of $\lambda_d(f)\lambda_d(f')$ does not depend on any choice. We know no rule for it (Computation~\ref{comp:recipe}(5)). For a prime $l\equiv3\pmod4$ with $l\nmid dr$ and $\leg{-l}{r}=-1$, and newforms $f,f'$ as in Theorem~\ref{thm:twistvalue} with $c_f(l)c_{f'}(l)\neq0$, the sign of $\lambda_d(f)\lambda_d(f')$ can also be read from the series of~\cite{MRVT2007} twisted by $-l$. Its coefficients at $d$ and at $1$ are, up to one constant, the sums over the CM points of discriminants $-dl$ and $-l$ that give $T_{f,d}(l)$ and $c_f(l)$; so this gives no rule.
+\item \emph{Scope of the Hecke indices.} For fundamental $-D$ and in the setting of Theorem~\ref{thm:compositeheckesquarefree}, Theorem~\ref{thm:heckesplitsquare} treats $n=p^2$ with $p\nmid dr$ split. Theorem~\ref{thm:compositeheckeinerttwo} treats $n=2$ when $d\equiv5\pmod8$. These arguments do not cover arbitrary powers or general even indices in the inert case. At a squarefree $n$ prime to $dr$ with inert prime factors, odd or (when $d\equiv1\pmod8$) even, it is proved here: for $n$ prime in Section~\ref{sec:heckeinert}, and in general by Theorem~\ref{thm:compositeheckesquarefree} and Remark~\ref{rem:compositeheckesquarefreeeven}, whose hypotheses include prime $d$ (Remark~\ref{rem:hecke}(3)); at prime $d$ the selection factor $\sigma(nA_1)$ is $1$ wherever the right side is nonzero, by Hilbert reciprocity, so it drops out. At composite $d$ an orbit identity, with the selection factor $\sigma(A_1)$, is proved on the genus of $(\OO,\qd)$ (Theorem~\ref{thm:compositeB}), at every odd squarefree Hecke index prime to $dr$ (Section~\ref{sec:compositehecke}), and on the genera $G_S$ of Section~\ref{sec:compositeheckegenera} (Theorem~\ref{thm:compositeGS}).
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:recipe}
+The independent implementation of Computation~\ref{comp:after} was used for further tests. For these, its programs were written from the definitions of the weight functions in~\cite[Def.~3.1 and Sec.~3.2]{MRVT2007} and \cite[Sec.~4.1 and (4.13)]{SirolliTornaria2021}, without the text of Section~\ref{sec:constant}. All values are exact, in the field of coefficients of the newform.
+\begin{enumerate}
+\item \emph{Lemma~\ref{lem:stweight}.} At the thirteen genera $(d,r)=(5,89)$, $(5,139)$, $(13,113)$, $(17,67)$, $(17,89)$, $(29,71)$, $(29,109)$, $(37,73)$, $(41,37)$, $(53,89)$, $(101,23)$, $(109,29)$, $(149,29)$, twelve of them with three or more types, the series formed with the weight functions $w_x$ of Section~\ref{sec:constant} is $\varepsilon_0$ times the series $\theta^{(d)}_t$ formed with the sign rule, with one sign $\varepsilon_0$ for the genus. This holds at all $29{,}420$ pairs of an ideal class and an exponent $n$; $5{,}088$ of the coefficients are not zero. A second choice of the vector $z$, in the other class, changes the sign of all series at once. A second choice of the ideles changes nothing. Without the factor $\chi(\nrd x)$ of~\eqref{eq:stwx} the identity fails, at $2{,}306$ pairs.
+\item \emph{Theorem~\ref{thm:twistvalue}(3) at every prime level up to $300$.} At the $58$ prime levels $11\le r\le293$ there are $73$ Galois orbits of newforms of root number $+1$, with $472$ newforms; none has $\Lfun f1=0$. For each orbit and each of the first eight primes $d$, $T_{f,d}=\lambda_d(f)\,c_f$ holds at the $101$ coefficients tested ($n\le60$ and the fundamental $D\le200$), and $\lambda_d(f)^2=\rho_d(f)$, where $\rho_d(f)$ is the quotient of sums of modular symbols of Proposition~\ref{prop:kappaone}. This is $584$ pairs of an orbit and a prime $d$; at $13$ of them $\rho_d(f)=0=\lambda_d(f)$.
+\item \emph{The pairs of Corollary~\ref{cor:normall}(3).} For each of the $73$ orbits there is a prime $d_1$ among these eight and an admissible or $r$-admissible $D_1$ with $3<D_1\le23$ and with $\rho_{d_1}(f)\neq0$ and $c_f(D_1)c_f(d_1D_1)\neq0$. So Corollary~\ref{cor:normall}(3) gives $\kappa_f=1$ for these $472$ newforms, without Theorem~\ref{thm:normconstant}.
+\item \emph{Newforms with $\Lfun f1=0$.} At each of the levels $r=389$, $433$, $563$, $571$ one rational newform of root number $+1$ has $\Lfun f1=0$. For it $c_f(n)=0$ for all $n$ tested ($n\le27{,}400$ at least), and $T_{f,d}=0$ exactly when $\Lfun{f\otimes\chi_d}{1}=0$, at all $32$ pairs $(r,d)$; both vanish at four of them. At the $1{,}008$ pairs $(d,D)$ with $D\le200$ and $\chi_{-D}(r)\neq1$, the number $T_{f,d}(D)^2$ and the product of the two sums of modular symbols for $\Lfun{f\otimes\chi_d}{1}$ and $\Lfun{f\otimes\chi_{-D}}{1}$, times $\epsilon_r(D)$, vanish together, and at the $736$ pairs where they do not vanish their quotient is one number for each newform. This is the first formula of Theorem~\ref{thm:twistvalue}(1).
+\item \emph{Signs.} For two orbits at one pair $(d,r)$ and two embeddings, the sign of $\lambda_d(f)\lambda_d(f')$ was computed at $1{,}441$ instances: $679$ are positive and $762$ negative. No rule was found.
+\end{enumerate}
+These runs are not part of the package.
+\end{comp}

@@ -1,0 +1,117 @@
+\subsection{A second proof of the twisted formula for odd discriminants}\label{sec:twistgross}
+
+In this subsection we prove the formula~\eqref{eq:twistvalue} of Theorem~\ref{thm:twistvalue}(2) a second time, for the fundamental discriminants $-D'<-3$ with $D'$ odd and prime to $d$. The proof uses Waldspurger's period formula with a character of the class group, in the form of Lemma~\ref{lem:walds}, and does not use~\cite{SirolliTornaria2021}. The character is the genus character of $\Q(\sqrt{-dD'})$ that belongs to the factor $d$ of its discriminant. By~\eqref{eq:canonweight}, the weights of the Gross points change by this character under the class group (Lemma~\ref{lem:grosstwist}), and the local factors of Waldspurger's formula agree with those for $\Q(\sqrt{-D'})$ and the trivial character at every place except $d$ (Lemma~\ref{lem:localomega}).
+
+Throughout, $D'>3$ is squarefree, $D'\equiv3\pmod4$ and $\gcd(D',d)=1$. Then $-D'$ and $-dD'$ are fundamental discriminants. Put $T=\Q(\sqrt{-D'})$ and $T'=\Q(\sqrt{-dD'})$. Since $r$ splits in $\Kf$, $d$ is a square in $\Q_r$, so $\leg{-dD'}{r}=\leg{-D'}{r}$. We use the orders $\OO_x$ and lattices $M_x=(\OO_x,q)$ of Section~\ref{sec:constant}, the maps $c_h$ and the number $\eta(g)$ of Section~\ref{sec:reduction}, and the local characters $\chi_v=(d,\cdot)_v$ of Section~\ref{sec:signrule}. For a finite idele $x$ of $B$ let $g_x=(c_{x_p^{-1}})_p\in\mathrm O(V_{\A_f})$. Then $g_xM=M_x$, the spinor norm of $c_{x_p^{-1}}$ is $\nrd(x_p)^{-1}$, and~\eqref{eq:canonweight} reads
+\begin{equation}\label{eq:weightx}
+\psi_{M_x}(y)=\Bigl(\prod_p\chi_p(\nrd x_p)\Bigr)\,\psi_M\bigl(x_d\,y\,x_d^{-1}\bigr)\qquad(y\in\OO_x\otimes\Z_d).
+\end{equation}
+
+\begin{lem}\label{lem:grosstwist}
+Suppose $\leg{-D'}{r}\neq1$. Fix $y_0\in B$ with $\trd y_0=0$ and $\nrd y_0=dD'$, and identify $T'$ with $\Q(y_0)\subset B$. Let $\mathcal X$ be the set of finite ideles $x$ of $B$ with $y_0\in\Z+2\OO_x$. For $x\in\mathcal X$ put $\psi(x)=\psi_{M_x}(y_0/2)$, and let $e_f(x)$ be the value of $e_f$ at the type of $\OO_x$. For a finite idele $a=(a_p)$ of $T'$ put $\Omega(a)=\prod_p\chi_p\bigl(N_{T'_p/\Q_p}a_p\bigr)$, where $T'_p=T'\otimes\Q_p$.
+\begin{enumerate}
+\item $\Omega$ is trivial on $T'^\times$, on $\widehat\OO_{T'}^\times$ and on $\widehat\Q^\times$; so it is a character of $\mathrm{Pic}(\OO_{T'})$. As a character of the idele class group of $T'$, trivial at the infinite place, it is $\chi\circ N_{T'/\Q}$, where $\chi$ is the character of $\Kf/\Q$.
+\item For $x\in\mathcal X$, $u\in\widehat\OO_0^\times$ and a finite idele $a$ of $T'$ we have $uxa\in\mathcal X$, $\psi(x)=\pm1$ and $\psi(uxa)=\Omega(a)\,\psi(x)$.
+\item The classes $\widehat\OO_0^\times\backslash\mathcal X/T'^\times$ are the Gross points of discriminant $-dD'$ of Section~\ref{sec:squared}: the class of $x$ is the left ideal class of $B\cap\widehat\OO_0x$, whose right order is $\OO_x$, with the embedding $\sqrt{-dD'}\mapsto y_0$. Right multiplication by the finite ideles of $T'$ induces the action of $\mathrm{Pic}(\OO_{T'})$.
+\item Let $k$ be the number of orbits of $\mathrm{Pic}(\OO_{T'})$ on these Gross points, and put $S_\Omega(x)=\sum_{a\in\mathrm{Pic}(\OO_{T'})}\Omega(a)\,e_f(xa)$. Then for every $x\in\mathcal X$
+\[
+T_{f,d}(D')=\frac k2\,\psi(x)\,S_\Omega(x).
+\]
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:grosstwist} uses Theorem~\ref{thm:signrule}, which is used through~\eqref{eq:canonweight} and~\eqref{eq:weightinv}.
+
+\begin{proof}
+\emph{(1).} For $\gamma\in T'^\times$ the norm $N_{T'/\Q}\gamma$ is a positive rational number; $\chi$ is trivial on $\Q^\times$ and at the infinite place, so $\Omega(\gamma)=1$. For $c\in\widehat\Q^\times$ we have $N(c)=c^2$, so $\Omega(c)=1$. Let $a_p$ be a unit of $\OO_{T'}\otimes\Z_p$. For $p\neq d$, $N(a_p)\in\Z_p^\times$, and $\chi_p$ is trivial on $\Z_p^\times$. At $d$ the field $T'_d$ is ramified, $\varpi=\sqrt{-dD'}$ is a uniformiser, and $a_d=\alpha+\beta\varpi$ with $\alpha\in\Z_d^\times$ and $\beta\in\Z_d$; so $N(a_d)=\alpha^2+dD'\beta^2$ is a square in $\Z_d^\times$, and $\chi_d(N(a_d))=1$. The last statement holds because $\chi_p=(d,\cdot)_p$ is the component of $\chi$ at $p$.
+
+\emph{(2).} At every $p$ the order $\OO_{xa}$ is $a_p^{-1}\OO_{x,p}a_p$, and $a_p$ commutes with $y_0$; so $y_0\in\Z+2\OO_{xa}$. Also $\OO_{ux}=\OO_x$, so $M_{ux}=M_x$ and $\psi(ux)=\psi(x)$; hence $uxa\in\mathcal X$. Apply~\eqref{eq:weightx} to $xa$: we have $\nrd(a_p)=N(a_p)$, and $(xa)_d\,(y_0/2)\,(xa)_d^{-1}=x_d\,(y_0/2)\,x_d^{-1}$ because $a_d$ commutes with $y_0$; so $\psi(xa)=\Omega(a)\psi(x)$. Finally let $y=y_0/2\in\OO_x\otimes\Z_d$. Then $q(y)=\nrd y=dD'/4\equiv0\pmod d$. The map $c_{x_d^{-1}}$ is an isometry from $M\otimes\Z_d$ onto $M_x\otimes\Z_d$ that fixes $1$, so by the proof of Lemma~\ref{lem:weight}(1), $R(M_x)=\Z_d1\perp d\,(\OO_x\otimes\Z_d)^0$. If $y$ lay in $R(M_x)$, then, since $\trd y=0$, $y\in d\,(\OO_x\otimes\Z_d)^0$ and $d^2\mid\nrd y$, which is false. So the image of $y$ in $U(M_x)$ lies in $C(M_x)$, and $\psi(x)=\pm1$ by Definition~\ref{defn:weight}(3).
+
+\emph{(3).} An element $y$ of trace $0$ and reduced norm $dD'$ lies in $\Z+2\OO'$, for an order $\OO'$, exactly when $(1+y)/2\in\OO'$, by the argument in the proof of Lemma~\ref{lem:grossQ}(1). So $\mathcal X$ is the set of $x$ for which $\sqrt{-dD'}\mapsto y_0$ embeds $\OO_{T'}$ into $\OO_x$. Every left ideal class of $\OO_0$ is the class of $B\cap\widehat\OO_0x$ for a finite idele $x$, determined up to $\widehat\OO_0^\times xB^\times$, and the right order of $B\cap\widehat\OO_0x$ is $\OO_x$. Replacing $x$ by $x\beta$ with $\beta\in B^\times$ replaces an embedding $\iota$ into $\OO_x$ by $\beta^{-1}\iota\beta$. By the Skolem--Noether theorem every embedding of $T'$ into $B$ is conjugate under $B^\times$ to the inclusion of $\Q(y_0)$, and the stabiliser of the inclusion is $T'^\times$. This gives the bijection; the action of $\mathrm{Pic}(\OO_{T'})$ is the one used in the proof of Lemma~\ref{lem:grossQ}(2).
+
+\emph{(4).} The coefficient $\theta_t^{(d)}(D')$ is the sum of $\psi_{M_t}(y/2)$ over the $y\in S_t$ with $\nrd y=dD'$. As in the proof of Lemma~\ref{lem:grossQ}(1), these $y$ are the images of $\sqrt{-dD'}$ under the embeddings $\OO_{T'}\to\OO_t$, on which $\OO_t^\times/\{\pm1\}$ acts freely, and by~\eqref{eq:weightinv} the weight is constant on the orbits; it is also unchanged when $\OO_t$ is replaced by a conjugate order, again by~\eqref{eq:weightinv}. With~(3),
+\[
+2\,T_{f,d}(D')=\sum_t\frac{n_t\,e_f(t)}{w_t}\,\theta_t^{(d)}(D')=\sum_xe_f(x)\,\psi(x),
+\]
+where $x$ runs over representatives of $\widehat\OO_0^\times\backslash\mathcal X/T'^\times$; by~(2) the terms do not depend on the representatives. Each orbit of $\mathrm{Pic}(\OO_{T'})$ is a principal homogeneous space (Lemma~\ref{lem:grossQ}(2)), so by~(2) the part of the sum over the orbit of $x$ is $\sum_a\Omega(a)\,\psi(x)\,e_f(xa)=\psi(x)S_\Omega(x)$, and it does not depend on the choice of $x$ in the orbit. This proves~(4) when $k=1$.
+
+Let $k=2$. Choose $w\in B^\times$ with $wy_0w^{-1}=-y_0$ (Skolem--Noether); conjugation by $w$ or by $w^{-1}$ induces the nontrivial automorphism $a\mapsto\bar a$ of $T'$. Then $\OO_{xw^{-1}}=w\OO_xw^{-1}$, so $xw^{-1}\in\mathcal X$ and $e_f(xw^{-1})=e_f(x)$. By~\eqref{eq:weightinv} for $c_w\in\mathrm O(V)$, and by Lemma~\ref{lem:weight}(2) with $\chi(-1)=1$ (as $d\equiv1\pmod4$),
+\[
+\psi(xw^{-1})=\psi_{c_wM_x}\bigl(c_w(-y_0/2)\bigr)=\psi_{M_x}(-y_0/2)=\psi(x).
+\]
+Moreover $xw^{-1}a=x\bar a\,w^{-1}$, so $e_f(xw^{-1}a)=e_f(x\bar a)$, and $\Omega(\bar a)=\Omega(a)$; hence $S_\Omega(xw^{-1})=S_\Omega(x)$. The map $x\mapsto xw^{-1}$ corresponds to precomposing the embedding with the conjugation of $T'$, which exchanges the two orbits (proof of Lemma~\ref{lem:grossQ}(3)). So the two orbits contribute $\psi(x)S_\Omega(x)$ each, and $2\,T_{f,d}(D')=2\,\psi(x)S_\Omega(x)$.
+\end{proof}
+
+\begin{lem}\label{lem:waldsomega}
+In the situation of Lemma~\ref{lem:walds} with $F_0=\Q$, $B_0=B$ and $Y$ the class set of $\OO_0$, let $\varphi$ be real-valued, and let $\Omega$ be a character of $T^\times\backslash\A_T^\times$ with $\Omega^2=1$ that is trivial on $\A^\times$, at the infinite place and on $\widehat\OO_T^\times$. Put $S_{T,\Omega}(\varphi)=\sum_{t\in G_T}\Omega(t)\,\varphi(t\cdot y_T)$. Then
+\[
+S_{T,\Omega}(\varphi)^2\,\frac{M_Y}{\ip\varphi\varphi_Y}=\frac{N_T^2\,\zeta(2)\,\Lfun{\pi_{0,T}\otimes\Omega}{\tfrac12}}{4\,\Lfun{\eta_T}{1}^2\,\Lfun{\Ad\pi_0}{1}}\prod_v\alpha_v(\Omega_v),
+\]
+with complete $L$-functions as in Lemma~\ref{lem:walds}, and $\alpha_v(\Omega_v)$ the factors $\alpha(e_v,T_v,\Omega_v)$ of \cite[p.~222]{Waldspurger1985}, which equal $1$ for almost all $v$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:waldsomega} uses \cite[Prop.~7, p.~222]{Waldspurger1985} with the measures of \cite[p.~175]{Waldspurger1985}, the factorisation \cite[Prop.~4, p.~196]{Waldspurger1985}, and the volume \cite[p.~180]{Waldspurger1985}, as for Lemma~\ref{lem:walds}.
+
+\begin{proof}
+The proof of Lemma~\ref{lem:walds} applies, with Proposition~7 of~\cite{Waldspurger1985} for this $\Omega$ in place of $\Omega=1$. Its hypotheses are that the central character is trivial and that $\Omega$ is unitary with trivial restriction to $Z(\A)=\A^\times$; they hold. Since $\Omega$ is trivial on $\A^\times$, at the infinite place and on $\widehat\OO_T^\times$, it factors through $G_T$, and the period $p(\varphi,T,\Omega)=\int_{T(\Q)Z(\A)\backslash T(\A)}\varphi(t)\,\Omega^{-1}(t)\,dt$, defined in \cite[II.7(c), p.~218]{Waldspurger1985}, is $2\Lfun{\eta_T}{1}\,S_{T,\Omega}(\varphi)/N_T$. It is real, because $\varphi$ and $\Omega=\Omega^{-1}$ are, so its absolute value squared is its square. Finally $L(\Pi\otimes\Omega^{-1},\frac12)$ of~\cite{Waldspurger1985} is $\Lfun{\pi_{0,T}\otimes\Omega}{\frac12}$.
+\end{proof}
+
+\begin{lem}\label{lem:localomega}
+Suppose $\leg{-D'}{r}\neq1$. Let $\alpha_v(T)$ be the factors of Lemma~\ref{lem:walds} for $(e_f,T)$, and $\alpha_v(T',\Omega)$ those of Lemma~\ref{lem:waldsomega} for $(e_f,T')$ and the character $\Omega$ of Lemma~\ref{lem:grosstwist}, with Gross points as base points. Then $\alpha_v(T',\Omega)=\alpha_v(T)$ for every place $v\neq d$, while $\alpha_d(T)=1$ and $\alpha_d(T',\Omega)=d^{-1/2}$. More precisely, for $T''\in\{T,T'\}$ and a prime $p\neq r$, the factor at $p$ is $p^{-1/2}$ if $p$ ramifies in $T''$ and $1$ otherwise.
+\end{lem}
+
+The proof of Lemma~\ref{lem:localomega} uses the definition of the factors in \cite[p.~222]{Waldspurger1985} and the measures of \cite[p.~175]{Waldspurger1985}, as for Lemma~\ref{lem:localratio}.
+
+\begin{proof}
+\emph{The places $\infty$ and $r$.} At $\infty$ both tori are $\C^\times$, the character $\Omega_\infty$ is trivial, and the representation of $B_\infty^\times$ is trivial. At $r$ we have $T'\otimes\Q_r\cong T\otimes\Q_r$, because $d\in\Q_r^{\times2}$, and $\Omega_r=\chi_r\circ N=1$, because $\chi_r$ is trivial ($r$ splits in $\Kf$). The representation of $B_r^\times$ is one-dimensional, and two embeddings of the same quadratic field into $B_r$ are conjugate. So at $\infty$ and at $r$ the local data agree, and so do the factors.
+
+\emph{The primes $p\neq r$.} The group is split, $\pi_p$ is unramified with Satake parameters $\alpha,\alpha^{-1}$, the vector is spherical and the torus is optimally embedded, as in the proof of Lemma~\ref{lem:localratio}. That proof computes the factor for the trivial character: it is $p^{-1/2}\rho$ if the torus is ramified at $p$ and $\rho$ otherwise, with $\rho=1$ for an unramified field, a ramified field and a split torus alike, for every value of $\alpha$. This gives the factors $\alpha_p(T)$. For $(T',\Omega)$ put $\epsilon=1$ if $T'_p$ is an unramified field; then $\Omega_p=1$, since $\Omega_p$ is trivial on the units by Lemma~\ref{lem:grosstwist}(1) and $\Omega_p(p)=\chi_p(p^2)=1$. If $T'_p\cong\Q_p\times\Q_p$, then $\Omega_p(t_1,t_2)=\chi_p(t_1)\chi_p(t_2)$ with $\chi_p$ unramified; put $\epsilon=\chi_p(p)$. If $T'_p$ is ramified, that is $p\mid dD'$, then $\Omega_p$ is trivial on the units; put $\epsilon=\Omega_p(\varpi)$ for the uniformiser $\varpi=\sqrt{-dD'}$, which is $\pm1$ because $\varpi^2\in\Q_p^\times$.
+\begin{itemize}
+\item In the split case the integral in $\alpha_p$ is $\sum_{n\in\Z}\epsilon^n\,\Phi(|n|)$, where $\Phi(n)$ is Macdonald's function at distance $n$, and $L(\Pi_p\otimes\Omega_p^{-1},\frac12)=L(\pi_p\otimes\chi_p,\frac12)^2$, with Satake parameters $\epsilon\alpha,\epsilon\alpha^{-1}$; here $\mathrm{vol}(\OO_{T'_p}^\times/\Z_p^\times)=1$.
+\item In the ramified case $\Q_p^\times\backslash T'^\times_p$ is the union of two cosets of $\OO_{T'_p}^\times\Q_p^\times/\Q_p^\times$, represented by $1$ and $\varpi$, the integral is $\mathrm{vol}(\OO_{T'_p}^\times/\Z_p^\times)\,(1+\epsilon\,\Phi(1))$, and $L(\Pi_p\otimes\Omega_p^{-1},s)$ has the Satake parameters $\epsilon\alpha,\epsilon\alpha^{-1}$ with respect to $\varpi$.
+\end{itemize}
+Now $\epsilon^n\Phi(n)$ is Macdonald's function for the parameter $\epsilon\alpha$, and $\zeta_p(2)$, $L(\eta_{T'_p},1)$ and $L(\Ad\pi_p,1)$ do not change when $\alpha$ is replaced by $\epsilon\alpha$. So $\alpha_p(T',\Omega)$ is the factor for the trivial character and the parameter $\epsilon\alpha$, which is $p^{-1/2}$ or $1$ by the computation just quoted. For $p\neq d$ the valuations $v_p(dD')$ and $v_p(D')$ agree, so $\alpha_p(T',\Omega)=\alpha_p(T)$. At $d$ the field $T_d$ is unramified and $T'_d$ is ramified.
+\end{proof}
+
+\begin{prop}\label{prop:twistgross}
+Let $f$ be a newform of weight $2$ and level $r$ with root number $+1$. Then~\eqref{eq:twistvalue} holds for every $D'>3$ squarefree with $D'\equiv3\pmod4$ and $\gcd(D',d)=1$:
+\[
+T_{f,d}(D')^2\,\Lfun f1=\sqrt d\,\Lfun{f\otimes\chiq d}{1}\,c_f(D')^2 .
+\]
+\end{prop}
+
+The proof of Proposition~\ref{prop:twistgross} uses Lemmas~\ref{lem:walds}, \ref{lem:waldsomega} and~\ref{lem:localomega}, that is, \cite[Prop.~7, p.~222; Prop.~4, p.~196; pp.~175, 180]{Waldspurger1985}, and Theorem~\ref{thm:signrule} through Lemma~\ref{lem:grosstwist}. It does not use~\cite{SirolliTornaria2021}.
+
+\begin{proof}
+If $\leg{-D'}{r}=1$, then $r$ splits in $T$ and in $T'$, neither field embeds in $B$, and $B$ has no element of trace $0$ and reduced norm $D'$ or $dD'$; so $c_f(D')=T_{f,d}(D')=0$. Let $\leg{-D'}{r}\neq1$, and let $k$ be as in Lemma~\ref{lem:grosstwist}(4). By Lemma~\ref{lem:grossQ}(2), applied to $D'$ and to $dD'$, $k$ is also the number of orbits on the Gross points of discriminant $-D'$, since $\leg{-dD'}{r}=\leg{-D'}{r}$. By Lemma~\ref{lem:grossQ}(3) and Lemma~\ref{lem:grosstwist}(4),
+\[
+c_f(D')^2=\frac{k^2}4\,S_T(e_f)^2,\qquad T_{f,d}(D')^2=\frac{k^2}4\,S_{T',\Omega}(e_f)^2 ,
+\]
+where $S_T$ is the sum of Lemma~\ref{lem:walds} and $S_{T',\Omega}(e_f)=S_\Omega(x)$ that of Lemma~\ref{lem:waldsomega}, for the base point given by $x$; by Lemma~\ref{lem:grosstwist}(1), $\Omega$ satisfies the hypotheses of Lemma~\ref{lem:waldsomega}. Apply Lemma~\ref{lem:walds} to $(e_f,T)$ and Lemma~\ref{lem:waldsomega} to $(e_f,T',\Omega)$. The numbers $\zeta(2)$, $\Lfun{\Ad\pi_0}{1}$, $M_Y$ and $\ip{e_f}{e_f}_Y$ are the same in both, and:
+\begin{itemize}
+\item \emph{$L$-values.} In the normalisation centred at $1$, $\Lfun{\pi_{0,T}}{\frac12}=\Lfun f1\Lfun{f\otimes\chiq{-D'}}{1}$, as in the proof of Theorem~\ref{thm:squared}; and since $\Omega=\chi\circ N_{T'/\Q}$ and $\chi\,\eta_{T'}=\chiq{-D'}$, $\Lfun{\pi_{0,T'}\otimes\Omega}{\frac12}=\Lfun{f\otimes\chiq d}{1}\Lfun{f\otimes\chiq{-D'}}{1}$. Both hold up to archimedean factors, which are the same for $T$ and $T'$.
+\item \emph{Class numbers.} Here $N_{T''}$ is the class number of $T''\in\{T,T'\}$, and $\OO_{T''}^\times=\{\pm1\}$. By Dirichlet's class number formula, $N_{T''}/\Lfun{\eta_{T''}}{1}=\sqrt{|\mathrm{disc}\,T''|}$ for the complete $L$-function, whose archimedean factor is $\pi^{-1}$. So $N_{T'}^2/\Lfun{\eta_{T'}}{1}^2=d\,N_T^2/\Lfun{\eta_T}{1}^2$.
+\item \emph{Local factors.} By Lemma~\ref{lem:localomega}, $\prod_v\alpha_v(T',\Omega)=d^{-1/2}\prod_v\alpha_v(T)$.
+\end{itemize}
+Hence there is a number $c$, the same for both, such that
+\begin{align*}
+S_T(e_f)^2&=c\,\Lfun f1\Lfun{f\otimes\chiq{-D'}}{1},\\ S_{T',\Omega}(e_f)^2&=c\,\sqrt d\,\Lfun{f\otimes\chiq d}{1}\Lfun{f\otimes\chiq{-D'}}{1}.
+\end{align*}
+Multiply the second identity by $\Lfun f1$ and use the first: $\Lfun f1\,S_{T',\Omega}(e_f)^2=\sqrt d\,\Lfun{f\otimes\chiq d}{1}\,S_T(e_f)^2$. Multiplying by $k^2/4$ gives the proposition.
+\end{proof}
+
+\begin{rem}\label{rem:twistgross}\leavevmode
+\begin{enumerate}
+\item \emph{What the second proof covers.} Proposition~\ref{prop:twistgross} is Theorem~\ref{thm:twistvalue}(2) for the fundamental discriminants $-D'<-3$ with $D'$ odd and prime to $d$. For $D'=3$, for even $D'$ and for $d\mid D'$ the formula rests here on the proof through~\cite{SirolliTornaria2021} only.
+\item \emph{The norm law without~\cite{SirolliTornaria2021}.} Suppose $c_f(D_1)\neq0$ for one $D_1>3$ squarefree with $D_1\equiv3\pmod4$ and $\gcd(D_1,d)=1$. Then $\Lfun f1\neq0$ by Lemma~\ref{lem:walds}, $T_{f,d}=\lambda_d(f)\,c_f$ by Theorem~\ref{thm:kohnenline}(2), and Proposition~\ref{prop:twistgross} at $D_1$ gives $\lambda_d(f)^2\,\Lfun f1=\sqrt d\,\Lfun{f\otimes\chiq d}{1}$, which is Theorem~\ref{thm:twistvalue}(3) at $d$. The number $D_1$ in the hypothesis of Corollary~\ref{cor:normall}(3) is admissible or $r$-admissible for $d_1$, hence of this kind, and the proof of Corollary~\ref{cor:normall}(3) uses Theorem~\ref{thm:twistvalue} only through part~(3) at $d_1$. So Corollary~\ref{cor:normall}(3), with $\kappa_f=1$ and the norm law at every $d$, also holds with Proposition~\ref{prop:twistgross} in place of Theorem~\ref{thm:twistvalue}.
+\item \emph{The constant.} Lemmas~\ref{lem:walds} and~\ref{lem:waldsomega}, as in the proof, also give the two formulas of Theorem~\ref{thm:twistvalue}(1) for these $D'$, with one constant. Indeed the component of $f$ at $r$ is the Steinberg representation (Section~\ref{sec:splittools}), and its transfer to $B_r^\times$ is the trivial character, by the local Jacquet--Langlands correspondence as used in the proof of Theorem~\ref{thm:forms}. By \cite[Prop.~3.6]{JacquetLanglands1970} for the Steinberg representation and its twists, the factor at $r$ is $\zeta_r(2)^{-1}L_r(\Ad\pi,1)\,(1-r^{-1})$ if $\leg{-D'}{r}=-1$, and $2r^{-1/2}$ times this if $r\mid D'$; here $\zeta_r$ and $L_r$ are the local factors at $r$. With Lemma~\ref{lem:localomega} at the other primes, $N_{T''}/\Lfun{\eta_{T''}}{1}=\sqrt{|\mathrm{disc}\,T''|}$, $k$ as in the proof and $M_Y=(r-1)/12$ \cite[Thm.~25.1.1, p.~415]{Voight2021}, one finds for these $D'$
+\begin{align*}
+\Lfun{f\otimes\chiq d}{1}\Lfun{f\otimes\chiq{-D'}}{1}&=\epsilon_r(D')\,C(f)\,\frac{T_{f,d}(D')^2}{\sqrt{dD'}},\\ \Lfun{f}{1}\Lfun{f\otimes\chiq{-D'}}{1}&=\epsilon_r(D')\,C(f)\,\frac{c_f(D')^2}{\sqrt{D'}},
+\end{align*}
+with
+\[
+C(f)=\frac{r\,L^{(r)}(\Ad\pi,1)}{3\,\zeta^{(r)}(2)\,\alpha_\infty\,\ipS{e_f}{e_f}} ,
+\]
+where the $L$-functions on the left are complete, as in Lemma~\ref{lem:walds}, $L^{(r)}$ and $\zeta^{(r)}$ are the complete functions without their factors at $r$, and $\alpha_\infty$ is the archimedean factor of Lemma~\ref{lem:walds}. The factor $\alpha_\infty$ does not depend on $f$, $d$, $r$ or $D'$, and we have not evaluated it. The factor $\epsilon_r(D')=2$ for $r\mid D'$ comes from the two cosets of $\Q_r^\times\backslash T_r^\times$ at $r$ together with the single orbit of Gross points. This remark is not used elsewhere.
+\end{enumerate}
+\end{rem}

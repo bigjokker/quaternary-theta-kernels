@@ -1,0 +1,258 @@
+\subsection{The coefficient forms, and the primes that split in \texorpdfstring{$\Kf$}{K}}\label{sec:splittools}
+
+Question~\ref{q:nth} asks for an identity at every coefficient of the series $g_L$. This subsection prepares its proof for the integers $n$ whose prime factors split in $\Kf$, and shows that these $n$ suffice to separate the newforms of level $r$. First, both sides of the identity are sums over the newforms, with the coefficients $a_n(f)$ (Proposition~\ref{prop:nthsides}). Next, two different newforms of level $r$ differ at infinitely many primes that split in $\Kf$ (Lemma~\ref{lem:separation}), so their coefficients at the squarefree products of such primes are linearly independent (Lemma~\ref{lem:independence}). Finally, for such an $n$ the vectors $x$ with $q(x)=dn$ are the images of the vector $1$ under a similitude of $V$ of factor $n$. Lemma~\ref{lem:splitweights} describes by local data the lattices of the genus that contain such an image, and their weights; no new sign appears. Lemma~\ref{lem:splitlocal} treats the primes dividing $n$, where these lattices correspond to the ordered pairs of adjacent vertices of the tree.
+
+\emph{The matrices $K_n$.} For a prime $p\neq r$ let $K_p$ be the neighbour matrix on types of Section~\ref{sec:twisted}; it is self-adjoint for $\ipS{\ }{\ }$. For a function $x$ on types we write $K_px$ for the function $t\mapsto\sum_{t'}K_p(t,t')\,x(t')$. By Section~\ref{sec:grossform} the constant function $1$ and the functions $e_f$, for the newforms $f$ of level $r$ with root number $+1$, form a basis of the functions on types, and $K_p1=(p+1)1$, $K_pe_f=a_p(f)\,e_f$. So the matrices $K_p$ commute. For an integer $n\ge1$ define $K_n$ by
+\begin{align*}
+K_1&=1, & K_{mm'}&=K_mK_{m'}\quad(m,m'\text{ coprime}),\\
+K_{r^j}&=1, & K_{p^{j+1}}&=K_pK_{p^j}-p\,K_{p^{j-1}}\quad(p\neq r,\ j\ge1).
+\end{align*}
+The coefficients $a_n(f)$ of a newform $f$ of level $r$ satisfy the same rules for coprime arguments and for the powers of the primes $p\neq r$, and $a_{r^j}(f)=a_r(f)^j$. The component of $f$ at $r$ is $\mathrm{St}\otimes\mu$ with an unramified character $\mu$, $\mu^2=1$, as in the proof of Theorem~\ref{thm:forms}(4). The Euler factor of $f$ at $r$ is the $L$-function of this component \cite[Prop.~3.6]{JacquetLanglands1970}, which gives $a_r(f)=\mu(r)$; and the root number of $f$ is $\mu(r)$, by the computation in the proof of Theorem~\ref{thm:forms}(1) with $\Q$ in place of $\Kf$: the factor at $r$ is $-\mu(r)$ and the factor at the real place is $-1$. So $a_r(f)=1$ for the newforms of root number $+1$, and for them
+\[
+K_n\,e_f=a_n(f)\,e_f\qquad(n\ge1).
+\]
+If $n$ is squarefree and prime to $r$, then $K_n(t,t')$ is the number of maximal orders $\OO'$ of type $t'$ with $[\OO_t:\OO_t\cap\OO']=n$. Indeed, such an order is given by its completions, which are $\OO_{t,\ell}$ for $\ell\nmid n$ and one of the $p+1$ neighbours of $\OO_{t,p}$ for $p\mid n$; choosing the neighbours at the primes $p\mid n$ one after the other gives the product of the matrices $K_p$. For an integer $N\ge1$ we write $\theta(N)$ and $\theta^{(d)}(N)$ for the functions $t\mapsto\theta_t(N)$ and $t\mapsto\theta_t^{(d)}(N)$ on types.
+
+\begin{lem}\label{lem:eichlertwo}
+Let $N\ge1$ with $N\equiv0,3\pmod4$. Then
+\[
+\theta(4N)+\leg{-N}{2}\theta(N)+2\,\theta(N/4)=K_2\,\theta(N),
+\]
+where $\leg{-N}{2}$ is the Kronecker symbol and $\theta(N/4)=0$ if $4\nmid N$. Moreover $\theta(N)=0$ if $N\equiv1,2\pmod4$.
+\end{lem}
+
+\begin{proof}
+The second statement holds because $\nrd(2x-\trd x)=4\nrd x-\trd(x)^2$ for $x\in\OO_t$. For the first, fix $t$, write $\OO=\OO_t$ and $S=S_t$, and let $\OO'$ run over the three maximal orders with $[\OO:\OO\cap\OO']=2$, with $S'=\{y\in\Z+2\OO':\trd y=0\}$. Then $\OO'_\ell=\OO_\ell$ and $S'_\ell=S_\ell$ for every prime $\ell\neq2$.
+
+\emph{The lattices at $2$.} As in the proof of Lemma~\ref{lem:twistedhecke}, identify $\OO_2$ with $\mathrm{End}(\Lambda)$ for $\Lambda=\Z_2^2$, with a basis $e_1,e_2$. The orders $\OO'_2$ are the rings $\mathrm{End}(\Lambda')$ for the three lattices $2\Lambda\subset\Lambda'\subset\Lambda$ of index $2$, namely $\Z_2e_1+2\Z_2e_2$, $2\Z_2e_1+\Z_2e_2$ and $\Z_2(e_1+e_2)+2\Z_2e_2$. Write an element of trace $0$ of $B_2$ as $y=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&-\alpha\end{smallmatrix}\right)$, so that $\nrd y=-\alpha^2-\beta\gamma$. Since $\Z_2+2\,\mathrm{End}(\Lambda)$ is the set of the matrices that are congruent to a scalar modulo $2$, $S_2$ is the set of the $y$ with $\alpha\in\Z_2$ and $\beta,\gamma\in2\Z_2$. In the bases $(e_1,2e_2)$, $(2e_1,e_2)$ and $(e_1+e_2,2e_2)$ of the three lattices $\Lambda'$ the matrices of $y$ are
+\[
+\begin{pmatrix}\alpha&2\beta\\ \gamma/2&-\alpha\end{pmatrix},\qquad
+\begin{pmatrix}\alpha&\beta/2\\ 2\gamma&-\alpha\end{pmatrix},\qquad
+\begin{pmatrix}\alpha+\beta&2\beta\\ (\gamma-2\alpha-\beta)/2&-\alpha-\beta\end{pmatrix}.
+\]
+So $y$ lies in $S'_2$ for the three orders exactly when, respectively, $\alpha,\beta\in\Z_2$ and $\gamma\in4\Z_2$; $\alpha,\gamma\in\Z_2$ and $\beta\in4\Z_2$; $\alpha,\beta\in\Z_2$ and $\gamma-2\alpha-\beta\in4\Z_2$. In each case $2y\in S_2$.
+
+\emph{The local identity.} For a condition $C$ let $[C]$ be $1$ if $C$ holds and $0$ otherwise. We show that for every $y$ of trace $0$ with $N=\nrd y\in\Z_2$ and $N\equiv0,3\pmod4$,
+\begin{equation}\label{eq:eichlertwolocal}
+\#\{\OO':y\in S'_2\}=[2y\in S_2]+\leg{-N}{2}[y\in S_2]+2\,[y/2\in S_2].
+\end{equation}
+\begin{itemize}
+\item \emph{$y/2\in S_2$.} Then $y$ lies in all three lattices $S'_2$, and $4\mid N$. Both sides are $3$.
+\item \emph{$y\in S_2$, $y/2\notin S_2$.} Write $\beta=2b$ and $\gamma=2c$. Then $y$ lies in the three lattices $S'_2$ exactly when $c$ is even, when $b$ is even, and when $b+c\equiv\alpha\pmod2$, respectively. If $\alpha$ is odd, then $N\equiv-1-4bc\pmod8$, so $\leg{-N}{2}$ is $1$ if $bc$ is even and $-1$ if $bc$ is odd. The left side is $2$ if $b$ or $c$ is even and $0$ if both are odd, and so is the right side, $1+\leg{-N}{2}$. If $\alpha$ is even, then $b$ or $c$ is odd, $4\mid N$, and the right side is $1$; exactly one of the three conditions holds.
+\item \emph{$y\notin S_2$, $2y\in S_2$.} Then $\beta,\gamma\in\Z_2$, and $\alpha\in\Z_2$ because $N$ and $\beta\gamma$ are in $\Z_2$. So $\beta$ or $\gamma$ is odd, and the right side is $1$. If $\beta$ is odd and $\gamma$ is even, then $N\equiv-\alpha^2-\beta\gamma\pmod4$ and $N\equiv0,3\pmod4$ force $4\mid\gamma$; so $y$ lies in the first lattice $S'_2$, and not in the other two, as $\beta\notin4\Z_2$ and $\gamma-2\alpha-\beta$ is odd. The case of $\beta$ even and $\gamma$ odd is the same with the first two lattices exchanged. If $\beta$ and $\gamma$ are odd, $y$ can lie only in the third lattice. Here $N\equiv0,3\pmod4$ means $\beta\gamma\equiv1\pmod4$ if $\alpha$ is even and $\beta\gamma\equiv3\pmod4$ if $\alpha$ is odd, that is, $\gamma-\beta\equiv2\alpha\pmod4$; this is the condition for the third lattice.
+\item \emph{$2y\notin S_2$.} Then $y$ lies in no $S'_2$, and $y,y/2\notin S_2$. Both sides are $0$.
+\end{itemize}
+
+\emph{The count.} All the lattices agree at the primes $\ell\neq2$. Sum~\eqref{eq:eichlertwolocal} over the $y\in B$ of trace $0$ and reduced norm $N$ with $y\in S_\ell$ for every prime $\ell\neq2$. Both sides vanish unless $2y\in S_2$, so only the finitely many $y\in\frac12S$ with $\nrd y=N$ contribute. On the right, $z=2y$ and $z=y/2$ give $\theta_t(4N)+\leg{-N}{2}\theta_t(N)+2\,\theta_t(N/4)$; if $4\nmid N$, then $y/2$ has a reduced norm that is not an integer, and the last term is $0$. On the left, an isomorphism of $\OO'$ onto $\OO_{t'}$ carries $S'$ onto $S_{t'}$, as in the proof of Lemma~\ref{lem:twistedhecke}, so the sum is $\sum_{t'}K_2(t,t')\,\theta_{t'}(N)$.
+\end{proof}
+
+\begin{comp}\label{comp:eichlertwo}
+Lemma~\ref{lem:eichlertwo} and Proposition~\ref{prop:nthsides}(2) were checked in exact arithmetic, with the prediction fixed before the programs were written.
+\begin{itemize}
+\item A first program runs through the $y$ of trace $0$ with $\alpha,\beta,\gamma\in\frac12\Z$ modulo $16$, and decides membership in $S_2$ and in the three lattices $S'_2$ from the definitions, with the bases of the proof. Identity~\eqref{eq:eichlertwolocal} holds at all $5{,}632$ of them with $N\in\Z$ and $N\equiv0,3\pmod4$. It fails at $1{,}536$ of the $4{,}608$ with $N\equiv1,2\pmod4$, and, with the sign of the middle term changed, at $512$ of the $2{,}816$ with $N\equiv3\pmod4$.
+\item A second program takes the types and the Brandt matrices at the primes $p\le13$ from the Brandt module of level $r$, for $r=3$, $5$, $7$, $11$, $13$, $23$, $37$, $43$, $67$, $89$ and $101$, with $1$ to $8$ types, and computes $\theta_t(N)$ for $N<4100$.
+\begin{itemize}
+\item The relation of Lemma~\ref{lem:eichlertwo} holds at all $5{,}632$ cases $(r,N)$ with $N\equiv0,3\pmod4$ and $4N<4100$, of which $3{,}041$ have a nonzero side. For $N\equiv1,2\pmod4$ it fails exactly where some $\theta_t(4N)$ is not zero, at $3{,}017$ of $5{,}632$ cases. With the sign of the middle term changed it fails at $1{,}524$ of the $2{,}816$ cases with $N\equiv3\pmod4$.
+\item As a control of the orientation of the Brandt matrices, \eqref{eq:eichlerrel} holds for $p=3$, $5$ and $7$ at all $7{,}010$ cases $(r,p,N)$ with $p\neq r$ and $p^2N<4100$.
+\item Part~(2) of Proposition~\ref{prop:nthsides} holds at all $1{,}848$ cases $(r,D,n)$ with $-D$ fundamental, $D\le60$, $n\le8$ and $Dn^2<4100$. Of these, $924$ have $n$ even, and $540$ of those have a nonzero side. With the sum restricted to odd $k$ it fails at $376$ of the $924$.
+\end{itemize}
+\end{itemize}
+These runs are not part of the package.
+\end{comp}
+
+\begin{prop}\label{prop:nthsides}
+Let $-D<0$ be a fundamental discriminant and $n\ge1$ an integer. In the sums below, $f$ runs over the newforms of level $r$ with root number $+1$.
+\begin{enumerate}
+\item The left side of the identity of Question~\ref{q:nth} is
+\[
+\sum_{L\in\Gen}\frac{\beta_L^{(n)}\,\ND{D}(L)}{|\Aut L|}=\sum_fa_n(f)\,\Bv{\beta(f)}{D}.
+\]
+\item For every type $t$,
+\[
+\sum_{\substack{k\mid n\\(k,r)=1}}\chiq{-D}(k)\,\theta_t\bigl(Dn^2/k^2\bigr)=\bigl(K_n\theta(D)\bigr)(t).
+\]
+Hence the right side of the identity of Question~\ref{q:nth} is
+\[
+\frac{\epsilon_r(D)}{16}\,\ipS{\theta^{(d)}(dD)}{K_n\theta(D)}=\sum_fa_n(f)\,\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\]
+\item Let $\mathcal N$ be a set of positive integers on which the functions $n\mapsto a_n(f)$, for the newforms $f$ of root number $+1$, are linearly independent. If the identity of Question~\ref{q:nth} holds at $D$ for every $n\in\mathcal N$, then~\eqref{eq:twistedform} holds at $D$ for every such $f$, and the identity of Question~\ref{q:nth} holds at $D$ for every $n\ge1$. The set of all odd positive integers is such a set $\mathcal N$.
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:nthsides} uses Theorems~\ref{thm:forms} and~\ref{thm:vanish}, Corollary~\ref{cor:eigen}, Lemma~\ref{lem:eisvanish}, the second relation of Lemma~\ref{lem:twistedhecke} and Lemma~\ref{lem:eichlertwo}, the eigenbasis of the Brandt matrices of Section~\ref{sec:grossform} and, for the last sentence of~(3), \cite[Theorem~1, p.~142]{AtkinLehner1970}.
+
+For $n=1$, parts~(1) and~(2) are Proposition~\ref{prop:countform}(1). Part~(2) shows that the right side of the question is again a count, of the same kind as that of Theorem~\ref{thm:count}: for squarefree $n$ prime to $r$ it counts the triples of a maximal order $\OO'$ with $[\OO_t:\OO_t\cap\OO']=n$, a vector $y_2\in S_t$ of reduced norm $d^2D$ with the weight $\psi_{M_t}(y_2/2)$, and a vector $y_1$ of reduced norm $D$ in the ternary lattice of $\OO'$.
+
+\begin{proof}
+(1) The number $\beta_L^{(n)}$ is the $n$-th coefficient of $g_L$. By Corollary~\ref{cor:eigen}(2) for the function $v=\ND{D}$ on the classes,
+\[
+\sum_i\frac{\ND{D}(L_i)\,g_{L_i}}{|\Aut L_i|}=\sum_f\Bv{\beta(f)}{D}\,f ,
+\]
+the sum over all newforms $f$ of level $r$. Take the $n$-th coefficient. The newforms of root number $-1$ do not contribute, since $\Bv{\beta(f)}{D}=0$ for them, as in the proof of Proposition~\ref{prop:countform}.
+
+(2) We use two facts about the series $\theta_t$. First, for a prime $p\neq r$ and every integer $N\ge1$, with $N\equiv0,3\pmod4$ if $p=2$,
+\begin{equation}\label{eq:eichlerrel}
+\theta(p^2N)+\leg{-N}{p}\theta(N)+p\,\theta(N/p^2)=K_p\,\theta(N),
+\end{equation}
+where $\theta(N/p^2)=0$ if $p^2\nmid N$, and $\leg{-N}{2}$ is the Kronecker symbol. For odd $p$ this is the second relation of Lemma~\ref{lem:twistedhecke}, read at the coefficient of $q^N$; as noted after that lemma, the second relation uses no weight, and it and its proof hold for every odd prime $p\neq r$, the prime $p=d$ included. For $p=2$ it is Lemma~\ref{lem:eichlertwo}. Second, $\theta_t(r^2N)=\theta_t(N)$ for every $N\ge1$: if $y\in S_t$ and $r^2\mid\nrd y$, then $y/r$ has its reduced norm in $\Z_r$, so $y/r\in\OO_{t,r}$, the maximal order of the division algebra $B_r$; hence $y/r\in S_t$, and $y\mapsto ry$ is a bijection from the elements of $S_t$ of norm $N$ onto those of norm $r^2N$.
+
+Let $m\ge1$ be prime to $r$, and put $\Phi_m=\sum_{k\mid m}\chiq{-D}(k)\,\theta(Dm^2/k^2)$. We show $\Phi_m=K_m\theta(D)$ by induction on the number of prime factors of $m$. Let $p\nmid mr$ be a prime and $c=\chiq{-D}(p)$, and for $j\ge0$ put $U_j=\sum_{k\mid m}\chiq{-D}(k)\,\theta(Dm^2p^{2j}/k^2)$. For $N=D(m/k)^2p^{2j}$ the symbol $\leg{-N}{p}$ is $c$ if $j=0$ and $0$ if $j\ge1$; for $p=2$ it holds because odd squares are $1$ modulo $8$, so that $N\equiv D\pmod8$ for $j=0$. Moreover $\theta(N/p^2)=0$ for $j=0$: for odd $p$ because $p^2\nmid N$, as $-D$ is fundamental; for $p=2$ because $N/4$ is not an integer if $D$ is odd, while if $D$ is even, then $D/4\equiv1,2\pmod4$, as $-D$ is fundamental, so $N/4\equiv D/4\pmod4$ and $\theta(N/4)=0$ by Lemma~\ref{lem:eichlertwo}. For $p=2$ every such $N$ is $\equiv0,3\pmod4$. So~\eqref{eq:eichlerrel} gives $U_1=(K_p-c)\,U_0$ and $U_{j+1}=K_pU_j-p\,U_{j-1}$ for $j\ge1$. Since $\Phi_{p^jm}=U_j+c\,\Phi_{p^{j-1}m}$ for $j\ge1$ and $\Phi_m=U_0$, we get $\Phi_{pm}=K_p\Phi_m$ and, by induction on $j$, $\Phi_{p^{j+1}m}=K_p\Phi_{p^jm}-p\,\Phi_{p^{j-1}m}$ for $j\ge1$: indeed
+\[
+K_p\Phi_{p^jm}-p\,\Phi_{p^{j-1}m}=K_pU_j-p\,U_{j-1}+c\,\bigl(K_p\Phi_{p^{j-1}m}-p\,\Phi_{p^{j-2}m}\bigr)=U_{j+1}+c\,\Phi_{p^jm},
+\]
+with $\Phi_{p^{-1}m}=0$. Hence $\Phi_{p^jm}=K_{p^j}\Phi_m=K_{p^j}K_m\theta(D)$. Now let $n=r^an'$ with $r\nmid n'$. By the second fact the sum in the statement is $\Phi_{n'}(t)$, and $K_n=K_{n'}$. This is the first assertion, and the right side of the question is $\frac{\epsilon_r(D)}{16}\ipS{\theta^{(d)}(dD)}{K_n\theta(D)}$. Expand $\theta(D)$ in the orthogonal basis $1$, $e_f$: the coefficient of $e_f$ is $\ipS{\theta(D)}{e_f}/\ipS{e_f}{e_f}=2c_f(D)/\ipS{e_f}{e_f}$. Apply $K_n$, which multiplies $e_f$ by $a_n(f)$ and $1$ by a number, and pair with $\theta^{(d)}(dD)$: here $\ipS{\theta^{(d)}(dD)}{1}=0$ by Lemma~\ref{lem:eisvanish}, and $\ipS{\theta^{(d)}(dD)}{e_f}=2\,T_{f,d}(dD)$.
+
+(3) By~(1) and~(2) the identity of the question at $D$ and $n$ reads $\sum_fa_n(f)\,\Delta_f=0$, where $\Delta_f$ is the difference of the two sides of~\eqref{eq:twistedform} at $D$. If this holds on $\mathcal N$, then every $\Delta_f$ is $0$, and then it holds for every $n\ge1$. For the last sentence, let $\sum_fc_f\,a_n(f)=0$ for all odd $n$. Then the form $h=\sum_fc_ff\in S_2(\Gamma_0(r))$ has vanishing coefficients at all $n$ prime to $2$. By \cite[Theorem~1, p.~142]{AtkinLehner1970}, with $N=2$ and the level $r$, we have $h(\tau)=h_1(r\tau)$ with a cusp form $h_1$ of weight $2$ and level $1$; so $h=0$, and every $c_f$ is $0$, since distinct newforms are linearly independent.
+\end{proof}
+
+\begin{lem}\label{lem:separation}
+Let $f\neq f'$ be newforms of weight $2$ on $\Gamma_0(r)$. Then $a_p(f)\neq a_p(f')$ for infinitely many primes $p$ that split in $\Kf$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:separation} uses Theorem~\ref{thm:forms}(4) with the citations of its proof, namely the Ramanujan bound \cite[Thm.~1]{Blasius2006}, the poles of the $L$-functions of pairs \cite[Appendice, Corollaire, p.~667]{MoeglinWaldspurger1989} and base change \cite[Ch.~2, A)--C)]{Langlands1980}, and given \cite[Lemma~3.9 and its proof]{JacquetLanglands1970} and \cite[Lemma~20, p.~146]{AtkinLehner1970}.
+
+\begin{proof}
+Suppose that $a_p(f)=a_p(f')$ for all primes $p$ that split in $\Kf$ and lie outside a finite set $S$, which we take to contain the primes dividing $dr$. Put $G=\BC(f)$ and $G'=\BC(f')$. By Theorem~\ref{thm:forms}(4) and its proof these are cuspidal representations of $\GL_2(\A_\Kf)$ with trivial central character, they satisfy the Ramanujan bound at every finite place, their components at the real places are the discrete series of weight $2$, and $G^\sigma\cong G$. At a split prime $p=\mathfrak q\mathfrak q'$ outside $S$ we have $a_{\mathfrak q}(G)=a_{\mathfrak q'}(G)=a_p(f)$, and likewise for $G'$; these numbers are real. Expanding the Euler product as in fact~(a) of the proof of Theorem~\ref{thm:forms}(3), for real $s>1$
+\[
+\log L^S(s,G\times G')=2\sum_{p\text{ split},\ p\notin S}a_p(f)\,a_p(f')\,p^{-1-s}+O(1)=2\sum_{p\text{ split},\ p\notin S}a_p(f)^2\,p^{-1-s}+O(1)
+\]
+as $s\to1^+$; the inert primes and the higher prime powers contribute $O(1)$ by the Ramanujan bound. Since $\lambda_p(G)=a_p(f)^2$ at the split primes, the sum in the last expression is the sum $S_G(s)$ of fact~(a), up to the terms at finitely many primes, which are $O(1)$, so the last expression is $2S_G(s)+O(1)$; and $S_G(s)=\frac12\log\frac1{s-1}+O(1)$ because $G^\sigma\cong G$. So $L^S(s,G\times G')$ tends to infinity as $s\to1^+$. The local factors at the places in $S$ and at the real places are holomorphic at $s=1$ and have no zeros, as in fact~(a); so the complete $L$-function $L(s,G\times G')$ has a pole at $s=1$. By \cite[Appendice, Corollaire, p.~667]{MoeglinWaldspurger1989} this happens only if $G'\cong G^\vee$, and $G^\vee\cong G$ because the central character is trivial. So $G'\cong G$.
+
+By \cite[Ch.~2, C)]{Langlands1980}, two cuspidal representations of $\GL_2(\A_\Q)$ with the same base change to $\Kf$ differ by a character of $\Q^\times N(\A_\Kf^\times)\backslash\A_\Q^\times$, that is, by $1$ or by $\chi=\chiq d$. So $f'$ is $f$ or $f\otimes\chi$ as a representation. The component of $f$ at $d$ is an unramified principal series $\pi(\nu_1,\nu_2)$, and that of $f\otimes\chi$ is $\pi(\nu_1\chi_d,\nu_2\chi_d)$ with ramified characters; it has no nonzero vector fixed by $\GL_2(\Z_d)$ \cite[Lemma~3.9 and its proof]{JacquetLanglands1970}, while $f'$ has level $r$. Indeed, a fixed function $\phi$ in the induced model of $\pi(\mu_1,\mu_2)$ is determined by $\phi(1)$, and $\phi(1)=\phi(b)=\mu_1(a)\mu_2(a')\phi(1)$ for an upper triangular $b\in\GL_2(\Z_d)$ with diagonal $(a,a')$; so $\phi\neq0$ forces $\mu_1$ and $\mu_2$ to be trivial on $\Z_d^\times$. So $f'\cong f$, hence $a_p(f')=a_p(f)$ for all $p\neq r$, and $f'=f$ by \cite[Lemma~20, p.~146]{AtkinLehner1970}. This contradicts $f\neq f'$.
+\end{proof}
+
+The isomorphism $G'\cong G$ in this proof also follows from the refinement of the strong multiplicity one theorem in \cite[Theorem~1, p.~646]{Ramakrishnan1994}, applied over $\Kf$. That theorem asks that the components of the two cuspidal representations be isomorphic at all finite places outside a set of Dirichlet density less than $\frac18$. Here they are isomorphic at every place of degree one that does not lie above $S$, and the remaining finite places, those of degree two and finitely many others, form a set of Dirichlet density $0$.
+
+\begin{lem}\label{lem:independence}
+Let $f_1,\dots,f_m$ be distinct newforms of weight $2$ on $\Gamma_0(r)$, and $\Sigma$ a finite set of primes. Let $\mathcal N_\Sigma$ be the set of the squarefree positive integers all of whose prime factors split in $\Kf$ and lie outside $\Sigma$. Then the functions $n\mapsto a_n(f_i)$ on $\mathcal N_\Sigma$, $i=1,\dots,m$, are linearly independent over $\C$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:independence} uses Lemma~\ref{lem:separation}. In the application $\Sigma=\{2,r\}$; the finite set is in the statement because the induction enlarges it.
+
+\begin{proof}
+By induction on $m$, for all $\Sigma$ at once. For $m=1$, $a_1(f_1)=1$. Let $m\ge2$ and $\sum_ic_i\,a_n(f_i)=0$ for all $n\in\mathcal N_\Sigma$. Fix $i\ge2$. By Lemma~\ref{lem:separation} there is a prime $p\notin\Sigma$ that splits in $\Kf$, with $p\neq r$ and $a_p(f_1)\neq a_p(f_i)$. For $n\in\mathcal N_{\Sigma\cup\{p\}}$ both $n$ and $pn$ lie in $\mathcal N_\Sigma$, and $a_{pn}(f_j)=a_p(f_j)\,a_n(f_j)$. Subtracting $a_p(f_1)$ times the relation at $n$ from the relation at $pn$ gives
+\[
+\sum_{j\ge2}c_j\bigl(a_p(f_j)-a_p(f_1)\bigr)\,a_n(f_j)=0\qquad(n\in\mathcal N_{\Sigma\cup\{p\}}).
+\]
+By the induction hypothesis for $f_2,\dots,f_m$ and $\Sigma\cup\{p\}$, all coefficients vanish; so $c_i=0$. This holds for every $i\ge2$, and then $c_1=c_1a_1(f_1)=0$.
+\end{proof}
+
+\emph{The similitude.} We identify $V=B$ with the space $V'$ of Section~\ref{sec:space} by the isometry $\iota$; the vector $1$ of $V$ corresponds to $\sqrt d$. For $g\in\DK^\times$, or $g\in(\DK\otimes\Q_\ell)^\times$, we write $t_g$ for the similitude $w\mapsto g\,w\,\sigma(\bar g)$ of Lemma~\ref{lem:space}(2), which has the factor $N(\nrd g)$; it is written $\tau_g$ in Section~\ref{sec:space}, but here the letter $\tau$ with a vector as index denotes a symmetry, as in Section~\ref{sec:reduction}. We have $t_gt_h=t_{gh}$, $t_{g\kappa}=N(\kappa)\,t_g$ for $\kappa\in\Kf^\times$, and $t_g=\nrd(g)\,\rho(g)$ when $\nrd g$ is rational. For every maximal order $\OO'$ of $B$ the lattice $(\OO',q)$ corresponds to $V'\cap(\OO'\otimes\OO_\Kf)$, as in Lemma~\ref{lem:space}(1): an element $x_1+x_2\,\frac{1+\sqrt d}2$ of $\OO'\otimes\OO_\Kf$, with $x_1,x_2\in\OO'$, lies in $V'$ exactly when $x_2=-\trd x_1$, and then it is $\iota(-\bar x_1)$. In particular $M=M_{t_0}=(\OO_0,q)$ of Section~\ref{sec:reduction} corresponds to $V'\cap(\OO_0\otimes\OO_\Kf)$.
+
+\begin{lem}\label{lem:splitweights}
+Let $n\ge1$ be a squarefree integer all of whose prime factors are odd, different from $r$, and split in $\Kf$.
+\begin{enumerate}
+\item There is $g_0\in\DK^\times$ with $N(\nrd g_0)=n$. Fix one, and put $\tau=t_{g_0}$; so $q(\tau x)=n\,q(x)$ for $x\in V$, and $q(\tau1)=dn$.
+\item For a lattice $L\subset V$ put $L^\flat=\tau^{-1}L$. The map $L\mapsto(L^\flat_\ell)_\ell$ is a bijection from the set of the lattices of the genus, as subsets of $V$, onto the set of the families $(N_\ell)_\ell$ of lattices $N_\ell\subset V_\ell$, one for each prime $\ell$, such that $N_\ell$ belongs to the local genus at $\ell$ for $\ell\nmid n$, such that $(N_p,n\,q)$ is isometric to $(M_p,q)$ for $p\mid n$, and such that $N_\ell=M_\ell$ for almost all $\ell$. The condition at $p\mid n$ is the same as: $(N_p,p\,q)$ is isometric to $(M_p,q)$. Moreover $\tau1\in L$ exactly when $1\in L^\flat_\ell$ for every $\ell$. So the lattices $L$ of the genus with $\tau1\in L$ correspond to the families in which every $N_\ell$ contains $1$.
+\item For every lattice $L$ of the genus and every $y\in L^\flat\otimes\Z_d$,
+\[
+\psi_L(\tau y)=\omega_d\bigl(L^\flat_d;y\bigr)\prod_{\ell\nmid dn}s_\ell\bigl(L^\flat_\ell\bigr),
+\]
+with the weights~\eqref{eq:canonweight} and the local factors of~\eqref{eq:weightproduct}; almost all factors are $1$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:splitweights} uses Theorem~\ref{thm:signrule}, of which it uses that the weights~\eqref{eq:canonweight} are well defined, the Hasse norm theorem \cite[Ch.~VIII, Theorem~3.1]{MilneCFT} and the Hasse--Schilling norm theorem \cite[Main Thm.~14.7.4, p.~234]{Voight2021}.
+
+In words: the lattices $L$ of the genus that contain the vector $\tau1$ of norm $dn$ correspond to the families of local lattices that contain $1$; away from $n$ these are the families of Lemma~\ref{lem:localgenus}, and the weight of $\tau1$ in $L$ is the product of the same local factors as in~\eqref{eq:weightproduct}, with the factor $1$ at the primes dividing $n$.
+
+\begin{proof}
+(1) Let $p\mid n$. The Hilbert symbol $(d,p)_v$ is $1$ at every place $v$: at $p$ because $p$ splits in $\Kf$; at the primes $\ell\nmid2dp$ because $d$ and $p$ are units; at $2$ because $d\equiv1\pmod4$; at $\infty$ because $d>0$; and then at $d$ by the product formula. So $p$ is a norm from $\Kf$ by the Hasse norm theorem, and so is $n$: $n=N(\nu)$ with $\nu\in\Kf^\times$. Since $n>0$, one of $\pm\nu$ is totally positive, and a totally positive element of $\Kf$ is the reduced norm of an element of $\DK^\times$ by the Hasse--Schilling norm theorem.
+
+\emph{Spinor norms.} Let $\ell$ be a prime. For $a\in V_\ell$ with $q(a)\neq0$ the symmetry is $\tau_a(x)=-a\,\bar x\,a/\nrd a$, because $\bil(x,a)\,a=\nrd(a)\,x+a\,\bar x\,a$. For two such vectors $a,b$ this gives $\tau_a\tau_b=\rho(a\bar b)$, since $\sigma(a\bar b)=\bar a\,b$; and $\nrd(a\bar b)=q(a)q(b)$. Every element of $\SO(V_\ell)$ is a product of an even number of symmetries, and $\rho(g)$ determines $g\in G_1(\Q_\ell)$ up to a factor in $\Q_\ell^\times$ (Lemma~\ref{lem:space}(3)). So the spinor norm of $\rho(g)$ is $\nrd g$ for every $g\in G_1(\Q_\ell)$; for $g\in B_\ell^\times$ this is the statement on $c_g$ in Section~\ref{sec:reduction}. We draw two consequences.
+\begin{itemize}
+\item[(S1)] Let $c\in\Q_\ell^\times$ and $g\in(\DK\otimes\Q_\ell)^\times$ with $c^2N(\nrd g)=1$. Then $c\,t_g\in\SO(V_\ell)$ and $\chi_\ell(\theta_\ell(c\,t_g))=\chi_\ell(c)$. Indeed $c\,\nrd g$ has norm $1$, so $c\,\nrd g=k/\sigma(k)$ with $k\in(\Kf\otimes\Q_\ell)^\times$, by Hilbert's Theorem~90 for the algebra $\Kf\otimes\Q_\ell$. Then $h=g\,\sigma(k)$ has $\nrd h=N(k)/c\in\Q_\ell^\times$, and $c\,t_g=c\,N(k)^{-1}t_h=c\,N(k)^{-1}\nrd(h)\,\rho(h)=\rho(h)$. Its spinor norm is $N(k)/c$, and $\chi_\ell=(d,\cdot)_\ell$ is trivial on the norms from $\Kf\otimes\Q_\ell$.
+\item[(S2)] $\chi_\ell(\theta_\ell(\tau^{-1}k\tau))=\chi_\ell(\theta_\ell(k))$ for every $k\in\mathrm O(V_\ell)$. Indeed $\tau^{-1}\tau_a\tau=\tau_{\tau^{-1}a}$ and $q(\tau^{-1}a)=q(a)/n$, and $\chi_\ell(n)=1$ because $n$ is a norm from $\Kf$.
+\end{itemize}
+
+\emph{Local similitudes.} For every prime $\ell\nmid n$ we choose a similitude $t_\ell$ of $V_\ell$ with factor $n$ and $t_\ell M_\ell=M_\ell$. For $\ell\nmid dn$: $n$ is a unit at $\ell$ and $\Kf$ is unramified at $\ell$, so $n=N(\epsilon)$ with a unit $\epsilon$ of $\OO_\Kf\otimes\Z_\ell$; and $\epsilon=\nrd g'$ with a unit $g'$ of the order $\OO_0\otimes\OO_\Kf\otimes\Z_\ell$, which is $M_2(\OO_\Kf\otimes\Z_\ell)$ for $\ell\neq r$, and the product of two copies of the maximal order $\OO_{0,r}$ of the division algebra $B_r$ for $\ell=r$, where $\nrd(\OO_{0,r}^\times)=\Z_r^\times$. Put $t_\ell=t_{g'}$; it maps $M_\ell=V_\ell\cap(\OO_0\otimes\OO_\Kf\otimes\Z_\ell)$ onto itself. For $\ell=d$: every prime factor $p$ of $n$ has $\chi(p)=1$, so $n=a^2$ with $a\in\Z_d^\times$, and we let $t_d$ be the multiplication by $a$. For almost all $\ell$ the element $g_0$ is a unit of $\OO_0\otimes\OO_\Kf\otimes\Z_\ell$, and then $\tau M_\ell=M_\ell$.
+
+(2) The map $L\mapsto L^\flat$ is a bijection of the set of all lattices of $V$ onto itself; a lattice is given by its completions, and every family of local lattices that agrees with $(M_\ell)_\ell$ at almost all $\ell$ occurs. By the last sentence, $L_\ell=M_\ell$ for almost all $\ell$ exactly when $L^\flat_\ell=M_\ell$ for almost all $\ell$. Let $\ell\nmid n$. If $L_\ell=g_\ell M_\ell$ with $g_\ell\in\mathrm O(V_\ell)$, then
+\[
+L^\flat_\ell=k_\ell M_\ell\qquad\text{with}\qquad k_\ell=\tau^{-1}g_\ell\,t_\ell\in\mathrm O(V_\ell);
+\]
+conversely, if $L^\flat_\ell=k\,M_\ell$ with $k\in\mathrm O(V_\ell)$, then $L_\ell=\tau k\,t_\ell^{-1}M_\ell$ and $\tau k\,t_\ell^{-1}\in\mathrm O(V_\ell)$. Let $p\mid n$. The map $\tau$ is an isometry of $(L^\flat_p,nq)$ onto $(L_p,q)$, so $L_p$ belongs to the local genus exactly when $(L^\flat_p,nq)$ is isometric to $(M_p,q)$. Here $n$ may be replaced by $p$, or by any $c\in p\,\Z_p^\times$: the number $n/p$ is a unit at $p$, and $M_p$ has a similitude onto itself of factor $c$ for every $c\in\Z_p^\times$, namely the map that is $z\mapsto az$, with $a\in\GL_2(\Z_p)$ of determinant $c$, in the model $(M_2(\Q_p),\det)$ of Lemma~\ref{lem:splitlocal}(1). The assertion on $\tau1$ is clear, since $\tau1\in L$ means $1\in L^\flat$.
+
+(3) Write $L=gM$ with $g\in\mathrm O(V_{\A_f})$, and let $k_\ell$ be as in~(2) for $\ell\nmid n$. Then $k_\ell=(\tau^{-1}g_\ell\tau)(\tau^{-1}t_\ell)$, and by~(S2)
+\[
+\chi_\ell(\theta_\ell(k_\ell))=\chi_\ell(\theta_\ell(g_\ell))\,\chi_\ell(\theta_\ell(\tau^{-1}t_\ell)).
+\]
+For $\ell\nmid dn$ we have $\tau^{-1}t_\ell=t_{g_0^{-1}g'}$ with $N(\nrd(g_0^{-1}g'))=1$, so the last factor is $\chi_\ell(1)=1$ by~(S1), and $s_\ell(L^\flat_\ell)=\chi_\ell(\theta_\ell(g_\ell))$. For $\ell=d$ we have $\tau^{-1}t_d=a\,t_{g_0^{-1}}$ with $a^2N(\nrd g_0^{-1})=1$, so the last factor is $\chi_d(a)=\chi(a)$ by~(S1). Further $k_d^{-1}y=a^{-1}g_d^{-1}\tau y$, and $\psi_M(a^{-1}z)=\chi(a)\,\psi_M(z)$ for $z\in M_d$ by Lemma~\ref{lem:weight}(2). So
+\[
+\omega_d\bigl(L^\flat_d;y\bigr)=\chi_d(\theta_d(k_d))\,\psi_M(k_d^{-1}y)=\chi(a)^2\,\chi_d(\theta_d(g_d))\,\psi_M(g_d^{-1}\tau y)=\chi_d(\theta_d(g_d))\,\psi_M(g_d^{-1}\tau y).
+\]
+For $p\mid n$ the character $\chi_p=(d,\cdot)_p$ is trivial, because $d$ is a square in $\Q_p$. Multiplying, the right side of the statement is $\prod_\ell\chi_\ell(\theta_\ell(g_\ell))\cdot\psi_M(g_d^{-1}\tau y)=\eta(g)\,\psi_M(g_d^{-1}\tau y)$, which is $\psi_L(\tau y)$ by~\eqref{eq:canonweight}.
+\end{proof}
+
+\emph{The primes dividing $n$.} Let $p$ be an odd prime with $p\neq r$ and $\chiq d(p)=1$. Fix $\varsigma\in\Z_p^\times$ with $\varsigma^2=d$, and the isomorphism $B_p\cong M_2(\Q_p)$ of Section~\ref{sec:reduction}, which maps $\OO_0\otimes\Z_p$ to $M_2(\Z_p)$. For $x\in V_p=B_p$ put
+\[
+\phi(x)=x^0+\varsigma\,\frac{\trd x}2,\qquad x^0=x-\frac{\trd x}2 .
+\]
+For two lattices $\Lambda_1,\Lambda_2\subset\Q_p^2$ put
+\[
+H(\Lambda_1,\Lambda_2)=\{x\in V_p:\ \phi(x)\Lambda_2\subset\Lambda_1\},
+\]
+and let $e(\Lambda_1,\Lambda_2)=v_p(\det b)-v_p(\det a)$ when $\Lambda_1=a\Z_p^2$ and $\Lambda_2=b\Z_p^2$ with $a,b\in\GL_2(\Q_p)$; for $\Lambda_2\subset\Lambda_1$ the index is $p^{e(\Lambda_1,\Lambda_2)}$.
+
+\begin{lem}\label{lem:splitlocal}
+Let $p$, $\varsigma$ and $\phi$ be as above.
+\begin{enumerate}
+\item The map $\phi$ is an isometry of $(V_p,q)$ onto $(M_2(\Q_p),\det)$, with $\phi(M_p)=M_2(\Z_p)$ and $\phi(1)=\varsigma$. Let $c\in p\,\Z_p^\times$. The lattices $N\subset V_p$ with $1\in N$ for which $(N,cq)$ is isometric to $(M_p,q)$ are the lattices $H(\Lambda_1,\Lambda_2)$ with $\Lambda_2\subset\Lambda_1$ of index $p$; so this set of lattices, which we call $\mathcal L_p$, is the same for every such $c$. A lattice of $\mathcal L_p$ depends only on the ordered pair $([\Lambda_1],[\Lambda_2])$ of adjacent vertices of the tree, and it determines this pair.
+\item Let $u,v\in B_p$ be orthogonal elements of trace $0$ with nonzero norms such that $D'=\nrd u+d\,\nrd v$ is fundamental at $p$; the case $p\mid D'$ is included, and $\nrd u$ and $\nrd v$ need not lie in $\Z_p$. Put
+\[
+y_L=u+\varsigma\,v,\qquad y_R=u-\varsigma\,v .
+\]
+Let $\Lambda_1,\Lambda_2$ be lattices in $\Q_p^2$, $e=e(\Lambda_1,\Lambda_2)$, and let $m\ge0$ be the least integer with $p^my_L\in\operatorname{End}(\Lambda_1)$ and $p^my_R\in\operatorname{End}(\Lambda_2)$. Then
+\[
+\det\bigl(H(\Lambda_1,\Lambda_2)\cap P(u,v)\bigr)\in p^{2m-2e}D'\,\Z_p^\times .
+\]
+In particular, for $\Lambda_2\subset\Lambda_1$ of index $p$,
+\[
+\det\bigl(H(\Lambda_1,\Lambda_2)\cap P(u,v)\bigr)\in p^{-2}D'\,\Z_p^\times\quad\Longleftrightarrow\quad y_L\in\operatorname{End}(\Lambda_1)\ \text{and}\ y_R\in\operatorname{End}(\Lambda_2).
+\]
+\item For $u,v$ as in~(2) let $N^L_p(u,v)$ be the number of the lattices $N\in\mathcal L_p$ with
+\[
+\det\bigl(N\cap P(u,v)\bigr)\in p^{-2}D'\,\Z_p^\times .
+\]
+By~(1) and~(2) it is the number of the ordered pairs $([\Lambda_1],[\Lambda_2])$ of adjacent vertices with $y_L\in\operatorname{End}(\Lambda_1)$ and $y_R\in\operatorname{End}(\Lambda_2)$. For orthogonal $u,w\in B_p$ of trace $0$ with nonzero norms let $N^R_p(u,w)$ be the number of the ordered pairs $(\OO',\OO'')$ of adjacent maximal orders of $B_p$ with $u-w\in\OO'$ and $u+w\in\OO''$; the first condition is the same as $d(w-u)\in\OO'$. Both numbers are finite, and
+\[
+N^R_p(u,v\rho)=N^L_p(u,v)\qquad\text{for every }\rho\in\Q_p[u]\text{ of norm }d .
+\]
+\end{enumerate}
+\end{lem}
+
+Computation~\ref{comp:splitlocal} tests part~(2).
+
+In the application the lattices of $\mathcal L_p$ are the completions $L^\flat_p$ of Lemma~\ref{lem:splitweights}(2) at a prime $p\mid n$, for the lattices $L$ of the genus with $\tau1\in L$, the pair $(u,v)$ comes from a plane of $V$, and $D'$ is the number $D$ of a fundamental discriminant $-D$; the prime $p$ may divide $D$. The pair $(u,w)$ comes from two vectors $y_1=u+w$ and $y_2=d(w-u)$ in the ternary lattices of two maximal orders $\OO''$ and $\OO'$ of $B$ with $[\OO':\OO'\cap\OO'']=n$; at $p$ the conditions $y_2\in\OO'$ and $y_1\in\OO''$ are those of $N^R_p(u,w)$. Part~(3) takes the place of Statement~$(\mathrm T_p)$ at the primes $p\mid n$. No sign occurs at such a prime, and $(d,\mathfrak q(\rho))_p=1$, because $d$ is a square in $\Q_p$.
+
+\begin{proof}
+(1) For $x\in V_p$ with $t=\trd x$ we have $q(x)=d\,t^2/4+\nrd(x^0)=\det\phi(x)$, because $x^0$ has trace $0$. For $x\in M_2(\Z_p)$ we have $\phi(x)=x+\frac{\varsigma-1}2\,t\in M_2(\Z_p)$, and the inverse map $z\mapsto z+\frac{\varsigma^{-1}-1}2\trd z$ also preserves $M_2(\Z_p)$, since $p$ is odd. As in the proof of Lemma~\ref{lem:localgenus}, the similitudes of $(M_2(\Q_p),\det)$ are the maps $z\mapsto az\,b^{-1}$ and $z\mapsto a\bar z\,b^{-1}$ with $a,b\in\GL_2(\Q_p)$, of factor $\det a/\det b$. Now $(N,cq)$ is isometric to $(M_p,q)$ exactly when $N$ is the image of $M_p$ under a similitude of $V_p$ of factor $c^{-1}$, that is, when $\phi(N)=aM_2(\Z_p)b^{-1}$ with $\det a/\det b=c^{-1}$. This is the set of the maps from $\Lambda_2=b\Z_p^2$ to $\Lambda_1=a\Z_p^2$, and $e(\Lambda_1,\Lambda_2)=1$; every pair of lattices with $e=1$ occurs, since $a$ may be multiplied by an element of $\GL_2(\Z_p)$. Finally $1\in N$ exactly when $\varsigma\Lambda_2\subset\Lambda_1$, that is, $\Lambda_2\subset\Lambda_1$, and then the index is $p$. The lattice $\phi(N)$ does not change when both lattices are multiplied by one scalar, and two pairs with $e=1$ in the same two classes differ by one scalar: $e(\lambda\Lambda_1,\mu\Lambda_2)=e(\Lambda_1,\Lambda_2)+2v_p(\mu)-2v_p(\lambda)$, so $v_p(\lambda)=v_p(\mu)$. The left and right orders of $\phi(N)$ are $\operatorname{End}(\Lambda_1)$ and $\operatorname{End}(\Lambda_2)$.
+
+(2) For $X,Y\in V_p$ write $X'=\phi(X)$, $Y'=\phi(Y)$, and $X\wedge Y=u_0+\sqrt d\,v_0$ as in Section~\ref{sec:reduction}, so $u_0=[X,Y]$ and $v_0=\trd(X)Y-\trd(Y)X$. A direct computation with $X'=X^0+\varsigma\trd(X)/2$ and $\bar X'=-X^0+\varsigma\trd(X)/2$ gives
+\[
+X'\bar Y'-Y'\bar X'=-(u_0+\varsigma v_0),\qquad\bar X'Y'-\bar Y'X'=-(u_0-\varsigma v_0).
+\]
+Let $\varepsilon$ be the linear map $u_0+\sqrt d\,v_0\mapsto(u_0+\varsigma v_0,\ u_0-\varsigma v_0)$ from $B_p^0\oplus\sqrt d\,B_p^0$ to $B_p^0\times B_p^0$. It is an isomorphism, and it maps $M_2(\Z_p)^0\oplus\sqrt d\,M_2(\Z_p)^0$ onto $M_2(\Z_p)^0\times M_2(\Z_p)^0$, because $2\varsigma$ is a unit; here the exponent $0$ means the elements of trace $0$. By the six products in the proof of Lemma~\ref{lem:wedge}(2), $\wedge^2M_p=M_2(\Z_p)^0\oplus\sqrt d\,M_2(\Z_p)^0$ for odd $p$. So $\varepsilon(\wedge^2M_p)=M_2(\Z_p)^0\times M_2(\Z_p)^0$. Let $\Lambda_1=a\Z_p^2$ and $\Lambda_2=b\Z_p^2$. Then $\phi(H(\Lambda_1,\Lambda_2))=aM_2(\Z_p)b^{-1}$, and for $X''=aX'b^{-1}$, $Y''=aY'b^{-1}$,
+\[
+X''\bar Y''-Y''\bar X''=\frac{\det a}{\det b}\;a\,(X'\bar Y'-Y'\bar X')\,a^{-1},\qquad\bar X''Y''-\bar Y''X''=\frac{\det a}{\det b}\;b\,(\bar X'Y'-\bar Y'X')\,b^{-1}.
+\]
+Hence
+\[
+\varepsilon\bigl(\wedge^2H(\Lambda_1,\Lambda_2)\bigr)=p^{-e}\bigl(\operatorname{End}(\Lambda_1)^0\times\operatorname{End}(\Lambda_2)^0\bigr).
+\]
+Now we argue as in the proof of Lemma~\ref{lem:wedge}(1). Let $X,Y$ be a basis of $H\cap P$, where $H=H(\Lambda_1,\Lambda_2)$ and $P=P(u,v)$. It is part of a basis of $H$, so $X\wedge Y$ is part of a basis of $\wedge^2H$. We have $X\wedge Y=c\,(u+\sqrt d\,v)$ with $c\in\Q_p^\times$, and $\det(H\cap P)=c^2D'$. So $p^ec\,(y_L,y_R)$ is part of a basis of $\operatorname{End}(\Lambda_1)^0\times\operatorname{End}(\Lambda_2)^0$. On the other hand $p^m(y_L,y_R)$ lies in this lattice and is part of a basis of it: for $m\ge1$ by the minimality of $m$, and for $m=0$ because $\nrd y_L=D'\notin p^2\Z_p$. Hence $p^ec\in p^m\Z_p^\times$, and $\det(H\cap P)=c^2D'\in p^{2m-2e}D'\Z_p^\times$. The second assertion is the case $e=1$.
+
+(3) By~(1), the lattices $N$ in the definition of $N^L_p(u,v)$ are the lattices $H(\Lambda_1,\Lambda_2)$ with $\Lambda_2\subset\Lambda_1$ of index $p$, one for each ordered pair of adjacent vertices, and by~(2) the condition on the determinant says $y_L\in\operatorname{End}(\Lambda_1)$ and $y_R\in\operatorname{End}(\Lambda_2)$. This is the second description of $N^L_p(u,v)$. Let $(\OO',\OO'')$ be a pair counted in $N^R_p(u,w)$, with $\OO''=\operatorname{End}(\Lambda_1)$, $\OO'=\operatorname{End}(\Lambda_2)$ and $\Lambda_2\subset\Lambda_1$ of index $p$. Then $p\,\OO'\subset\OO''$, because $p\Lambda_1\subset\Lambda_2$; so $\OO''$ contains $p(u+w)+p(u-w)=2pu$ and $p(u+w)-p(u-w)=2pw$. These are two anticommuting elements of trace $0$ with nonzero norms; with $1$ and their product they span an order of rank four, which lies in finitely many maximal orders. So $N^R_p(u,w)$ is finite. For $\rho=\varsigma$ we have $u+v\rho=y_L$ and $u-v\rho=y_R$, so the pairs counted in $N^R_p(u,\varsigma v)$ are the pairs $(\operatorname{End}(\Lambda_2),\operatorname{End}(\Lambda_1))$ for the pairs of vertices counted in $N^L_p(u,v)$; the two numbers are equal, and $N^L_p(u,v)$ is finite. For another $\rho\in\Q_p[u]$ of norm $d$ the element $\rho/\varsigma$ has norm $1$, so $\rho=\varsigma\,\bar\kappa/\kappa$ with $\kappa\in\Q_p[u]^\times$, by Hilbert's Theorem~90 for the algebra $\Q_p[u]$. Since $v\kappa=\bar\kappa v$, we get $\kappa\,(\varsigma v)\,\kappa^{-1}=v\rho$, and $\kappa u\kappa^{-1}=u$, as in the proof of Lemma~\ref{lem:rhochoice}. So conjugation by $\kappa$ maps the pairs counted in $N^R_p(u,\varsigma v)$ onto those counted in $N^R_p(u,v\rho)$.
+\end{proof}
+
+\begin{comp}\label{comp:splitlocal}
+Lemma~\ref{lem:splitlocal}(2) was tested by a program in exact rational arithmetic, with a prediction fixed before the runs. For a prime $p\in\{3,5,7,11\}$ the program draws a rational number $\varsigma$ that is a unit at $p$, puts $d=\varsigma^2$, draws anticommuting rational matrices $u,v$ of trace $0$ with $v_p(\nrd u+d\,\nrd v)$ equal to $0$ or $1$, and two lattices $\Lambda_1,\Lambda_2\subset\Q_p^2$ given by rational matrices. It computes a basis of $H(\Lambda_1,\Lambda_2)\cap P(u,v)$ from the definitions, in the basis $v$, $uv-\nrd v$ of the plane, and the determinant of $\bil$ on it, and compares the valuation of the determinant with $v_p(D')+2m-2e$. In four runs, with $68{,}000$ samples, there was no failure. Of the samples, $33{,}906$ have $\Lambda_2\subset\Lambda_1$ of index $p$, $17{,}172$ have $\Lambda_2=\Lambda_1$, and $16{,}922$ have two unrelated lattices, with $e$ between $-6$ and $5$; $9{,}359$ have $p\mid D'$. Among the pairs of index $p$ the condition $m=0$ holds at $2{,}951$, of which $275$ have $p\mid D'$. At every sample the program also tests a second prediction, for the valuation of the content of the binary form on the same plane; it held at every sample. The test does not concern the weights of Lemma~\ref{lem:splitweights}. These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:splitonly}
+\leavevmode
+\begin{enumerate}
+\item \emph{Why the primes that split.} The construction of Lemma~\ref{lem:splitweights} needs an element $g_0$ with $N(\nrd g_0)=n$, so $n$ must be a norm from $\Kf$. A prime that is inert in $\Kf$ is not such a norm. For these primes we have no description of the lattices of the genus that contain a vector of norm $dp$ in terms of the lattices that contain $1$, and we do not treat them. By Proposition~\ref{prop:nthsides}(3) and Lemma~\ref{lem:independence} they are not needed for the newforms.
+\item \emph{What is not used.} Lemma~\ref{lem:splitlocal}(2) holds for every pair of lattices, which is more than the application needs; Computation~\ref{comp:splitlocal} tests it in this generality. The integers $n$ that are not squarefree are not treated in Lemmas~\ref{lem:splitweights} and~\ref{lem:splitlocal}, and neither is the prime $2$, which splits in $\Kf$ when $d\equiv1\pmod8$; Proposition~\ref{prop:nthsides} itself holds for every $n$.
+\end{enumerate}
+\end{rem}

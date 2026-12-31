@@ -1,0 +1,367 @@
+\clearpage
+\section{The eigenvector as a signed count}\label{sec:signed}
+
+\subsection{The weighted theta series}\label{sec:weighted}
+
+Throughout this section $\chi=\chiq{d}$. On integers prime to $d$ it is the Legendre symbol modulo $d$, and $\chi(-1)=1$ because $d\equiv1\pmod4$.
+For a lattice $L\in\Gen$ we write $L_d=L\otimes\Z_d$ and $L_d^\#$ for its dual with respect to $\bil$.
+
+\begin{defn}\label{defn:weight}
+Let $L\in\Gen$.
+\begin{enumerate}
+\item Put $R(L)=L_d\cap d\,L_d^\#$ and $U(L)=L_d/R(L)$. Write $\bar q$ for $q$ modulo $d$ on $U(L)$, and $C(L)\subset U(L)$ for the set of nonzero $u$ with $\bar q(u)=0$.
+\item A \emph{frame} of $U(L)$ is a basis $(e,f,g)$ with
+\[
+\bar q(\alpha e+\beta f+\gamma g)=\alpha\beta+c\gamma^2\qquad(c\in\F_d^\times).
+\]
+\item The \emph{weight} of a frame is the function $\psi_L\colon L\to\{0,\pm1\}$ defined as follows. Let $\alpha e+\beta f+\gamma g$ be the image of $x$ in $U(L)$. Then
+\[
+\psi_L(x)=\begin{cases}\chi(\alpha)&\text{if the image lies in }C(L)\text{ and }\alpha\neq0,\\ \chi(c\beta)&\text{if the image lies in }C(L)\text{ and }\alpha=0,\\ 0&\text{if the image is }0\text{ or not in }C(L).\end{cases}
+\]
+\item The \emph{weighted theta series} and the \emph{signed count} are
+\[
+g_L(\tau)=\sum_{x\in L}\psi_L(x)\,e\bigl(q(x)\tau/d\bigr),\qquad \beta_L=\sum_{x\in L,\ q(x)=d}\psi_L(x).
+\]
+\end{enumerate}
+\end{defn}
+
+If $\psi_L(x)\neq0$ then $q(x)\in d\Z$, so $g_L$ is a power series in $e(\tau)$. Its coefficient of $e(\tau)$ is $\beta_L$.
+We write $\psi$ also for the function that $\psi_L$ induces on $U(L)$, and $u\mapsto\bar u$ for the reduction $L_d\to U(L)$.
+
+\begin{lem}\label{lem:weight}
+Let $L\in\Gen$.
+\begin{enumerate}
+\item $(U(L),\bar q)$ is a non-degenerate ternary quadratic space over $\F_d$. It is isometric to $(\sltwo(\F_d),\det)$. Frames exist, and $\chi(c)=1$ in every frame.
+\item $\psi_L(\lambda x)=\chi(\lambda)\psi_L(x)$ for every $\lambda\in\Z_d^\times$.
+\item If $\bar x,\bar y\in C(L)$ and $\bil(x,y)\not\equiv0\pmod d$, then $\psi_L(x)\psi_L(y)=\chi(\bil(x,y))$.
+\item Let $\varphi\colon C(L)\to\{\pm1\}$ satisfy $\varphi(u)\varphi(w)=\chi(\bil(u,w))$ whenever $\bil(u,w)\neq0$. Then $\varphi=\pm\psi$ on $C(L)$. In particular, the weights of two frames of $U(L)$ differ by a sign.
+\item For every $y\in U(L)$,
+\[
+\sum_{u\in U(L)}\psi(u)\,e\bigl(-\bil(u,y)/d\bigr)=d^{3/2}\,\psi(y),\qquad \sum_{u\in U(L)}e\bigl(\bar q(u)/d\bigr)=d^{3/2}.
+\]
+\end{enumerate}
+\end{lem}
+
+Statement (5) holds in every frame with the factor $\chi(c)$ on both right-hand sides; by (1) that factor is $1$.
+
+\begin{proof}
+\emph{(1).} Since $L_d\cong L_{0,d}$, we may take $L=L_0$.
+\begin{itemize}
+\item The algebra $B$ is split at $d$, so $\OO_d\cong M_2(\Z_d)$ and $\nrd=\det$.
+\item For $y\in\OO$ we have $\bil(1,y)=d\,\trd(y)$ and $q(1)=d$.
+\item Since $2$ is a unit at $d$, $\OO_d=\Z_d1\perp\OO_d^0$, and $q=\nrd$ on $\OO_d^0=\sltwo(\Z_d)$.
+\item The form $\det$ on $\sltwo(\Z_d)$ is unimodular: in the basis $e_{12},e_{21},h$ its Gram matrix for $\bil$ has determinant $2$.
+\end{itemize}
+Hence $L_{0,d}^\#=\Z_d\tfrac1{2d}\perp\OO_d^0$, so $R(L_0)=\Z_d1\perp d\OO_d^0$ and $U(L_0)=\sltwo(\F_d)$ with $\det$.
+The triple $e=e_{12}$, $f=-e_{21}$, $g=h$ is a frame with $c=-1$. For any frame, Witt cancellation applied to $\langle1,-1,c\rangle\cong\langle1,-1,-1\rangle$ gives $-c\in\F_d^{\times2}$, so $\chi(c)=\chi(-1)=1$.
+
+\emph{Parametrisation.} For $(s,t)\in\F_d^2\smallsetminus\{0\}$ put $v_{s,t}=s^2e-ct^2f+st\,g$. Then $\bar q(v_{s,t})=0$, and
+\begin{equation}\label{eq:conepairing}
+\bil(v_{s,t},v_{s',t'})=-c\,(st'-s't)^2 .
+\end{equation}
+Every $u\in C(L)$ has the form $\lambda v_{s,t}$ with $\lambda\in\F_d^\times$:
+\begin{itemize}
+\item if $\alpha\neq0$, take $s=1$, $t=\gamma/\alpha$, $\lambda=\alpha$;
+\item if $\alpha=0$, then $\gamma=0$, and we take $s=0$, $t=1$, $\lambda=-\beta/c$.
+\end{itemize}
+In both cases $\psi(\lambda v_{s,t})=\chi(\lambda)$, using $\chi(-1)=1$ in the second.
+
+\emph{(2).} The reduction of $\lambda x$ is $\bar\lambda\bar x$; $C(L)$ is stable under $\F_d^\times$, and $\alpha$, $\beta$ are multiplied by $\bar\lambda$.
+
+\emph{(3).} Write $\bar x=\lambda v_{s,t}$ and $\bar y=\mu v_{s',t'}$. By \eqref{eq:conepairing}, $\chi(\bil(x,y))=\chi(\lambda\mu)\chi(-c)=\psi(x)\psi(y)$.
+
+\emph{(4).} We have $\bil(e,f)=1$, and $\bil(\alpha e+\beta f+\gamma g,f)=\alpha$.
+\begin{itemize}
+\item If $u\in C(L)$ has $\alpha\neq0$, then $\varphi(u)=\varphi(f)\chi(\alpha)$ and $\psi(u)=\psi(f)\chi(\alpha)$.
+\item Otherwise $u=\beta f$ and $\bil(u,e)=\beta$. Then $\varphi(u)=\varphi(e)\chi(\beta)=\varphi(f)\chi(\beta)$, and likewise for $\psi$.
+\end{itemize}
+So $\varphi=\varphi(f)\psi(f)\,\psi$ on $C(L)$.
+
+\emph{(5).} By (1), the pairing $\bil$ is defined on $U(L)$ modulo $d$. Since $\psi(0)=0$, we may sum over $C(L)$.
+\begin{itemize}
+\item The map $(\lambda,(s,t))\mapsto\lambda v_{s,t}$ is $(d-1)$-to-one onto $C(L)$, because $v_{\mu s,\mu t}=\mu^2v_{s,t}$.
+\item Put $\Phi_y(s,t)=\bil(v_{s,t},y)$, a binary quadratic form in $(s,t)$ of discriminant $4c\,\bar q(y)$.
+\item With $G=\sum_{\lambda\in\F_d^\times}\chi(\lambda)e(\lambda/d)=\sqrt d$ (as $d\equiv1\pmod 4$), the left side is
+\[
+\sum_{[s:t]\in\mathbb P^1(\F_d)}\ \sum_{\lambda\in\F_d^\times}\chi(\lambda)\,e\bigl(-\lambda\Phi_y(s,t)/d\bigr)=\sqrt d\sum_{[s:t]}\chi\bigl(\Phi_y(s,t)\bigr),
+\]
+where $\chi(0)=0$. The summand depends only on $[s:t]$.
+\end{itemize}
+We now evaluate this sum in three cases.
+\begin{itemize}
+\item \emph{$\bar q(y)\neq0$.} Then $\Phi_y$ is non-degenerate and takes every value $n\neq0$ equally often on $\F_d^2$. Hence $\sum_{(s,t)}\chi(\Phi_y)=0$, and the sum over $\mathbb P^1$ is $1/(d-1)$ of it.
+\item \emph{$y=\mu v_{s_0,t_0}\in C(L)$.} By \eqref{eq:conepairing}, $\Phi_y=-c\mu(st_0-s_0t)^2$. This vanishes at one point of $\mathbb P^1$ and has $\chi(\Phi_y)=\chi(-c\mu)=\chi(c)\psi(y)$ at the other $d$ points.
+\item \emph{$y=0$.} Both sides vanish.
+\end{itemize}
+In every case the left side is $\chi(c)d^{3/2}\psi(y)$. Finally,
+\[
+\sum_u e(\bar q(u)/d)=\sum_{\alpha,\beta}e(\alpha\beta/d)\sum_\gamma e(c\gamma^2/d)=d\cdot\chi(c)\sqrt d. \qedhere
+\]
+\end{proof}
+
+\begin{rem}\label{rem:weightintrinsic}
+By Lemma~\ref{lem:weight}(4), the pair $\{\pm\psi_L\}$ is attached to $L$ without choices, and a frame selects one of the two. Accordingly $g_L$ and $\beta_L$ are defined up to a common sign.
+If $\sigma\colon L\to L'$ is an isometry between lattices of $\Gen$, then $\psi_{L'}\circ\sigma$ satisfies the hypothesis of (4) on $L$. Hence $\psi_{L'}\circ\sigma=\pm\psi_L$, and $g_{L'}=\pm g_L$.
+\end{rem}
+
+\subsubsection*{Neighbours}
+Let $p\nmid dr$ be a prime; $p=2$ is allowed. Two lattices $L,L'\in\Gen$ are \emph{$p$-neighbours} if
+\[
+[L:L\cap L']=[L':L\cap L']=p .
+\]
+Then $L'_v=L_v$ for every place $v\neq p$.
+
+\begin{lem}\label{lem:neighbours}
+Let $L\in\Gen$ and let $p\nmid dr$ be prime.
+\begin{enumerate}
+\item The reduction $(L/pL,\ q\bmod p)$ is a non-degenerate quaternary quadratic space over $\F_p$. It is hyperbolic if and only if $\chi(p)=1$. Hence it has $(p+1)^2$ isotropic lines if $\chi(p)=1$, and $p^2+1$ if $\chi(p)=-1$.
+\item Let $\ell$ be an isotropic line. Choose $x\in L$ with image spanning $\ell$ and $q(x)\in p^2\Z$; such an $x$ exists. Put
+\[
+L_\ell=\{y\in L:\bil(x,y)\in p\Z\},\qquad L(\ell)=L_\ell+\Z\,x/p .
+\]
+Then $L(\ell)$ depends only on $\ell$ and is a $p$-neighbour of $L$, and $\ell\mapsto L(\ell)$ is a bijection from the isotropic lines onto the $p$-neighbours of $L$.
+\item For $z\in L\smallsetminus pL$ with $q(z)\in p^2\Z$, the vector $z/p$ lies in $L(\ell)$ if and only if $\ell$ is the line of $z$.
+\item A $p$-neighbour $L'$ of $L$ has $L'_d=L_d$, so $U(L')=U(L)$ and $\psi_L$ is a weight on $L'$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\emph{(1).} Since $\det\bil=dr^2$ is prime to $p$, the lattice $L_p$ is unimodular; for $p=2$ it is even unimodular.
+\begin{itemize}
+\item For odd $p$, a quaternary space is hyperbolic if and only if its determinant is a square. The determinant is $dr^2$, so this happens if and only if $\leg dp=1$.
+\item For $p=2$, the even unimodular $\Z_2$-lattices of rank $4$ are $H\perp H$, of determinant $1$, and $H\perp A$, of determinant $-3$. Here $H$ is the hyperbolic plane and $A$ the anisotropic plane.
+\item Their reductions are the hyperbolic and the non-split space. Since $d\equiv1\pmod4$, the class of $d$ is that of $1$ if and only if $d\equiv1\pmod 8$, that is, if and only if $\chi(2)=1$.
+\end{itemize}
+The numbers of isotropic lines in the two quaternary spaces are $(p+1)^2$ and $p^2+1$.
+
+\emph{(2).} Let $x_0$ span $\ell$. Choose $y\in L$ with $\bil(x_0,y)\equiv1\pmod p$, by non-degeneracy. Then $x=x_0+p\,a\,y$ has $q(x)\equiv q(x_0)+pa\pmod{p^2}$, and a suitable $a\in\Z$ gives $q(x)\in p^2\Z$.
+\begin{itemize}
+\item $L(\ell)$ is integral: $q(x/p)=q(x)/p^2\in\Z$ and $\bil(x/p,L_\ell)\subset\Z$.
+\item $L(\ell)\cap L=L_\ell$, which has index $p$ in $L$ and in $L(\ell)$.
+\item $L(\ell)_v=L_v$ for $v\neq p$. At $p$, the lattice $L(\ell)_p$ is integral (even, for $p=2$) of the same determinant as $L_p$, hence unimodular of the same rank and determinant. Such lattices are isometric, so $L(\ell)\in\Gen$.
+\item Two choices of $x$ differ by an element of $\Z_p^\times x+pL_\ell$, which gives the same $L(\ell)$.
+\end{itemize}
+Conversely, let $L'$ be a $p$-neighbour and $M=L\cap L'$.
+\begin{itemize}
+\item $M/pL$ is a hyperplane in $L/pL$, so $M=L_\ell$ for the line $\ell$ orthogonal to it. The line $\ell$ is isotropic. Indeed, take $x'\in L'\smallsetminus L$. Then $px'\in M$, $px'\notin pL$, $q(px')=p^2q(x')\in p^2\Z$, and $\bil(px',M)=p\,\bil(x',M)\subset p\Z$. So the image of $px'$ is a nonzero isotropic vector orthogonal to $M/pL$, and it spans $\ell$.
+\item Locally at $p$, the group $M_p^\#/M_p$ has order $p^2$ and contains the two distinct isotropic subgroups $L_p/M_p$ and $L'_p/M_p$, both of order $p$. So it is not cyclic, and it is a hyperbolic plane over $\F_p$. A hyperbolic plane has exactly two isotropic lines, so $L'$ is determined by $M$, hence by $\ell$.
+\item $L(\ell)$ is one such lattice, so $L'=L(\ell)$.
+\end{itemize}
+
+\emph{(3).} If $z/p\in L(\ell)=L_\ell+\Z x/p$, then $z\in\Z x+pL$, so $\ell$ is the line of $z$.
+Conversely, write $z=ax+pw$ with $a$ prime to $p$ and $w\in L$. Then $q(z)\equiv ap\,\bil(x,w)\pmod{p^2}$, so $w\in L_\ell$ and $z/p=a\,x/p+w\in L(\ell)$.
+
+\emph{(4).} This holds because $p\neq d$.
+\end{proof}
+
+Fix representatives $L_1,\dots,L_h$ of the classes of $\Gen$. The \emph{neighbour matrix} at $p$ is
+\[
+A_p(i,j)=\#\{L'\ p\text{-neighbour of }L_i:\ L'\cong L_j\}.
+\]
+
+\begin{lem}\label{lem:selfadjoint}
+$A_p(i,j)/|\Aut L_i|=A_p(j,i)/|\Aut L_j|$. Hence $A_p$ is self-adjoint for $\ip{\cdot}{\cdot}$.
+\end{lem}
+
+\begin{proof}
+The orthogonal group $O(V)(\Q)$ acts on the set of pairs $(M,N)$ of $p$-neighbours with $M\cong L_i$ and $N\cong L_j$.
+\begin{itemize}
+\item Counting orbits with weights $1/|\mathrm{Stab}|$ and choosing $M=L_i$ in each orbit gives $A_p(i,j)/|\Aut L_i|$.
+\item Choosing $N=L_j$ instead gives $A_p(j,i)/|\Aut L_j|$, because the neighbour relation is symmetric.
+\end{itemize}
+Then $\ip{A_pv}{w}=\sum_{i,j}A_p(i,j)v(j)w(i)/|\Aut L_i|=\ip{v}{A_pw}$.
+\end{proof}
+
+\subsubsection*{The theorem}
+For a prime $p\nmid r$, $T_p$ is the Hecke operator on $M_2(\Gamma_0(r))$; on coefficients it acts by $(T_pa)(n)=a(pn)+p\,a(n/p)$, where $a(n/p)=0$ if $p\nmid n$. Since $r$ is prime and $S_2(\SL_2(\Z))=0$, the newforms $f$ of weight $2$ and level $r$ form a basis of $S_2(\Gamma_0(r))$. For $g\in S_2(\Gamma_0(r))$ we write $g=\sum_f\beta(g;f)\,f$, and we put
+\[
+\mu_p(f)=a_p(f)^2-\bigl(1-\chi(p)\bigr)p .
+\]
+
+\begin{thm}\label{thm:theta}
+Let $L\in\Gen$, with the weight $\psi_L$ of a frame.
+\begin{enumerate}
+\item $g_L\in S_2(\Gamma_0(r))$, with trivial character.
+\item For every prime $p\nmid dr$, $p=2$ included,
+\[
+\sum_{L'}g_{L'}=\chi(p)\bigl(T_p^2-(1-\chi(p))\,p\bigr)\,g_L .
+\]
+Here $L'$ runs over the $p$-neighbours of $L$, each with the weight $\psi_L$ (Lemma~\ref{lem:neighbours}(4)).
+\item Fix a frame for each representative $L_i$, and put $\beta_i(f)=\beta(g_{L_i};f)$.
+For a $p$-neighbour $L'$ of $L_i$ and an isometry $\gamma\colon L'\to L_j$, define $\epsilon(L')=\pm1$ by $\psi_{L_j}\circ\gamma=\epsilon(L')\,\psi_{L_i}$ on $L'$ (Remark~\ref{rem:weightintrinsic}). Then $g_{L_j}=\epsilon(L')\,g_{L'}$, where $g_{L'}$ is formed with $\psi_{L_i}$.
+Then, for every newform $f$ and every $p\nmid dr$,
+\[
+\sum_j A^\epsilon_p(i,j)\,\beta_j(f)=\chi(p)\,\mu_p(f)\,\beta_i(f),\qquad A^\epsilon_p(i,j)=\sum_{\substack{L'\ p\text{-neighbour of }L_i\\ L'\cong L_j}}\epsilon(L') .
+\]
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:theta} uses Borcherds's transformation formula \cite[Thm.~4.1]{Borcherds1998}; parts~(2) and~(3) follow directly.
+In (3), $\epsilon(L')$ may depend on the choice of the isometry $L'\to L_j$ only if $g_{L_j}=0$, and then the term is $0$; by Theorem~\ref{thm:signrule}(1) it never does.
+
+\begin{proof}
+\emph{(1).} \emph{The lattice $A$.} Let $A=\{x\in L: x_d\in R(L)\}$ with the form $q/d$.
+\begin{itemize}
+\item $A$ is an even lattice, since $q(R(L))\subset d\Z_d$ and $\bil(R(L),L_d)\subset d\Z_d$ by the proof of Lemma~\ref{lem:weight}(1).
+\item Its discriminant module is $A^\#/A=U\perp D_r$, with $U=U(L)$ carrying $\bar q/d$, and $D_r=L_r^\#/L_r$ carrying $q/d$. At $2$ and at $p\nmid 2dr$ the lattice is unimodular.
+\item We have $L\subset A^\#$, and the cosets of $A$ in $L$ are the elements $(u,0)$, $u\in U$. Since $\psi_L$ is constant on these cosets,
+\[
+g_L=\sum_{u\in U}\psi(u)\,\theta_{A+u},\qquad \theta_{A+\gamma}(\tau)=\sum_{x\in A+\gamma}e\bigl(\tau q(x)/d\bigr).
+\]
+\end{itemize}
+
+\emph{Borcherds's formula.} In the notation of \cite[\S4]{Borcherds1998}, $\Theta_A=\sum_\gamma\theta_{A+\gamma}e_\gamma$, and $g_L=\langle\Theta_A,w\rangle$ for the bilinear pairing $\langle e_\gamma,e_\delta\rangle=[\gamma=\delta]$ and $w=\psi\otimes e_0$. Here:
+\begin{itemize}
+\item $\rho_A(T)e_\gamma=e(q_A(\gamma))e_\gamma$;
+\item $\rho_A(S)e_\gamma=\frac{\kappa_A}{\sqrt{|A^\#/A|}}\sum_\delta e(-(\gamma,\delta))e_\delta$, with $\kappa_A=\sqrt i^{\,-4}=-1$.
+\end{itemize}
+Since $A$ is positive definite of rank $4$, \cite[Thm.~4.1]{Borcherds1998} gives $\Theta_A(M\tau)=(c\tau+d)^2\rho_A(M)\Theta_A(\tau)$ for $M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL_2(\Z)$. Hence
+\begin{equation}\label{eq:gLtransform}
+g_L(M\tau)=(c\tau+d)^2\,\bigl\langle\Theta_A,\rho_A(M)^{\mathsf T}w\bigr\rangle .
+\end{equation}
+It suffices to show that $\rho_A(M)^{\mathsf T}w=w$ for $M\in\Gamma_0(r)$. The set of such $M$ is a group, because $M\mapsto\rho_A(M)^{\mathsf T}$ reverses products.
+
+\emph{Splitting.} Write $D_r$ with its form $q_D=q/d$.
+\begin{itemize}
+\item \emph{The module $D_r$.} Since $r$ splits in $K$, $d\in\Z_r^{\times2}$. Since $2$ is a unit at $r$, $\OO_r=\Z_r1\perp\OO_r^0$, with $q(a)=da^2$ on the first summand and $q=\nrd$ on the second. So $(L_r,q)\cong(\OO_r,\nrd)$, and scaling by $\lambda\in\Z_r^\times$ with $\lambda^2=d^{-1}$ gives $(L_r,q/d)\cong(\OO_r,\nrd)$.
+\item Hence $D_r$ is isometric to the discriminant module of the even lattice $(\OO,\nrd)$, which has signature $(4,0)$ and level $r$. That module is $\varpi^{-1}\OO_r/\OO_r\cong\F_{r^2}$, with $q_D(\varpi^{-1}x)=\nrd(x)/r$. Since $\nrd$ induces the norm of $\F_{r^2}/\F_r$, $D_r$ is an anisotropic plane over $\F_r$.
+\item Let $\rho_D$ be the representation $\rho_{(\OO,\nrd)}$ of \cite[\S4]{Borcherds1998}, carried to $\C[D_r]$. Its constant is $\kappa_D=\sqrt i^{\,-4}=-1$.
+\item Define $\rho_U(T)$ and $\rho_U(S)$ on $\C[U]$ by the same formulas, with the form $\bar q/d$ and the constant $1$.
+\end{itemize}
+Under $\C[A^\#/A]=\C[U]\otimes\C[D_r]$ we have
+\[
+\rho_A(T)=\rho_U(T)\otimes\rho_D(T),\qquad \rho_A(S)=\rho_U(S)\otimes\rho_D(S),
+\]
+because $q_A=\bar q/d+q_D$, the pairing splits, and $-1/(d^{3/2}r)=d^{-3/2}\cdot(-1/r)$.
+Write $M\in\SL_2(\Z)$ as a word in $S^{\pm1},T^{\pm1}$. Then $\rho_A(M)=\rho_U(\text{word})\otimes\rho_D(M)$, where $\rho_U(\text{word})$ is the product of the corresponding matrices.
+
+\emph{The factor $U$.} We have $\rho_U(T)^{\mathsf T}\psi=\psi$, because $\psi$ is supported where $\bar q=0$. The matrix of $\rho_U(S)$ is symmetric, and by Lemma~\ref{lem:weight}(5),
+\[
+\rho_U(S)^{\mathsf T}\psi=\sum_{y}d^{-3/2}\Bigl(\sum_u\psi(u)e\bigl(-\bil(u,y)/d\bigr)\Bigr)e_y=\psi .
+\]
+If $\rho_U(X)^{\mathsf T}\psi=\psi$, then $(\rho_U(X)^{-1})^{\mathsf T}\psi=(\rho_U(X)^{\mathsf T})^{-1}\psi=\psi$. So the transpose of every word fixes $\psi$.
+
+\emph{The factor $D_r$.} We show that $\rho_D(M)^{\mathsf T}e_0=e_0$ for $M\in\Gamma_0(r)$.
+\begin{itemize}
+\item By \cite[p.~14 of the arXiv version]{Borcherds1998}, $\rho_D$ factors through $\SL_2(\Z/r)$, since $(\OO,\nrd)$ has even rank and level $r$.
+\item The image of $\Gamma_0(r)$ in $\SL_2(\Z/r)$ is the upper triangular group. That group is generated by the images of $T$ and of
+\[
+h(a)=w(a)\,w(-1),\qquad w(t)=T^{t}S^{-1}T^{t'}S\,T^{t},
+\]
+where $tt'\equiv1\pmod r$ and $a$ runs over the integers prime to $r$. Indeed $w(t)\equiv\left(\begin{smallmatrix}0&t\\-t'&0\end{smallmatrix}\right)$ and $h(a)\equiv\left(\begin{smallmatrix}a&0\\0&a'\end{smallmatrix}\right)\pmod r$.
+\item For $s\not\equiv0\pmod r$, the Gauss sum is
+\[
+\sum_{\gamma\in D_r}e\bigl(s\,q_D(\gamma)\bigr)=1+(r+1)\sum_{m\in\F_r^\times}e(sm/r)=-r .
+\]
+This holds because the norm $\F_{r^2}^\times\to\F_r^\times$ is onto with fibres of size $r+1$.
+\end{itemize}
+Identify $\C[D_r]$ with functions on $D_r$, and write $\mathbf 1$ for the constant function and $\delta_0=e_0$. Then:
+\begin{itemize}
+\item $\rho_D(S)\varphi(\delta)=-r^{-1}\sum_\gamma\varphi(\gamma)e(-(\gamma,\delta))$.
+\item $\rho_D(S)^{-1}=\rho_D(S)^*$ has kernel $-r^{-1}e(+(\gamma,\delta))$.
+\item $\rho_D(T^t)$ multiplies by $e(t\,q_D)$.
+\end{itemize}
+Completing the square, $s\,q_D(\gamma)\pm(\gamma,\delta)=s\,q_D(\gamma\pm s'\delta)-s'q_D(\delta)$ with $ss'\equiv1$. With the Gauss sum, the five factors of $w(t)$, applied from the right, act as follows:
+\[
+\begin{aligned}
+\delta_0&\mapsto\delta_0\mapsto -r^{-1}\mathbf 1\mapsto -r^{-1}e(t'q_D)\mapsto -r^{-1}e(-t\,q_D)\mapsto -r^{-1}\mathbf 1,\\
+\mathbf 1&\mapsto e(t\,q_D)\mapsto e(-t'q_D)\mapsto \mathbf 1\mapsto -r\,\delta_0\mapsto -r\,\delta_0 .
+\end{aligned}
+\]
+So $\rho_D(w(t))\delta_0=-r^{-1}\mathbf 1$ and $\rho_D(w(t))\mathbf 1=-r\,\delta_0$, for every $t$ prime to $r$.
+Hence $\rho_D(h(a))\delta_0=\rho_D(w(a))(-r^{-1}\mathbf 1)=\delta_0$, and $\rho_D(T)\delta_0=\delta_0$. So $\rho_D(M)\delta_0=\delta_0$ for $M\in\Gamma_0(r)$.
+Since $\rho_D(M)$ is unitary, $\rho_D(M)^{\mathsf T}=\overline{\rho_D(M^{-1})}$. As $\delta_0$ is real, $\rho_D(M)^{\mathsf T}\delta_0=\delta_0$ for $M\in\Gamma_0(r)$.
+
+\emph{Conclusion of (1).}
+\begin{itemize}
+\item By the two factors and \eqref{eq:gLtransform}, $g_L(M\tau)=(c\tau+d)^2g_L(\tau)$ for $M\in\Gamma_0(r)$.
+\item At the cusp $\infty$ the constant term is $\psi_L(0)=0$.
+\item At the cusp $0$, \eqref{eq:gLtransform} with $M=S$ gives
+\[
+\tau^{-2}g_L(-1/\tau)=\bigl\langle\Theta_A,\psi\otimes\rho_D(S)^{\mathsf T}\delta_0\bigr\rangle=-r^{-1}\sum_{u,\delta}\psi(u)\,\theta_{A+(u,\delta)} .
+\]
+Its constant term is $-r^{-1}\psi(0)=0$.
+\item $\Gamma_0(r)$ has exactly the two cusps $\infty$ and $0$. Theta series are holomorphic at the cusps, so $g_L\in S_2(\Gamma_0(r))$.
+\end{itemize}
+
+\emph{(2).} Write $c_L(n)$ for the coefficient of $e(n\tau)$ in $g_L$, so $c_L(n)=\sum_{x\in L,\,q(x)=dn}\psi_L(x)$. We use three facts.
+\begin{itemize}
+\item By Lemma~\ref{lem:weight}(2), $\psi_L(x)=\chi(p)\psi_L(px)$ for $x\in L_d$.
+\item A vector of a neighbour $L'$ lies either in $L\cap L'$ or in $L'\smallsetminus L$. In the second case $z=px$ lies in $L\smallsetminus pL$ and $q(z)\in p^2\Z$.
+\item By Lemma~\ref{lem:neighbours}(2)--(3), each $z\in L\smallsetminus pL$ with $q(z)\in p^2\Z$ has $z/p$ in exactly one neighbour.
+\end{itemize}
+The vectors $z\in pL$ with $q(z)=p^2dn$ contribute $\chi(p)c_L(n)$ to $c_L(p^2n)$. Hence
+\[
+\sum_{L'}c_{L'}(n)=\sum_{x\in L,\ q(x)=dn}\psi_L(x)\,N(x)\;+\;\chi(p)\,c_L(p^2n)-c_L(n),
+\]
+where $N(x)$ is the number of isotropic lines of $L/pL$ orthogonal to the image of $x$.
+
+The values of $N(x)$ are as follows.
+\begin{itemize}
+\item If $x\in pL$, then $N(x)$ is the number of all isotropic lines: $(p+1)^2$ if $\chi(p)=1$, $p^2+1$ if $\chi(p)=-1$. These $x$ contribute $\chi(p)c_L(n/p^2)$ to $c_L(n)$.
+\item If $x\notin pL$ and $p\nmid n$, then $q(x)\not\equiv0\pmod p$ and $N(x)=p+1$.
+  \begin{itemize}
+  \item For odd $p$, $x^\perp$ is a non-degenerate ternary space.
+  \item For $p=2$, $x^\perp$ is $\langle\bar x\rangle\perp W$, with $W$ a non-degenerate plane. On it $q(a\bar x+w)=a+q(w)$, which has three nonzero zeros.
+  \end{itemize}
+\item If $x\notin pL$ and $p\mid n$, then $x^\perp/\langle\bar x\rangle$ is a plane of the type of $L/pL$. So $N(x)=2p+1$ if $\chi(p)=1$ and $N(x)=1$ if $\chi(p)=-1$.
+\end{itemize}
+Summing the cases, with $c=c_L$ and $c(n/p^2)=0$ unless $p^2\mid n$, the left side is:
+\begin{center}
+\begin{tabular}{lll}
+ & $p\nmid n$ & $p\mid n$\\
+$\chi(p)=1$ & $c(p^2n)+p\,c(n)$ & $c(p^2n)+2p\,c(n)+p^2c(n/p^2)$\\
+$\chi(p)=-1$ & $-\bigl(c(p^2n)-p\,c(n)\bigr)$ & $-\bigl(c(p^2n)+p^2c(n/p^2)\bigr)$
+\end{tabular}
+\end{center}
+On the other side,
+\[
+(T_p^2c)(n)=c(p^2n)+p\,c(n)+[p\mid n]\bigl(p\,c(n)+p^2c(n/p^2)\bigr).
+\]
+So the table is $\chi(p)\bigl(T_p^2-(1-\chi(p))p\bigr)c$.
+
+\emph{(3).} Every term of (2) lies in $S_2(\Gamma_0(r))$ by (1), so we may take the coefficient of $f$. We have $\beta(g_{L'};f)=\epsilon(L')\beta_j(f)$, and $T_pf=a_p(f)f$.
+\end{proof}
+
+\begin{cor}\label{cor:eigen}
+Suppose the frames of $L_1,\dots,L_h$ are chosen so that $\epsilon(L')=\chi(p)$ for every $p$-neighbour $L'$ of every $L_i$ and every prime $p\nmid dr$. Theorem~\ref{thm:signrule} shows that such a choice exists. Then:
+\begin{enumerate}
+\item $A_p\,\beta(f)=\mu_p(f)\,\beta(f)$ for every newform $f$ of level $r$ and every $p\nmid dr$.
+\item For every function $v$ on the classes,
+\[
+\sum_i\frac{v(i)\,g_{L_i}}{|\Aut L_i|}=\sum_f\ip{v}{\beta(f)}\,f .
+\]
+If $A_pv=\lambda v$ with $\lambda\neq\mu_p(f)$ for some $p\nmid dr$, then $\ip{v}{\beta(f)}=0$.
+\item If $\dim S_2(\Gamma_0(r))=1$, that is, for $r=11$, $17$ and $19$, then $g_{L_i}=\beta_{L_i}f$. So $\beta(f)$ is the vector of signed counts $\beta_{L_i}$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:eigen} uses Theorems~\ref{thm:theta} and~\ref{thm:signrule}.
+
+\begin{proof}
+\emph{(1)} follows from Theorem~\ref{thm:theta}(3), since then $A_p^\epsilon=\chi(p)A_p$.
+
+\emph{(2).} The identity is the definition of $\beta(\cdot\,;f)$, summed over $i$. The functions $\beta(f)$ may be complex, and $\ip{\cdot}{\cdot}$ is bilinear. By Lemma~\ref{lem:selfadjoint} and (1),
+\[
+\lambda\ip{v}{\beta(f)}=\ip{A_pv}{\beta(f)}=\ip{v}{A_p\beta(f)}=\mu_p(f)\ip{v}{\beta(f)} .
+\]
+
+\emph{(3).} The space is spanned by $f$, and the coefficient of $e(\tau)$ in $g_L$ is $\beta_L$.
+\end{proof}
+
+Corollary~\ref{cor:eigen} alone does not imply that $\beta(f)\ne0$. The norm calculation in Corollary~\ref{cor:normevery}(1)--(2) proves nonvanishing and identifies the eigenspace as the line spanned by $\beta(f)$.
+
+\begin{comp}\label{comp:thetachecks}
+Parts of Theorem~\ref{thm:theta} were also checked numerically, by programs written independently of the proof.
+\begin{itemize}
+\item Lemma~\ref{lem:weight}(5) holds to $10^{-13}$ at $d=5,13,17$, for both square classes of $c$.
+\item The relation of Theorem~\ref{thm:theta}(2) holds on every coefficient computed:
+  \begin{itemize}
+  \item $(d,p)=(5,3)$: $10$ neighbours, $0\le n\le9$;
+  \item $(5,7)$: $50$ neighbours, $0\le n\le3$;
+  \item $(157,3)$: $16$ neighbours, $0\le n\le3$.
+  \end{itemize}
+\item At $(d,r)=(5,11)$, the class of $L_0$ has $g_{L_0}=-4f$ on $0\le n\le 9$.
+\end{itemize}
+These runs are not part of the package.
+\end{comp}

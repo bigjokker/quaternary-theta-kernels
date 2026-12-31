@@ -1,0 +1,249 @@
+\subsection{The count form}\label{sec:countform}
+
+Theorem~\ref{conj:product} concerns one newform at a time. Summed over the newforms of level $r$ it becomes an identity between two counts in which no eigenvector and no modular form appears. This identity is Theorem~\ref{thm:count}; it is proved in Sections~\ref{sec:orbits} to~\ref{sec:theorems}. In this subsection and the next, $f$ runs over all newforms of level $r$, rational or not, and the frames are chosen as in Corollary~\ref{cor:eigen}. Then the weights $\psi_L$ of all classes are determined up to one common sign (Theorem~\ref{thm:signrule}), and so are the signed counts $\beta_L=\sum_{x\in L,\ q(x)=d}\psi_L(x)$ and the series $\theta_t^{(d)}$ of Section~\ref{sec:twisted}. We write $\beta$ for the function $L\mapsto\beta_L$ on the classes.
+
+\begin{thm}[count form]\label{thm:count}\label{conj:count}
+For every fundamental discriminant $-D<0$,
+\[
+\sum_{L\in\Gen}\frac{\beta_L\,\ND{D}(L)}{|\Aut L|}=\frac{\epsilon_r(D)}{16}\sum_t\frac{n_t}{w_t}\,\theta_t(D)\,\theta_t^{(d)}(dD).
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:count} uses Theorem~\ref{thm:signrule}, which for $d\equiv5\pmod8$ uses \cite[Thm.~9.5, p.~397]{OMearaPollak1965}. The identity is the sum over all orbits of the identity of Theorem~\ref{thm:orbits}; the proof is in Section~\ref{sec:theorems}.
+
+Both sides change sign when all frames are changed. The left side is $\Bv{\beta}{D}$. It counts pairs $(x,\Lambda)$ in the lattices of the genus: a vector $x$ with $q(x)=d$, weighted by $\psi_L(x)$, and a sublattice $\Lambda$ of rank two and determinant $D$. The right side counts pairs $(y_1,y_2)$ in the ternary lattices $S_t$ with $\nrd y_1=D$ and $\nrd y_2=d^2D$, the second weighted by $\psi_{M_t}(y_2/2)$.
+
+\begin{lem}\label{lem:eisvanish}
+For every $n\ge1$,
+\[
+\sum_t\frac{n_t}{w_t}\,\theta_t^{(d)}(n)=0 .
+\]
+\end{lem}
+
+The proof of Lemma~\ref{lem:eisvanish} uses Theorem~\ref{thm:signrule}.
+
+\begin{proof}
+Let $V_3=(B^0,\nrd)$ and $G=\mathrm O(V_3)$. Since $\bil(x,1)=d\,\trd x$, we have $V=\Q\cdot1\perp V_3$, and $G$ is the stabiliser of the vector $1$ in $\mathrm O(V)$; the spinor norm of an element of $G$ is the same in $V_3$ and in $V$. Fix a type $t_0$ and write $M=M_{t_0}$ and $S=S_{t_0}$.
+
+\emph{Seed classes.} For $g\in G(\A_f)$, the lattice $gM$ is again $(\OO',q)$ for a maximal order $\OO'$, because every element of $G(\Q_p)$ is $x\mapsto\alpha x\alpha^{-1}$ or $x\mapsto\alpha\bar x\alpha^{-1}$ on $B\otimes\Q_p$; every maximal order arises. As in Lemma~\ref{lem:seeds}(3) and~(4), the double cosets $G(\Q)\backslash G(\A_f)/K$, with $K$ the stabiliser of $M$, correspond to the types, and the stabiliser of $M_t$ in $G(\Q)$ is $\mathrm O(S_t)$, of order $4w_t/n_t$ (Section~\ref{sec:grossform}).
+
+\emph{Weights.} For $g\in\mathrm O(V_{\A_f})$ put $\eta(g)=\prod_p\chi_p(\theta_p(g_p))$, the product over the primes. This is a character. For $\gamma\in\mathrm O(V)$, Hilbert reciprocity gives $\eta(\gamma)=\chi_\infty(\theta(\gamma))$, and $\chi_\infty$ is trivial because $d>0$; so $\eta(\gamma)=1$. Let $\psi_M$ be the weight of $M$ with $\eta(M,\psi_M)=1$ in the notation of~\eqref{eq:eta}. By Theorem~\ref{thm:signrule}, for every $g\in G(\A_f)$ the weight $\psi$ of $gM$ with $\eta(gM,\psi)=1$ is
+\[
+\psi(y)=\eta(g)\,\psi_M(g_d^{-1}y),
+\]
+and the right side does not depend on the choice of $g$ with a given $gM$. These are the weights of the frames of Corollary~\ref{cor:eigen}.
+
+\emph{The sum as an integral.} Let $\varphi=\otimes_p\varphi_p$ on $V_3(\A_f)$, where $\varphi_p$ is the characteristic function of $S\otimes\Z_p$ for $p\neq d$, and $\varphi_d(y)=\psi_M(y/2)$ for $y\in S\otimes\Z_d$, $\varphi_d(y)=0$ otherwise. Put
+\[
+\Theta(g)=\eta(g)\sum_{y\in V_3,\ \nrd y=dn}\varphi(g^{-1}y)\qquad(g\in G(\A_f)).
+\]
+By the two paragraphs above, $\Theta$ is left invariant under $G(\Q)$ and right invariant under $K$, and $\Theta(g)=\theta_t^{(d)}(n)$ when $gM$ has type $t$. So, for the Haar measure on $G(\A_f)$ that gives $K$ the volume $1$,
+\[
+\sum_t\frac{n_t}{4w_t}\,\theta_t^{(d)}(n)=\int_{G(\Q)\backslash G(\A_f)}\Theta(g)\,dg .
+\]
+
+\emph{Unfolding.} If no $y\in V_3$ has $\nrd y=dn$, the sum is empty. Otherwise fix such a $y_0$. By Witt's theorem $G(\Q)$ acts transitively on these vectors; the stabiliser of $y_0$ is $H=\mathrm O(W)$, where $W=y_0^\perp$ is a definite plane. Since $\eta(hg)=\eta(h)\eta(g)$ and $h^{-1}y_0=y_0$ for $h\in H(\A_f)$,
+\[
+\int_{G(\Q)\backslash G(\A_f)}\Theta(g)\,dg=\int_{H(\A_f)\backslash G(\A_f)}\eta(g)\,\varphi(g^{-1}y_0)\Bigl(\int_{H(\Q)\backslash H(\A_f)}\eta(h)\,dh\Bigr)dg .
+\]
+All integrals are finite sums, because $H(\Q)\backslash H(\A_f)$ is compact and $\varphi$ has compact support.
+
+\emph{The inner integral vanishes.} It suffices to find $h_0\in H(\A_f)$ with $\eta(h_0)=-1$: then the substitution $h\mapsto hh_0$ shows that the inner integral equals its negative. The determinant of $V_3$ is a square, so $W$ has determinant $dn$ up to squares. The fields $\Q(\sqrt d)$ and $\Q(\sqrt{-dn})$ are distinct, one being real and the other imaginary, so there is a prime $p\nmid2drn$ with $\chi(p)=-1$ that splits in $\Q(\sqrt{-dn})$. Then $W\otimes\Q_p$ is a hyperbolic plane, with a basis $e,e'$ of isotropic vectors and $\bil(e,e')=1$. The isometry $e\mapsto pe$, $e'\mapsto p^{-1}e'$ is $\tau_{e-e'}\tau_{e-pe'}$, of spinor norm $q(e-e')\,q(e-pe')=p$. Let $h_0$ be this isometry at $p$ and the identity elsewhere. Then $\eta(h_0)=\chi_p(p)=\chi(p)=-1$.
+\end{proof}
+
+\begin{prop}\label{prop:countform}
+Let $-D<0$ be a fundamental discriminant. In the sums over $f$ below, $f$ runs over the newforms of level $r$ with root number $+1$.
+\begin{enumerate}
+\item The two sides of Theorem~\ref{thm:count} are
+\begin{align*}
+\Bv{\beta}{D}&=\sum_f\Bv{\beta(f)}{D},\\
+\frac{\epsilon_r(D)}{16}\sum_t\frac{n_t}{w_t}\,\theta_t(D)\,\theta_t^{(d)}(dD)&=\sum_f\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\end{align*}
+So the identity of Theorem~\ref{thm:count} at $D$ is the sum over $f$ of the identities
+\begin{equation}\label{eq:twistedform}
+\Bv{\beta(f)}{D}=\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}} .
+\end{equation}
+\item If $S_2(\Gamma_0(r))$ is one-dimensional and its newform $f$ has root number $+1$, then the identity of Theorem~\ref{thm:count} at $D$ is the identity~\eqref{eq:twistedform} at $D$. This applies to $r=11$, $17$ and $19$ (Section~\ref{sec:product}).
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:countform} uses Theorems~\ref{thm:forms} and~\ref{thm:vanish}, Corollary~\ref{cor:eigen} and Lemma~\ref{lem:eisvanish}.
+
+Here $e_f$ has its values in the field of coefficients of $f$, and the right side of~\eqref{eq:twistedform} does not depend on the scaling of $e_f$. For $v=\beta/2$ and $T_{f,d}=\lambda_d\,c_f$, the identity~\eqref{eq:twistedform} is the form of Theorem~\ref{conj:product} discussed after Computation~\ref{comp:twisted}. When there are several newforms, Theorem~\ref{thm:count} gives the sum of the identities~\eqref{eq:twistedform} and not the single ones (Remark~\ref{rem:afterproof}).
+
+\begin{proof}
+By Corollary~\ref{cor:eigen}(2) with $v$ the indicator function of a class, $\beta=\sum_f\beta(f)$, so $\Bv{\beta}{D}=\sum_f\Bv{\beta(f)}{D}$. The vector $\beta(f)$ lies in the block of the base change $\BC(f)$, by Corollary~\ref{cor:eigen}(1) and Theorem~\ref{thm:forms}(4), and $\Lfun{\BC(f)}{\frac12}=\Lfun f1\Lfun{f\otimes\chiq d}{1}$. If the root number of $f$ is $-1$, then $\Lfun f1=0$, so $\Bv{\beta(f)}{D}=0$ by Theorem~\ref{thm:vanish}. This is the first decomposition. For the second insert the definitions of $c_f$ and $T_{f,d}$:
+\[
+\sum_f\epsilon_r(D)\,\frac{c_f(D)\,T_{f,d}(dD)}{4\,\ipS{e_f}{e_f}}=\frac{\epsilon_r(D)}{16}\sum_{s,t}\frac{n_sn_t}{w_sw_t}\,\theta_s(D)\,\theta_t^{(d)}(dD)\sum_f\frac{e_f(s)\,e_f(t)}{\ipS{e_f}{e_f}} .
+\]
+The constant function $1$ and the functions $e_f$, for $f$ of root number $+1$, form an orthogonal basis of the functions on types (Section~\ref{sec:grossform}). So the inner sum is $\delta_{st}\,w_t/n_t-1/\ipS11$. The term with $1/\ipS11$ contributes a multiple of $\sum_tn_t\theta_t^{(d)}(dD)/w_t$, which is $0$ by Lemma~\ref{lem:eisvanish}. This proves~(1). In~(2) each of the two sums has one term, and $\beta=\beta(f)$.
+\end{proof}
+
+\begin{comp}\label{comp:count}
+Before it was proved, the identity of Theorem~\ref{thm:count} was tested in exact arithmetic with two programs. Both carry the frames along $2$-neighbours as in Theorem~\ref{thm:signrule}.
+\begin{enumerate}
+\item The first program computes $\ND{D}(L)$ for every class, and $\theta_t$ and $\theta_t^{(d)}$ for the seed classes. It was run at $28$ genera of $18$ levels $r$ between $11$ and $179$, at every fundamental $-D$ with $d\nmid D$ up to a bound between $70$ and $300$ depending on the genus. The two sides agree at all $1{,}991$ pairs (genus, $D$); the left side is nonzero at $772$ of them. At the same genera the identity of Lemma~\ref{lem:eisvanish} holds for every $n$ up to a bound between $1{,}500$ and $5{,}180$.
+\item The second program computes both sides orbit by orbit, as in Computation~\ref{comp:orbits}(1). It was run at $70$ genera, with $13$ fields from $d=5$ to $d=149$ and $27$ levels from $r=3$ to $r=179$, at every fundamental $-D$ up to a bound between $79$ and $1{,}499$ depending on the genus. The two sides agree at all $6{,}284$ pairs (genus, $D$). Of these, $547$ have $d\mid D$ and $424$ have $r\mid D$. The left side is nonzero at $1{,}881$ pairs, of which $169$ have $d\mid D$ and $142$ have $r\mid D$.
+\end{enumerate}
+The identity as written fails for discriminants that are not fundamental: at $(d,r)=(5,11)$ and $D=12$ the left side is $-\frac14$ and the right side is $-\frac34$. Computation~\ref{comp:after}(3) gives a form that holds in our data at every discriminant.
+\end{comp}
+
+\subsection{The identity orbit by orbit}\label{sec:orbits}
+
+Both sides of Theorem~\ref{thm:count} are sums over finitely many orbits, and the identity holds orbit by orbit. Let $-D<0$ be a fundamental discriminant.
+
+\emph{Left orbits.} Let $L$ be a lattice of the genus, $x\in L$ with $q(x)=d$, and $\Lambda\subset L$ a sublattice of rank two and determinant $D$, with basis $l_1,l_2$ and Gram matrix $\bigl(\begin{smallmatrix}a&b\\ b&c\end{smallmatrix}\bigr)$. Let $x_P$ be the orthogonal projection of $x$ to the plane $P=\Lambda\otimes\Q$, and $s_i=\bil(x,l_i)$. Put
+\[
+A(x,\Lambda)=D\,\bil(x_P,x_P)=c\,s_1^2-2b\,s_1s_2+a\,s_2^2 .
+\]
+It is an integer with $0\le A(x,\Lambda)\le2dD$, and it does not change under the isometries of $L$. For an integer $A$ put
+\[
+\ell(A)=\sum_{L\in\Gen}\frac1{|\Aut L|}\sum_{\substack{(x,\Lambda)\\ A(x,\Lambda)=A}}\psi_L(x),\qquad\text{so that}\quad\sum_A\ell(A)=\Bv{\beta}{D}.
+\]
+When $A$ is even we write $A=2A_0$ and $A_1=dD-A_0$. Then $A_0=D\,q(x_P)$ and $A_1=D\,q(x-x_P)$.
+
+\emph{Right orbits.} For an integer $c$ put
+\[
+R(c)=\frac18\sum_t\frac{n_t}{w_t}\sum_{\substack{y_1,y_2\in S_t\\ \nrd y_1=D,\ \nrd y_2=d^2D\\ \trd(y_1\bar y_2)=c}}\psi_{M_t}(y_2/2).
+\]
+Then $\sum_cR(c)=\frac18\sum_tn_t\,\theta_t(D)\,\theta_t^{(d)}(dD)/w_t$. Here $|c|\le2dD$, and $R(c)=R(-c)$, since $y_1\mapsto-y_1$ preserves the conditions.
+
+\begin{thm}[orbit identity]\label{thm:orbits}\label{conj:orbits}
+Let $-D<0$ be a fundamental discriminant.
+\begin{enumerate}
+\item For every integer $A$,
+\[
+\ell(A)+\ell(2dD-A)=\epsilon_r(D)\,R(2A-2dD).
+\]
+\item $\ell(A)=0$ unless $A=2A_0$ with $0<A_0<dD$ and $r\mid A_1$; and for such $A_0$,
+\[
+\ell(2A_0)=R(2A_0-2A_1).
+\]
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:orbits} uses Theorem~\ref{thm:signrule}, which for $d\equiv5\pmod8$ uses \cite[Thm.~9.5, p.~397]{OMearaPollak1965}. The proof is in Sections~\ref{sec:localsets} to~\ref{sec:theorems}; Remark~\ref{rem:orbitroute} gives its plan.
+
+Summing~(1) over $A$ gives twice the identity of Theorem~\ref{thm:count}. The two terms on the left of~(1) have the invariants $A_0$ and $A_1$ exchanged. By~(2) the second vanishes when $r\nmid D$ and $\ell(A)\neq0$, and the two are equal when $r\mid D$.
+
+\emph{The size of an orbit.} For integers $A_0,A_1\ge1$ with $A_0+A_1=dD$ and $r\mid A_1$, and a prime $p$, put $v=v_p(A_0A_1)$ and define $E_p=E_p(A_0,A_1)$ as follows.
+\begin{itemize}
+\item $p\nmid dDr$: $E_p=v+1$ if $\chiq{-D}(p)=\chiq d(p)=1$; otherwise $E_p=1$ for $v$ even and $E_p=0$ for $v$ odd. This includes $p=2$ when $D$ is odd, with the Kronecker symbols.
+\item $p\mid D$ and $p\neq d,r$: $E_p=1$ if $p\nmid A_0A_1$, and $E_p=1+\chiq d(p)$ otherwise.
+\item $p=d\nmid D$: $E_d=1$ if $d\nmid A_0A_1$, and $E_d=1+\chiq{-D}(d)$ otherwise.
+\item $p=d\mid D$: $E_d=1$ if $v\le2$, and $E_d=0$ otherwise.
+\item $p=r$: $E_r=1$.
+\end{itemize}
+Let $\beta(A_0)=1$ if the Hilbert symbols $(-D,-A_0A_1)_p$, over all primes $p$, are $-1$ exactly at $p=r$, and $\beta(A_0)=0$ otherwise; the symbol at the real place is $-1$, since $-D<0$ and $-A_0A_1<0$. Thus $\beta(A_0)=1$ exactly when the quaternion algebra $(-D,-A_0A_1)$ over $\Q$ is isomorphic to $B$. Put
+\[
+W(A_0)=\beta(A_0)\prod_pE_p(A_0,A_1).
+\]
+
+\begin{thm}[orbit sizes]\label{thm:orbitsizes}
+Let $-D<0$ be a fundamental discriminant, and $A_0$ an integer with $0<A_0<dD$ and $r\mid A_1$. Then
+\[
+|4\,\ell(2A_0)|=|4\,R(2A_0-2A_1)|=W(A_0).
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:orbitsizes} uses Theorem~\ref{thm:signrule}, which for $d\equiv5\pmod8$ uses \cite[Thm.~9.5, p.~397]{OMearaPollak1965}; the proof is in Section~\ref{sec:theorems}.
+
+\emph{The sign symbol.} Let $K_1=\Q(\sqrt{-D})$. For a place $v$ of $\Q$ we define a subgroup $\Xi_v\subseteq K_1^\times$ and a homomorphism $H_v\colon\Xi_v\to\{\pm1\}$. If nothing else is said, $\Xi_v=K_1^\times$.
+\begin{itemize}
+\item $v=\infty$, and $v=p\neq d$ inert in $K_1$: $H_v=1$.
+\item $p\neq d$ split in $K_1$: $H_p(\xi)=\chiq d(p)^{v_w(\xi)}$, for one of the two primes $w$ of $K_1$ above $p$.
+\item $p\mid D$, $p\neq d$, with $\chiq d(p)=1$: $H_p=1$.
+\item $p\mid D$ odd, $p\neq d$, with $\chiq d(p)=-1$: $\Xi_p$ consists of the $\xi$ that are units at the prime $\mathfrak p$ above $p$ with $\xi\equiv\pm1\pmod{\mathfrak p}$, and $H_p(\xi)=\pm1$ accordingly.
+\item $2\mid D$ with $\chiq d(2)=-1$: write $m=D/4$ and $\xi=a+b\sqrt{-m}$ with $a,b\in\Q_2$. If $m\equiv1\pmod4$, $\Xi_2$ consists of the units at the prime above $2$, that is $a,b\in\Z_2$ with $a+b$ odd, and $H_2(\xi)=-1$ exactly when $b$ is odd. If $m\equiv2\pmod4$, $\Xi_2$ consists of the $\xi$ with $a\in\Z_2^\times$ and $b\in2\Z_2$, and $H_2(\xi)=-1$ exactly when $a\equiv3\pmod4$.
+\item $d$ split in $K_1$: $H_d(\xi)=\chiq d(u)$, where $\xi=d^ku$ with $u\in\Z_d^\times$ in the completion at one of the two primes $w$ above $d$.
+\item $d$ inert in $K_1$: $\Xi_d$ consists of the units $\xi$ at $d$ with $N\xi\equiv1\pmod d$, and $H_d(\xi)=\xi^{(d+1)/2}\in\{\pm1\}$ in the residue field $\F_{d^2}$.
+\item $d\mid D$: $\Xi_d$ consists of the $\xi$ that are units at the prime $\mathfrak d$ above $d$ with $\xi\equiv\pm1\pmod{\mathfrak d}$; $H_d(\xi)=1$ if $\xi\equiv1$, and $H_d(\xi)=\chiq d(D/d)$ if $\xi\equiv-1$.
+\end{itemize}
+Put $\Xi=\bigcap_v\Xi_v$ and $H(\xi)=\prod_vH_v(\xi)$ for $\xi\in\Xi$; almost all factors are $1$. The symbol depends on the choices of the primes $w$.
+
+\begin{lem}\label{lem:hsymbol}
+\leavevmode
+\begin{enumerate}
+\item For every $\lambda\in K_1^\times$ and every place $v$ of $\Q$, $\lambda/\bar\lambda\in\Xi_v$ and
+\[
+H_v(\lambda/\bar\lambda)=\prod_{w\mid v}(d,\lambda)_w ,
+\]
+the product of the quadratic Hilbert symbols of $K_1$ at the places $w$ above $v$, for every choice of the primes $w$ in the definition of $H_v$. Hence $H(\lambda/\bar\lambda)=1$.
+\item If $\xi,\xi'\in\Xi$ and $N\xi=N\xi'$, then $H(\xi)=H(\xi')$.
+\item Let $A_0$ and $A_0^*$ be integers with $W(A_0)\neq0$ and $W(A_0^*)\neq0$, and put $A_1^*=dD-A_0^*$. Then there is $\xi\in K_1^\times$ with $N\xi=A_1A_0^*/(A_0A_1^*)$. Every such $\xi$ lies in $\Xi$, and $H(\xi)$ depends neither on $\xi$ nor on the choices of the primes $w$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We use the following values of the symbol $(d,t)_p$ for $t\in\Q_p^\times$: it is $\chiq d(p)^{v_p(t)}$ for $p\neq d$, because $\Q_p(\sqrt d)/\Q_p$ is unramified or trivial ($d\equiv1\pmod4$ covers $p=2$); and $(d,d^ku)_d=\chiq d(u)$ for $u\in\Z_d^\times$, because $(d,d)_d=(d,-1)_d=1$.
+
+(1) Let $w$ be a place of $K_1$ above $v$, with completion $E_w$.
+\begin{itemize}
+\item \emph{$v$ split.} Then $E_w=\Q_p$, and conjugation exchanges the two places above $p$. For $p\neq d$, $H_p(\lambda/\bar\lambda)=\chiq d(p)^{v_w(\lambda)-v_{\bar w}(\lambda)}=(d,\lambda)_w(d,\lambda)_{\bar w}$. For $p=d$, the unit part of $\lambda/\bar\lambda$ at $w$ is the quotient of the unit parts of $\lambda$ at $w$ and at $\bar w$, so $H_d(\lambda/\bar\lambda)=(d,\lambda)_w(d,\lambda)_{\bar w}$.
+\item \emph{$v=\infty$, or $v=p\neq d$ inert.} At the complex place the symbol is $1$. For $p\neq d$ inert, $d$ is a square in $E_w$: for odd $p$ every unit of $\Z_p$ is a square in the unramified quadratic extension, and for $p=2$, $d\in\{1,5\}\cdot\Q_2^{\times2}$ and $E_w=\Q_2(\sqrt5)$. So $(d,\lambda)_w=1=H_v$.
+\item \emph{$p\mid D$, $p\neq d$.} If $\chiq d(p)=1$, then $d$ is a square in $\Q_p$, and $(d,\lambda)_w=1=H_p$. Let $\chiq d(p)=-1$. Then $E_w(\sqrt d)/E_w$ is the unramified quadratic extension, so $(d,\lambda)_w=(-1)^{v_w(\lambda)}$. For odd $p$, a unit $\lambda$ at $w$ has $\lambda\equiv\bar\lambda$ modulo $\mathfrak p$, and the uniformiser $\pi=\sqrt{-D}$ has $\pi/\bar\pi=-1$; so $\lambda/\bar\lambda\equiv(-1)^{v_w(\lambda)}$, and $H_p(\lambda/\bar\lambda)=(-1)^{v_w(\lambda)}$. For $p=2$ and $m\equiv1\pmod4$: a unit $\lambda=a'+b'\sqrt{-m}$ has $\lambda/\bar\lambda=\lambda^2/N\lambda$ with even coefficient of $\sqrt{-m}$, and the uniformiser $\pi=1+\sqrt{-m}$ has $\pi/\bar\pi=\bigl(\frac{1-m}2+\sqrt{-m}\bigr)/\frac{1+m}2$ with odd coefficient of $\sqrt{-m}$, since $\frac{1+m}2$ is odd. For $p=2$ and $m\equiv2\pmod4$: a unit $\lambda=a'+b'\sqrt{-m}$ has $\lambda/\bar\lambda=(a'^2-mb'^2+2a'b'\sqrt{-m})/(a'^2+mb'^2)$, where the coefficient of $\sqrt{-m}$ is even and the other is $\equiv1\pmod4$; and $\pi=\sqrt{-m}$ has $\pi/\bar\pi=-1$. In both cases $\lambda/\bar\lambda\in\Xi_2$ and $H_2(\lambda/\bar\lambda)=(-1)^{v_w(\lambda)}$.
+\item \emph{$d$ inert.} We may take $\lambda$ a unit at $d$, since $d\in\Q$ does not change $\lambda/\bar\lambda$ and $(d,d)_w=(d,-1)_w=1$. Then $\bar\lambda\equiv\lambda^d$, so $\lambda/\bar\lambda\equiv\lambda^{1-d}$ has norm $\equiv1$, and $H_d(\lambda/\bar\lambda)=\lambda^{(1-d)(d+1)/2}=\lambda^{(d^2-1)/2}$ in $\F_{d^2}$, since the value is $\pm1$. On the other side, $E_w(\sqrt d)/E_w$ is ramified with uniformiser $\sqrt d$, and a unit $\lambda$ is a norm from it exactly when it is a square in the residue field $\F_{d^2}$. So $(d,\lambda)_w=\lambda^{(d^2-1)/2}$ as well.
+\item \emph{$d\mid D$.} With $\pi=\sqrt{-D}$ we have $d=-\pi^2/(D/d)$, and $-1$ is a square in $\Q_d$, so $(d,\lambda)_w=(D/d,\lambda)_w$. This is $1$ if $\chiq d(D/d)=1$, and $(-1)^{v_w(\lambda)}$ otherwise, as in the previous case. And $\lambda/\bar\lambda\equiv(-1)^{v_w(\lambda)}$ modulo $\mathfrak d$, so $H_d(\lambda/\bar\lambda)=\chiq d(D/d)^{v_w(\lambda)}$.
+\end{itemize}
+The last assertion is the product formula for the Hilbert symbol of $K_1$~\cite[71:18]{OMeara1963}.
+
+(2) By Hilbert's Theorem~90, $\xi'=\xi\,\lambda/\bar\lambda$ for some $\lambda\in K_1^\times$. Each $H_v$ is a homomorphism on $\Xi_v$, so $H(\xi')=H(\xi)H(\lambda/\bar\lambda)=H(\xi)$ by~(1), with the same primes $w$ for all three.
+
+(3) \emph{Existence.} Put $n=A_1A_0^*/(A_0A_1^*)$. Modulo squares $n=(-A_0A_1)(-A_0^*A_1^*)$, so $(-D,n)_v=(-D,-A_0A_1)_v\,(-D,-A_0^*A_1^*)_v$. Both factors are $-1$ exactly at $v=r$ and $v=\infty$, since $\beta(A_0)=\beta(A_0^*)=1$. So $n$ is a norm from $K_1$ at every place, hence a norm from $K_1$ by the Hasse norm theorem for cyclic extensions~\cite[Ch.~VIII, Theorem~3.1]{MilneCFT}.
+
+\emph{The valuations.} Since $A_0+A_1=dD$, a prime $p\nmid dD$ divides at most one of $A_0$, $A_1$. Let $p\neq d$ with $\chiq d(p)=-1$; then $p\neq r$. If $p\nmid D$, then $E_p\neq0$ gives $v_p(A_0A_1)$ even, so $v_p(A_0)$ and $v_p(A_1)$ are even. If $p\mid D$, then $E_p\neq0$ gives $p\nmid A_0A_1$. The same holds for $A_0^*$ and $A_1^*$. So $v_p(n)$ is even for every $p\neq d$ with $\chiq d(p)=-1$, and the part of $n$ prime to $d$ has $\chiq d=1$.
+
+\emph{Membership.} Let $N\xi=n$.
+\begin{itemize}
+\item $p\mid D$, $p\neq d$, $\chiq d(p)=-1$: here $p$ divides none of $A_0,A_1,A_0^*,A_1^*$, and $A_1\equiv-A_0$, $A_1^*\equiv-A_0^*$ modulo $p$, so $n\equiv1\pmod p$. For odd $p$, $\xi$ is a unit at $\mathfrak p$ with $\xi^2\equiv\xi\bar\xi=n\equiv1$, so $\xi\equiv\pm1$. For $p=2$, $\xi=a+b\sqrt{-m}$ is a unit. If $m\equiv2\pmod4$, then $dD=4dm\equiv0\pmod8$, so $n\equiv1\pmod8$; and $n=a^2+mb^2\equiv1+mb^2\pmod8$ forces $b$ even.
+\item $d$ inert in $K_1$: $E_d\neq0$ gives $d\nmid A_0A_1A_0^*A_1^*$, and then $n\equiv1\pmod d$ as before.
+\item $d\mid D$: $E_d\neq0$ gives $v_d(A_0A_1)\le2$. Since $d$ divides $A_0+A_1$, we get $v_d(A_0)=v_d(A_1)=e$ with $e\in\{0,1\}$, and $A_0/d^e+A_1/d^e=dD/d^e\equiv0\pmod d$. So $A_1/A_0\equiv-1$, likewise $A_1^*/A_0^*\equiv-1$, and $n\equiv1\pmod d$; then $\xi\equiv\pm1$ modulo $\mathfrak d$ as before.
+\end{itemize}
+
+\emph{Independence.} By~(2), $H(\xi)$ does not depend on $\xi$. Replacing $w$ by $\bar w$ at a split $p\neq d$ multiplies $H_p(\xi)$ by $\chiq d(p)^{v_p(n)}=1$. Replacing $w$ by $\bar w$ at a split $d$ multiplies $H_d(\xi)$ by $\chiq d$ of the unit part of $n$ at $d$, which is $1$, since $u$ equals the positive prime-to-$d$ part $n_0$ of $n$ modulo $\Q_d^{\times2}$, and $\chiq d(n_0)=1$ by the valuations above.
+\end{proof}
+
+\begin{thm}[orbit signs]\label{thm:orbitsigns}\label{conj:orbitvalues}
+Let $-D<0$ be a fundamental discriminant, let $W(A_0)\neq0$ and $W(A_0^*)\neq0$, and let $\xi\in K_1^\times$ with $N\xi=A_1A_0^*/(A_0A_1^*)$. Then
+\[
+\operatorname{sign}\ell(2A_0)\cdot\operatorname{sign}\ell(2A_0^*)=H(\xi).
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:orbitsigns} uses Theorem~\ref{thm:signrule} (which for $d\equiv5\pmod8$ uses \cite[Thm.~9.5, p.~397]{OMearaPollak1965}), through Theorems~\ref{thm:orbits} and~\ref{thm:orbitsizes}; the proof is in Section~\ref{sec:signs}.
+
+By Lemma~\ref{lem:hsymbol}(3) the statement is meaningful. With Theorem~\ref{thm:orbitsizes} it says that
+\[
+4\,\ell(2A_0)=s_0\,H(\xi_{A_0})\,W(A_0)
+\]
+for all $A_0$, where $\xi_{A_0}$ is formed with a fixed base orbit $A_0^*$, and $s_0=\pm1$ depends only on $(d,r,D)$, on the base orbit and on the common sign of the frames (Corollary~\ref{cor:finiteformula}).
+
+\begin{rem}\label{rem:orbitvalues}
+\leavevmode
+\begin{enumerate}
+\item \emph{The symbol $H$.} By Lemma~\ref{lem:hsymbol}(1), $H$ is one half of the product formula for the symbols $(d,\cdot)_w$ of $K_1$: at a rational place that splits it takes one of the two places above it. So $H(\xi)$ is a symbol in the three numbers $d$, $-D$ and $N\xi$. The R\'edei symbol $[a,b,c]$ is a symbol in three numbers of a similar kind: in the form of Stevenhagen~\cite[(46)--(48) and Lemma~8.1]{Stevenhagen2022} it is a product, over the primes of $c$, of one Hilbert symbol in $\Q(\sqrt a)$ for one prime above each. It is defined when the three Hilbert symbols $(a,b)_p$, $(a,c)_p$, $(b,c)_p$ are trivial at all places~\cite[Sec.~7]{Stevenhagen2022}. For our triple the symbol $(d,-D)_p$ is $-1$ at $p=d$ when $d$ is inert in $K_1$, and at every odd prime $p\mid D$, $p\ne d$, with $\chiq d(p)=-1$; and also when $2\mid D$, $\chiq d(2)=-1$ and $8\mid D$, and when $d\mid D$ and $\chiq d(D/d)=-1$ (Remark~\ref{rem:redei}). In these cases $H$ is defined and the R\'edei symbol is not. When both are defined, the two differ by one explicit factor (Proposition~\ref{prop:redei}).
+\item \emph{The count without signs.} With every $\psi$ replaced by $1$, $R(c)$ counts pairs of embeddings of the quadratic orders of discriminants $-D$ and $-d^2D$ into maximal orders of $B$, with a prescribed trace of the product. Lauter and Viray~\cite[Thm.~3.2 and Prop.~7.12]{LauterViray2015} give this count, for two arbitrary distinct discriminants, as a product of local factors. In our notation their invariants are $m=A_0A_1$ and $x=A_1-A_0$. Their local factors are the $E_p$ above with every $\chiq d$ replaced by $1$; in particular, at $d\mid D$ their factor is $1$ for $v\le2$ and $0$ for $v\ge3$. So Theorem~\ref{thm:orbitsizes} says how the weights $\psi$ change along the local chains of their count: by the factor $\chiq d(p)$ at each step, as in Theorem~\ref{thm:signrule}(c). Their count does not involve the field $\Kf$, and it has no analogue of Theorem~\ref{thm:orbitsigns}.
+\item \emph{A finite formula.} Let $r\in\{11,17,19\}$, so that $T_{f,d}=\lambda_d\,c_f$ (Corollary~\ref{cor:newforms}(2)). Then Theorems~\ref{thm:orbits}, \ref{thm:orbitsizes} and~\ref{thm:orbitsigns} give, for every fundamental $-D$ with a nonzero orbit (Corollary~\ref{cor:finiteformula}(2)),
+\[
+\lambda_d\,c_f(D)\,c_f(dD)=\frac{\ipS{e_f}{e_f}}{\epsilon_r(D)}\ s_0\sum_{\substack{0<A_0<dD\\ r\,\mid\,dD-A_0}}H(\xi_{A_0})\,W(A_0).
+\]
+So the sign of the product law at $D$ is the sign $s_0$ of one orbit. We do not expect a closed formula for $s_0$: the left side contains the sign of $c_f(D)\,c_f(dD)$.
+\item \emph{Levels without cusp forms.} For $r=3,5,7,13$ there is one type and no cusp form of weight two. Then $\theta_t^{(d)}=0$ by Lemma~\ref{lem:eisvanish}, so $\sum_cR(c)=0$ for every $D$, while single orbits do not vanish (Computation~\ref{comp:orbits}). By Theorem~\ref{thm:orbitsigns} this is an identity between the symbols $H$ and the factors $E_p$ alone: the sum in~(3) is $0$ for every fundamental $-D$ (Corollary~\ref{cor:finiteformula}(3)).
+\item \emph{The shape of the identity.} Theorem~\ref{thm:orbits} has the shape of the comparison in Jacquet~\cite[Th\'eor\`eme~(7.2)]{Jacquet1987}, with $\DK$ in place of $\mathrm{GL}(2)$ over the quadratic field and a non-split torus in place of the diagonal one. In that paper the functions on the two sides are matched through orbital integrals; no explicit vectors are given, and the algebras there contain the quadratic field, which $B$ does not.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:orbits}
+These computations were made before Theorems~\ref{thm:orbits}, \ref{thm:orbitsizes} and~\ref{thm:orbitsigns} were proved. For the three theorems they are tests of the proofs.
+\begin{enumerate}
+\item \emph{Both sides.} At the $70$ genera and $6{,}284$ pairs (genus, $D$) of Computation~\ref{comp:count}(2), all values $\ell(A)$ and $R(c)$ were computed in exact arithmetic. The identity of Theorem~\ref{thm:orbits}(1) holds at every $A$. There are $51{,}457$ nonzero values $\ell(A)$, at $3{,}109$ of the pairs. For $r\nmid D$, at most one of $\ell(A)$ and $\ell(2dD-A)$ is nonzero; for $r\mid D$ they are equal.
+\item \emph{Left orbits: size and sign.} In the data of~(1), every nonzero $\ell(A)$ has $A=2A_0$ with $0<A_0<dD$ and $r\mid A_1$, and $|4\ell(2A_0)|=W(A_0)$ at each of the $2{,}150{,}487$ integers $A_0$ with these two properties, as in Theorems~\ref{thm:orbits}(2) and~\ref{thm:orbitsizes}. The sign rule of Theorem~\ref{thm:orbitsigns} was tested at the $2{,}756$ triples $(d,r,D)$ with at least two nonzero orbits, each orbit against the one with the smallest $A_0$. It holds at all $48{,}348$ pairs of orbits; the product of the two signs is $+1$ at $23{,}781$ of them and $-1$ at $24{,}567$.
+\item \emph{Right orbits in a longer range.} At the same $70$ genera the values $R(c)$ alone were computed up to a bound on $D$ between $79$ and $2{,}999$: $14{,}087$ pairs (genus, $D$), of which $1{,}430$ have $d\mid D$ and $776$ have $r\mid D$. The identity $|4R(2A_0-2A_1)|=W(A_0)$ of Theorem~\ref{thm:orbitsizes} holds at all $6{,}456{,}022$ integers $A_0$; the value is nonzero at $131{,}852$ of them, and every nonzero $R(c)$ has $c=\pm(2A_0-2A_1)$ for one of these. The sign rule of Theorem~\ref{thm:orbitsigns}, with $R$ in place of $\ell$, holds at all $124{,}832$ pairs of orbits in $6{,}528$ triples; the product of the signs is $+1$ at $61{,}824$ and $-1$ at $63{,}008$.
+\item \emph{Levels without cusp forms.} Twenty of the $70$ genera have $r\in\{3,5,7,13\}$. In the data of~(3), $\sum_cR(c)=0$ at all their $2{,}315$ pairs (genus, $D$), as Lemma~\ref{lem:eisvanish} requires, while $69{,}522$ of the values $R(2A_0-2A_1)$ are nonzero; at $(d,r)=(97,3)$ up to $218$ of them for one $D$. At the other fifty genera the sum is nonzero at $4{,}733$ of $11{,}772$ pairs, and it vanishes at $970$ pairs with at least two nonzero orbits.
+\item \emph{How the rules were found.} The factors $E_p$ and $H_v$ were found on a first set of data, $326$ pairs (genus, $D$) at $18$ of the genera. One case was corrected afterwards, on the values $R(c)$ of $(d,r)=(5,11)$ with $D\le400$: for $d\mid D$ the first form of the rule had $E_d=1$ for all $v$, and it gave $1$ against the value $0$ at six integers $A_0$, all with $d^2\mid A_0$ and $d^2\mid A_1$. The corrected case is the one stated in~\cite{LauterViray2015}. All other data of this computation were computed after the rules were fixed, with unchanged programs.
+\end{enumerate}
+\end{comp}
+
+\begin{rem}[the plan of the proof]\label{rem:orbitroute}
+This remark is the plan of the proof of Theorem~\ref{thm:orbits}; Sections~\ref{sec:localsets} to~\ref{sec:theorems} carry it out. Move $x$ to the vector $1\in B=V$ by an isometry of $V$. A lattice $L$ of the genus that contains $1$ is a maximal order of $B$ at every prime $p\neq d$. At $d$ it is either a maximal order, and then $\psi_L(1)=0$, or one of $d-1$ lattices attached to an edge of the tree of $B\otimes\Q_d$ (Lemma~\ref{lem:localgenus}). So both sides of Theorem~\ref{thm:orbits}(1) are sums over vertices of the same trees, with the signs of Theorem~\ref{thm:signrule}(c). The left data are the elements $u=[X,Y]$ and $v=\trd(X)Y-\trd(Y)X$ of $B^0$ attached to a basis $X,Y$ of $\Lambda$; they are orthogonal, with $\nrd u=A_1/d$ and $\nrd v=A_0/d^2$. The right data are $u=(y_1-y')/2$ and $w=(y_1+y')/2$ with $y'=y_2/d$; they are orthogonal, with $\nrd u=A_1/d$ and $\nrd w=A_0/d$. The orbits correspond when $w=v\rho$ with $\rho\in\Q(u)$ of norm $d$. At a prime $p\nmid2dDr$ the left configurations are the maximal orders containing $u$ and $v$, and the right ones those containing $u$ and $w$. The two sets are equal when $\rho$ is a unit of $\Z_p[u]$; in general the second is the first moved by $v_w(\rho)$ steps along a chain, which changes the sign by $\chiq d(p)^{v_w(\rho)}$. So the theorem follows from the local counts at $d$, $r$, $2$ and the primes of $D$, together with one reciprocity statement: that the product of the local sign ratios is $1$. In Section~\ref{sec:reduction} the local ratio at $p$ is the Hilbert symbol $(d,\mathfrak q)_p$ of one rational number $\mathfrak q=-\trd(\rho u)$, and the reciprocity statement is Hilbert's.
+\end{rem}

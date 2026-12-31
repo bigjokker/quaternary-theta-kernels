@@ -1,0 +1,258 @@
+\providecommand{\End}{\operatorname{End}}
+\subsection{The Hecke index \texorpdfstring{$n=2$}{n=2}}\label{sec:heckeeven}
+
+Theorem~\ref{thm:heckeorbits} is the orbit identity with a Hecke operator at odd Hecke indices $n$. Computation~\ref{comp:hecke}(4) tests it at $n=2$ for $d\equiv1\pmod8$. Here we prove the theorem for every squarefree $n$ whose prime factors split in $\Kf$ and differ from $r$; when $2\mid n$ this forces $d\equiv1\pmod8$ (Theorem~\ref{even-t:even}). The proof follows that of Theorem~\ref{thm:heckeorbits}. The new steps are local, at the prime $2$: the analogue of Lemma~\ref{lem:splitlocal}(2), in which the order $\End(\Lambda)$ is replaced by its lattice $S(\End\Lambda)=(\Z_2+2\End\Lambda)^0$ (Proposition~\ref{even-p:two}, with Lemmas~\ref{even-l:model} and~\ref{even-l:six}), and a congruence for the number $c$ at $2$ (item~3 of Section~\ref{even-s:proof}). The lattice $S(\End\Lambda)$ is the one that the right side of the theorem uses at $2$, through $S(\OO'')$; at an odd prime $p$ the two coincide, since $S(\OO)\otimes\Z_p=\OO_p^0$. With $\End(\Lambda)$ the local statement is false at $2$ (Remark~\ref{even-r:endform}).
+
+The proof of Theorem~\ref{even-t:even} uses Theorem~\ref{thm:signrule}, through the weights, as in Theorem~\ref{thm:heckeorbits}. It also uses the results listed in Section~\ref{even-s:used}. Theorem~\ref{thm:signrule} is proved directly for $d\equiv1\pmod8$, which is the case $2\mid n$, and uses Theorem~9.5 on p.~397 of O'Meara and Pollak (1965) for $d\equiv5\pmod8$. For odd $n$, Theorem~\ref{even-t:even} is Theorem~\ref{thm:heckeorbits}. Proposition~\ref{even-p:two} uses Lemmas~\ref{even-l:model} and~\ref{even-l:six}, the definitions, and the computations and arguments of the proofs of Lemmas~\ref{lem:splitlocal} and~\ref{lem:wedge}(1), which do not depend on $p$.
+
+\subsubsection{The statement}\label{even-s:statement}
+
+\begin{defn}\label{even-d:ext}
+An integer $n\ge1$ is an \emph{extended Hecke index} if it is squarefree and every prime $p\mid n$ satisfies $p\nmid dr$ and $\chiq d(p)=1$.
+\end{defn}
+
+The odd extended Hecke indices are the Hecke indices of Section~\ref{sec:hecke}. The prime $2$ divides an extended Hecke index only if $\chiq d(2)=1$, that is, $d\equiv1\pmod8$. The definitions of $\mathcal N_n(\OO')$, $K_n$, $A(x,\Lambda)$, $\ell^{(n)}(A)$ and $R^{(n)}(c)$ in Section~\ref{sec:hecke} do not use that $n$ is odd, and we use them for every extended Hecke index. In $R^{(n)}(c)$ the vector $y_1$ lies in $S(\OO'')=(\Z+2\OO'')^0$, as there. For squarefree $n$ prime to $r$, $K_n(t,t')$ is the number of orders of type $t'$ in $\mathcal N_n(\OO_t)$ (Section~\ref{sec:splittools}).
+
+\begin{thm}\label{even-t:even}
+Let $n$ be an extended Hecke index and $-D<0$ a fundamental discriminant.
+\begin{enumerate}
+\item For every integer $A$,
+\[
+\ell^{(n)}(A)+\ell^{(n)}(2dnD-A)=\epsilon_r(D)\,R^{(n)}\Bigl(\frac{2A-2dnD}n\Bigr).
+\]
+\item $\ell^{(n)}(A)=0$ unless $A=2nA_0$ with $A_0\in\frac1n\Z$, $0<A_0<dD$ and $v_r(A_1)\ge1$, where $A_1=dD-A_0$; and for such $A_0$,
+\[
+\ell^{(n)}(2nA_0)=R^{(n)}(2A_0-2A_1).
+\]
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{even-t:even} uses Theorem~\ref{thm:signrule} and the results listed in Section~\ref{even-s:used}. The proof is in Section~\ref{even-s:proof}.
+
+\begin{rem}\label{even-r:even}
+\leavevmode
+\begin{enumerate}
+\item For odd $n$ the theorem and its proof are those of Section~\ref{sec:hecke}. For $2\mid n$ the proof differs from that of Section~\ref{sec:hecke} only at the prime $2$. The case $n=2$ is the statement tested in Computation~\ref{comp:hecke}(4).
+\item Summed over $A$, part~(1) gives Corollary~\ref{cor:heckecount} for $n$, by the proof of that corollary. This is not new. For every squarefree $n$ prime to $r$, and every $d$, Corollary~\ref{cor:heckecount} at $n$ follows from Corollary~\ref{cor:nthanswer} and Proposition~\ref{prop:nthsides}, which hold for every $n\ge1$. The left side of Question~\ref{q:nth} is that of Corollary~\ref{cor:heckecount}, as written, and part~(1) of the proposition expands it over the newforms; part~(2) identifies the right side of Question~\ref{q:nth} with that of Corollary~\ref{cor:heckecount}. What the theorem adds at even $n$ is the identity orbit by orbit.
+\end{enumerate}
+\end{rem}
+
+\subsubsection{The local step at the prime 2}\label{even-s:two}
+
+In this section $d\equiv1\pmod8$. Fix $\varsigma\in\Z_2^\times$ with $\varsigma^2=d$, and the isomorphism $B_2\cong M_2(\Q_2)$ of Section~\ref{sec:reduction}, which maps $\OO_0\otimes\Z_2$ to $M_2(\Z_2)$. As in Section~\ref{sec:hecke}, for $x\in V_2=B_2$ put
+\[
+\phi(x)=x^0+\varsigma\,\frac{\trd x}2,\qquad x^0=x-\frac{\trd x}2 .
+\]
+For lattices $\Lambda_1,\Lambda_2\subset\Q_2^2$ put $H(\Lambda_1,\Lambda_2)=\{x\in V_2:\ \phi(x)\Lambda_2\subset\Lambda_1\}$, and $e(\Lambda_1,\Lambda_2)=v_2(\det b)-v_2(\det a)$ when $\Lambda_1=a\Z_2^2$ and $\Lambda_2=b\Z_2^2$. These are the definitions, read at $p=2$. For the plane $P(u,v)=\Q_2v\oplus\Q_2(uv-\nrd v)$, and for the map $\varepsilon\colon u_0+\sqrt d\,v_0\mapsto(u_0+\varsigma v_0,\ u_0-\varsigma v_0)$, we follow Lemma~\ref{lem:orbitsum} and the proof of Lemma~\ref{lem:splitlocal}(2). Here $X\wedge Y=[X,Y]+\sqrt d\,(\trd(X)Y-\trd(Y)X)$, as in Section~\ref{sec:reduction}. We write $M\otimes\Z_2$ for the lattice $(\OO_0\otimes\Z_2,q)$, which is $M_2(\Z_2)$ as a set, and $h=e_{11}-e_{22}$.
+
+For a maximal order $\OO$ of $B_2$ put $S(\OO)=(\Z_2+2\OO)^0$, the part of trace $0$ of $\Z_2+2\OO$; it is $S(\OO')\otimes\Z_2$ when $\OO=\OO'\otimes\Z_2$ for a maximal order $\OO'$ of $B$. An element $z+2X$ of $\Z_2+2M_2(\Z_2)$ has trace $0$ exactly when $z=-\trd X$, and then it is $X-\bar X$. So
+\begin{equation}\label{even-e:S}
+S(M_2(\Z_2))=\{a\,h+2b\,e_{12}+2c\,e_{21}:\ a,b,c\in\Z_2\},\qquad \nrd(a\,h+2b\,e_{12}+2c\,e_{21})=-a^2-4bc .
+\end{equation}
+For $g\in B_2^\times$ we have $S(g\OO g^{-1})=gS(\OO)g^{-1}$. Two consequences of~\eqref{even-e:S} hold for every maximal order $\OO$, since all of them are conjugate:
+\begin{itemize}
+\item[(S-a)] the norm of an element of $S(\OO)$ lies in $4\Z_2$ or is $\equiv3\pmod4$; it is $\equiv a\pmod2$ in~\eqref{even-e:S};
+\item[(S-b)] $\trd(x\bar y)\equiv2\,\nrd(x)\,\nrd(y)\pmod4$ for $x,y\in S(\OO)$.
+\end{itemize}
+For (S-b) take $x=a\,h+2b\,e_{12}+2c\,e_{21}$ and $y=a'h+2b'e_{12}+2c'e_{21}$. Then $\bar y=-y$ and $\trd(x\bar y)=-(2aa'+4bc'+4cb')\equiv2aa'\pmod4$. Moreover $\nrd(x)\nrd(y)\equiv aa'\pmod2$.
+
+\begin{lem}\label{even-l:model}
+\leavevmode
+\begin{enumerate}
+\item The map $\phi$ is an isometry of $(V_2,q)$ onto $(M_2(\Q_2),\det)$, with $\phi(M\otimes\Z_2)=M_2(\Z_2)$ and $\phi(1)=\varsigma$.
+\item Let $c\in2\Z_2^\times$. The lattices $N\subset V_2$ with $1\in N$ for which $(N,cq)$ is isometric to $(M\otimes\Z_2,q)$ are the lattices $H(\Lambda_1,\Lambda_2)$ with $\Lambda_2\subset\Lambda_1$ of index $2$; we call this set $\mathcal L_2$. A lattice of $\mathcal L_2$ depends only on the ordered pair $([\Lambda_1],[\Lambda_2])$ of adjacent vertices of the tree, and it determines this pair. For $\Lambda_1=a\Z_2^2$ and $\Lambda_2=b\Z_2^2$, the left and right orders of $\phi(H(\Lambda_1,\Lambda_2))=aM_2(\Z_2)b^{-1}$ are $\End(\Lambda_1)$ and $\End(\Lambda_2)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+This is Lemma~\ref{lem:splitlocal}(1) at $p=2$, and the proof applies word for word except at one sentence. That sentence says that the inverse $z\mapsto z+\frac{\varsigma^{-1}-1}2\trd z$ of $\phi$ preserves $M_2(\Z_p)$, ``since $p$ is odd''. At $p=2$ it holds because $\varsigma$ and $\varsigma^{-1}$ are odd, so $\frac{\varsigma-1}2$ and $\frac{\varsigma^{-1}-1}2$ lie in $\Z_2$. (The two maps are inverse to each other because $\trd\phi(x)=\varsigma\trd x$.) The rest of the proof uses the following, none of which depends on $p$:
+\begin{itemize}
+\item the identity $q(x)=d\,t^2/4+\nrd(x^0)=\det\phi(x)$, with $t=\trd x$;
+\item the similitudes $z\mapsto azb^{-1}$ and $z\mapsto a\bar zb^{-1}$ of $(M_2(\Q_2),\det)$;
+\item $\phi(1)=\varsigma\in\Z_2^\times$;
+\item the formula $e(\lambda\Lambda_1,\mu\Lambda_2)=e(\Lambda_1,\Lambda_2)+2v_2(\mu)-2v_2(\lambda)$.
+\end{itemize}
+\end{proof}
+
+\begin{lem}\label{even-l:six}
+$\varepsilon(\wedge^2(M\otimes\Z_2))=W_0$, where
+\[
+W_0=\{(x,y)\in S(M_2(\Z_2))\times S(M_2(\Z_2)):\ \nrd x\equiv\nrd y\pmod2\}.
+\]
+It has index $2^5$ in $M_2(\Z_2)^0\times M_2(\Z_2)^0$.
+\end{lem}
+
+\begin{proof}
+The six elements $e_i\wedge e_j$ for the basis $e_{11},e_{12},e_{21},e_{22}$ of $M\otimes\Z_2$ span $\wedge^2(M\otimes\Z_2)$. Their images are
+\begin{align*}
+\varepsilon(e_{11}\wedge e_{12})&=\bigl((1+\varsigma)e_{12},\,(1-\varsigma)e_{12}\bigr), &
+\varepsilon(e_{12}\wedge e_{22})&=\bigl((1-\varsigma)e_{12},\,(1+\varsigma)e_{12}\bigr),\\
+\varepsilon(e_{11}\wedge e_{21})&=-\bigl((1-\varsigma)e_{21},\,(1+\varsigma)e_{21}\bigr), &
+\varepsilon(e_{21}\wedge e_{22})&=-\bigl((1+\varsigma)e_{21},\,(1-\varsigma)e_{21}\bigr),\\
+\varepsilon(e_{11}\wedge e_{22})&=(-\varsigma h,\,\varsigma h), &
+\varepsilon(e_{12}\wedge e_{21})&=(h,\,h).
+\end{align*}
+For example, $[e_{11},e_{22}]=0$ and $\trd(e_{11})e_{22}-\trd(e_{22})e_{11}=-h$; and $[e_{12},e_{21}]=h$, while the second part is $0$. The images split into three blocks.
+\begin{itemize}
+\item The coefficients of $e_{12}$ in the two components: $(1+\varsigma,1-\varsigma)$ and $(1-\varsigma,1+\varsigma)$. Both lie in $2\Z_2\times2\Z_2$, because $\varsigma$ is odd, and their determinant is $(1+\varsigma)^2-(1-\varsigma)^2=4\varsigma$. So they span $2\Z_2\times2\Z_2$, which has index $4$ in $\Z_2^2$.
+\item The coefficients of $e_{21}$: the same.
+\item The coefficients of $h$: $(-\varsigma,\varsigma)$ and $(1,1)$. Both lie in $\{(a,a'):a\equiv a'\pmod2\}$, of index $2$, and their determinant is $-2\varsigma$. So they span it.
+\end{itemize}
+Hence $\varepsilon(\wedge^2(M\otimes\Z_2))$ is the set of the pairs $(a\,h+2b\,e_{12}+2c\,e_{21},\ a'h+2b'e_{12}+2c'e_{21})$ with $a\equiv a'\pmod2$. By~\eqref{even-e:S} and (S-a) this is $W_0$, of index $4\cdot4\cdot2=2^5$.
+\end{proof}
+
+\begin{prop}\label{even-p:two}
+Let $u,v\in B_2$ be orthogonal elements of trace $0$ with nonzero norms such that $D'=\nrd u+d\,\nrd v\neq0$; the norms need not lie in $\Z_2$. Put $y_L=u+\varsigma v$ and $y_R=u-\varsigma v$. Let $\Lambda_1,\Lambda_2$ be lattices in $\Q_2^2$, $e=e(\Lambda_1,\Lambda_2)$, and let $m\in\Z$ be the least integer with $2^my_L\in S(\End\Lambda_1)$ and $2^my_R\in S(\End\Lambda_2)$.
+\begin{enumerate}
+\item $\det\bigl(H(\Lambda_1,\Lambda_2)\cap P(u,v)\bigr)\in2^{2m-2e}D'\,\Z_2^\times$.
+\item If $D'$ is fundamental at $2$, then $m\ge0$. So, for $\Lambda_2\subset\Lambda_1$ of index $2$,
+\[
+\det\bigl(H(\Lambda_1,\Lambda_2)\cap P(u,v)\bigr)\in2^{-2}D'\,\Z_2^\times\quad\Longleftrightarrow\quad y_L\in S(\End\Lambda_1)\ \text{and}\ y_R\in S(\End\Lambda_2).
+\]
+\item Let $D'$ be fundamental at $2$, and let $N^L_2(u,v)$ be the number of the lattices $N\in\mathcal L_2$ with $\det(N\cap P(u,v))\in2^{-2}D'\,\Z_2^\times$. By Lemma~\ref{even-l:model}(2) and part~(2), it is the number of the ordered pairs $([\Lambda_1],[\Lambda_2])$ of adjacent vertices with $y_L\in S(\End\Lambda_1)$ and $y_R\in S(\End\Lambda_2)$. For orthogonal $u,w\in B_2$ of trace $0$ with nonzero norms, let $N^R_2(u,w)$ be the number of the ordered pairs $(\OO',\OO'')$ of adjacent maximal orders of $B_2$ with $u-w\in S(\OO')$ and $u+w\in S(\OO'')$; the first condition is the same as $d(w-u)\in S(\OO')$. Both numbers are finite, and
+\[
+N^R_2(u,v\rho)=N^L_2(u,v)\qquad\text{for every }\rho\in\Q_2[u]\text{ of norm }d .
+\]
+\end{enumerate}
+\end{prop}
+
+Computation~\ref{even-c:tests}(2) tests parts~(1) and~(2) and Lemma~\ref{even-l:six}.
+
+\begin{proof}
+First, $\nrd y_L=\nrd y_R=D'$, because $u$ and $v$ are orthogonal of trace $0$. In particular $y_L,y_R\neq0$, so $m$ exists.
+
+(1) For $X,Y\in V_2$ write $X'=\phi(X)$ and $Y'=\phi(Y)$. The proof of Lemma~\ref{lem:splitlocal}(2) gives two identities, $X'\bar Y'-Y'\bar X'=-(u_0+\varsigma v_0)$ and $\bar X'Y'-\bar Y'X'=-(u_0-\varsigma v_0)$, and a formula for $X''=aX'b^{-1}$ and $Y''=aY'b^{-1}$. All three are direct computations and hold for every $p$. Let $\Lambda_1=a\Z_2^2$ and $\Lambda_2=b\Z_2^2$. Then $\phi(H(\Lambda_1,\Lambda_2))=aM_2(\Z_2)b^{-1}$, and $\phi^{-1}(M_2(\Z_2))=M\otimes\Z_2$ by Lemma~\ref{even-l:model}(1). So
+\[
+\varepsilon\bigl(\wedge^2H(\Lambda_1,\Lambda_2)\bigr)=\frac{\det a}{\det b}\,(\Ad a\times\Ad b)\bigl(\varepsilon(\wedge^2(M\otimes\Z_2))\bigr),
+\]
+where $\Ad a$ is the map $x\mapsto axa^{-1}$. The map $\Ad a$ carries $S(M_2(\Z_2))$ onto $S(\End\Lambda_1)$ and keeps the norm, and similarly for $b$. So Lemma~\ref{even-l:six} gives
+\[
+\varepsilon\bigl(\wedge^2H(\Lambda_1,\Lambda_2)\bigr)=2^{-e}\,W(\Lambda_1,\Lambda_2),
+\]
+where
+\[
+W(\Lambda_1,\Lambda_2)=\{(x,y)\in S(\End\Lambda_1)\times S(\End\Lambda_2):\ \nrd x\equiv\nrd y\pmod2\}.
+\]
+Now we argue as in Section~\ref{sec:hecke}. Let $X,Y$ be a basis of $H\cap P$, where $H=H(\Lambda_1,\Lambda_2)$ and $P=P(u,v)$. It is part of a basis of $H$, so $X\wedge Y$ is part of a basis of $\wedge^2H$. We have $X\wedge Y=c\,(u+\sqrt d\,v)$ with $c\in\Q_2^\times$, and $\det(H\cap P)=c^2D'$. So $2^ec\,(y_L,y_R)$ is part of a basis of $W(\Lambda_1,\Lambda_2)$.
+
+On the other hand, $2^m(y_L,y_R)$ lies in $W(\Lambda_1,\Lambda_2)$. Its two components lie in $S(\End\Lambda_1)$ and $S(\End\Lambda_2)$ by the choice of $m$, and they have the same norm $4^mD'$. And $2^{m-1}(y_L,y_R)$ does not lie in it, by the minimality of $m$. So $2^m(y_L,y_R)$ is not in $2W(\Lambda_1,\Lambda_2)$, and it is part of a basis. Hence $2^ec\in2^m\Z_2^\times$, and $\det(H\cap P)=c^2D'\in2^{2m-2e}D'\,\Z_2^\times$. This needs no hypothesis on $D'$; the equality of the two norms takes the place of the use of $D'\notin p^2\Z_p$.
+
+(2) Suppose $m\le-1$. Then $y_L/2\in S(\End\Lambda_1)$, since this is a $\Z_2$-module. By (S-a), $D'/4=\nrd(y_L/2)$ then lies in $4\Z_2$ or is $\equiv3\pmod4$. But $D'$ is fundamental at $2$, in the sense of the paragraph before Lemma~\ref{lem:wedge}: $D'\equiv3\pmod4$, or $D'\in4\Z_2$ with $D'/4\equiv1,2\pmod4$. Neither is possible: if $D'\equiv3\pmod4$, then $D'/4\notin\Z_2$; and if $D'/4\equiv1,2\pmod4$, then $D'/4$ is neither in $4\Z_2$ nor $\equiv3\pmod4$. So $m\ge0$. For $e=1$, part~(1) gives $\det(H\cap P)\in2^{2m-2}D'\Z_2^\times$, and this lies in $2^{-2}D'\Z_2^\times$ exactly when $m=0$, that is, when $y_L\in S(\End\Lambda_1)$ and $y_R\in S(\End\Lambda_2)$.
+
+(3) The first description is Lemma~\ref{even-l:model}(2) with part~(2). The rest is the proof of Lemma~\ref{lem:splitlocal}(3), with $S(\cdot)$ in place of the orders; there we have $p=2$.
+\begin{itemize}
+\item \emph{Finiteness of $N^R_2(u,w)$.} Let $(\OO',\OO'')$ be a pair counted in $N^R_2(u,w)$, with $\OO''=\End(\Lambda_1)$, $\OO'=\End(\Lambda_2)$ and $\Lambda_2\subset\Lambda_1$ of index $2$. Then $2\OO'\subset\OO''$. Since $S(\OO')\subset\OO'$ and $S(\OO'')\subset\OO''$, the order $\OO''$ contains $2(u+w)+2(u-w)=4u$ and $2(u+w)-2(u-w)=4w$. These are two anticommuting elements of trace $0$ with nonzero norms (if such a pair exists they lie in $\OO''$, so their norms are integral); with $1$ and their product they span an order of rank four, which lies in only finitely many maximal orders.
+\item \emph{The case $\rho=\varsigma$.} We have $u+\varsigma v=y_L$ and $u-\varsigma v=y_R$. So the pairs counted in $N^R_2(u,\varsigma v)$ are the pairs $(\End(\Lambda_2),\End(\Lambda_1))$ for the pairs of vertices counted in $N^L_2(u,v)$. The two numbers are equal, and $N^L_2(u,v)$ is finite.
+\item \emph{Another $\rho$.} The element $\rho/\varsigma$ has norm $1$, so $\rho=\varsigma\,\bar\kappa/\kappa$ with $\kappa\in\Q_2[u]^\times$, by Hilbert's Theorem~90 for the algebra $\Q_2[u]$. Then $\kappa(\varsigma v)\kappa^{-1}=v\rho$ and $\kappa u\kappa^{-1}=u$. Conjugation by $\kappa$ carries maximal orders to maximal orders, keeps adjacency, and satisfies $\kappa S(\OO)\kappa^{-1}=S(\kappa\OO\kappa^{-1})$. So it maps the pairs counted in $N^R_2(u,\varsigma v)$ onto those counted in $N^R_2(u,v\rho)$.
+\end{itemize}
+\end{proof}
+
+\begin{rem}\label{even-r:endform}
+The statement of Lemma~\ref{lem:splitlocal}(2) with $\End(\Lambda_i)$ is false at $p=2$, even for $D'$ fundamental at $2$. Here is an example.
+\begin{itemize}
+\item Take
+\[
+y_L=\begin{pmatrix}1&1\\-4&-1\end{pmatrix},\qquad y_R=\begin{pmatrix}1&2\\-2&-1\end{pmatrix},\qquad u=\frac{y_L+y_R}2,\qquad v=\frac{y_L-y_R}{2\varsigma}.
+\]
+Both $y$ have determinant $3$, so $u$ and $v$ are orthogonal of trace $0$. Their norms are $\nrd u=7/2$ and $\nrd v=-1/(2d)$, so $D'=3$, which is fundamental at $2$.
+\item Take $\Lambda_1=\Z_2^2$ and $\Lambda_2=2\Z_2\oplus\Z_2$, so that $e=1$.
+\item Then $y_L\in\End(\Lambda_1)=M_2(\Z_2)$, and $y_R\in\End(\Lambda_2)$, since its upper right entry is even. But $y_L\notin S(\End\Lambda_1)$, since its upper right entry is odd; nor is $y_R$ in $S(\End\Lambda_2)$, since $\Lambda_2=b\Z_2^2$ and $b^{-1}y_Rb=y_L$ for $b=\bigl(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\bigr)$. And $2y_L\in S(\End\Lambda_1)$, $2y_R\in S(\End\Lambda_2)$. So $m=1$, and by Proposition~\ref{even-p:two}(1) the determinant of $H(\Lambda_1,\Lambda_2)\cap P(u,v)$ is a unit times $3$, not $3/4$.
+\item A direct computation confirms this. In the coordinates $\alpha,\beta$ of $\alpha v+\beta(uv-\nrd v)$, the lattice $H\cap P$ has the basis $(-\frac12,\frac12)$, $(2,0)$, of determinant $-1$. The Gram matrix of $\bil$ in the basis $v,\ uv-\nrd v$ has determinant $4\nrd(v)^2D'=3/d^2$. So $\det(H\cap P)=3/d^2$.
+\item Here $A_0=d^2\nrd v=-d/2$ and $A_1=d\nrd u=7d/2$ have $v_2=-1$. Lemma~\ref{lem:splitlocal}(2) and Proposition~\ref{even-p:two} allow this, and so does Theorem~\ref{even-t:even} at $n=2$, where $A_0\in\frac12\Z$.
+\end{itemize}
+So with $\End(\Lambda_i)$ the count $N^L_2$ would include pairs whose lattices do not have the determinant $D/n^2$. In Computation~\ref{even-c:tests}(2) the $\End$ form fails at $18{,}866$ of $20{,}000$ samples.
+\end{rem}
+
+\subsubsection{The proof of Theorem~\ref{even-t:even}}\label{even-s:proof}
+
+For odd $n$ there is nothing to prove. Let $2\mid n$, so $d\equiv1\pmod8$, and write $n=2n'$ with $n'$ odd. We go through the proof in Section~\ref{sec:hecke} and in the proofs of Lemmas~\ref{lem:splitweights} and~\ref{lem:splitlocal}. At each place where the proof uses that $n$, or a prime $p\mid n$, is odd, we give the argument for $p=2$. Everything else is used as it stands.
+
+\emph{1. The similitude: Lemma~\ref{lem:splitweights} for $n$.} The lemma is stated for odd prime factors. Its proof uses that $p$ is odd at four places.
+\begin{itemize}
+\item[(a)] In~(1), $(d,p)_v=1$ at every place $v$. For $p=2$: at the place $2$ because $d\equiv1\pmod8$ is a square in $\Q_2$; at the odd primes $\ell\neq d$ because $d$ and $2$ are units there; at $\infty$ because $d>0$; and at $d$ by the product formula. So $2$, and hence $n$, is a norm from $\Kf$. The rest of~(1), and (S1) and~(S2), are unchanged; (S2) uses only that $n$ is a norm from $\Kf$. At $\ell=2$ both hold trivially, since $\chi_2$ is identically $1$; and the step of the proof of~(S1) that uses Hilbert's Theorem~90 applies there as well, since $\Kf\otimes\Q_2=\Q_2\times\Q_2$.
+\item[(b)] The local similitude at $d$: $n=a^2$ with $a\in\Z_d^\times$, because every prime factor $p$ of $n$ has $\chi(p)=1$. For $p=2$ this holds because $d\equiv1\pmod8$. The primes $\ell\nmid dn$ are odd, and there the local similitudes are as in Section~\ref{sec:hecke}.
+\item[(c)] In~(2), at $p\mid n$, the model $(M_2(\Q_p),\det)$ of Lemma~\ref{lem:splitlocal}(1), and the similitudes $z\mapsto az$ of $M_p$ onto itself with $a\in\GL_2(\Z_p)$. For $p=2$ the model is Lemma~\ref{even-l:model}(1).
+\item[(d)] In~(3), $\chi_p=(d,\cdot)_p$ is trivial for $p\mid n$ because $d$ is a square in $\Q_p$. This holds at $p=2$.
+\end{itemize}
+With these, the proof gives Lemma~\ref{lem:splitweights} for every extended Hecke index $n$, and so the statements (L1) to~(L4) of Section~\ref{sec:hecke}. At $p=2$ the set $\mathcal L_2$ of~(L2), defined with $(L',n\,q)$, is the set of Lemma~\ref{even-l:model}(2) with $c=n\in2\Z_2^\times$.
+
+\emph{2. The statements (P1) to (P3) at $p=2$.} At $p=2$ we use the following, with $S(\cdot)$ in place of the orders.
+\begin{itemize}
+\item[(P1)$_2$] Let $u,v\in B_2$ be orthogonal of trace $0$, with nonzero norms and $\nrd u+d\,\nrd v=D$. The set of the $L'\in\mathcal L_2$ with $\det(L'\cap P(u,v))\in(D/4)\,\Z_2^\times$ is finite; $N^L_2(u,v)$ denotes its number of elements.
+\item[(P2)$_2$] For orthogonal $u,w\in B_2$ of trace $0$ with nonzero norms and $\nrd u+\nrd w=D$, let $N^R_2(u,w)$ be the number of the ordered pairs $(\OO',\OO'')$ of adjacent maximal orders of $B_2$ with $d(w-u)\in S(\OO')$ and $u+w\in S(\OO'')$. It is finite.
+\item[(P3)$_2$] For $u,v$ as in~(P1)$_2$ and every $\rho\in\Q_2[u]$ of norm $d$: $N^R_2(u,v\rho)=N^L_2(u,v)$.
+\end{itemize}
+These are Proposition~\ref{even-p:two}(3) with $D'=D$, which is fundamental at $2$ because $-D$ is a fundamental discriminant. Note that $(D/n^2)\Z_2^\times=(D/4)\Z_2^\times$, since $n'$ is odd. At the odd primes $p\mid n$, (P1) to~(P3) are as in Section~\ref{sec:hecke}.
+
+\emph{3. Lemma~\ref{lem:orbitsumn}.} Parts~(2) and~(3) and their proofs do not use that $n$ is odd. Part~(2) uses the similitude $\tau$ of~1 and Witt's theorem; part~(3) uses the sets $S(\OO')$ and $S(\OO'')$ as defined. In the proof of part~(1) the proof uses that $n$ is odd once: ``At the prime $2$ we have $\OO''_2=\OO_{t,2}$, because $n$ is odd''. From this it gets $c\equiv2D\pmod{4\Z_2}$ and $nA_0\in\Z$. For $2\mid n$ we argue as follows.
+\begin{itemize}
+\item Let $t$, $\OO''\in\mathcal N_n(\OO_t)$ and $y_1,y_2$ be a term of $R^{(n)}(c)$. The argument gives $n\OO''\subset\OO_t$ and $nc=\trd(ny_1\bar y_2)\in\Z$ for every $n$.
+\item At $2$ the orders $\OO''_2$ and $\OO_{t,2}$ are adjacent, so $2\OO''_2\subset\OO_{t,2}$. Hence $2y_1\in2\Z_2+4\OO''_2\subset\Z_2+2\OO_{t,2}$, and $2y_1$ has trace $0$, so $2y_1\in S(\OO_{t,2})$. Also $y_2\in S_t\subset S(\OO_{t,2})$.
+\item By (S-b), $2c=\trd(2y_1\,\bar y_2)\equiv2\,\nrd(2y_1)\,\nrd(y_2)=8d^2D^2\equiv0\pmod4$. So $c\in2\Z_2$, and $nc\in4\Z_2$.
+\item Since also $2dnD\in4\Z$, the integer $nc+2dnD$ lies in $4\Z_2$, hence in $4\Z$. So $A_0=(c+2dD)/4$ satisfies $nA_0\in\Z$, and $c=2A_0-2A_1$.
+\end{itemize}
+The rest of the proof of~(1) does not use that $n$ is odd: the bound $|c|\le2dD$, and the case of equality, where $y_1/2\in\OO''\otimes\Z_d=\OO_t\otimes\Z_d$ because $d\nmid n$. So Lemma~\ref{lem:orbitsumn} holds for $n$.
+
+\emph{4. Lemma~\ref{lem:localproductn}.}
+\begin{itemize}
+\item The remark before the lemma concerns the primes $\ell\nmid n$, $\ell\neq r$. For $2\mid n$ these are odd. There $A_0,A_1\in\Z_\ell$, because $A_0\in\frac1n\Z$.
+\item In the proof of~(1), at $p\mid n$ the condition is that of~(P1), for a lattice of $\mathcal L_p$, by~(L2). At $p=2$ it is the condition of~(P1)$_2$. There is no weight at $2$, by~(L4).
+\item In the proof of~(2), at $p\mid n$ the conditions $y_2\in S(\OO')$ and $y_1\in S(\OO'')$ say $y_2\in\OO'_p$ and $y_1\in\OO''_p$, ``because $p$ is odd''. At $p=2$ they say $d(w-u)\in S(\OO'_2)$ and $u+w\in S(\OO''_2)$. These are the conditions of~(P2)$_2$.
+\item The sign \eqref{eq:signorder} at $p\mid n$ is $\chiq d(p)^{\delta}=1$. Equation~\eqref{eq:signorder} is stated for every prime $p\neq d,r$, so also for $p=2$; it uses that $\chi_2$ is trivial on $\Z_2^\times$, and $\chiq d(2)=1$.
+\item The finiteness at $p=2$ is in Proposition~\ref{even-p:two}(3).
+\end{itemize}
+So Lemma~\ref{lem:localproductn} holds for $n$, with the numbers $N^L_2$ and $N^R_2$ of~(P1)$_2$ and~(P2)$_2$ at $p=2$.
+
+\emph{5. The proof of Theorem~\ref{thm:heckeorbits}.}
+\begin{itemize}
+\item The statements $(\mathrm T_\ell)$ and $(\mathrm V_\ell)$ are used only at the primes $\ell\nmid nr$. For $2\mid n$ these are odd, so $(\mathrm T_2)$ is not used. At the primes $p\mid n$ the proof uses (P3), and at $p=2$ we use (P3)$_2$.
+\item Lemma~\ref{lem:brauer} is stated for all $A_0,A_1\in\Q^\times$. Lemma~\ref{lem:atr} is used at $r$, where $A_0,A_1\in\Z_r$ because $r\nmid n$.
+\item In case~(a), $(d,\mathfrak q)_p=1$ for $p\mid n$ because $d$ is a square in $\Q_p$; for $p=2$ because $d\equiv1\pmod8$. Hilbert's reciprocity law then gives $\prod_{\ell\nmid nr}(d,\mathfrak q)_\ell=1$ as in Section~\ref{sec:hecke}.
+\item In case~(b), the place $\ell_0$ with $(d,A_1)_{\ell_0}=-1$ is not $2$, since $d$ is a square in $\Q_2$. As in Section~\ref{sec:hecke}, $\chiq d(\ell_0)=-1$, so $\ell_0\nmid n$.
+\item Case~(c) and the last step at $r$ do not involve $n$.
+\end{itemize}
+This proves \eqref{eq:heckeone} for $n$, and with Lemma~\ref{lem:orbitsumn}(1) both parts of the theorem. \qed
+
+\subsubsection{Tests}\label{even-s:tests}
+
+\begin{comp}\label{even-c:tests}
+\leavevmode
+\begin{enumerate}
+\item Computation~\ref{comp:hecke}(4) is Theorem~\ref{even-t:even} at $n=2$. It was run with an implementation written independently. The runs used the orders $\OO''$ as the right orders of the left ideals of norm $2$, and computed the lattices $S(\OO'')$ from their definition, as $(\Z+2\OO'')$ meet the trace-zero space. At $(d,r)=(17,13)$, $(17,19)$, $(41,5)$ and $(17,67)$ there was no failure at $4{,}648{,}812$ pairs, $12{,}938$ of them nonzero. These runs were made before this proof, and no prediction was frozen for them.
+\item Proposition~\ref{even-p:two}(1),(2) and Lemma~\ref{even-l:six} were tested with a program in exact rational arithmetic, as Computation~\ref{comp:splitlocal} does at odd $p$. The predictions were fixed before the program was written.
+\begin{itemize}
+\item The data: $\varsigma$ is a quotient of odd integers and $d=\varsigma^2$. The matrices $u,v$ are rational and orthogonal of trace $0$; for half of the samples $D'$ is fundamental at $2$. For half of the samples $\Lambda_2\subset\Lambda_1$ has index $2$; for the others the two lattices are drawn independently.
+\item The program computes $H\cap P$ in the basis $v$, $uv-\nrd v$ from the definitions, and the determinant of $\bil$ on it.
+\item In the main run, of $20{,}000$ samples, every prediction held:
+\begin{itemize}
+\item the six images of Lemma~\ref{even-l:six} lie in $W_0$, with a $6\times6$ determinant of valuation $5$; this was checked at one odd rational value of $\varsigma$ drawn for the run, and at $200$ random pairs of vectors, while the lemma holds for every odd $\varsigma\in\Z_2^\times$;
+\item part~(1) held at all samples, with $m$ between $-3$ and $16$ and $e$ between $-12$ and $12$;
+\item $m\ge0$ held at all $10{,}000$ samples with $D'$ fundamental;
+\item part~(2) held at all $5{,}000$ samples of index $2$ with $D'$ fundamental. At $376$ of these, $y_L$ and $y_R$ lie in the lattices $S(\cdot)$.
+\end{itemize}
+\item Two counts are recorded that are not in the prediction. At the $611$ samples with $D'$ fundamental and $e=1$ whose two lattices were drawn independently, so that $\Lambda_2$ need not lie in $\Lambda_1$, the equivalence of part~(2), with $e=1$ in place of the index $2$, held with no failure. And $m<0$ occurred at $79$ samples; all of them have $D'$ not fundamental, since $m\ge0$ held at every fundamental sample.
+\item The control, the $\End$ form of the odd-$p$ lemma, fails at $18{,}866$ samples.
+\item A smaller run of $200$ samples gave the same verdicts.
+\item The test does not concern the weights of Lemma~\ref{lem:splitweights}.
+\end{itemize}
+\end{enumerate}
+These runs are not part of the package.
+\end{comp}
+
+\subsubsection{Inputs}\label{even-s:used}
+
+\begin{itemize}
+\item Section~\ref{sec:hecke}: the definitions; Lemmas~\ref{lem:orbitsumn} and~\ref{lem:localproductn} with their proofs; the proofs of Theorem~\ref{thm:heckeorbits} and of Corollary~\ref{cor:heckecount}. Their proofs in Section~\ref{sec:hecke} use Theorem~\ref{thm:signrule} and the lemmas named there.
+\item Lemma~\ref{lem:splitweights} (proved using Theorem~\ref{thm:signrule}, the Hasse norm theorem and the Hasse--Schilling norm theorem; its proof uses Lemma~\ref{lem:weight}(2)) and Lemma~\ref{lem:splitlocal} (proved), with their proofs, read at $p=2$ as in Sections~\ref{even-s:two} and~\ref{even-s:proof}.
+\item Sections~\ref{sec:localsets}, \ref{sec:reduction} and~\ref{sec:Td}: the definitions of $X\wedge Y$, of $P(u,v)$ and of ``fundamental at $p$''; \eqref{eq:planecoord}, \eqref{eq:weightproduct}, \eqref{eq:weightinv} and \eqref{eq:signorder}; the argument of Lemma~\ref{lem:wedge}(1); Lemmas~\ref{lem:orbitsum}, \ref{lem:brauer}, \ref{lem:atr}, \ref{lem:localsets} and~\ref{lem:localproduct}; and Propositions~\ref{prop:Tp}, \ref{prop:Tdgeneric} and~\ref{prop:Td}, for the statements $(\mathrm T_\ell)$ and $(\mathrm V_\ell)$ at the primes $\ell\nmid nr$.
+\item For Remark~\ref{even-r:even}(2) only: Proposition~\ref{prop:nthsides}(1),(2), whose proof uses Lemma~\ref{lem:eisvanish}, and Corollary~\ref{cor:nthanswer}.
+\end{itemize}
+
+\subsubsection{Scope}\label{even-s:scope}
+
+Not covered here:
+\begin{itemize}
+\item the integers $n$ that are not squarefree;
+\item the prime $2$ when $d\equiv5\pmod8$, which is inert in $\Kf$ (the odd inert primes are treated in Section~\ref{sec:heckeinert});
+\item a formula for the numbers $N^L_2(u,v)$ in terms of $A_0$ and $A_1$; Remark~\ref{rem:hecke}(2) says the same for odd $p$.
+\end{itemize}

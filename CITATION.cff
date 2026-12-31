@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper and include the edition number when referring to the computations."
+title: "Sublattice counts on quaternary theta kernels and central values of base-change L-functions"
+type: software
+authors:
+  - name: "bigjokker"
+version: "0.2.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A weighted relation among theta series of quaternary lattices can have nonzero rank-two sublattice counts. The reference studies the signed product formula on a base-change line, its normalization and conductor corrections. A companion article derives a formula for saturated planes and works through four lattices of determinant 605. The package includes exact finite tests and SageMath programs. The author used AI assistance. Review has been internal."
+keywords:
+  - "quaternary lattices"
+  - "theta series"
+  - "quaternion orders"
+  - "central L-values"
+  - "base change"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "Sublattice counts on quaternary theta kernels and central values of base-change L-functions"
+  year: 2026
+  version: "0.2.0"
+  notes: "Research preprint, reference edition, 31 December 2026. Companion article by the same author, A signed product formula for plane counts in quaternary theta kernels."

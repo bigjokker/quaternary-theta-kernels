@@ -1,0 +1,258 @@
+\subsection{Plane counts on the lines of the forms with character}\label{sec:plaincounts}
+
+Let $g$ be a newform of weight $2$, level $dr$ and character $\chi$, as in Section~\ref{sec:plainnorm}. By Corollary~\ref{cor:plainlines}(2) the line of $\BC(g)$ is spanned by $\gamma(g)$. We write
+\[
+B_g(D)=\Bv{\gamma(g)}{D}=\sum_i\frac{\gamma_{L_i}(g)\,\ND{D}(L_i)}{|\Aut L_i|}\qquad(D\ge1)
+\]
+for the counts on this line, and $B_1(D)=\sum_i\ND{D}(L_i)/|\Aut L_i|$. We write $\Lfun gs=\sum_na_n(g)n^{-s}$ and, for a fundamental discriminant $-D<0$ prime to $dr$, $\Lfun{g\otimes\chiq{-D}}{s}=\sum_na_n(g)\chiq{-D}(n)n^{-s}$; both are continued to $s=1$, the centre of their functional equations. Put
+\[
+X_g(D)=\Lfun g1\,\Lfun{g\otimes\chiq{-D}}{1}.
+\]
+
+\begin{prop}\label{prop:plaincounts}\leavevmode
+\begin{enumerate}
+\item For every $D\ge1$,
+\[
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\theta_{L_i}=\frac{B_1(D)}{M}\,\Theta_1+\sum_gB_g(D)\,g ,
+\]
+where $g$ runs over the newforms of level $dr$ with character $\chi$. So $B_g(D)$ is the coefficient of $g$ in the theta series of the genus weighted by the plane counts, and
+\[
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle\theta_{L_i},g\rangle_{dr}=B_g(D)\,\langle g,g\rangle_{dr} .
+\]
+\item $B_{\bar g}(D)=\overline{B_g(D)}=\epsilon_g\,B_g(D)$ for every $D$.
+\item If $\Lfun g1=0$, then $B_g(D)=0$ for every $D$. For every admissible $D$ (Definition~\ref{defn:admissible}),
+\[
+B_g(D)\neq0\iff X_g(D)\neq0 .
+\]
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:plaincounts} uses Corollary~\ref{cor:plainlines} and, for~(3), Theorems~\ref{thm:vanish} and~\ref{thm:admissible}.
+
+\begin{proof}
+(1) is Corollary~\ref{cor:plainlines}(4) for the function $v(L)=\ND{D}(L)$: here $\ip v1=B_1(D)$ and $\ip v{\gamma(g)}=B_g(D)$. The second formula follows, because $\Theta_1$ and the newforms other than $g$ are orthogonal to $g$ (proof of Corollary~\ref{cor:plainlines}(4)).
+
+(2) The numbers $\ND{D}(L_i)$ are real, and $\gamma(\bar g)=\overline{\gamma(g)}=\epsilon_g\gamma(g)$ by Corollary~\ref{cor:plainlines}(2).
+
+(3) Let $F=\BC(g)$, and let $\pi$ be the automorphic representation of $\GL_2(\A)$ of $g$; its contragredient $\pi\otimes\chi$ is that of $\bar g$. The $L$-function of $F$ is the product of those of $\pi$ and $\pi\otimes\chi$, so $\Lfun F{\frac12}=\Lfun g1\Lfun{\bar g}1=|\Lfun g1|^2$. For $D$ prime to $dr$ the twists of $g$ and $\bar g$ by $\chiq{-D}$ are newforms, so in the same way $\Lfun{F\otimes\chiq{-D}}{\frac12}=|\Lfun{g\otimes\chiq{-D}}{1}|^2$. The line of $F$ is $\C\gamma(g)$. Now apply Theorem~\ref{thm:vanish} and Theorem~\ref{thm:admissible} to $v=\gamma(g)$.
+\end{proof}
+
+Proposition~\ref{prop:plaincounts}(3) says when the count on the line of $\BC(g)$ vanishes. Theorem~\ref{thm:plaincounts} below gives its value, for odd and for even $D$. We first determine the number $\epsilon_g$ of Lemma~\ref{lem:globalplain}(3).
+
+\begin{lem}[the number $\epsilon_g$ and the root number]\label{lem:rootnumber}
+Let $g|W_{dr}$ be the function $\tau\mapsto(dr)^{-1}\tau^{-2}\,g\bigl(-1/(dr\tau)\bigr)$ on $\Hh$, and put
+\[
+w_g=\frac{a_r(g)\,\overline{a_d(g)}}{\sqrt d} .
+\]
+\begin{enumerate}
+\item $\epsilon_g=\overline{a_d(g)}/a_d(g)$. Hence $\gamma(g)/a_d(g)$ is a real vector.
+\item Let $E_w^{(r)}\Phi(x)=\sum_{b\bmod r}\Phi\bigl(x\,(n(b)w)_r\bigr)$ for a function $\Phi$ on $\SL_2(\Q)\backslash\SL_2(\A)$ that is invariant on the right under $K_{0,r}$; this is the operator $E_w$ of Lemma~\ref{lem:heckechi} for $p=r$ and $\epsilon=1$, by~\eqref{eq:cosetsum}. Then $E_w^{(r)}g_\A=-g_\A$.
+\item $g|W_{dr}=-w_g\,\bar g$.
+\item $\Lfun g1=w_g\,\overline{\Lfun g1}$, and $w_g^2=\epsilon_g$.
+\item Let $-D<0$ be a fundamental discriminant with $\gcd(D,dr)=1$. Then $\Lfun{g\otimes\chiq{-D}}{1}=-\chiq{-D}(r)\,w_g\,\overline{\Lfun{g\otimes\chiq{-D}}{1}}$.
+\end{enumerate}
+\end{lem}
+
+The proof of Lemma~\ref{lem:rootnumber} uses \cite[Thm.~2.1, p.~225, with the operators $W_Q$ of p.~223 and the statements on newforms of p.~224]{AtkinLi1978}, for~(5) the statement on twists of \cite[p.~228]{AtkinLi1978} (also \cite[Thm.~8, p.~306]{Li1975}), and Lemmas~\ref{lem:globalplain} and~\ref{lem:rinfty}. Parts~(2) to~(5) have been read by two referees and part~(1) by one, against the printed pages of \cite{AtkinLi1978}. The numbers $\sqrt d/a_d(g)$ and $-w_g$ are the pseudo-eigenvalues of $W_d$ and $W_{dr}$ at $g$ in the sense of \cite{AtkinLi1978}; they are not the numbers $\lambda_d(f)$ of Theorem~\ref{thm:allnewforms}.
+
+\begin{proof}
+We write $E_w^{(d)}$ for the operator $E_w$ of Lemma~\ref{lem:globalplain}, so that $J=d^{-1/2}E_w^{(d)}$.
+
+\emph{(1).} Let $W_d=\left(\begin{smallmatrix}dx_1&x_2\\drx_3&dx_4\end{smallmatrix}\right)$ with integers $x_j$, determinant $d$, $x_2\equiv1\pmod d$ and $x_1\equiv1\pmod r$. By \cite[pp.~223--224 and Thm.~2.1]{AtkinLi1978}, $g|W_d=\mathfrak g(\chi)\,a_d(g)^{-1}\,G$ for a newform $G$ of level $dr$, where $\mathfrak g(\chi)=\sum_{c\bmod d}\chi(c)e(c/d)=\sqrt d$. We have $W_d=\beta'\,\mathrm{diag}(d,1)$ with $\beta'=\left(\begin{smallmatrix}x_1&x_2\\rx_3&dx_4\end{smallmatrix}\right)\in\SL_2(\Z)$. Let $\beta_b\in\SL_2(\Z)$ be as in the proof of Lemma~\ref{lem:globalplain}(3); so $\beta_0\equiv w\pmod d$ and $\beta_0\equiv1\pmod r$. Then $\beta'\equiv n(-x_1)w\pmod d$ and $\beta'\equiv n(x_2)\pmod r$, so $\beta'\beta_0\equiv-n(-x_1)\pmod d$ and $\beta'\beta_0\equiv n(x_2)\pmod r$. Hence $\beta'\beta_0\in\Gamma_0(dr)$, with lower right entry $\equiv-1\pmod d$, and $g|\beta'\beta_0=\chi(-1)g=g$. So $g|\beta_0^{-1}=g|\beta'$, and
+\[
+(g|\beta_0^{-1})(\tau)=d^{-1}\,(g|W_d)(\tau/d)=\frac{1}{\sqrt d\,a_d(g)}\,G(\tau/d).
+\]
+For $b\bmod d$ choose $b_0\in\Z$ with $b_0\equiv b\pmod d$ and $b_0\equiv0\pmod r$; we may take $\beta_b=n(b_0)\beta_0$, because the form $F_\Phi=\sum_bg|\beta_b^{-1}$ of that proof does not depend on the choice of the $\beta_b$. Then
+\[
+F_\Phi=\sum_{b\bmod d}(g|\beta_0^{-1})(\tau-b_0)=\frac{\sqrt d}{a_d(g)}\sum_{n\equiv0\,(d)}a_n(G)\,e(n\tau/d)=\frac{\sqrt d\,a_d(G)}{a_d(g)}\,G .
+\]
+By that proof, $F_\Phi=c'\bar g$ with $c'=\sqrt d\,\epsilon_g\neq0$. So $G=\bar g$, $c'=\sqrt d\,\overline{a_d(g)}/a_d(g)$, and $\epsilon_g=\overline{a_d(g)}/a_d(g)$. By Corollary~\ref{cor:plainlines}(2), $\overline{\gamma(g)}=\epsilon_g\gamma(g)$, so $\gamma(g)/a_d(g)$ is real.
+
+\emph{(2).} By the proof of Theorem~\ref{thm:plainnorm}, $g_\A$ is the restriction to $\SL_2(\A)$ of $\xi=\otimes_v\xi_v$, and $\xi_r$ lies on the line $M(\pi_r)$ of the vectors fixed by $I$ in one constituent $\pi_r$ of the restriction of $\sigma_r$ to $\SL_2(\Q_r)$. The map that sends $\xi'\in M(\pi_r)$ to the restriction of $\xi'\otimes\bigotimes_{v\neq r}\xi_v$ commutes with the operators of Lemma~\ref{lem:heckechi} at $r$. By the proof of Lemma~\ref{lem:rinfty}, $E_w=-1$ on $M(\pi_r)$.
+
+\emph{(3).} By \cite[pp.~223--224]{AtkinLi1978}, $g|W_{dr}=c''G'$ for a newform $G'$ of level $dr$ and a number $c''$; the matrix $\left(\begin{smallmatrix}0&-1\\dr&0\end{smallmatrix}\right)$ of our $W_{dr}$ changes $g|W_{dr}$ only by the factor $\chi(-1)=1$, against a matrix of the kind used there \cite[Prop.~1.1, p.~223]{AtkinLi1978}. By (2) and Lemma~\ref{lem:globalplain}(3), $E_w^{(d)}E_w^{(r)}g_\A=-\sqrt d\,\epsilon_g\,\bar g_\A$. On the other hand, for $b''\in\Z$ the matrix $n(b'')w\in\SL_2(\Z)$ is congruent to $n(b)w$ modulo $d$ and to $n(b')w$ modulo $r$ when $b''\equiv b\pmod d$ and $b''\equiv b'\pmod r$. So, as in the proof of Lemma~\ref{lem:globalplain}(3), $E_w^{(d)}E_w^{(r)}g_\A=F_\A$ with
+\begin{gather*}
+F=\sum_{b''\bmod dr}g|(n(b'')w)^{-1}=\sum_{b''\bmod dr}g^\sharp(\tau-b''),\\
+g^\sharp(\tau)=\tau^{-2}g(-1/\tau)=(dr)^{-1}c''\,G'\bigl(\tfrac{\tau}{dr}\bigr).
+\end{gather*}
+Hence $F=c''\,a_{dr}(G')\,G'$. Comparing, $G'=\bar g$ and $c''\,\overline{a_d(g)}\,a_r(g)=-\sqrt d\,\epsilon_g$; recall $a_r(g)=\pm1$. With (1), $c''=-\sqrt d/(a_d(g)a_r(g))=-w_g$.
+
+\emph{(4).} By (3), $g(i/(dr\,y))=w_g\,dr\,y^2\,\bar g(iy)$ for $y>0$. So the Mellin transform of $y\mapsto g(iy)$ gives, in the usual way,
+\[
+(2\pi)^{-s}\Gamma(s)\Lfun gs=w_g\,(dr)^{1-s}(2\pi)^{s-2}\Gamma(2-s)\,\Lfun{\bar g}{2-s},
+\]
+and $\Lfun{\bar g}1=\overline{\Lfun g1}$. At $s=1$ this is the first claim. Finally $w_g^2=\overline{a_d(g)}^{\,2}/d=\overline{a_d(g)}/a_d(g)$.
+
+\emph{(5).} By \cite[p.~228]{AtkinLi1978}, since $\chiq{-D}$ is primitive of conductor $D$ prime to $dr$, the form $G=\sum_na_n(g)\chiq{-D}(n)e(n\tau)$ is a newform of level $drD^2$ with character $\chi\chiq{-D}^2$, and $G|W_{drD^2}=\lambda'\,\bar G$ with
+\[
+\lambda'=(-w_g)\,\chiq{-D}(-dr)\,\chi(D)\,\frac{\mathfrak g(\chiq{-D})}{\mathfrak g(\chiq{-D})}=w_g\,\chiq{-D}(d)\,\chi(D)\,\chiq{-D}(r) ;
+\]
+here $-w_g$ is the number of~(3), $\chiq{-D}(-1)=-1$, and the matrix $\left(\begin{smallmatrix}0&-1\\drD^2&0\end{smallmatrix}\right)$ changes $G|W_{drD^2}$ only by the factor $(\chi\chiq{-D}^2)(-1)=1$, as in~(3) \cite[Prop.~1.1, p.~223]{AtkinLi1978}. Since $d\equiv1\pmod4$, $\chiq{-D}(d)=\leg{-D}{d}=\leg Dd=\chi(D)$, so $\lambda'=w_g\,\chiq{-D}(r)$. The computation of~(4), with $G$ and $drD^2$ in the place of $g$ and $dr$, gives $\Lfun G1=-\lambda'\,\overline{\Lfun G1}$, and $\Lfun G1=\Lfun{g\otimes\chiq{-D}}{1}$.
+\end{proof}
+
+\begin{thm}[plane counts on the line of $\BC(g)$]\label{thm:plaincounts}
+Let $-D<0$ be a fundamental discriminant with $\gcd(D,dr)=1$ and $\chiq{-D}(r)=-1$; the admissible $D$ of Definition~\ref{defn:admissible} are the odd ones. Let $g$ be a newform of weight $2$, level $dr$ and character $\chi$.
+\begin{enumerate}
+\item
+\[
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle\theta_{L_i},g\rangle_{dr}=\frac{\sqrt{dD}}{64\,\pi^2}\,\Bigl(\overline{X_g(D)}+\bar\epsilon_g\,X_g(D)\Bigr).
+\]
+\item Moreover $X_g(D)=\epsilon_g\,\overline{X_g(D)}$. Hence
+\[
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle\theta_{L_i},g\rangle_{dr}=\frac{\sqrt{dD}}{32\,\pi^2}\;\overline{X_g(D)},\qquad
+B_g(D)=\frac{\pi\sqrt D}{4\,r\sqrt d}\cdot\frac{\overline{X_g(D)}}{\Lfun{\Ad g}{1}} .
+\]
+In particular $B_g(D)\neq0$ if and only if $X_g(D)\neq0$.
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:plaincounts} uses the following.
+\begin{itemize}
+\item The lemmas of Section~\ref{sec:plainnorm} and Lemma~\ref{lem:rootnumber}.
+\item The Siegel--Weil formula for an anisotropic binary space and $\SL_2$ \cite[Main Thm.~(ii), p.~7]{KudlaRallis1988}, in the form stated in Step~4 of the proof.
+\item Three classical facts on the positive definite binary forms of a fundamental discriminant $-\Delta<0$, with class number $h(-\Delta)$ and with $\varrho_\Delta$ proper automorphisms of each form ($\varrho_\Delta=2$ for $\Delta>4$): the number of representations of $n\ge1$ by the proper classes together is $\varrho_\Delta\sum_{m\mid n}\chiq{-\Delta}(m)$; every genus consists of $h(-\Delta)/2^{t'-1}$ proper classes, where $t'$ is the number of primes dividing $\Delta$; and $\Lfun{\chiq{-\Delta}}{1}=2\pi h(-\Delta)/(\varrho_\Delta\sqrt\Delta)$ \cite[(25.2.17), p.~419]{Voight2021}.
+\item From the theory of quadratic forms: Witt's theorem \cite[42:16, 42:17]{OMeara1963}; the local--global principle for representations of quadratic spaces \cite[66:3]{OMeara1963}; the classification of quadratic spaces over $\Q_p$ by dimension, discriminant and Hasse symbol \cite[63:20]{OMeara1963}, and, for a non-square $\beta\in\Q_p^\times$, the existence of an $\alpha$ with $(\alpha,\beta)_p=-1$ \cite[63:13]{OMeara1963}; the facts that the lattices of a quadratic space over $\Q_p$ on which $q$ is integral and which are maximal with this property are isometric \cite[91:2]{OMeara1963}, and that on an anisotropic space this lattice is the set of the $x$ with $q(x)\in\Z_p$ \cite[91:1]{OMeara1963}; the classification of the unimodular lattices over $\Z_p$ for odd $p$ \cite[92:1]{OMeara1963}; and the fact that an even unimodular lattice over $\Z_2$ of rank $2$ or $4$ is determined up to isometry by its determinant up to squares of units. This follows from \cite[Lemma~3.1 and Thm.~5.1]{AllcockGalMark2020}: such a lattice is an orthogonal sum of copies of the planes with Gram matrices $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$, so in a fixed rank its sign in the sense of that paper, the Kronecker symbol of the determinant at $2$, and its determinant modulo squares of units determine each other.
+\end{itemize}
+For the first binary-form fact, put $F=\Q(\sqrt{-\Delta})$. On the representative ideal $\mathfrak a$ the form is $\mathrm N(x)/\mathrm N(\mathfrak a)$. Its representations of $n$, modulo the $\varrho_\Delta$ units, correspond to integral ideals $(x)\mathfrak a^{-1}$ of norm $n$ in the inverse class. Counting across the proper classes gives $\varrho_\Delta$ times the number of ideals of norm $n$. The split, inert and ramified Euler factors give the divisor sum for every $n$. The second fact is Gauss genus theory: the genera are cosets of the principal genus, and there are $2^{t'-1}$ genera \cite[Satz~145 and Satz~154]{Hecke1923}.
+
+For the anisotropic binary case of 91:1 used below, write the form as a scalar times a quadratic field norm. Integrality of the value is a lower bound on the extension valuation, which defines the unique maximal lattice. The corresponding description at $r$ is \cite[Prop.~13.3.4, p.~205]{Voight2021}. For the odd-prime unimodular classification of 92:1, classify the reductions by dimension and determinant square class and lift a finite-field isometry. Each successive error $p^jE$ is corrected by a matrix $1+p^jX$, since for a symmetric $E$ the equation $X^{\rm t}G+GX=E$ is solved modulo $p$ by $X=G^{-1}E/2$. At $p=2$, an even unimodular $\Z_2$-lattice is determined by its rank and the square class of its determinant \cite[Thm.~5.1]{AllcockGalMark2020}. The second formula of~(2) follows from the first by Proposition~\ref{prop:plaincounts}(1) and Lemma~\ref{lem:petersson}. The constant $1/(4r\sqrt d)$ was first found numerically (Computation~\ref{comp:plaincounts}).
+
+\begin{proof}
+Let $t$ be the number of primes dividing $D$. All lattices carry a quadratic form with integral values, and the Gram matrix is that of $\bil$. A binary lattice has discriminant $-D'$ if its Gram matrix has determinant $D'$. A lattice of a quadratic space over $\Q_p$ is \emph{maximal} if $q$ takes values in $\Z_p$ on it and on no lattice that contains it properly; in the terminology of \cite{OMeara1963} these are the $\Z_p$-maximal lattices for the quadratic form $q$. We use the following fact.
+\begin{itemize}
+\item[(M)] Let $\Lambda'$ be a binary lattice over $\Z_p$ whose discriminant is $u^2\Delta_0$, with a unit $u$ of $\Z_p$ and a fundamental discriminant $\Delta_0$. Then $\Lambda'$ is a maximal lattice of its plane. Indeed, a lattice that contains $\Lambda'$ with index $p^k$, $k\ge1$, has the discriminant $u^2\Delta_0\,p^{-2k}$. This number is not in $\Z_p$, or $p=2$ and it is not $\equiv0,1\pmod4$; so it is not the discriminant of a binary form over $\Z_p$.
+\end{itemize}
+In particular a sublattice $U$ of discriminant $-D$ of a lattice $L$ is primitive: $U=L\cap\Q U$. For a lattice $L\subset V'$ of $\Gen$ and a plane $W\subset V'$ we write $U=L\cap W$ and $N=L\cap W^\perp$. If $U$ has discriminant $-D$, then the Gram determinant of $W^\perp$ is $dD$ modulo squares. So the discriminant of every lattice of $W_p^\perp$ is $-dD$ times a square of $\Q_p$; note that $-dD$ is a fundamental discriminant.
+
+\emph{Step 1: the local pairs.} Let $L$ be a lattice of $\Gen$ in $V'$ and $W\subset V'$ a plane such that $U=L\cap W$ has discriminant $-D$.
+\begin{itemize}
+\item \emph{$p\nmid D$.} Then $U_p$ is unimodular, so $L_p=U_p\perp N_p$. Two unimodular lattices of a binary space over $\Q_p$ are conjugate under its special orthogonal group: if the space is anisotropic there is only one maximal lattice, and in a hyperbolic plane with isotropic basis $e,f$ the unimodular lattices are the $\Z_pp^ke+\Z_pp^{-k}f$, $k\in\Z$. This applies to $U_p$, and to $N_p$ for $p\nmid dr$. For $p=d$ the plane $W_d^\perp$ is anisotropic, because $-dD$ is not a square in $\Q_d$. Since $[L_d^\#:L_d]=d$, the discriminant of $N_d$ has valuation $1$; so it is $-dD$ times the square of a unit, and $N_d$ is the maximal lattice of $W_d^\perp$ by~(M). For $p=r$ the space $V'_r$ is anisotropic and $L_r$ is its maximal lattice, so $L_r$ is the set of the $x\in V'_r$ with $q(x)\in\Z_r$ \cite[91:1]{OMeara1963}, and $N_r$ is the set of the $x\in W_r^\perp$ with $q(x)\in\Z_r$. Hence the lattices $L_p'$ isometric to $L_{0,p}$ for which $L'_p\cap W_p$ is unimodular form one orbit of $\SO(W_p)\times\SO(W_p^\perp)$, and the stabiliser of $L_p$ in $\mathrm O(W_p)\times\mathrm O(W_p^\perp)$ is $\mathrm O(U_p)\times\mathrm O(N_p)$.
+\item \emph{$p\mid D$; here $p=2$ is allowed.} The fundamental discriminants $-D$ and $-dD$ are divisible by $p$, so they are not squares in $\Q_p$, and $W_p$ and $W_p^\perp$ are anisotropic. So $U_p$ is the maximal lattice of $W_p$. The lattice $L_p$ is unimodular and $U_p$ is primitive in it; so the projections of $L_p$ to $U_p^\#$ and to $N_p^\#$ are onto, and $L_p/(U_p\perp N_p)$ is the graph of an isomorphism $\psi\colon U_p^\#/U_p\to N_p^\#/N_p$ with $q(c)+q(\psi(c))\in\Z_p$ for all $c$. Hence the discriminants of $U_p$ and $N_p$ have the same valuation; so the discriminant of $N_p$ is $-dD$ times the square of a unit, and $N_p$ is the maximal lattice of $W_p^\perp$ by~(M). Conversely, the graph of every such $\psi$ is a unimodular lattice of $V'_p$ on which $q$ is integral. It is isometric to $L_{0,p}$ by the unimodular classifications above: their Gram determinants are in the same unit square class because they lie in the same quadratic space. Two such $\psi$ differ by an automorphism of the group $A=U_p^\#/U_p$ that preserves $q$ modulo $\Z_p$. We claim that these automorphisms form a group of order $2$ whose nontrivial element is induced by an element of $\mathrm O(U_p)$.
+\begin{itemize}
+\item For odd $p$, $A\cong\Z/p$ and the automorphisms are $\pm1$.
+\item For $p=2$, the form $q$ on $U_2$ is $\alpha x^2+2\beta xy+\gamma y^2$ in a basis, with $\alpha\gamma-\beta^2=D/4$; the middle coefficient is even because $D$ is. Since $-D$ is a fundamental discriminant, $D/4\equiv1$ or $2\pmod4$. So $\alpha$ or $\gamma$ is odd, and $U_2$ has a basis $e_1,e_2$ with $q(xe_1+ye_2)=u_1x^2+u_2y^2$, where $u_1$ is a unit and $u_1u_2=D/4$.
+\item If $D/4$ is odd, then $u_1\equiv u_2\pmod4$, and the nonzero elements $\frac12e_1$, $\frac12e_2$, $\frac12(e_1+e_2)$ of $A$ have the values $\frac{u_1}4$, $\frac{u_1}4$, $\frac12$ of $q$ modulo $\Z_2$. The only nontrivial automorphism exchanges $\frac12e_1$ and $\frac12e_2$ and fixes $\frac12(e_1+e_2)$. It is induced by the reflection in $e_1+e_2$, which preserves $U_2$ because $q(e_1+e_2)\in2\Z_2^\times$.
+\item If $D/4$ is even, then $u_2=2u_2'$ with a unit $u_2'$, and $A\cong\Z/2\oplus\Z/4$ is generated by $\frac12e_1$ and $\frac14e_2$. The elements of order $4$ with the value $q(\frac14e_2)=\frac{u_2'}8$ are $\pm\frac14e_2$, and the only element of order $2$ with the value $q(\frac12e_1)=\frac{u_1}4$ is $\frac12e_1$. So the automorphisms are $\pm1$.
+\end{itemize}
+Hence there are exactly two lattices $L_p'$ isometric to $L_{0,p}$ for which $L'_p\cap W_p$ has discriminant $-D$; they are conjugate under $\mathrm O(U_p)$. The group $\mathrm O(W_p)\times\mathrm O(W_p^\perp)$ is $\mathrm O(U_p)\times\mathrm O(N_p)$, and the stabiliser of $L_p$ in it has index $2$.
+\end{itemize}
+Put $H=\mathrm O(W)\times\mathrm O(W^\perp)\subset\mathrm O(V')$. It follows that the lattices $L'$ of $\Gen$ in $V'$ for which $L'\cap W$ has discriminant $-D$ form one orbit of $H(\A_f)$, and that the stabiliser $K_L=\prod_pK_{L,p}$ of $L$ in $H(\A_f)$ has index $2^t$ in $\prod_p\mathrm O(U_p)\times\prod_p\mathrm O(N_p)$.
+
+\emph{Step 2: the sum over the pairs as an integral.} Let $W_1,\dots,W_m$ represent the orbits of $\mathrm O(V')(\Q)$ on the planes $W\subset V'$ that occur in Step~1, and choose $L^{(j)}$ for $W_j$, with $U^{(j)}$, $N^{(j)}$, $H_j$ and $K_j=K_{L^{(j)}}$. Every pair $(L,U)$ of a lattice of $\Gen$ in $V'$ and a sublattice of discriminant $-D$ is conjugate under $\mathrm O(V')(\Q)$ to a pair with $\Q U=W_j$, for exactly one $j$, and that pair is unique up to $H_j(\Q)$. Counting orbits, for every function $\eta$ on the lattices of $\Gen$ in $V'$ that is invariant under $\mathrm O(V')(\Q)$,
+\begin{gather*}
+\sum_i\frac{\ND{D}(L_i)\,\eta(L_i)}{|\Aut L_i|}=\sum_{j}\frac1{\mathrm{vol}(K_j)}\int_{H_j(\Q)\backslash H_j(\A_f)}\eta(hL^{(j)})\,dh,\\
+\mathrm{vol}(K_j)=2^{-t}\,\mathrm{vol}(K_{j,1})\,\mathrm{vol}(K_{j,2}),
+\end{gather*}
+for a Haar measure $dh=dh_1\,dh_2$, where $K_{j,1}=\prod_p\mathrm O(U^{(j)}_p)$ and $K_{j,2}=\prod_p\mathrm O(N^{(j)}_p)$.
+
+\emph{Step 3: classes.}
+\begin{itemize}
+\item \emph{The planes.} By Step~1 and~(M), the lattices $h_1U^{(j)}$, $h_1\in\mathrm O(W_j)(\A_f)$, are the lattices of discriminant $-D$ in $W_j$. We claim that every positive definite binary lattice $U'$ of discriminant $-D$ is isometric to one of them, for exactly one $j$. First, for every $p$ there is a lattice isometric to $L_{0,p}$ with a primitive sublattice isometric to $U'_p$.
+\begin{itemize}
+\item For $p\nmid dDr$ let $N'$ be a unimodular binary lattice with Gram determinant $dD$; for $p=2$ its Gram matrix is to be even, and such an $N'$ exists because $dD\equiv3\pmod4$. Then $U'_p\perp N'$ is unimodular with Gram determinant $dD^2$, so it is isometric to $L_{0,p}$: for odd $p$ by \cite[63:20 and 92:1]{OMeara1963}, since a space that contains a unimodular lattice has Hasse symbol $1$, and for $p=2$ by the fact on $\Z_2$-lattices listed just after the theorem.
+\item For $p=d$, $L_{0,d}$ has a unimodular orthogonal summand of rank $3$ (proof of Lemma~\ref{lem:localplain}), which has $U'_d$ as an orthogonal summand by \cite[63:20 and 92:1]{OMeara1963}.
+\item For $p=r$, $(L_{0,r},q)\cong(\OO_r,\nrd)$ contains the ring of integers of the unramified quadratic extension of $\Q_r$ with its norm form, as a primitive sublattice; and $U'_r$ is isometric to it by \cite[92:1]{OMeara1963}: both are unimodular binary lattices, and their Gram determinants agree modulo squares because $\chiq{-D}(r)=-1$.
+\item For $p\mid D$, diagonalise $q$ on $U'_p$ as $\langle u_1,u_2\rangle$ with $u_1$ a unit, as in Step~1. Take $N'$ with form $\langle-du_1,-u_2\rangle$. Their discriminant forms are negatives of one another under the coordinate identification. The second summands are exact negatives. The first have trivial discriminant group for odd $p$, and at $2$ their values on the corresponding order-two generators add to $(1-d)u_1/4\in\Z_2$. The graph gives a unimodular integral extension of $U'_p\perp N'$ whose intersection with the first plane is $U'_p$. Its determinant is $d$ modulo squares, so the unimodular classifications identify it with $L_{0,p}$.
+\end{itemize}
+So $V'$ represents $\Q U'$ at every place, hence globally; let $W\subset V'$ be an image. For almost all $p$ the lattice $L_{0,p}$ meets $W_p$ in the image of $U'_p$. By Witt's theorem, for each of the other $p$ there is a lattice in $V'_p$, isometric to $L_{0,p}$, that meets $W_p$ in the image of $U'_p$. The lattice $L$ with these localisations lies in $\Gen$, and $L\cap W\cong U'$. So $W$ occurs in Step~1, and it is conjugate to exactly one $W_j$; two different $W_j$ are not isometric, by Witt's theorem. This proves the claim. Therefore, for a function $f$ on the isometry classes of these $U'$,
+\[
+\sum_j\frac1{\mathrm{vol}(K_{j,1})}\int_{\mathrm O(W_j)(\Q)\backslash\mathrm O(W_j)(\A_f)}f(h_1U^{(j)})\,dh_1=\sum_{[U']}\frac{f(U')}{|\mathrm O(U')|}=\frac12\sum_{[U']^+}\frac{f(U')}{\varrho_D},
+\]
+where the last sum is over the proper classes.
+\item \emph{The complements.} By Step~1 at $r$, the form of $N^{(j)}$ is $r$ times an integral form, of discriminant $-dD$. This is a fundamental discriminant with $t+1$ prime divisors, and $\varrho_{dD}=2$. The classes of the genus of $N^{(j)}$ are the double cosets of $\mathrm O(W_j^\perp)(\Q)$ and $K_{j,2}$ in $\mathrm O(W_j^\perp)(\A_f)$. So
+\[
+\frac{\mathrm{vol}\bigl(\mathrm O(W_j^\perp)(\Q)\backslash\mathrm O(W_j^\perp)(\A_f)\bigr)}{\mathrm{vol}(K_{j,2})}=\sum_{[N']}\frac1{|\mathrm O(N')|}=\frac12\cdot\frac{h(-dD)}{2^{t}}\cdot\frac12=\frac{h(-dD)}{2^{t+2}} .
+\]
+\end{itemize}
+
+\emph{Step 4: the Siegel--Weil formula and the unfolding.} Fix $j$ and $h_1\in\mathrm O(W_j)(\A_f)$; write $W=W_j$, $L=(h_1,1)L^{(j)}$, $U=L\cap W$, and $\phi_L=\phi_\infty\otimes\mathbf 1_{\widehat L}$. For $h_2\in\mathrm O(W^\perp)(\A_f)$ the function $x\mapsto\theta(x,(1,h_2);\phi_L)=\sum_{v\in V'}(\omega(x)\phi_L)((1,h_2)^{-1}v)$ is $(\theta_{(1,h_2)L})_\A$, as in the proof of Theorem~\ref{thm:plainnorm}. The Weil representation on the Schwartz space of $V'_\A=W_\A\oplus W^\perp_\A$ is the tensor product of those of $W$ and $W^\perp$, and $\phi_L$ is a finite sum of products $\phi_{1,c}\otimes\phi_{2,c}$. Let $\mathbf K=\SO(2)\times\SL_2(\widehat\Z)$, and let $B$ be the upper triangular subgroup of $\SL_2$. For $x=n(b)\,\mathrm{diag}(a,a^{-1})\,k$ with $k\in\mathbf K$ put $|a(x)|=|a|_\A$. For a Schwartz function $\phi_2$ on $W^\perp_\A$ put
+\[
+\Phi(x,s)=(\omega(x)\phi_2)(0)\,|a(x)|^s,\qquad E(x,s;\Phi)=\sum_{\gamma\in B(\Q)\backslash\SL_2(\Q)}\Phi(\gamma x,s)\quad(\mathrm{Re}\,s>1).
+\]
+The Siegel--Weil formula \cite[Main Thm.~(ii), p.~7]{KudlaRallis1988}, for the anisotropic space $W^\perp$ of dimension $2\le1+1$, where the constant is $2$, says that $E(x,s;\Phi)$ is holomorphic at $s=0$ and that
+\[
+\int_{\mathrm O(W^\perp)(\Q)\backslash\mathrm O(W^\perp)(\A)}\theta(x,h_2;\phi_2)\,dh_2=\tfrac12\,E(x,0;\Phi)
+\]
+for the invariant measure of total mass $1$. For $\mathrm{Re}\,s>1$, since the theta functions of $W$ are invariant under $\SL_2(\Q)$,
+\[
+\sum_c\theta_W(x;\phi_{1,c})\,E(x,s;\Phi_c)=\sum_{\gamma\in B(\Q)\backslash\SL_2(\Q)}\Upsilon_s(\gamma x),\qquad\Upsilon_s(x)=|a(x)|^s\sum_{z\in W}(\omega(x)\phi_L)(z,0).
+\]
+Only the vectors of $W$ occur on the right. For $\mathrm{Re}\,s>1$ the series over $\gamma$ converges absolutely, the theta series of $W$ have moderate growth and $g_\A$ is rapidly decreasing; so the integral of either side against $\overline{g_\A}$ over $\SL_2(\Q)\backslash\SL_2(\A)$ converges absolutely and may be unfolded. So the mean value over $h_2$ of $\langle\theta(\cdot,(1,h_2);\phi_L),g_\A\rangle$ is $\frac12\mathcal I_U(0)$, where $\mathcal I_U(s)$ is the continuation of
+\[
+\mathcal I_U(s)=\int_{B(\Q)\backslash\SL_2(\A)}\Upsilon_s(x)\,\overline{g_\A(x)}\,dx\qquad(\mathrm{Re}\,s>1);
+\]
+it is holomorphic at $s=0$, because the Eisenstein series are and $g_\A$ decreases rapidly. We compute it. For a function $F$ on $B(\Q)\backslash\SL_2(\A)$, $\int F\,dx=\frac{c_\infty}2\int_0^\infty\!\int_{\mathbf K}\!\int_{\Q\backslash\A}F\bigl(n(b)x_{iy}k\bigr)\,db\,dk\,\frac{dy}{y^2}$, with $\mathbf K$ and $\Q\backslash\A$ of mass $1$; the factor $\frac12$ comes from $-1\in B(\Q)$, as in the proof of Lemma~\ref{lem:globalplain}(1).
+\begin{itemize}
+\item \emph{The integral over $\mathbf K$.} The integrand is invariant on the right under $\SO(2)$, under $\SL_2(\Z_p)$ for $p\nmid dr$, and under the groups $I$ at $d$ and at $r$ (Lemmas~\ref{lem:localplain}(1) and~\ref{lem:rinfty}). The cosets of $I$ in $\SL_2(\Z_p)$ are those of $1$ and of the $n(b)w$, $b\bmod p$, and $\mathrm{vol}(I)=1/(p+1)$. By~\eqref{eq:weillattice}, with $\gamma_d=1$ and $\gamma_r=-1$, and by Step~1, for $z\in W_p$,
+\begin{gather*}
+(\omega_d(n(b)w)\mathbf 1_{L_d})(z,0)=d^{-1/2}\,\psi_d(b\,q(z))\,\mathbf 1_{U_d}(z),\\
+(\omega_r(n(b)w)\mathbf 1_{L_r})(z,0)=-r^{-1}\,\psi_r(b\,q(z))\,\mathbf 1_{U_r}(z) ,
+\end{gather*}
+because $L_p^\#\cap W_p=U_p$ for $p\in\{d,r\}$; and $\psi_p(b\,q(z))=1$ for $z\in U_p$. For every $p$, $\mathbf 1_{L_p}(z,0)=\mathbf 1_{U_p}(z)$.
+\item \emph{The integral over $b$.} For a function $G$ on $\SL_2(\Q)\backslash\SL_2(\A)$ and $\xi\in\Q$ let $G_\xi(x)=\int_{\Q\backslash\A}G(n(b)x)\psi(-\xi b)\,db$. The integral over $\Q\backslash\A$ of $\Upsilon_s\,\overline{g_\A}$ at $n(b)x_{iy}\kappa$, $\kappa\in\SL_2(\widehat\Z)$, is the sum over the $z\in W$, $z\neq0$, of $y^{s/2}(\omega(x_{iy}\kappa)\phi_L)(z,0)$ times the conjugate of $(g_\A)_{q(z)}(x_{iy}\kappa)$; the term $z=0$ vanishes because $g$ is a cusp form. Summing over the cosets at $d$ and at $r$ replaces $(g_\A)_{q(z)}(x_{iy}\kappa)$ by the coefficient at $q(z)$ and $x_{iy}$ of $(1+d^{-1/2}E_w^{(d)})(1-r^{-1}E_w^{(r)})g_\A$, and the sum then runs over $z\in U$.
+\end{itemize}
+By Lemma~\ref{lem:globalplain}(3) and Lemma~\ref{lem:rootnumber}(2), for $g$ and for $\bar g$, this function is $(1+r^{-1})(g_\A+\epsilon_g\bar g_\A)$. For $F\in S_2(\Gamma_0(dr),\chi)$ we have $(F_\A)_n(x_{iy})=y\,a_n(F)e^{-2\pi ny}$, and $(\omega(x_{iy})\phi_\infty)(z)=y\,e^{-2\pi q(z)y}$. With $r_U(n)=\#\{z\in U:q(z)=n\}$ we get
+\[
+\mathcal I_U(s)=\frac{c_\infty}{2\,(d+1)(r+1)}\Bigl(1+\frac1r\Bigr)\frac{\Gamma(1+\frac s2)}{(4\pi)^{1+s/2}}\sum_{n\ge1}\frac{r_U(n)\,\overline{a_n(g)+\epsilon_g\,a_n(\bar g)}}{n^{1+s/2}} .
+\]
+
+\emph{Step 5: the Dirichlet series.} Let $R(n)=\sum_{m\mid n}\chiq{-D}(m)$. For $g'\in\{g,\bar g\}$, comparing Euler factors gives
+\[
+\sum_{n\ge1}\frac{R(n)\,a_n(g')}{n^{s}}=\frac{\Lfun{g'}s\,\Lfun{g'\otimes\chiq{-D}}{s}}{\Lfun{\chiq{-dD}}{2s-1}\,\bigl(1+r^{1-2s}\bigr)} .
+\]
+At $p\nmid dr$ this is the usual identity, with the factor $1-\chi(p)\chiq{-D}(p)p^{1-2s}$. At $d$ the left factor is $[(1-a_d(g')d^{-s})(1-\chiq{-D}(d)a_d(g')d^{-s})]^{-1}$. At $r$ it is $\sum_{k\text{ even}}r^{-ks}=(1-r^{-2s})^{-1}$, the product of the factors of the two $L$-functions; the factor $1+r^{1-2s}$ removes the one of $\Lfun{\chiq{-dD}}{2s-1}$, since $\chiq{-dD}(r)=-1$.
+
+\emph{Step 6: assembly.} By Step~2 for $\eta(L)=\langle(\theta_L)_\A,g_\A\rangle$, then Steps~3 and~4,
+\[
+\sum_i\frac{\ND{D}(L_i)}{|\Aut L_i|}\,\langle(\theta_{L_i})_\A,g_\A\rangle=2^t\cdot\frac{h(-dD)}{2^{t+2}}\cdot\frac12\cdot\frac12\sum_{[U']^+}\frac{\mathcal I_{U'}(0)}{\varrho_D}=\frac{h(-dD)}{16}\sum_{[U']^+}\frac{\mathcal I_{U'}(0)}{\varrho_D} .
+\]
+Here the formula of Step~4 is summed over the classes for $\mathrm{Re}\,s>1$, before $s$ is set to $0$: $\sum_{[U']^+}r_{U'}(n)/\varrho_D=R(n)$, and the series of Step~5 are holomorphic at $s=1$. Note that $\overline{a_n(g)}=a_n(\bar g)$. With $\Lfun{\chiq{-dD}}{1}=\pi h(-dD)/\sqrt{dD}$ the right side becomes
+\begin{gather*}
+\frac{h(-dD)}{16}\cdot\frac{c_\infty}{2(d+1)(r+1)}\Bigl(1+\frac1r\Bigr)\frac1{4\pi}\cdot\frac{\sqrt{dD}\,\bigl(\overline{X_g(D)}+\bar\epsilon_gX_g(D)\bigr)}{\pi\,h(-dD)\,(1+\frac1r)}\\
+=\frac{c_\infty}{2(d+1)(r+1)}\cdot\frac{\sqrt{dD}}{64\,\pi^2}\,\bigl(\overline{X_g(D)}+\bar\epsilon_gX_g(D)\bigr).
+\end{gather*}
+By Lemma~\ref{lem:globalplain}(1) the left side is $c_\infty/(2(d+1)(r+1))$ times the left side of~(1). This proves~(1).
+
+\emph{(2).} By Lemma~\ref{lem:rootnumber}(4) and~(5), with $\chiq{-D}(r)=-1$, $X_g(D)=w_g^2\,\overline{X_g(D)}=\epsilon_g\,\overline{X_g(D)}$. So the two terms in the bracket of~(1) are equal.
+\end{proof}
+
+For $D$ divisible by $r$ and not by $d$ the counts are given by Proposition~\ref{prop:plaincountsr} below, for $D$ divisible by $d$ and not by $r$ by Proposition~\ref{prop:plaincountsd}, and for $dr\mid D$ by Proposition~\ref{prop:plaincountsdr}; item~(4) below was observed before that proof.
+
+\begin{comp}\label{comp:plaincounts}
+The formula of Theorem~\ref{thm:plaincounts}(2) was found with the independent implementation of Computation~\ref{comp:after}, before the proof above existed. It computes $B_g(D)$ exactly in the field of coefficients of $g$, from the vectors $\gamma(g)$ of Computation~\ref{comp:plain} and its own counts $\ND{D}(L)$. It computes the two central values in double precision from smoothed sums, with the root number found from the functional equation; for three orbits the value $\Lfun g1$ was compared with PARI \cite{PARI}, and it agrees to $5\cdot10^{-16}$. When $X_g(D)\ne0$ we form the quotient
+\[
+Y_g(D)=\frac{B_g(D)\,\Lfun{\Ad g}{1}}{\pi\sqrt D\;\overline{X_g(D)}}
+\]
+and ask whether $Y_g(D)$ is real, whether it depends on $D$, and whether it has a closed form. The value $1/(4r\sqrt d)$ was not given to it; it was read off the data of~(1).
+\begin{enumerate}
+\item \emph{Seven genera.} $(d,r)=(5,11)$, $(5,19)$, $(5,29)$, $(13,17)$, $(13,23)$, $(17,13)$ and $(17,19)$; all $22$ Galois orbits, that is $59$ pairs $\{g,\bar g\}$; every fundamental $-D$ with $D\le200$, $\gcd(D,dr)=1$ and $\chiq{-D}(r)=-1$, odd or even. These are $1431$ cases $(\{g,\bar g\},D)$. In $27$ of them $B_g(D)=0$ exactly and the computed $|\Lfun{g\otimes\chiq{-D}}{1}|$ is below $10^{-10}$. In the other $1404$ cases $Y_g(D)$ is real and positive, and it is equal to $1/(4r\sqrt d)$ with a relative error of at most $7.1\cdot10^{-12}$; this holds in each class of $D$ modulo $8$ and for both values of $\chi(D)$. No $g$ of these genera has $\Lfun g1=0$.
+\item \emph{Ten more genera, after the constant was fixed.} $(13,3)$, $(29,5)$, $(29,7)$, $(37,3)$, $(37,7)$, $(41,5)$, $(61,3)$, $(5,31)$, $(5,41)$ and $(13,29)$, with $D\le60$: $71$ pairs, $613$ cases. In $12$ of them both sides vanish. In the other $601$ the formula holds with a relative error of at most $2.7\cdot10^{-12}$. Later runs, with the formula fixed before each run: $200<D\le500$ at $(5,11)$, $(13,17)$ and $(17,13)$ ($834$ cases); $D\le100$ at $(37,11)$ and $(53,11)$ ($456$ cases); even $D\le200$ and odd $D$ with $60<D\le120$ at the ten genera of~(2) ($831$ cases); always with $\gcd(D,dr)=1$ and $\chiq{-D}(r)=-1$. In $33$ of these $2121$ cases both sides vanish; in the other $2088$ the formula holds with a relative error of at most $2.6\cdot10^{-11}$.
+\item \emph{Root numbers.} For all $59$ pairs of~(1) the root number of $g$ found from the functional equation is $a_r(g)\,\overline{a_d(g)}/\sqrt d$, as in Lemma~\ref{lem:rootnumber}(4), and the root number of $g\otimes\chiq{-D}$ is the same for all $1431$ twists, as in Lemma~\ref{lem:rootnumber}(5).
+\item \emph{$D$ divisible by $r$ or by $d$.} For the seven genera of~(1) and the fundamental $-D$ with $D\le200$ the implementation also recorded the counts and, where defined, $Y_g(D)$ when $r\mid D$ or $d\mid D$, with the $L$-function of the newform that belongs to the twist. The following descriptions were fitted to these same cases; they are not tests of a statement made in advance.
+\begin{itemize}
+\item $r\mid D$, $d\nmid D$ ($217$ cases). If $a_r(g)=+1$, then $Y_g(D)=1/(4r\sqrt d)$ in the $116$ cases with $B_g(D)\neq0$, and in the two other cases the twisted central value vanishes. If $a_r(g)=-1$, then $B_g(D)=0$ in all $99$ cases, and the twisted central value is not zero in $96$ of them.
+\item $d\mid D$, $r\nmid D$. Of the $377$ cases, $165$ have $\chi_{-D}(r)=+1$ and no planes. The other $212$ have $\chi_{-D}(r)=-1$. In two of these the count is zero and the absolute value of the computed twisted central value is below $10^{-10}$. The fit uses only the $210$ cases with $B_g(D)\ne0$. In these cases
+\[
+ Y_g(D)=\frac{1}{4r\sqrt d}\bigl(2\,\mathrm{Re}\,a_d(g)-\chi(D/d)\bigr)\frac{a_d(g)}{d}
+\]
+to relative error at most $3.9\cdot10^{-12}$. For the identity without division by $X_g(D)$, under the local sign condition, see Proposition~\ref{prop:plaincountsd}.
+\item $dr\mid D$ ($6$ cases). The two rules combine; this is Proposition~\ref{prop:plaincountsdr}.
+\end{itemize}
+These descriptions were then tested by the same implementation, with the descriptions fixed before the run, at the ten genera of~(2) and the fundamental $-D$ with $D\le120$ and $\gcd(D,dr)>1$. There are $310$ cases with $r\mid D$ and $d\nmid D$: in the $149$ with $a_r(g)=+1$, $B_g(D)\neq0$ and $Y_g(D)=1/(4r\sqrt d)$ with a relative error of at most $1.7\cdot10^{-13}$, and in the $161$ with $a_r(g)=-1$, $B_g(D)=0$. There are $240$ cases with $d\mid D$ and $r\nmid D$, and the $125$ of them with $B_g(D)\neq0$ follow the description with a relative error of at most $1.2\cdot10^{-12}$; there are $4$ cases with $dr\mid D$. No case failed.
+\item \emph{An exact check of Steps~1 to~3.} For $g=1$ these steps give the value $B_1(D)=h(-D)\,h(-dD)/(8\varrho_D)$ of Remark~\ref{rem:plaincounts}(2). It was checked in exact arithmetic, with a prediction fixed before the run, at the nine genera $(d,r)=(5,11)$, $(5,19)$, $(17,19)$, $(37,11)$, $(53,11)$, $(89,11)$, $(13,43)$, $(17,43)$ and $(41,37)$: at every fundamental $-D$ with $D\le200$, $\gcd(D,dr)=1$ and $\chiq{-D}(r)=-1$ for odd $D$, $D=3$ included; at all such even $D$ for $(5,11)$, $(5,19)$, $(13,43)$, $(17,43)$ and $(41,37)$; and at $D=4$ for all nine. All $215$ distinct cases $(d,r,D)$ agree. At the $204$ distinct cases with $\chiq{-D}(r)=+1$ in the same ranges, $\ND{D}(L)=0$ for every class $L$. These totals count each triple once, including where the ranges of separate runs overlap. The program \file{check_631.py} uses the lattice routines of Section~\ref{sec:package} to recompute these counts and reduced binary forms to obtain the class numbers. The implementation of Computation~\ref{comp:plain} described above is separate. Two checks that are independent of these programs were made with predictions fixed before the runs. The implementation of~(1), with its own counts and with class numbers from PARI, found the same value exactly at all $19$ genera of Computation~\ref{comp:plain}, for every fundamental $-D$ with $D\le200$, $\gcd(D,dr)=1$ and $\chiq{-D}(r)=-1$, $D=3$ and $D=4$ included where they qualify: $456$ cases, $133$ of them with $D$ even. A third program, written separately from both, found it at the eleven genera $(5,11)$, $(37,11)$, $(53,11)$, $(269,11)$, $(73,19)$, $(101,19)$, $(137,19)$, $(149,19)$, $(41,37)$, $(13,17)$ and $(53,17)$, with $D\le300$: $449$ cases, $139$ of them with $D$ even; there, in the $480$ cases with $\chiq{-D}(r)=+1$, $\ND{D}(L)=0$ for every class. No case failed.
+\end{enumerate}
+Not tested for $g\neq1$: $D$ beyond the ranges stated above. The determinants $p^2D_0$, for an odd prime $p\nmid dr$, are treated in Section~\ref{sec:nonfund}; the other $D$ for which $-D$ is not a fundamental discriminant were not tested here. The wider runs are outside the package. The files supplied here reproduce the nine-genus class-number check and the numerical comparison in the $377$ cases of part~(4) with $d\mid D$ and $r\nmid D$. They take the numerical central values as inputs.
+\end{comp}
+
+\begin{rem}\label{rem:plaincounts}\leavevmode
+\begin{enumerate}
+\item \emph{The two kinds of base change.} On the line of $\BC(f)$ the counts are products $c_f(D)\,c_f(dD)$ of two coefficients of a form of weight $3/2$ (Theorem~\ref{thm:productlaw}), that is, of square roots of two central values. On the line of $\BC(g)$ the count is linear in the central value $\Lfun{g\otimes\chiq{-D}}{1}$, with its phase. If $\Lfun g1\ne0$, the integers $\ND{D}(L)$ of one genus determine the complex numbers $\Lfun{g\otimes\chiq{-D}}{1}$ for all $D$ of the theorem up to one nonzero factor independent of $D$. If $\Lfun g1=0$, the counts on this line vanish by Proposition~\ref{prop:plaincounts}(3).
+\item \emph{Why the count is linear.} A plane and its complement split $\theta_L$ into products of theta series of two binary lattices. The mean over the complements is an Eisenstein series of weight $1$, and its unfolding against $\bar g$ leaves the theta series of the planes, whose mean over the classes has the coefficients $\sum_{m\mid n}\chiq{-D}(m)$. Only the vectors of the plane itself occur, so the cosets of the gluing drop out. For $g=1$ the same Steps~1 to~3 give $B_1(D)=h(-D)\,h(-dD)/(8\varrho_D)$; for odd $D>3$ this is the value given by Proposition~\ref{prop:gross}.
+\item \emph{The absolute value.} Let $u=\gamma(g)/\sqrt{N(g)}$, where $N(g)=\ip{\gamma(g)}{\gamma(\bar g)}$ is the number of Theorem~\ref{thm:plainnorm}; so $\ip u{\bar u}=1$. With $F=\BC(g)$, and with $\Lfun{\Ad g}{1}\Lfun{\Ad g\otimes\chi}{1}$ written as $\Lfun{\Ad F}{1}$, Theorems~\ref{thm:plaincounts}(2) and~\ref{thm:plainnorm} give
+\[
+|\Bv uD|^2=\frac{\pi^2\,D}{4\,r^2\,d}\cdot\frac{\Lfun F{\frac12}\,\Lfun{F\otimes\chiq{-D}}{\frac12}}{\Lfun{\Ad F}{1}} .
+\]
+This has the shape of the formula of Waldspurger for the square of a toric period \cite{Waldspurger1985}, which is the source of Theorem~\ref{thm:admissible}. On the line of $\BC(f)$, Theorems~\ref{thm:productlaw}, \ref{thm:twistvalue} and~\ref{thm:normconstant} give the same shape, with a constant that contains the number $C(f)$ of Theorem~\ref{thm:twistvalue}. The second formula of Theorem~\ref{thm:twistvalue}(1) is the formula of Gross. In the form of \cite[Thm.~3.1, p.~292]{PacettiTornariaEx2007}, where the Petersson norm is $8\pi^2$ times the integral of $|f|^2\,dx\,dy$ over $\Gamma_0(r)\backslash\Hh$, it gives $C(f)\ipS{e_f}{e_f}=8\pi^2\langle f,f\rangle_r$, and this is $r\Lfun{\Sym^2f}{2}/\pi$ by Lemma~\ref{lem:petersson}. With this value, let $u=\beta(f)/\sqrt{\langle\beta(f),\beta(f)\rangle}$ for the inner product of Theorem~\ref{thm:normconstant}, let $F=\BC(f)$, and write $\Lfun{\Sym^2f}{2}\Lfun{\Sym^2f\otimes\chi}{2}$ as $\Lfun{\Ad F}{1}$. If $\Lfun f1\ne0$, the three theorems give the formula displayed above, with the same constant $\pi^2D/(4r^2d)$, for every fundamental $-D<0$ with $d\nmid D$ and $\chiq{-D}(r)\neq1$; the factor $\epsilon_r(D)$ cancels. If $\Lfun f1=0$, the count is zero by Theorem~\ref{thm:productlaw}(3), and the displayed right side vanishes because $\Lfun{F}{1/2}=\Lfun f1\,\Lfun{f\otimes\chi}{1}=0$. So the two kinds of lines have the same constant, given the formula of Gross in the form quoted, which we have not checked in the original. The independent implementation of Computation~\ref{comp:plaincounts}, with this value fixed before the run, found it at $641$ pairs $(f,D)$ with nonzero central values (ten genera, $25$ real embeddings, $D\le200$; in $29$ of these pairs $r$ divides $D$), with a relative error of at most $8.4\cdot10^{-11}$. It also found $C(f)\ipS{e_f}{e_f}=r\Lfun{\Sym^2f}{2}/\pi$ at $660$ pairs, with a relative error of at most $1.1\cdot10^{-12}$.
+\item \emph{The other $D$.} If $\chiq{-D}(r)=+1$, then $\ND{D}(L)=0$ for every $L\in\Gen$: a plane of discriminant $-D$ is then isotropic over $\Q_r$, and $V'\otimes\Q_r$ is anisotropic. The right side of the formula in Theorem~\ref{thm:plaincounts}(1) also vanishes then: by Lemma~\ref{lem:rootnumber}(4) and~(5), $X_g(D)=-\epsilon_g\,\overline{X_g(D)}$. For $D$ divisible by $d$ or by $r$, Step~1 at that prime, the integral over $\mathbf K$ and Step~5 change. For $r\mid D$ and $d\nmid D$ this is carried out in Proposition~\ref{prop:plaincountsr}, for $d\mid D$ and $r\nmid D$ in Proposition~\ref{prop:plaincountsd}, and for $dr\mid D$ in Proposition~\ref{prop:plaincountsdr}. Computation~\ref{comp:plaincounts}(4) describes what was observed.
+\end{enumerate}
+\end{rem}

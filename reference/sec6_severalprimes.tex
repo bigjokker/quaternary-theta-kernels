@@ -1,0 +1,46 @@
+The proofs of Propositions~\ref{prop:nonfund} and~\ref{prop:dpart} are local at one prime, and they do not need $-D_0$ to be a fundamental discriminant. Proposition~\ref{prop:rpart} is already stated for every $D'$. So the three laws can be combined.
+
+\begin{cor}[several primes]\label{cor:severalprimes}
+Let $D_0\ge3$ with $D_0\equiv0,3\pmod4$; $-D_0$ need not be a fundamental discriminant. Write $\ND{D}$ for the function $i\mapsto\ND{D}(L_i)$ on the classes, and let the matrices $A_p$, $\mathcal M_p$ and $\mathcal M_d$ act on such functions by $(XN)(i)=\sum_jX(i,j)\,N(j)$.
+\begin{enumerate}
+\item Let $p$ be an odd prime with $p\nmid dr$ and $p^2\nmid D_0$, and put $c=\leg{-D_0}p$ and $e=\chi(p)$. Then
+\[
+\ND{p^2D_0}=\bigl(A_p-c\,\mathcal M_p+c^2e+p\bigr)\ND{D_0}.
+\]
+\item Let $d\nmid D_0$, and put $c=\leg{-D_0}d$. Then $\ND{d^2D_0}=\bigl(\mathcal M_d^2-c\,\mathcal M_d\bigr)\ND{D_0}$.
+\item Let $p_1,\dots,p_k$ be distinct odd primes with $p_j\nmid dr$ and $p_j^2\nmid D_0$, let $\Phi_j$ be the operator of~(1) for $p_j$ and $D_0$, and put $m=p_1\cdots p_k$. Then $\ND{m^2D_0}=\Phi_1\cdots\Phi_k\,\ND{D_0}$, and, if $d\nmid D_0$, $\ND{d^2m^2D_0}=\bigl(\mathcal M_d^2-c\,\mathcal M_d\bigr)\Phi_1\cdots\Phi_k\,\ND{D_0}$ with $c=\leg{-D_0}d$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:severalprimes} uses Lemmas~\ref{lem:similitude} and~\ref{lem:dsimilitude} and the proofs of Propositions~\ref{prop:nonfund} and~\ref{prop:dpart}(1), read as described below. For a fundamental $-D_0$, (1) is the identity in the proof of Proposition~\ref{prop:nonfund} before the sum with the weights, and~(2) is Proposition~\ref{prop:dpart}(1) with Lemma~\ref{lem:dsimilitude}(3).
+
+\begin{proof}
+(1) In the proof of Proposition~\ref{prop:nonfund}, the hypothesis that $-D_0$ is fundamental is used only through two facts about a plane $W$ of $L$ of determinant $D_0$: $W$ does not lie with index $p$ in another plane of $L$, and the content of its form is prime to $p$. Both hold when $p^2\nmid D_0$, since otherwise $D_0/p^2$ would be a determinant, respectively $p^2$ would divide $D_0$. Call a plane $U$ \emph{$p$-saturated} if the index of $U$ in $(U\otimes\Q)\cap L$ is prime to $p$. Read \emph{saturated} as \emph{$p$-saturated} and \emph{primitive} as \emph{with content prime to $p$}. Then every plane of determinant $p^2D_0$ is of exactly one of the four kinds: a plane that is not $p$-saturated lies with index $p$ in its $p$-saturation, which has determinant $D_0$, since $p^4\nmid p^2D_0$. Every step of the proof is a count in $L/pL$, in $L_x/pL$ or among the sublattices and the overlattices of index $p$ of a plane. Where the proof says that such an overlattice is not contained in $L$ because $U$ or $W$ is saturated, $p$-saturation is what is used. So the proof gives, for every $L$,
+\begin{gather*}
+N^{\mathrm{N1}}(L)=(p-c)\,\ND{D_0}(L),\qquad N^{\mathrm{Np}}(L)=(1+c)\,\ND{D_0}(L),\\
+N^{\mathrm{SC}}(L)+2N^{\mathrm{Np}}(L)=(\mathcal M_p\ND{D_0})(L)\quad\text{if }e=1,\\
+(A_p\ND{D_0})(L)-(1+ce)\,\ND{D_0}(L)=N^{\mathrm P}(L)+(1+c)\,N^{\mathrm{SC}}(L)+c^2N^{\mathrm{Np}}(L),
+\end{gather*}
+where for $e=-1$ there is no plane of kind SC and $\mathcal M_p(L)$ is empty. Adding the four kinds, and using $c^3=c$, the total is $A_p\ND{D_0}-c\,\mathcal M_p\ND{D_0}+(c^2+p)\ND{D_0}$ if $e=1$ and $A_p\ND{D_0}+(p-c^2)\ND{D_0}$ if $e=-1$. This is~(1).
+
+(2) The same reading of the proof of Proposition~\ref{prop:dpart}(1), with $d$ in place of $p$, gives its four identities for every $L$ and every $D_0$ with $d\nmid D_0$. Adding them, the total is $A_d\ND{D_0}-c\,\mathcal M_d\ND{D_0}+(c^2+d)\ND{D_0}$, which is $(\mathcal M_d^2-c\,\mathcal M_d)\ND{D_0}$ by Lemma~\ref{lem:dsimilitude}(3), since $c^2=1$.
+
+(3) Apply~(1) at $p_1$ to $(p_2\cdots p_k)^2D_0$, which is not divisible by $p_1^2$ and has the same symbol $c$ at $p_1$, and use induction on $k$; then apply~(2) to $m^2D_0$, which is not divisible by $d$ and has the same symbol at $d$.
+\end{proof}
+
+\begin{rem}\label{rem:severalprimes}\leavevmode
+\begin{enumerate}
+\item \emph{Eigenvectors.} The operators $A_p$, $\mathcal M_p$ and $\mathcal M_d$ are self-adjoint (Lemmas~\ref{lem:selfadjoint}, \ref{lem:similitude}(2) and~\ref{lem:dsimilitude}(2)). So if $v$ is an eigenvector of the operators in~(3), $\Bv v{d^{2\varepsilon}m^2D_0}$, with $\varepsilon\in\{0,1\}$, is the product of the corresponding eigenvalues of the factors times $\Bv v{D_0}$. For a fundamental $-D_0$ and two primes this is the product of two factors of Proposition~\ref{prop:nonfund}, which is the form of the rule that the separate program of Computation~\ref{comp:nonfund} fitted for $D$ with two primes squared.
+\item \emph{Which $D$ are covered.} Let $D=\mathfrak f^2D_1$ with $-D_1$ a fundamental discriminant. If $\mathfrak f$ is odd, $v_p(\mathfrak f)\le1$ for every prime $p\nmid dr$, and either $d\nmid \mathfrak f$ or $d\,\|\,\mathfrak f$ and $d\nmid D_1$, then Proposition~\ref{prop:rpart}, applied with the largest power of $r$ dividing $D$, and Corollary~\ref{cor:severalprimes}, applied with $D_0=D_1$, express $\ND D$ through $\ND{D_1}$ and the operators $A_p$, $\mathcal M_p$, $\mathcal M_d$ and $L\mapsto L^\dagger$. The counts $\ND{D_1}$ on the lines of the base changes are given by Theorem~\ref{thm:plaincounts} and Propositions~\ref{prop:plaincountsr}, \ref{prop:plaincountsd} and~\ref{prop:plaincountsdr}, and, for a newform $f$ of root number $+1$, by Theorem~\ref{thm:productlaw}. The condition $v_p(\mathfrak f)\le1$ for the primes $p\nmid dr$ is removed by Remark~\ref{rem:highersplit}(1). The cases $d\mid\mathfrak f$ with $d\mid D_1$, and $d^2\mid\mathfrak f$, are covered by Theorem~\ref{thm:dtowerodd} (Remark~\ref{rem:dtower}(1)). Even $\mathfrak f$ is covered by Proposition~\ref{prop:ptwo} (Remark~\ref{rem:ptwo}(1)). Theorem~\ref{thm:alldet} puts these steps together, for every $D$.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:severalprimes}
+Corollary~\ref{cor:severalprimes} was checked in exact arithmetic, class by class, with its statements fixed before the program was written. The genera were $(d,r)=(5,11)$, $(5,19)$, $(29,7)$, $(37,3)$ and $(13,3)$, with $p\in\{3,7\}$, $\{3,7,11\}$, $\{3,5\}$, $\{5,7\}$ and $\{5,7\}$, and the prime $d$ at $(5,11)$, $(5,19)$ and $(13,3)$. Every $D_0\ge3$ with $D_0\equiv0,3\pmod4$ and the conditions of~(1), (2) or~(3) was used, fundamental or not, with determinant of the target at most $1600$.
+\begin{itemize}
+\item Part~(1): $403$ cases. In $236$ of them $\ND{D_0}\neq0$, and $-D_0$ is not fundamental in $82$ of these.
+\item Part~(2): $56$ cases. In $33$ of them $\ND{D_0}\neq0$, and $-D_0$ is not fundamental in $13$ of these.
+\item Part~(3): $5$ cases with two primes $p$, $q$, $3$ of them with $\ND{D_0}\neq0$; and $6$ with $d$ and one prime $p$, $4$ of them with $\ND{D_0}\neq0$.
+\end{itemize}
+All hold at every class. With $-c$ in place of $c$, every case in which this changes the prediction failed: $27$ in~(1), $33$ in~(2) and $6$ in~(3). The program takes the class representatives, the matrices $A_p$ and the lattice routines from the package (Section~\ref{sec:package}), and builds $\mathcal M_p$ and $\mathcal M_d$ class by class with the routines of the earlier exact checks at $p^2D_0$ and $d^2D_0$. A second program, with its prediction fixed before its run, builds $A_p$ from the $p$-neighbours, $\mathcal M_p$ and $\mathcal M_d$ from the totally isotropic planes, and all planes of each determinant from reduced binary forms. It confirmed (1), (2) and~(3) class by class at fourteen genera, the five above and nine more with $h\le55$, three of them with $r\equiv1\pmod4$. It used the odd primes $p\le13$ with $p\nmid dr$, one split prime $17$ or $19$ at $(13,3)$ and $(5,11)$, and the prime $d$, with target determinants up to $3000$, $2000$ or $1600$ according to the genus: $2081$ cases in~(1), $206$ in~(2) and $64$ in~(3). Its matrices $A_p$ agree with those of the package, and it recounted the numbers above. A third program, independent of the package, with its prediction also fixed first, confirmed (1), (2) and~(3) class by class at nine genera, the five above and $(13,17)$, $(5,29)$, $(29,5)$ and $(17,13)$, where $r\equiv1\pmod4$, with target determinants up to $2400$: $1367$ cases in~(1), $133$ in~(2) and $36$ in~(3), together with the numbers of planes of the kinds SC and Np. It also recounted the numbers above. Not tested: more than two primes, and target determinants beyond these bounds. These runs are not part of the package.
+\end{comp}

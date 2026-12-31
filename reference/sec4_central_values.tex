@@ -1,0 +1,344 @@
+\clearpage
+\section{Sublattice counts and central values}\label{sec:central}
+
+Throughout this section $v$ is a function on the classes of $\Gen$ lying in the line of a Hilbert newform $F$ in Theorem~\ref{thm:forms}(2). We call this line the block of $F$. If $F\ne F^\sigma$, its lift to $X$ is the $\sigma$-invariant line in $\C\phi_F\oplus\C\phi_{F^\sigma}$. If $F=F^\sigma$, its lift is $\C\phi_F$ when $\sigma$ acts on it by $+1$.
+We use the frame of Section~\ref{sec:genus}:
+\begin{itemize}
+\item the maximal order $\OO_{\DK}=O\otimes\OO_K$ of $\DK$;
+\item the class set
+\[
+X=\DK^\times\backslash \widehat{\DK}{}^\times/\widetilde U\,\widehat K^\times ;
+\]
+\item for each $x\in X$, the lattice $\Lambda_x\subset \DK^0$ and the finite group $\Gamma_x$ of Proposition~\ref{prop:dictionary};
+\item the $\sigma$-invariant function $\phi=\phi_v$ on $X$ that $v$ defines.
+\end{itemize}
+For a rational integer $m$ write $Z_m(\Lambda_x)=\#\{z\in\Lambda_x:\nrd(z)=m\}$.
+
+\subsection{The counts as Fourier coefficients}
+
+\begin{lem}\label{lem:sumrule}
+For every rational integer $m\ge 1$,
+\[
+\sum_{i=1}^h \frac{v(i)\,Z_m(\Lambda(L_i))}{|\Aut L_i|}=\frac14\sum_{x\in X}\frac{\phi(x)\,Z_m(\Lambda_x)}{|\Gamma_x|}.
+\]
+For squarefree $D$ this gives
+\[
+\Bv{v}{D}=\frac18\sum_{x\in X}\frac{\phi(x)\,Z_D(\Lambda_x)}{|\Gamma_x|}.
+\]
+\end{lem}
+
+The proof of Lemma~\ref{lem:sumrule} uses Proposition~\ref{prop:dictionary} and Theorem~\ref{thm:frame}(4).
+
+\begin{proof}
+By Proposition~\ref{prop:dictionary}, $|\SO(L_i)|=2|\Gamma_x|$ for each class $x$ above $L_i$, and the classes of $\Gen$ are the $\SO$-classes modulo $\sigma$.
+\begin{itemize}
+\item If $L_i$ has an improper automorphism, one $x$ lies above it and $|\Aut L_i|=2|\SO(L_i)|=4|\Gamma_x|$.
+\item Otherwise two classes $x$ and $\sigma(x)$ lie above $L_i$, and $|\Aut L_i|=|\SO(L_i)|=2|\Gamma_x|$. Since $\phi$, $Z_m$ and $|\Gamma|$ are $\sigma$-invariant, the term of $L_i$ equals $\frac14$ of the sum of the terms of $x$ and $\sigma(x)$.
+\end{itemize}
+The second formula follows from the first and from $\ND{D}(L)=\frac12 Z_D(\Lambda(L))$ for squarefree $D$ (Theorem~\ref{thm:frame}).
+\end{proof}
+
+We use Waldspurger's theta correspondence for a quaternion algebra over a number field \cite[\S VIII.1--2, pp.~289--290]{Waldspurger1991}. In his notation, take the base field to be $K$ and $M=\DK$. Then:
+\begin{itemize}
+\item $M$ is a non-split quaternion algebra over $K$, ramified exactly at the two primes $\mathfrak p,\mathfrak p'$ above $r$ and at the two real places;
+\item $H'$ is the space $\DK^0$ of trace-zero elements, with the form $q'=-\nrd$, and $G'=\DK^\times$;
+\item the additive character is $\psi=\psi_\Q^{-1}\circ\mathrm{Tr}_{K/\Q}$. For $u\in\A_K$ the translation factor is $\psi(uq'(z))=\psi_\Q(\mathrm{Tr}_{K/\Q}(u\nrd z))$. Thus the Hilbert index $m$ corresponds to the character $u\mapsto\psi(-mu)$. On diagonal real translations by $u$ and for rational $m$ this factor is $e(2mu)$.
+\end{itemize}
+The Schwartz function is $f=f_\infty\otimes \mathbf 1_{\widehat\Lambda}$. Here $f_\infty$ is the Gaussian at both real places and $\Lambda=\Lambda(L_0)$.
+
+\begin{lem}\label{lem:lift}
+Let $\pi'$ be the automorphic representation of $\DK^\times$ attached to $F$ by the Jacquet--Langlands correspondence \cite{JacquetLanglands1970}, in the form proved in \cite[Thm.~1.4(a)]{BadulescuRenard2010}. That theorem applies because the automorphic representation of $F$ is $\DK$-compatible. Its components at $\mathfrak p$, $\mathfrak p'$ (unramified twists of the Steinberg representation) and at the two real places (discrete series of weight $2$) are square-integrable, and square-integrable representations are compatible by \cite[Thm.~4.1]{BadulescuRenard2010}. Let $\phi\in\pi'$ be fixed by $\widetilde U\,\widehat K^\times$ and by $\DK^\times(K_\infty)$. Then the theta lift $t(\psi,f,\cdot,\phi)$ of \cite[\S VIII.2, p.~290]{Waldspurger1991} is, up to a nonzero constant and the factor $(v_1v_2)^{3/4}$, the Hilbert theta series of weight $3/2$
+\[
+\Theta_\phi(\tau)=\sum_{x\in X}\frac{\phi(x)}{|\Gamma_x|}\sum_{z\in\Lambda_x} e\bigl(\mathrm{Tr}_{K/\Q}(\nrd(z)\,\tau)\bigr).
+\]
+Its Fourier coefficient at a rational integer $m$ is $\sum_x \phi(x)Z_m(\Lambda_x)/|\Gamma_x|$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:lift} uses the Jacquet--Langlands correspondence \cite[Thm.~1.4(a), Thm.~4.1]{BadulescuRenard2010}, the definition of the theta lift in \cite[\S VIII.1--2, pp.~289--290]{Waldspurger1991} and Proposition~\ref{prop:dictionary}.
+
+\begin{proof}
+The theta lift is the integral of $\theta(\psi,f,s,g)\phi(g)$ over $G'(K)Z'(\A_K)\backslash G'(\A_K)$. The integrand is right-invariant under $\widetilde U\,\widehat K^\times$ and under $G'(K_\infty)$, because $f_\infty$ is invariant under conjugation and $\mathbf 1_{\widehat\Lambda}$ under conjugation by $\widetilde U$ (Proposition~\ref{prop:dictionary}). So the integral is a finite sum over $X$. The term of $x$ is $\phi(x)/|\Gamma_x|$ times the theta series of $\Lambda_x$, up to the constant volume of $\widetilde U$.
+\end{proof}
+
+\subsection{Vanishing}
+
+For $v$ as above and a rational integer $m\ge1$ put
+\[
+c_v(m)=\sum_{i=1}^h\frac{v(i)\,Z_m(\Lambda(L_i))}{|\Aut L_i|} .
+\]
+By Lemmas~\ref{lem:sumrule} and~\ref{lem:lift}, the coefficient of $\Theta_\phi$ at $m$ is $4c_v(m)$, and the coefficient of the theta lift for the character $u\mapsto\psi(-mu)$ is a nonzero multiple of $c_v(m)$ when evaluated at the identity. For squarefree $D$, $\Bv{v}{D}=\frac12c_v(D)$.
+
+\begin{thm}\label{thm:vanish}
+Let $F$ be a level-$(r)$ newform that occurs in $\Gen$, and let $v$ lie in its block. If $\Lfun{F}{1/2}=0$, then $\Bv{v}{D}=0$ for every $D$.
+\end{thm}
+
+The proof of Theorem~\ref{thm:vanish} uses \cite[Prop.~22, p.~295]{Waldspurger1991} and the Jacquet--Langlands correspondence \cite[Thm.~1.4(a), Thm.~4.1]{BadulescuRenard2010}.
+
+\begin{proof}
+\cite[Prop.~22, p.~295]{Waldspurger1991} states: for an irreducible automorphic subspace $V'$ of $G'$ orthogonal to the characters $\chi\circ\nrd$, the space $\Theta(V',\psi)$ is nonzero if and only if $\Lfun{\pi'}{1/2}\neq0$. Its hypotheses hold here:
+\begin{itemize}
+\item $M=\DK$ is a non-split quaternion algebra over the number field $K$;
+\item $\pi'$ is infinite-dimensional, since it corresponds to a cusp form; so it is orthogonal to the characters $\chi\circ\nrd$.
+\end{itemize}
+We have $\Lfun{\pi'}{1/2}=\Lfun{F}{1/2}$, and $\Lfun{F^\sigma}{1/2}=\Lfun{F}{1/2}$. So both $\Theta(\pi'_F,\psi)$ and $\Theta(\pi'_{F^\sigma},\psi)$ vanish.
+By Lemma~\ref{lem:lift}, every Fourier coefficient of $\Theta_\phi$ vanishes for every $\phi$ in the block, in particular every coefficient at a rational index $m$.
+Hence $c_v(m)=0$ for all $m$. By Theorem~\ref{thm:frame},
+\[
+\ND{D}=\tfrac12\sum_{k^2\mid D}k\,Z_{D/k^2},
+\]
+so $\Bv{v}{D}=\frac12\sum_{k^2\mid D}k\,c_v(D/k^2)=0$.
+\end{proof}
+
+\subsection{Admissible discriminants}
+
+\begin{defn}\label{defn:admissible}
+A positive integer $D$ is \emph{admissible} if all of the following hold:
+\begin{itemize}
+\item $D$ is squarefree and $D\equiv 3\pmod 4$;
+\item $\gcd(D,dr)=1$;
+\item $\leg{-D}{r}=-1$.
+\end{itemize}
+For admissible $D$ put $E=K(\sqrt{-D})$, a biquadratic CM field, and write $\chiq{-D}$ also for $\chiq{-D}\circ N_{K/\Q}$.
+\end{defn}
+
+\begin{lem}\label{lem:localr}
+Let $F$ occur in $\Gen$, so that $F$ has root number $+1$ (Theorem~\ref{thm:forms}). At $r$, the vector $\mathbf 1_{\Lambda_r}\otimes\phi_r$ has nonzero image in $\theta(\pi'_{\mathfrak p},\psi_{\mathfrak p})\otimes\theta(\pi'_{\mathfrak p'},\psi_{\mathfrak p'})$. For a form of root number $-1$ the image would be zero.
+\end{lem}
+
+\begin{proof}
+\emph{The local representation.} At $r$ we have $\DK\otimes\Q_r=B_r\times B_r$, with $B_r$ the division algebra. The representation $\pi'_{\mathfrak p}\otimes\pi'_{\mathfrak p'}$ is $(\mu_1\circ\nrd)\otimes(\mu_2\circ\nrd)$, with $\mu_i$ unramified quadratic characters and $\mu_1(r)\mu_2(r)$ equal to the root number of $F$ (proof of Theorem~\ref{thm:forms}).
+
+\emph{Reduction to a projection.} The group $B_r^\times\times B_r^\times$ is compact modulo its centre, so the Weil representation decomposes as a direct sum $\bigoplus\pi'\otimes\theta(\pi')$. Hence the image is nonzero if and only if the $(\mu_1\circ\nrd,\mu_2\circ\nrd)$-isotypic projection of $\mathbf 1_{\Lambda_r}$ is nonzero.
+
+\emph{The two cosets.} By Theorem~\ref{thm:frame},
+\[
+\Lambda_r=\{(z_1,z_2)\in O_r^0\times O_r^0:\ z_1+z_2\in\varpi O_r\},
+\]
+where $\varpi$ is a uniformiser of $O_r$. Conjugation by a unit of $O_r$ is trivial on $O_r^0/\varpi O_r^0$, because the residue field $\F_{r^2}$ is commutative. Conjugation by $\varpi$ acts there as the Frobenius, which is $-1$ on trace-zero residues. Modulo centre and units, $B_r^\times$ has the two cosets $1$ and $\varpi$.
+
+\emph{The projection.} At $(z_1,z_2)$ with residues $(c,-c)$, $c\neq0$, the projection equals
+\[
+\sum_{k_1,k_2\in\{0,1\}}\mu_1(r)^{k_1}\mu_2(r)^{k_2}\,\mathbf 1\bigl[(-1)^{k_1}c-(-1)^{k_2}c=0\bigr]=1+\mu_1(r)\mu_2(r).
+\]
+This is $2$ for root number $+1$.
+
+For root number $-1$ we need the projection at every point. At $(z_1,z_2)$ it is the same sum with the condition $(-1)^{k_1}c_1+(-1)^{k_2}c_2=0$, where $(c_1,c_2)$ are the residues. The values are:
+\begin{itemize}
+\item residues $(c,-c)$, $c\neq0$: $1+\mu_1(r)\mu_2(r)$;
+\item residues $(c,c)$, $c\neq0$: $\mu_1(r)+\mu_2(r)$;
+\item residues $(0,0)$: $(1+\mu_1(r))(1+\mu_2(r))$;
+\item residues $(c_1,c_2)$ with $c_2\neq\pm c_1$, and points outside $O_r^0\times O_r^0$: $0$.
+\end{itemize}
+Each value is $0$ when $\mu_1(r)\mu_2(r)=-1$.
+\end{proof}
+
+\begin{thm}\label{thm:admissible}
+Let $F$ occur in $\Gen$ and let $v\ne0$ lie in its block. For every admissible $D$,
+\[
+\Bv{v}{D}\neq 0\iff \Lfun{F}{1/2}\,\Lfun{F\otimes\chiq{-D}}{1/2}\neq0 .
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:admissible} uses the following cited results:
+\begin{itemize}
+\item \cite[Prop.~20 and its proof, p.~290]{Waldspurger1991} and \cite[Prop.~14.6.7, p.~232]{Voight2021};
+\item \cite[Thm.~2, p.~221; Prop.~8, p.~224]{Waldspurger1985};
+\item \cite[Prop.~1.1, p.~344; Prop.~2.3, p.~345]{GrossPrasad1991} and the principal-series local constants of \cite[Prop.~3.5, pp.~52--53]{JacquetLanglands1970}.
+\end{itemize}
+
+\begin{proof}
+\emph{The coefficient as a period.} Choose a nonzero vector $\phi$ on the Jacquet--Langlands line of $F$ in Theorem~\ref{thm:forms}(1). Its local fixed lines are one-dimensional, so $\phi$ is a pure tensor. By the proof of \cite[Prop.~20, p.~290]{Waldspurger1991}, the coefficient of its theta lift for the character $u\mapsto\psi(\xi u)$ is
+\[
+\int_{T'_\xi(K)Z'(\A_K)\backslash G'(\A_K)}
+   \phi(g)\,\bigl(r'_\psi(s)R'(g)f\bigr)(x'_\xi)\,dg .
+\]
+Here $x'_\xi\in H'$ has $q'(x'_\xi)=\xi$, and $T'_\xi$ is its stabiliser. The coefficient is zero if there is no such $x'_\xi$.
+
+For admissible $D$ the Hilbert index $D$ gives $\xi=-D$. Take $x_D\in B^0$ with $x_D^2=-D$, so that $\nrd x_D=D$ and $q'(x_D)=-D$. The field $\Q(\sqrt{-D})$ embeds in $B$ because it is a field at both ramified places of $B$, by $\leg{-D}{r}=-1$ and $D>0$ \cite[Prop.~14.6.7, p.~232]{Voight2021}. Over $K$ the stabiliser of $x_D$ is $T=E^\times$, with $E=K(x_D)$. Evaluate the coefficient at $s=1$ so that $r'_\psi(s)$ is the identity, and denote this value by $c_\phi(D)$. Integrating first over $T(K)Z'(\A_K)\backslash T(\A_K)$ gives
+\[
+c_\phi(D)=\int_{T(\A_K)\backslash G'(\A_K)} P_T\bigl(R(g)\phi\bigr)\,f(g^{-1}x_Dg)\,dg,
+\]
+where
+\[
+P_T(\phi')=\int_{T(K)Z'(\A_K)\backslash T(\A_K)}\phi'(t)\,dt .
+\]
+
+\emph{The support.} We find the support of $g\mapsto f(g^{-1}x_Dg)$ place by place. For $p\ne r$ put $J_p=\GL_2(\OO_{K,p})$.
+\begin{itemize}
+\item \emph{$p\nmid 2rD$, including $p=d$.} Here $\Lambda_p=\OO_{K,p}^0$ is the trace-zero part of $M_2(\OO_{K,p})$. Since $-D$ is a unit at $p$, $\OO_{K,p}[x_D]$ is the maximal order of $E_p$. So $g^{-1}x_Dg\in\Lambda_p$ if and only if $g\OO_{K,p}^2$ is an $\OO_{E,p}$-lattice. These form one $T_p$-orbit, giving the double coset $T_pg_{0,p}J_p$.
+\item \emph{$p\mid D$.} $E_p/K_p$ is ramified and $\OO_{K,p}[x_D]=\OO_{E,p}$ is Eisenstein. Again there is one orbit.
+\item \emph{$p=2$.} By Theorem~\ref{thm:frame}, $\Lambda_2=\{X\in\sltwo(\OO_{K,2}):\ X\equiv cI\bmod 2,\ c\in\{0,1\}\}$. For odd $D$ only $c=1$ occurs. Then $X=I+2Y$ with $Y^2+Y+(1+D)/4=0$, which needs $D\equiv3\pmod4$. The ring $\OO_{K,2}[Y]$ is the maximal order of $E_2$, so there is one orbit.
+\item \emph{$p=r$.} Set $g_{0,r}=1$. The two residues of $x_D=(x_D,x_D)$ are $(\delta,\delta)$ with $2\delta\ne0$. Put $J_r=(O_r^\times\times O_r^\times)Z'_r$, with $Z'_r$ the centre. By Lemma~\ref{lem:localr} the support at $r$ is
+\[
+(\varpi,1)J_r\ \cup\ (1,\varpi)J_r,
+\]
+because the two valuation parities must differ. The unramified torus $T_r$ lies in the normal subgroup $J_r$, since both norm valuations are even. Their images in the torus quotient are distinct, and right multiplication by $(\varpi,\varpi^{-1})$ exchanges them and preserves the quotient measure.
+\end{itemize}
+At $p\ne r$ choose $g_{0,p}$ in the support double coset $T_pg_{0,p}J_p$, and set $g_{0,\infty}=1$. Put $g_0=(g_{0,p})_p$ with these archimedean components. At $r$, right translation on the two cosets multiplies the local vector by $\mu_1(r)$ and $\mu_2(r)$, respectively. The finite supports away from $r$ each contribute one volume and the real Gaussians contribute nonzero factors. Thus
+\[
+c_\phi(D)=\kappa\,\bigl(\mu_1(r)+\mu_2(r)\bigr)\,P_T\bigl(R(g_0)\phi\bigr),
+\]
+where $\kappa\ne0$ includes the volume of one of the two cosets at $r$. For root number $+1$ the factor in parentheses is $2\mu_1(r)\ne0$. Equivalently, the support is one coset of $\widetilde U_rZ'_r$ of twice the volume of a single $J_r$-coset.
+
+\emph{Local functionals.} We show that at every place $v$ there is a nonzero $T_v$-invariant linear form $\ell_v$ which is nonzero on the local component of $R(g_0)\phi$. Such a form is unique up to scalar at finite places by \cite[Prop.~1.1, p.~344]{GrossPrasad1991}. At the real places the representation is one-dimensional.
+\begin{itemize}
+\item \emph{All finite places except $\mathfrak p$ and $\mathfrak p'$.} Here $\pi'_v=\pi_v=\pi(\mu,\mu^{-1})$ is spherical with trivial central character. Use an unramified additive character at $v$. The principal-series product of local constants \cite[Prop.~3.5, pp.~52--53]{JacquetLanglands1970} gives $\epsilon(\pi_v,\tfrac12)=1$ and
+\[
+\epsilon(\pi_v\otimes\chi_{T_v},\tfrac12)
+=\epsilon(\chi_{T_v}\mu,\tfrac12)\epsilon(\chi_{T_v}\mu^{-1},\tfrac12)
+=\chi_{T_v}(-1).
+\]
+The last equality is the duality identity for character epsilon factors, since $\mu(-1)=1$ and $\chi_{T_v}^2=1$. Thus the split-algebra criterion of \cite[Prop.~8, p.~224]{Waldspurger1985} gives $\ell_v\ne0$. The local vector is fixed by the unit group of $g_{0,v}M_2(\OO_{K,v})g_{0,v}^{-1}$, which optimally contains the maximal quadratic order $\OO_{E,v}$. Apply \cite[Prop.~2.3, p.~345]{GrossPrasad1991} to this vector and $\ell_v$, with trivial torus character and conductor $c=0$.
+\item \emph{$\mathfrak p$, $\mathfrak p'$.} At each of these places the valuation of a norm from the unramified quadratic field is even. Thus $\mu_i\circ\nrd$ is trivial on $T_v$, and any nonzero form on the one-dimensional representation works.
+\item \emph{The real places.} The representation is trivial on $\mathbb H^\times/\R^\times$ and $T_v=\C^\times$. Here also any nonzero form works.
+\end{itemize}
+This verifies condition~(i) of \cite[Thm.~2, p.~221]{Waldspurger1985}.
+
+\emph{Conclusion.} The global functional $P_T$ is nonzero on $\pi'$ if and only if condition~(ii) of \cite[Thm.~2, p.~221]{Waldspurger1985} holds:
+\[
+\Lfun{\Pi}{1/2}\neq0,
+\]
+where $\Pi$ is the base change of $\pi$ to $E$ and $\Omega=1$; its restriction to the centre is trivial, which is the central character of $\pi$. Since $E=K(\sqrt{-D})$,
+\[
+\Lfun{\Pi}{1/2}=\Lfun{F}{1/2}\,\Lfun{F\otimes\chiq{-D}}{1/2}.
+\]
+Write $R(g_0)\phi=\bigotimes_v w_v$ and normalise the local forms by $\ell_v(w_v)=1$. By $T(\A_K)$-invariance and local uniqueness, varying one factor at a time gives
+\[
+P_T\bigl(\textstyle\bigotimes_v u_v\bigr)
+   =P_T\bigl(R(g_0)\phi\bigr)\,\prod_v\ell_v(u_v)
+\]
+for pure tensors with $u_v=w_v$ at almost all places. These tensors span the restricted tensor product. Thus $P_T$ is nonzero on $\pi'$ exactly when it is nonzero on $R(g_0)\phi$.
+
+\emph{The block vector.} If $F=F^\sigma$, $\phi_v$ is proportional to $\phi$. If $F\ne F^\sigma$, it is proportional to $\phi+\phi\circ\sigma$. In the latter case $\sigma$ preserves the torus and its measure because $x_D$ is rational, so
+\[
+P_T\bigl(R(g_0)(\phi\circ\sigma)\bigr)
+   =P_T\bigl(R(\sigma(g_0))\phi\bigr).
+\]
+At $p\ne r$, the $\sigma$-stability of the local torus and lattice puts $\sigma(g_{0,p})$ in $T_pg_{0,p}J_p$. At $r$ and at infinity the chosen components of $g_0$ are the identity. The left torus invariance of the period and the right $J_p$-invariance of $\phi$ at $p\ne r$ give equality of the periods for $g_0$ and $\sigma(g_0)$. The two contributions to $c_{\phi_v}(D)$ are equal. In both cases $c_{\phi_v}(D)\ne0$ exactly when $P_T(R(g_0)\phi)\ne0$. By Lemma~\ref{lem:lift} evaluated at the identity, $c_{\phi_v}(D)$ is a nonzero multiple of $c_v(D)$. Since $\Bv{v}{D}=\frac12c_v(D)$, the stated equivalence follows.
+\end{proof}
+
+\begin{rem}\label{rem:rootnumber}
+For every $D$ prime to $r$ the twist $F\otimes\chiq{-D}$ again has root number $+1$. The twist changes the sign by the product of $\chiq{-D,v}(-1)$ over the two real places and $\chiq{-D}(\mathfrak p\mathfrak p')=\chiq{-D}(r)^2$, which is $1$. So neither factor in Theorem~\ref{thm:admissible} is forced to vanish by its sign.
+\end{rem}
+
+\begin{cor}\label{cor:converse}
+Let $F$ occur in $\Gen$, let $v\ne0$ lie in its block, and suppose
+\begin{equation}\label{eq:G}
+\Lfun{F}{1/2}\neq0\ \Longrightarrow\ \Lfun{F\otimes\chiq{-D}}{1/2}\neq0\ \text{for some admissible }D .
+\end{equation}
+Then $\Bv{v}{D}=0$ for every $D$ implies $\Lfun{F}{1/2}=0$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:converse} uses the sources of Theorem~\ref{thm:admissible}. The implication in~\eqref{eq:G} is an additional hypothesis.
+
+\begin{proof}
+If $\Lfun{F}{1/2}\neq0$, then by \eqref{eq:G} and Theorem~\ref{thm:admissible}, $\Bv{v}{D}\neq0$ for some admissible $D$.
+\end{proof}
+
+\begin{rem}\label{rem:converse}
+Corollary~\ref{cor:converse} gives only one direction. Theorem~\ref{thm:admissible} treats only admissible $D$, so a nonzero $\Bv{v}{m}$ at a non-admissible $m$ is not covered by it. The converse of Theorem~\ref{thm:vanish} is therefore not shown to be equivalent to~\eqref{eq:G}.
+
+For $F=\BC(f)$ with $\Lfun{F}{1/2}\ne0$, condition~\eqref{eq:G} asks for a single admissible $D$ for which both
+\[
+\Lfun{f\otimes\chiq{-D}}{1}\ne0
+\qquad\text{and}\qquad
+\Lfun{f\otimes\chiq{-dD}}{1}\ne0 .
+\]
+The twisting character over $K$ in~\eqref{eq:G} is required to be pulled back from $\Q$ for such a $D$.
+\end{rem}
+
+\subsection{Gross points}
+
+For a class $x$ let $\OO_x=\DK\cap g\,\widehat{\OO}_{\DK}\,g^{-1}$, where $g\in\widehat{\DK}{}^\times$ represents $x$. At $r$ the class carries a \emph{relative orientation}
+\[
+\theta_x\colon \OO_x/\mathfrak P'_x\xrightarrow{\ \sim\ }\OO_x/\mathfrak P_x ,
+\]
+an isomorphism between the two residue fields, both equal to $\F_{r^2}$. It comes from the identification of both completions with $B_r$; only its class modulo conjugation by the element $(\varpi,\varpi^{-1})\in\widetilde U$ matters. In these terms, $\Lambda_{x,r}=\{z:\ \mathrm{res}_{\mathfrak p}(z)=-\theta_x(\mathrm{res}_{\mathfrak p'}(z))\}$.
+
+\begin{prop}\label{prop:gross}
+Let $D>3$ be admissible and $E=K(\sqrt{-D})$, so that $\OO_E=\OO_K[(1+\sqrt{-D})/2]$.
+\begin{enumerate}
+\item For each class $x$, the map $z\mapsto(\iota:\sqrt{-D}\mapsto z)$ is a bijection from the vectors $z\in\Lambda_x$ with $\nrd z=D$ onto the $K$-embeddings $\iota\colon E\to\DK$ satisfying two conditions:
+  \begin{itemize}
+  \item $\iota(\OO_E)\subset\OO_x$; such an embedding is optimal, because $\OO_E$ is maximal;
+  \item $\bar\iota_{\mathfrak p}^{-1}\,\theta_x\,\bar\iota_{\mathfrak p'}$ is the Frobenius, where $\bar\iota$ denotes the residue map.
+  \end{itemize}
+\item The set of such pairs $(\iota,x)$ modulo $\DK^\times$ (the Gross points) is a principal homogeneous space under $\mathrm{Pic}(\OO_E)/\mathrm{Pic}(\OO_K)$. This group has order
+\[
+H_D=\frac{h(E)}{h(K)}=\frac{h(-D)\,h(-dD)}{2}.
+\]
+\item For every function $v$ on the classes of $\Gen$, with $\phi=\phi_v$, and any Gross point $x_D$,
+\[
+\Bv{v}{D}=\frac18\sum_{t\in\mathrm{Pic}(\OO_E)/\mathrm{Pic}(\OO_K)}\phi(t\cdot x_D).
+\]
+\item In particular, for the constant function, $\Bv{1}{D}=h(-D)\,h(-dD)/16$.
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:gross} uses Skolem--Noether \cite[Thm.~7.7.1, p.~108]{Voight2021} and Kuroda's class number formula $h(E)=\frac12\,q(E)\,h(K)\,h(-D)\,h(-dD)$ \cite[(1.5), p.~247]{Lemmermeyer1994}, where $q(E)$ is the unit index of \cite[p.~245]{Lemmermeyer1994}. The proof shows that $q(E)=1$ and that $\mathrm{Pic}(\OO_K)\to\mathrm{Pic}(\OO_E)$ is injective. It uses the standing hypotheses that $d$ is prime and $d\equiv1\pmod4$.
+
+\begin{proof}
+\emph{(1).} We check the integrality of $\iota$ place by place.
+\begin{itemize}
+\item For odd $p\neq r$ with $p\nmid D$, $\OO_{K,p}[\sqrt{-D}]=\OO_{E,p}$.
+\item For $p\mid D$ the order is Eisenstein, hence maximal.
+\item At $p=2$, take $z\in(\Z_2+2\OO_{x,2})^0$ with $z^2=-D$ odd. Then $z\equiv1\bmod 2\OO$, since $c^2=1$ in $\OO_K/2$ forces $c=1$. So $(1+z)/2\in\OO_{x,2}$, which says $\iota(\OO_{E,2})\subset\OO_{x,2}$. Conversely, $(1+z)/2\in\OO_x$ gives $z\in\Z+2\OO_x$. So the $2$-adic condition is exactly the integrality of $\OO_E$.
+\item At $r$, $E_{\mathfrak p}$ is unramified, and $\mathrm{res}(z)=\bar\iota(\delta)$ with $\delta=\sqrt{-D}\bmod r$ and $-\delta=\delta^r$. So $\mathrm{res}_{\mathfrak p}(z)=-\theta_x(\mathrm{res}_{\mathfrak p'}(z))$ holds if and only if $\bar\iota_{\mathfrak p}=\theta_x\,\bar\iota_{\mathfrak p'}\circ\mathrm{Frob}$.
+\end{itemize}
+The condition at $r$ is invariant under $\iota\mapsto\iota\circ c$, as it must be ($z\mapsto -z$).
+
+\emph{(2).} By Skolem--Noether \cite[Thm.~7.7.1, p.~108]{Voight2021}, all $K$-embeddings of $E$ in $\DK$ are conjugate. Fix such an embedding and identify $E$ with its image. Its centraliser is $E^\times$. Keeping just the integrality condition from (1), the pairs are represented by
+\[
+E^\times\backslash\mathcal S/(\widetilde U\widehat K^\times),\qquad
+\mathcal S=\{g\in\widehat{\DK}{}^\times:\ g^{-1}\widehat\OO_Eg\subseteq\widehat\OO_{\DK}\}.
+\]
+Away from $r$, the local transporter is one double coset for $E_v^\times$ on the left and maximal-order units on the right, by the maximal-order lattice description in the proof of Theorem~\ref{thm:admissible}. At the two places over $r$ every element normalises the unique maximal order. The relative parity of the two reduced-norm valuations gives two cosets modulo the local $\widetilde U_rK_r^\times$. They give the two relative orientations. The valuations of norms from each unramified $E_v$ above $r$ are even, so the torus preserves the relative orientation.
+
+For each orientation, choose an adelic representative $g$. The stabiliser in $\widehat E^\times$ is $\widehat\OO_E^\times\widehat K^\times$. Away from $r$ this follows from the optimal inclusion of $\OO_{E,v}$ into the conjugated maximal order. Above $r$ the torus already lies in the subgroup of even valuations in both factors. Consequently each orientation forms a torsor under
+\[
+E^\times\backslash\widehat E^\times/(\widehat\OO_E^\times\widehat K^\times)
+   =\mathrm{Pic}(\OO_E)/\mathrm{Pic}(\OO_K).
+\]
+The residue test in (1) selects one of the two orientations, giving the asserted torsor of Gross points.
+
+The map $\mathrm{Pic}(\OO_K)\to\mathrm{Pic}(\OO_E)$ is injective: its kernel is killed by $2$, since $N_{E/K}$ composed with it is squaring, and $h(K)$ is odd by Lemma~\ref{lem:unitsK}(2). So the torsor has $h(E)/h(K)$ elements.
+
+\emph{The unit index.} The fundamental unit $\varepsilon$ of $K$ has norm $-1$ by Lemma~\ref{lem:unitsK}(1). The quadratic subfields of $E$ exclude $i$ and $\sqrt{-3}$, and $E$ is biquadratic, so it also cannot contain the cyclic quartic field of fifth roots of unity. It follows that its only roots of unity are $\pm1$. For an $E$-unit $\eta$, all conjugates of $\eta/\bar\eta$ have absolute value $1$. The powers of this unit have bounded integral characteristic-polynomial coefficients, so the unit is a root of unity. If $\eta$ were outside $K$, then $\bar\eta=-\eta$, and $\eta^2$ would be a unit of $K$ negative at both real places. A unit of $K$ negative at both places is $-\varepsilon^{2m}$ for some $m\in\Z$. This would give $(\eta/\varepsilon^m)^2=-1$, contrary to $i\notin E$. Both imaginary quadratic subfields have unit group $\{\pm1\}$, so $q(E)=[\OO_E^\times:\OO_K^\times]=1$. Kuroda's formula now gives $h(E)/h(K)=h(-D)h(-dD)/2$.
+
+\emph{The stabiliser.} The stabiliser of a Gross point in $\Gamma_x$ is
+\[
+\{t\in E^\times:\ t\OO_E=\mathfrak a\OO_E\ \text{for a fractional ideal }\mathfrak a\text{ of }K\}/K^\times .
+\]
+There is no condition at $r$, because $E_r^\times\subset K_r^\times\widetilde U_r$. This group contains $\OO_E^\times/\OO_K^\times$, with quotient the kernel of $\mathrm{Pic}(\OO_K)\to\mathrm{Pic}(\OO_E)$, which is trivial. So the stabiliser is $\OO_E^\times/\OO_K^\times$, of order $u_D=q(E)=1$ for $D>3$.
+
+\emph{(3).} By (1) and orbit--stabiliser, $Z_D(\Lambda_x)/|\Gamma_x|$ is the sum over the Gross points over $x$ of the reciprocals of their stabiliser orders. The stabiliser calculation gives order $u_D=1$, so this is their ordinary number. Insert this in Lemma~\ref{lem:sumrule}.
+
+\emph{(4).} Take $\phi=1$ in (3).
+\end{proof}
+
+\begin{comp}\label{comp:grosscount}
+The identity $\Bv{1}{D}=h(-D)h(-dD)/16$ of Proposition~\ref{prop:gross}(4) was checked by exact computation on the following ranges.
+\begin{enumerate}
+\item \emph{Thirteen genera.} The pairs are
+\begin{gather*}
+(d,r)=(5,11),\ (5,19),\ (5,31),\ (5,59),\ (13,3),\ (13,23),\ (13,43),\\
+(17,19),\ (29,7),\ (37,3),\ (37,7),\ (37,11),\ (53,11).
+\end{gather*}
+  \begin{itemize}
+  \item The identity holds at every admissible $D$ with $3<D\le 100$: $111$ pairs $(d,r;D)$. Proposition~\ref{prop:gross} assumes $D>3$.
+  \item $8\ND{D}(L_i)/|\Aut L_i|$ is a nonnegative integer for every class.
+  \item $\ND{D}=0$ for every class at the $100$ pairs with $3<D\le100$ squarefree, $D\equiv3\pmod4$, prime to $dr$, and $\leg{-D}{r}=+1$.
+  \end{itemize}
+\item \emph{A second, independent program}, on six genera:
+\[
+(d,r)=(5,11),\ (13,43),\ (5,61),\ (17,43),\ (5,89),\ (5,389).
+\]
+The upper bounds are $400$ at $(5,11)$, $1000$ at $(13,43)$, $(5,61)$ and $(17,43)$, $992$ at $(5,89)$ and $6000$ at $(5,389)$. In each range the second program takes $D>4$ with $-D$ fundamental and $\gcd(D,dr)=1$. Three of these genera have $r\equiv1\pmod4$; the identity holds there as well.
+  \begin{itemize}
+  \item With $\leg{-D}{r}=-1$, the identity holds at $869$ odd $D$ and at $433$ even $D$, $1{,}302$ in all. For even $D$, $h(-D)$ and $h(-dD)$ are the class numbers of the discriminants $-D$ and $-dD$.
+  \item $\Bv{1}{D}=0$ at $1{,}349$ values of $D$ split at $r$;
+  \item the per-class integrality holds at $567{,}908$ pairs (class, $D$).
+  \end{itemize}
+\end{enumerate}
+For a fundamental $-D$ with $r\mid D$ and $d\nmid D$, the constant-vector calculation in Proposition~\ref{prop:plaincountsr} gives $\Bv{1}{D}=h(-D)h(-dD)/(16\varrho_D)$, half the value in Remark~\ref{rem:plaincounts}(2). Here $\varrho_D$ is the number of proper automorphisms of a binary form of discriminant $-D$. See Computation~\ref{comp:plaincountsr} for the exact checks. These runs are not part of the package.
+\end{comp}

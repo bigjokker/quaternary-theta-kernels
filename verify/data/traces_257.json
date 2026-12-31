@@ -1,0 +1,79 @@
+{
+ "primes_checked": [
+  {
+   "p": 2,
+   "split": true,
+   "lambda_p": 1
+  },
+  {
+   "p": 3,
+   "split": false,
+   "lambda_p": -5
+  },
+  {
+   "p": 5,
+   "split": false,
+   "lambda_p": 1
+  },
+  {
+   "p": 7,
+   "split": false,
+   "lambda_p": -2
+  },
+  {
+   "p": 13,
+   "split": true,
+   "lambda_p": 0
+  },
+  {
+   "p": 17,
+   "split": true,
+   "lambda_p": -24
+  },
+  {
+   "p": 23,
+   "split": true,
+   "lambda_p": -21
+  },
+  {
+   "p": 29,
+   "split": true,
+   "lambda_p": -4
+  },
+  {
+   "p": 31,
+   "split": true,
+   "lambda_p": -25
+  },
+  {
+   "p": 59,
+   "split": true,
+   "lambda_p": -44
+  },
+  {
+   "p": 61,
+   "split": true,
+   "lambda_p": 24
+  },
+  {
+   "p": 67,
+   "split": true,
+   "lambda_p": 16
+  },
+  {
+   "p": 73,
+   "split": true,
+   "lambda_p": 66
+  },
+  {
+   "p": 79,
+   "split": true,
+   "lambda_p": 36
+  },
+  {
+   "p": 89,
+   "split": true,
+   "lambda_p": -54
+  }
+ ]
+}

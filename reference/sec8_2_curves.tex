@@ -1,0 +1,151 @@
+\subsection{Rank-two curves from zero lines}\label{sec:curves}
+
+By Theorem~\ref{thm:vanish}, if $\Lfun{F}{1/2}=0$ then $\Bv vD=0$ for every $D$ and every $v$ in the block of $F$. We call a block on which every $\Bv vD$ vanishes a \emph{zero block}, and a \emph{zero line} if it is a line. For a base change $F=\BC(f)$ the block is a zero block when $\Lfun f1\Lfun{f\otimes\chi}1=0$. This subsection concerns zero lines that are not base changes. In four cases the line is the block of an explicit elliptic curve over $\Kf$, and the curve has rank at least two.
+
+For an elliptic curve $E$ over $\Kf$ and a prime $\mathfrak q$ of good reduction put $a_{\mathfrak q}(E)=N\mathfrak q+1-\#E(\OO_\Kf/\mathfrak q)$. At a prime $\mathfrak q$ of multiplicative reduction put $a_{\mathfrak q}(E)=1$ if the reduction is split and $a_{\mathfrak q}(E)=-1$ if it is not. For a prime $p\nmid dr$ put
+\[
+\lambda_p(E)=a_{\mathfrak q}(E)\,a_{\mathfrak q'}(E)\ \ (p=\mathfrak q\mathfrak q'\text{ split}),\qquad \lambda_p(E)=a_{(p)}(E)\ \ (p\text{ inert}).
+\]
+
+\begin{thm}\label{thm:curves}
+Let $E$ be an elliptic curve over $\Kf$ of conductor $r\OO_\Kf$ with $a_{\mathfrak p}(E)=a_{\mathfrak p'}(E)$; that is, the reduction is split multiplicative at both $\mathfrak p$ and $\mathfrak p'$, or non-split multiplicative at both.
+\begin{enumerate}
+\item There is a newform $F_E$ as in Theorem~\ref{thm:forms}(1) with $a_{\mathfrak q}(F_E)=a_{\mathfrak q}(E)$ for every prime $\mathfrak q\nmid r$. So $A_p$ acts on the block of $F_E$ by $\lambda_p(E)$, for every prime $p\nmid dr$.
+\item If $\Bv vD\neq0$ for some $D$ and some $v$ in the block of $F_E$, then $E(\Kf)$ is finite, and so is the Tate--Shafarevich group of $E$ over $\Kf$.
+\item If $E(\Kf)$ is infinite, then $L(F_E,s)$ vanishes to order at least $2$ at $s=\frac12$, and the block of $F_E$ is a zero block.
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:curves} uses the following.
+\begin{itemize}
+\item The modularity of elliptic curves over real quadratic fields \cite[Thm.~1]{FreitasLeHungSiksek2015}.
+\item The $\ell$-adic representations of Hilbert newforms: they exist, they are irreducible, and at every finite place prime to $\ell$ they are compatible with the local Langlands correspondence. We use the statements \cite[(1), pp.~241--242]{Skinner2009} and \cite[pp.~16 and~18 of the arXiv version]{Blasius2006}. The proofs are due to Carayol \cite[Thm.~(A), pp.~410--411]{Carayol1986}, Taylor \cite[Thm.~2, p.~266]{Taylor1989} and the other authors named in~\cite{Skinner2009}.
+\item The theorem of Zhang on curves of analytic rank at most one \cite[Thm.~A, p.~28]{Zhang2001}.
+\item Theorem~\ref{thm:vanish}.
+\end{itemize}
+
+\begin{proof}
+\emph{(1).} By \cite[Thm.~1]{FreitasLeHungSiksek2015}, $E$ is modular. That is, there is a Hilbert cuspidal eigenform over $\Kf$ of parallel weight $2$ with rational Hecke eigenvalues whose $L$-function is that of $E$. Both are Euler products over the primes of $\Kf$, and we use that the factors agree at almost all primes. Let $F_E$ be the newform of this eigenform and $\pi$ its automorphic representation.
+
+Let $\ell$ be a prime and $\rho$ the $\ell$-adic representation of $\mathrm{Gal}(\overline{\Kf}/\Kf)$ attached to $\pi$. It is irreducible, and for every finite place $\mathfrak q\nmid\ell$ the Frobenius-semisimple Weil--Deligne representation of $\rho$ at $\mathfrak q$ corresponds to $\pi_{\mathfrak q}$ under the local Langlands correspondence, in the normalisation of \cite[(1)]{Skinner2009}. This statement has no condition on the places of $\Kf$. (Carayol's theorem assumes, in even degree, a finite place where $\pi$ is special or supercuspidal \cite[(0.3), p.~409]{Carayol1986}; Taylor's theorem removes this assumption.) Let $V_\ell$ be the $\ell$-adic Tate module of $E$ tensored with $\Q_\ell$, or its dual; which of the two depends on the normalisation of $\rho$, and the choice plays no role below. Since the Euler factors agree at almost all primes, $\rho$ and $V_\ell$ have the same traces of Frobenius at almost all primes. Since $\rho$ is irreducible, $\rho\cong V_\ell$, by Chebotarev's density theorem and the theorem of Brauer and Nesbitt. The determinant of $V_\ell$ is the cyclotomic character or its inverse, and the determinant of $\rho$ is such a character times the character of finite order given by the central character of $\pi$. So the central character of $\pi$ is trivial. Moreover, for every finite place $\mathfrak q$, taking $\ell$ prime to $\mathfrak q$, the component $\pi_{\mathfrak q}$ corresponds to the Weil--Deligne representation of $V_\ell$ at $\mathfrak q$.
+\begin{itemize}
+\item At $\mathfrak q\nmid r$, $E$ has good reduction. So $V_\ell$ is unramified at $\mathfrak q$ for $\ell$ prime to $\mathfrak q$, hence $\pi_{\mathfrak q}$ is unramified, and $a_{\mathfrak q}(F_E)=a_{\mathfrak q}(E)$.
+\item At $\mathfrak q\in\{\mathfrak p,\mathfrak p'\}$, $E$ has multiplicative reduction. By Tate's uniformization, the Weil--Deligne representation of $V_\ell$ at $\mathfrak q$ is the special representation twisted by the unramified character $\delta_{\mathfrak q}$ with $\delta_{\mathfrak q}(r)=a_{\mathfrak q}(E)$; since $\delta_{\mathfrak q}^2=1$, this holds for the Tate module and for its dual. So $\pi_{\mathfrak q}=\mathrm{St}\otimes\delta_{\mathfrak q}$.
+\end{itemize}
+Hence $F_E$ has level $r\OO_\Kf$. By the computation of the root number in the proof of Theorem~\ref{thm:forms}(1), its root number is $a_{\mathfrak p}(E)a_{\mathfrak p'}(E)=1$. So $F_E$ is one of the newforms of Theorem~\ref{thm:forms}(1), and the last assertion is Theorem~\ref{thm:forms}(2).
+
+\emph{(2) and (3).} We check the hypotheses of \cite[Thm.~A, p.~28]{Zhang2001}. The field $\Kf$ is totally real. The newform $F_E$ has parallel weight $2$, level $r\OO_\Kf$ and trivial central character, and $\mathrm{ord}_{\mathfrak p}(r\OO_\Kf)=1$. Its Hecke eigenvalues are rational, and $E$ is an abelian variety over $\Kf$ of dimension $1$ whose $L$-function is that of $F_E$. Zhang's theorem is stated for every abelian variety with these properties, so it applies to $E$: if $L(F_E,s)$ vanishes to order at most $1$ at the centre, then the rank of $E(\Kf)$ equals this order, and the Tate--Shafarevich group of $E$ is finite.
+\begin{itemize}
+\item If $\Bv vD\neq0$ for some $v$ in the block, then $\Lfun{F_E}{1/2}\neq0$ by Theorem~\ref{thm:vanish}. So the order is $0$, and (2) follows.
+\item Let $E(\Kf)$ be infinite. If the order of vanishing were at most $1$, it would equal the rank, which is at least $1$; so it would be $1$. But the root number of $F_E$ is $+1$, so the order is even. Hence the order is at least $2$. In particular $\Lfun{F_E}{1/2}=0$, and Theorem~\ref{thm:vanish} shows that the block is a zero block.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{rem}\label{rem:curves}
+We add four remarks on Theorem~\ref{thm:curves}.
+\begin{enumerate}
+\item If $E(\Kf)$ has rank at least $2$, the last step needs no root number: an order of vanishing at most $1$ would equal the rank.
+\item In the other direction, let $F$ be a newform of Theorem~\ref{thm:forms}(1) with rational Hecke eigenvalues. Since $\mathrm{ord}_{\mathfrak p}(r\OO_\Kf)=1$, there is an elliptic curve $A_F$ over $\Kf$ whose $L$-function is that of $F$ up to the factors at $\mathfrak p$ and $\mathfrak p'$ \cite[p.~28]{Zhang2001}. If $\Lfun F{1/2}=0$, the order of vanishing is at least $2$, and the conjecture of Birch and Swinnerton-Dyer predicts that $A_F(\Kf)$ has rank at least $2$. Theorem~\ref{thm:curves} does not prove this. Computation~\ref{comp:curves} confirms it at four zero lines: there $E_i$ has the $L$-function of $F$ and rank $2$.
+\item By Theorem~\ref{thm:admissible}, the newform $F$ of a zero block has $\Lfun F{1/2}=0$, unless $\Lfun{F\otimes\chiq{-D}}{1/2}=0$ for every admissible $D$.
+\item A line on which every $A_p$ has a rational eigenvalue need not be the block of a newform with rational eigenvalues. Let $\ell$ be the block of a newform $F$, and suppose that $\ell$ is the only line of functions on the classes on which the operators $A_p$, at the primes of some finite set, act by given rational numbers; the lines of Computation~\ref{comp:curves} are of this kind.
+  \begin{itemize}
+  \item The operators $A_p$ are rational. So for every automorphism $\tau$ of $\C$ the line $\tau(\ell)$ has the same eigenvalues at the primes of the set, and hence $\tau(\ell)=\ell$.
+  \item The operators $T_{\mathfrak q}$ are rational. So $\tau(\phi_F)$ is an eigenfunction of every $T_{\mathfrak q}$, $\mathfrak q\nmid r$, with eigenvalue $\tau(a_{\mathfrak q}(F))$. Distinct newforms have distinct systems of eigenvalues. So, by Theorem~\ref{thm:forms}(1), it spans $\C\phi_{F'}$ for a newform $F'$ of that theorem, which we call $F^\tau$; it has $a_{\mathfrak q}(F^\tau)=\tau(a_{\mathfrak q}(F))$. Since $\tau$ commutes with $\sigma$, the line $\tau(\ell)$ is the block of $F^\tau$.
+  \item By Theorem~\ref{thm:forms}(2), $F^\tau$ is then $F$ or $F^\sigma$, for every $\tau$.
+  \end{itemize}
+  So either the eigenvalues of $F$ are rational, or they generate a quadratic field with non-trivial automorphism $\tau$ and $F^\sigma=F^\tau\neq F$. In the second case $\lambda_p(F)=a_{\mathfrak q}(F)\,\tau(a_{\mathfrak q}(F))$ at a split prime $p$, and $\ell$ is not the block of an elliptic curve. Computation~\ref{comp:curves}(5) has two such lines. If $F=F^\sigma$, then $F^\tau=F$ for every $\tau$; so the eigenvalues of $F$ are rational integers, and $\lambda_p(F)=a_{\mathfrak q}(F)^2$ is the square of an integer at every split prime $p$.
+\end{enumerate}
+\end{rem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Six elliptic curves $y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ over $\Kf=\Q(\sqrt d)$ with conductor $r\OO_\Kf$, and two independent points on each. Here $w=\sqrt d$.}\label{tab:curves}
+\smallskip
+\small
+\begin{tabular}{@{}c c l@{}}
+\toprule
+curve & $(d,r)$ & coefficients $(a_1,a_2,a_3,a_4,a_6)$ and points\\
+\midrule
+$E_1$ & $(5,389)$ & $\bigl(0,\ \tfrac{w+3}2,\ 1,\ \tfrac{7w-39}2,\ \tfrac{29-33w}2\bigr)$\\[3pt]
+ & & $\bigl(\tfrac{w-7}2,\tfrac{11-3w}2\bigr)$, $\bigl(\tfrac{-w-5}2,\tfrac{11-3w}2\bigr)$\\[6pt]
+$E_2$ & $(157,19)$ & $\bigl(\tfrac{w+1}2,\ \tfrac{-w-3}2,\ 0,\ \tfrac{33523w-420033}2,\ \tfrac{8527013w-106843163}2\bigr)$\\[3pt]
+ & & $\bigl(\tfrac{400569-32067w}{1058},\tfrac{78700249-6273331w}{24334}\bigr)$, $\bigl(\tfrac{2015-161w}2,\tfrac{6353w-79595}2\bigr)$\\[6pt]
+$E_3$ & $(157,19)$ & $\bigl(\tfrac{w+3}2,\ 1,\ \tfrac{w+3}2,\ 2w+30,\ 5w+71\bigr)$\\[3pt]
+ & & $\bigl(44-4w,\tfrac{59w-699}2\bigr)$, $\bigl(-2,\tfrac{w+7}2\bigr)$\\[6pt]
+$E_4$ & $(157,19)$ & $\bigl(\tfrac{w+3}2,\ -1,\ 1,\ 3558-279w,\ 3328500-265635w\bigr)$\\[3pt]
+ & & $\bigl(\tfrac{7w-97}2,101w-1248\bigr)$, $\bigl(1950-156w,\tfrac{253529-20231w}2\bigr)$\\[6pt]
+$E_5$ & $(157,19)$ & $\bigl(\tfrac{w+1}2,\ 0,\ \tfrac{w+3}2,\ 15564w-194999,\ 3600973w-45120022\bigr)$\\[3pt]
+ & & $\bigl(1451-116w,\tfrac{161185-12863w}2\bigr)$, $\bigl(\tfrac{7819-629w}{18},\tfrac{486011-38755w}{54}\bigr)$\\[6pt]
+$E_6$ & $(257,11)$ & $\bigl(1,\ 0,\ 0,\ \tfrac{-1765w-28295}2,\ \tfrac{114127w+1829595}2\bigr)$\\[3pt]
+ & & $\bigl(3w+48,-2w-32\bigr)$, $\bigl(\tfrac{-13w-171}2,\tfrac{-37w-449}2\bigr)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{comp}\label{comp:curves}
+For a bound $D_{\max}$ and a finite set of primes, let $Z$ be the largest space of functions on the classes that is stable under the operators $A_p$ at these primes and on which $\Bv vD=0$ for every $D\le D_{\max}$. It contains every zero block. A block that lies in $Z$ need not be a zero block: for its newform $F$, Theorem~\ref{thm:admissible} gives only that $\Lfun F{1/2}\,\Lfun{F\otimes\chiq{-D}}{1/2}=0$ for every admissible $D\le D_{\max}$.
+
+Below, the \emph{joint eigenspace} of some operators $A_p$ with given eigenvalues is taken in the space of all functions on the classes. Suppose that it is a line. Then this line is stable under every $A_p$, because the operators commute. It is the line of a newform, because each summand of the decomposition of Theorem~\ref{thm:forms}(2) lies in one joint eigenspace, and the constants have other eigenvalues.
+\begin{enumerate}
+\item \emph{The genus $(d,r)=(5,389)$.} It has $715$ classes. Take $D_{\max}=6000$ and the primes $2,3,7,11$.
+  \begin{itemize}
+  \item The map $v\mapsto(\Bv vD)_{D\le D_{\max}}$ has rank $702$, and the same rank with $3000$, $4000$ or $5000$ in place of $6000$. Its kernel is stable under the four operators. So $\dim Z=13$.
+  \item Every newform $F=F^\sigma$ has a line at this genus (Computation~\ref{comp:bccount}). In particular $\BC(f)$ has a line for each of the $32$ newforms $f\in S_2(\Gamma_0(389))$.
+  \item Twelve of these $f$ have $\Lfun f1=0$: the newform of the curve $389a$, which has rank two, and three Galois orbits, of $2$, $3$ and $6$ newforms, with root number $-1$. For $389a$ this follows from its rank, as in Remark~\ref{rem:curves}(1) over $\Q$ \cite[Thm.~A, p.~28]{Zhang2001}. So the lines of the twelve $\BC(f)$ are zero lines by Theorem~\ref{thm:vanish}, and they lie in $Z$. They are distinct summands of the decomposition of Theorem~\ref{thm:forms}(2), so their sum has dimension $12$.
+  \item Under the four operators, $Z$ is the sum of stable subspaces of dimensions $1$, $1$, $2$, $3$ and $6$. On four of them, of dimensions $1$, $2$, $3$ and $6$, the characteristic polynomials of the operators are those of $\lambda_p(\BC(f))$ over the four orbits. The fifth is a line, and $A_7$ acts on it by $-1$. Now $7$ is inert in $\Kf$, so $\lambda_7(\BC(f))=a_7(f)^2-14$, and $a_7(f)^2\neq13$ for each of the twelve $f$: the characteristic polynomial of $T_7$ on each of the four orbits has no common root with $x^2-13$. So $A_7+1$ is invertible on the sum of the twelve lines and on the four subspaces, and it is $0$ on the fifth. Hence the sum of the twelve lines lies in the image of $A_7+1$ on $Z$, which is the sum of the four subspaces. Both have dimension $12$, so they are equal, and $Z$ is the sum of the twelve lines and the fifth line.
+  \item The remaining subspace is a line $\ell_1$. At the fourteen primes $p\le47$, $p\neq5$, in increasing order, the operator $A_p$ acts on it by
+  \[
+  0,\ -2,\ -1,\ 0,\ 15,\ 6,\ -7,\ -18,\ 16,\ -8,\ -26,\ -35,\ 30,\ 18 .
+  \]
+  The joint eigenspace of $A_2$, $A_3$, $A_7$, $A_{11}$ with the eigenvalues $0$, $-2$, $-1$, $0$ is the line $\ell_1$.
+  \end{itemize}
+\item \emph{The curve $E_1$} of Table~\ref{tab:curves}. Write $P$ and $Q$ for its two points in the table.
+  \begin{itemize}
+  \item Its discriminant has norm $389^2$ and is divisible by both primes above $389$, and $c_4$ is prime to $389$. So the conductor is $389\,\OO_\Kf$. The reduction is split multiplicative at both primes.
+  \item $\lambda_p(E_1)$ is the eigenvalue of $\ell_1$ at the fourteen primes of~(1).
+  \item At the two primes above $11$, $a_{\mathfrak q}(E_1)$ is $-4$ and $0$. So $F_{E_1}\neq F_{E_1}^\sigma$, and $E_1$ is not a base change.
+  \item $E_1(\Kf)$ has no torsion: the prime-to-$p$ torsion injects into $E_1(\OO_\Kf/(p))$ for the inert primes $p=2,3,7$, and these groups have orders $5$, $12$ and $51$.
+  \item $P$ and $Q$ are independent. Indeed, at the primes $\mathfrak q$ above $29$ and $31$ given by $\frac{1+w}2\mapsto6$ and $\frac{1+w}2\mapsto13$, the order $n$ of $E_1(\OO_\Kf/\mathfrak q)$ is $26$ and $30$, twice an odd number. The map $T\mapsto\frac n2\overline T$ to the group of order $2$ sends $(P,Q)$ to $(1,1)$ at the first prime and to $(0,1)$ at the second. So the points are independent modulo $2E_1(\Kf)$. Since $E_1(\Kf)$ has no torsion, a relation $aP+bQ=0$ can be divided by the greatest common divisor of $a$ and $b$, and it then contradicts the independence modulo $2$.
+  \end{itemize}
+  So $E_1(\Kf)$ has rank at least $2$. By Theorem~\ref{thm:curves}(1), $F_{E_1}$ is a newform of Theorem~\ref{thm:forms}(1). Since $F_{E_1}\neq F_{E_1}^\sigma$, its block is a line, on which $A_p$ acts by $\lambda_p(E_1)$ (Theorem~\ref{thm:forms}(2)). By the last statement of~(1), this line is $\ell_1$. By Theorem~\ref{thm:curves}(3), $L(F_{E_1},s)$ vanishes to order at least $2$ at $s=\frac12$, and $\ell_1$ is a zero line.
+
+  The rank is exactly $2$: a $2$-descent in Magma \cite{Magma} gives the upper bound $2$, and Simon's $2$-descent in Sage \cite{Sage} gives a $2$-Selmer group of rank $2$. Both use class groups, which these systems may compute under the generalized Riemann hypothesis. Two further computations do without that hypothesis. In the first, the class groups of $\Kf$ and of the field of the $2$-descent are certified in PARI \cite{PARI}, and an explicit $2$-descent gives $E_1(\Kf)[2]=0$ and a $2$-Selmer group of rank $2$. In the second, Magma computes the class groups with all ideals up to the Minkowski bound and the units without the hypothesis, and a separate computation in Sage, with an explicit generator for each prime ideal below the Minkowski bound and the local conditions at the bad primes, gives the same $2$-Selmer group. So the rank is $2$ and $\Sha(E_1/\Kf)[2]=0$ without the hypothesis. The package includes the explicit descent using PARI certification in \file{check_ranks.py}. The height pairing of $P$ and $Q$ has determinant $1.894769$. These two points do not generate $E_1(\Kf)$: we have $P=3R$ with $R=\bigl(\tfrac{-3w-1}2,\tfrac{w+1}2\bigr)$, and the determinant for $R$ and $Q$ is $0.210530$.
+\item \emph{The genus $(d,r)=(157,19)$.} It has $356$ classes. Take $D_{\max}=300$ and the primes $2,3,5,7$. Then $\dim Z=7$, and $Z$ is the direct sum of the following subspaces, each stable under the four operators.
+  \begin{itemize}
+  \item The line of $\BC(19a)$, which exists by Computation~\ref{comp:bccount}. It is the joint eigenspace with the eigenvalues $(-4,4,-1,-13)$ of $\lambda_p(\BC(19a))$. Here $19a\otimes\chiq{157}$ has analytic rank two (Computation~\ref{comp:product}), and its rank over $\Q$ is two by a $2$-descent with mwrank \cite{Cremona1997}. This last check can be repeated with \file{check_ranks.py}.
+  \item Four lines $\ell_2,\ell_3,\ell_4,\ell_5$, the joint eigenspaces of $(A_2,A_3,A_5,A_7)$ with the eigenvalues
+  \[
+  (1,-2,-5,-9),\qquad(1,-2,7,-3),\qquad(-1,0,-1,-13),\qquad(-1,0,-1,-1).
+  \]
+  On them $(A_{11},A_{13})$ acts by $(-4,-2)$, $(8,10)$, $(-8,-2)$ and $(0,6)$.
+  \item A subspace of dimension two, on which $A_2$, $A_7$, $A_{11}$ and $A_{13}$ have the characteristic polynomials $x^2-x-4$, $x^2-17$, $x^2+7x+8$ and $x^2-10x+8$. Their roots lie in $\Q(\sqrt{17})$. So over $\Q(\sqrt{17})$ this subspace is the sum of two lines that are stable under the operators, and the automorphism of $\Q(\sqrt{17})$ exchanges them.
+  \end{itemize}
+\item \emph{The curves $E_2$, $E_3$, $E_4$} of Table~\ref{tab:curves}. For $i=2,3,4$:
+  \begin{itemize}
+  \item the discriminant of $E_i$ has norm $-19^3$, with valuations $2$ and $1$ at the two primes above $19$, and $c_4$ is prime to $19$; so the conductor is $19\,\OO_\Kf$, and the reduction is non-split multiplicative at both primes;
+  \item $\lambda_p(E_i)$ is the eigenvalue of $\ell_i$ at $p=2,3,5,7,11,13$;
+  \item at the two primes above $3$, $a_{\mathfrak q}(E_i)$ is $(-1,2)$, $(-1,2)$ and $(-3,0)$, so $F_{E_i}\neq F_{E_i}^\sigma$;
+  \item $E_i(\Kf)$ has no torsion. For $E_2$ and for $E_3$, the inert primes $2$ and $5$ give groups of orders $4$ and $31$, and $4$ and $19$. For $E_4$, the two primes above $3$ give groups of orders $7$ and $4$, so the torsion is a $3$-group, and a prime above $11$ gives a group of order $16$;
+  \item the two points of Table~\ref{tab:curves} are independent modulo $2E_i(\Kf)$, by the argument of~(2): for $E_2$ and $E_3$ at the primes above $3$ and $11$ given by $\frac{1+w}2\mapsto1$ and $\frac{1+w}2\mapsto3$, where the group orders are $2$ and $10$ for $E_2$ and $2$ and $14$ for $E_3$, with images $(1,1)$ and $(0,1)$ in both cases; and for $E_4$ at the primes above $11$ and $31$ given by $\frac{1+w}2\mapsto9$ and $\frac{1+w}2\mapsto20$, where the group orders are $10$ and $30$, with images $(1,0)$ and $(1,1)$.
+  \end{itemize}
+  As in~(2), $\ell_i$ is the block of $F_{E_i}$, the rank of $E_i(\Kf)$ is at least $2$, $L(F_{E_i},s)$ vanishes to order at least $2$ at $s=\frac12$, and $\ell_i$ is a zero line. The rank is exactly $2$ for each of the three curves, by a $2$-descent in Magma and by Simon's $2$-descent in Sage, and, as in~(2), the two computations without the generalized Riemann hypothesis give $E_i(\Kf)[2]=0$ and a $2$-Selmer group of rank $2$, so the rank is $2$ and $\Sha(E_i/\Kf)[2]=0$; the three curves share the field of the $2$-descent. The package includes the explicit descent using PARI certification in \file{check_ranks.py}. The height pairings of the points of the table have the determinants $3.629917$, $1.187708$ and $0.346579$.
+\item \emph{The line $\ell_5$ and five lines with $r=11$.} Take $r=11$ and $D_{\max}=300$ at the seventeen fields with $d<400$ satisfying the standing hypotheses in which $11$ splits. Use the primes $2,3,5,7$ for $d\ne5$. At $d=5$ omit the ramified prime $5$. In fact no stability test is needed there. In the order of Table~\ref{tab:605} the count rows for $D=3,4,11,31$ are
+\[
+ (0,0,0,1),\quad (0,1,0,0),\quad (1,1,0,0),\quad (2,4,6,3).
+\]
+These have rank four, and dividing each column by the corresponding automorphism order preserves rank. Hence $Z=0$ at $d=5$.
+  \begin{itemize}
+  \item At thirteen of these fields $Z=0$. At the other four, $Z$ is a sum of lines with rational eigenvalues, five in all: $(A_2,A_3,A_5,A_7)$ acts by $(-2,-3,-7,-2)$ at $d=53$, by $(1,-5,1,-2)$ at $d=257$, by $(-2,0,-4,-9)$ and by $(1,-4,-2,-4)$ at $d=353$, and by $(-2,0,1,7)$ at $d=389$.
+  \item Each of these five lines is a joint eigenspace of the four operators, as are $\ell_2,\dots,\ell_5$. So each of the nine lines is the line of a newform $F$, and Remark~\ref{rem:curves}(4) applies to it.
+  \item None of the nine lines is the line of a newform $F=F^\sigma$; in particular none is the line of a base change. For $\ell_2,\ell_3,\ell_4$ this is in~(4). For the others, by Remark~\ref{rem:curves}(4) it is enough to name a split prime $p$ at which the eigenvalue of $A_p$ is not the square of an integer. Such are $p=13$ with eigenvalue $6$ on $\ell_5$; $p=7$ with $-2$ at $d=53$; $p=17$ with $-24$ at $d=257$; $p=2$ with $-2$ and $p=17$ with $-20$ on the two lines at $d=353$; and $p=7$ with $7$ at $d=389$.
+  \item At $d=389$ the newform $F$ of the line does not have rational eigenvalues. Otherwise, by Remark~\ref{rem:curves}(2), its eigenvalues at the two primes above $7$ would be the traces of Frobenius of the elliptic curve $A_F$ at two primes of norm $7$: integers with product $7$ and, by Hasse's bound, of absolute value at most $2\sqrt7$. This is impossible. So, by Remark~\ref{rem:curves}(4), $F$ has a quadratic eigenvalue field and $F^\sigma=F^\tau$, and the line is not the block of an elliptic curve over $\Kf$.
+  \item At $d=53$ the line is the block of a newform whose eigenvalues generate $\Q(\sqrt6)$; at the two primes above $7$ they are $-2\pm\sqrt6$, with product $-2$ (newform decomposition in Magma).
+  \item $\ell_5$ and the line at $d=257$ are the blocks of the curves $E_5$ and $E_6$ of Table~\ref{tab:curves}, and the other four lines are not blocks of curves (Section~\ref{sec:sixlines}). All six are zero lines (Propositions~\ref{prop:twocurves} and~\ref{prop:toriczerolines}).
+  \end{itemize}
+\end{enumerate}
+The statements about $E_1,\dots,E_4$ in~(2) and~(4), except the heights and the descents, were checked in exact arithmetic by a program that does not use a computer algebra system. A second program, written separately and run in Sage, gave the same results. The uniqueness statement of~(1), the statement on $T_7$ in~(1) and the identity $P=3R$ of~(2) were checked by three further programs, the second of them in Sage.
+
+Heights are canonical heights in the normalisation of Magma and Sage, which does not change under extension of the field. In the normalisation of the conjecture of Birch and Swinnerton-Dyer over $\Kf$, the determinants above are $4$ times as large. The curves were found with Magma's search for curves of given conductor.
+
+The heights, the Magma $2$-descents and the searches for curves were computed with Magma \cite{Magma}. These runs are not part of the package.
+\end{comp}

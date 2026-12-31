@@ -1,0 +1,178 @@
+\subsection{Seed sizes and the analytic BSD quotient}\label{sec:compositebsdsize}
+
+Keep the setting of Theorem~\ref{thm:compositeA}. Write
+$N_f=\ipS{e_f}{e_f}$ for the norm of the primitive type eigenvector.
+For a minimal elliptic curve $A$ over $\Q$, put $t_A=|A(\Q)_{\rm tors}|$.
+If $L(A,1)\ne0$, write
+\[
+ \Shaan(A)=\frac{t_A^2 L_{\rm ratio}(A)}{\prod_p c_p(A)} .
+\]
+Here $L_{\rm ratio}(A)=L(A,1)/\Omega(A)$ uses all the real components
+as in Proposition~\ref{prop:compositeLratio}.
+
+\begin{lem}[Trace sum on the seed classes]\label{lem:compositebsdseed}
+Let $b_k(M_t)$ be the signed sum of the vectors of norm $kd$ in $M_t$,
+and let $g_{M_t}=\sum_{k\ge1} b_k(M_t)q^k$. For the composite-discriminant
+weights, $g_{M_t}=U(\theta_t^{(d)})$, where $U$ is the operator in
+Lemma~\ref{lem:umap}. In particular
+$\beta_d(M_t)=b_1(M_t)=\theta_t^{(d)}(4)+2\theta_t^{(d)}(3)$,
+with the argument of a theta series denoting its coefficient.
+\end{lem}
+
+The proof uses the product weights of
+Theorem~\ref{thm:compositeA}.
+
+\begin{proof}
+For $x\in\OO_t$ put $a=\trd x$ and $y=2x-a\in S_t$.
+The identity $4q_d(x)=da^2+\nrd y$ shows that for $q_d(x)=kd$,
+$n=\nrd y/d=4k-a^2$ is integral. Conversely the Gross lattice
+condition and $\nrd y=dn$ give $x=(y+a)/2\in\OO_t$ when
+$a\equiv n\pmod2$, by the parity argument of Lemma~\ref{lem:umap}.
+The scalar $x-y/2$ lies in the radical modulo every $p\mid d$,
+so that the weights at $x$ and $y/2$ are equal. This gives
+the trace sum at all $k$, including zero weight for scalar vectors.
+\end{proof}
+
+\begin{lem}[Vanishing against the constants]\label{lem:compositebsdvanish}
+For every $n\ge1$,
+$\sum_t(n_t/w_t)\theta_t^{(d)}(n)=0$. Consequently
+$\sum_t(n_t/w_t)b_k(M_t)=0$ for all $k\ge1$.
+\end{lem}
+
+The proof uses Theorem~\ref{thm:compositeA}, the spinor
+transformation in the proof of Theorem~\ref{thm:compositeTwistConstant},
+and Lemma~\ref{lem:compositebsdseed} for the consequence.
+
+\begin{proof}
+Unfold the adelic integral of Lemma~\ref{lem:eisvanish} on
+$\mathrm{SO}(V_3)$, where $V_3=B^0$. The double cosets still
+give the types since the improper map $-1$ stabilizes every lattice.
+The proper stabilizers have order $2w_t/n_t$. Witt's theorem gives
+transitivity on vectors of norm $dn$, with a reflection in the
+orthogonal plane available to correct the determinant.
+The spinor norms for $q_d$ and $-q_d$ agree on proper isometries.
+On conjugation by $x_v^{-1}$ they are $\nrd(x_v)^{-1}$ modulo squares.
+Thus the transport factor is the idele class character
+$\prod_v(d,\nrd x_v)_v$ in the proof of
+Theorem~\ref{thm:compositeTwistConstant}. The local covariance
+from Theorem~\ref{thm:compositeA} and Hilbert reciprocity
+give the same right and left invariance needed in the unfolding.
+For a vector of norm $dn$ its stabilizer plane has imaginary
+quadratic field $\Q(\sqrt{-dn})$. At a prime $p\nmid 2drn$
+split in this field and inert in $\Kf$, a proper hyperbolic
+rescaling in the stabilizer has spinor norm $p$ and character $-1$.
+Such a prime exists since the two quadratic fields are distinct.
+Translation by this element negates the inner stabilizer integral,
+so it vanishes. Apply Lemma~\ref{lem:compositebsdseed} for the last assertion.
+\end{proof}
+
+\begin{thm}[Seed size at levels $11$, $17$ and $19$]\label{thm:compositebsdsize}
+Let $r=11,17,19$ and take $E=11\mathrm{a}1,17\mathrm{a}1,19\mathrm{a}1$,
+respectively. Let $d$ be composite and let $E_d=E^{(d)}$.
+For $v_{\rm nat}=\beta_d/2$ the seed restriction is
+$m_f(v_{\rm nat})e_f$ with $m_f(v_{\rm nat})\in\Z$, and
+\[
+ m_f(v_{\rm nat})^2=\frac{t_{E_d}^2}{c_r(E_d)}L_{\rm ratio}(E_d).
+\]
+It vanishes exactly when $L(E_d,1)=0$. In analytic rank zero it is
+$\bigl(\prod_{p\mid d}c_p(E_d)\bigr)\Shaan(E_d)$.
+\end{thm}
+
+The proof uses the preceding lemmas,
+Corollary~\ref{cor:compositeTwistConstant} and
+Proposition~\ref{prop:compositeLratio}. The purity and integrality
+use the constant vanishing.
+
+\begin{proof}
+The two types give a one-dimensional complement to the constants.
+The two lemmas put $v_{\rm nat}|_S$ in this complement.
+Opposite vectors have equal weights since $\chiq d(-1)=1$,
+so the entries of $v_{\rm nat}$ and its primitive coordinate are integral.
+By Lemma~\ref{lem:orient} and Corollary~\ref{cor:compositeTwistConstant},
+pairing the seed identity gives $m_f(v_{\rm nat})=\lambda_d s_f/N_f$
+with $s_f=\sum_t n_t e_f(t)$. The squared coordinate is
+$(s_f^2/N_f)L_{\rm ratio}(E_d)$ by Proposition~\ref{prop:compositeLratio}.
+The factors $s_f^2/N_f$ from Remark~\ref{rem:conjform} are $1/5,1,1/3$.
+
+The twist is trivial at $r$, so $c_r(E_d)=5,4,3$, respectively.
+For an odd torsion prime $\ell$ choose $p\mid d$ distinct from $\ell$.
+At $p$, good reduction makes $E[\ell]$ unramified, while the ramified
+twist character gives an inertia element acting by $-1$ on $E_d[\ell]$.
+Thus there is no odd rational torsion. At $11$ and $19$ there is no
+rational $2$-torsion. At $17$ the model
+$Y^2=X(X^2+30dX+289d^2)$ has just one nonzero rational point of order
+$2$. A half of this point would have $X=\pm17d$ by doubling, and
+would make $64d$ or $-4d$ a rational square, which is impossible.
+Hence $t_{E_d}=1,2,1$, giving the required factors. Good reduction
+outside $rd$ follows since the twist is unramified there, including at
+$2$ by $d\equiv1\pmod4$. This gives the stated analytic BSD expression.
+\end{proof}
+
+\begin{cor}[Comparison with the untwisted curve]\label{cor:compositebsdratio}
+Let $E$ be the optimal curve of odd prime conductor $r$ with
+$L(E,1)\ne0$. Let $d>1$ be squarefree, $d\equiv1\pmod4$, $r\nmid d$,
+and $\chiq d(r)=1$. If $L(E_d,1)\ne0$, then
+\[
+ \Bigl(\prod_{p\mid d}c_p(E_d)\Bigr)\Shaan(E_d)
+ =\left(\frac{t_{E_d}\lambda_d}{t_E}\right)^2\Shaan(E).
+\]
+\end{cor}
+
+The proof uses Theorem~\ref{thm:compositeTwistConstant}
+and the period formula of
+\cite[Cor.~2.6, p.~6 and Thm.~3.2, p.~7 in the arXiv version]{Pal2012}.
+At prime $d$ use Theorem~\ref{thm:twistvalue}.
+
+\begin{proof}
+The discriminant of the minimal model is supported at $r$ and
+coprime to $d$. The period formula gives $\sqrt d\,\Omega(E_d)=\Omega(E)$,
+so the twist-constant formula becomes
+$\lambda_d^2=L_{\rm ratio}(E_d)/L_{\rm ratio}(E)$.
+The factor at $r$ is unchanged by the split twist.
+The primes outside $rd$, including $2$, have good reduction.
+Substituting these facts in both analytic BSD quotients gives the identity.
+\end{proof}
+
+\begin{thm}[The second seed coefficient at $37\mathrm{b}$]
+\label{thm:compositebsd37b}
+Let $E=37\mathrm{b}1$ and $f=f_{37\mathrm{b}}$, and let $d>1$ be squarefree with $d\equiv1\pmod4$, $37\nmid d$ and $\chiq d(37)=1$.
+Then $b_1|_S=0$ and
+\[
+ m_2(d):=\frac{\ipS{b_2}{e_f}}{2N_f}
+ =\frac{\lambda_d}{3}\in\Z,\qquad
+ m_2(d)^2=\frac13 L_{\rm ratio}(E_d).
+\]
+For composite $d$ and $L(E_d,1)\ne0$, the last expression is
+$\bigl(\prod_{p\mid d}c_p(E_d)\bigr)\Shaan(E_d)$.
+\end{thm}
+
+The proof uses Lemmas~\ref{lem:compositebsdseed}
+and~\ref{lem:compositebsdvanish}, Theorem~\ref{thm:compositeTwistConstant},
+the cited period formula, and the coefficient computation below.
+For $d\equiv5\pmod8$, the composite sign rule uses
+\cite[Thm.~9.5, p.~397]{OMearaPollak1965}. The twist-constant theorem
+uses \cite[Thms.~B and~6.9]{SirolliTornaria2021}.
+
+\begin{proof}
+For $A_k=[q^k]U(c_f)$, the trace sum and
+$T_{f,d}=\lambda_d c_f$ give $\ipS{b_k}{e_f}=2\lambda_d A_k$.
+The types of Example~\ref{ex:seed37} have $n=(1,2)$, $w=(1,1)$
+and $e_f=(2,-1)$, so $N_f=6$.
+The Eichler expansion gives $U(c_f)=f_{37\mathrm{b}}-f_{37\mathrm{a}}$.
+The two forms have second coefficients $0$ and $-2$ respectively.
+Thus $A_1=0$, $A_2=2$. Constant vanishing gives $b_1|_S=0$
+and $b_2|_S=2m_2(d)e_f$. Pairing opposite vectors makes $b_2$ even,
+so $m_2(d)\in\Z$.
+
+The exact base values are $L_{\rm ratio}(E)=1/3$ from modular symbols
+and $c_{37}(E)=3$ from the minimal model. The period formula and
+Theorem~\ref{thm:compositeTwistConstant} give
+$\lambda_d^2=3 L_{\rm ratio}(E_d)$, including at central vanishing.
+At composite $d$, the same inertia argument as in
+Theorem~\ref{thm:compositebsdsize} removes odd torsion.
+There is no rational $2$-torsion on $E$ or its twists.
+Also $c_{37}(E_d)=3$ and $c_2(E_d)=1$, giving the result.
+At prime $d$ the trace sum, vanishing and twist-constant inputs are
+Lemma~\ref{lem:umap}, Lemma~\ref{lem:eisvanish} and
+Theorem~\ref{thm:twistvalue}.
+\end{proof}

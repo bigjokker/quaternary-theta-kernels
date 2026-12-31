@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.xdv
+*.synctex.gz
+*.toc
+/reference/paper-indexed.pdf
+/verify/*.csv
+/ranks-local.json

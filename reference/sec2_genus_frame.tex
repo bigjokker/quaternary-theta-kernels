@@ -1,0 +1,285 @@
+\clearpage
+\section{The genus and its frame}\label{sec:genus}
+
+This section places the lattices of $\Gen$ in a quadratic space $V'\subset\DK$. It relates their second exterior powers to lattices in the trace-zero part of $\DK$ (Theorem~\ref{thm:frame}), identifies the classes of $\Gen$ with ideal classes of $\DK$ (Proposition~\ref{prop:dictionary}), and computes the mass (Proposition~\ref{prop:mass}).
+
+\subsection{Notation and two facts about \texorpdfstring{$\Kf$}{K}}\label{sec:notation2}
+
+Throughout, $d\equiv1\pmod4$ is prime and $r$ is an odd prime that splits in $\Kf$; no congruence condition on $r$ is assumed. Let $N=N_{\Kf/\Q}$, $\omega_\Kf=(1+\sqrt d)/2$, and $r\OO_\Kf=\mathfrak p\mathfrak p'$. For a prime $p$ write $\Kf_p=\Kf\otimes\Q_p$ and $\OO_{\Kf,p}=\OO_\Kf\otimes\Z_p$.
+
+On $B$ we write $x\mapsto\bar x$ for the conjugation. Put $B^0=\{x:\trd x=0\}$, $\OO^0=\OO\cap B^0$, and
+\[
+S=\{2x-\trd(x):\ x\in\OO\}=(\Z+2\OO)\cap B^0 ,
+\]
+the Gross lattice of $\OO$. Let $J=\{x\in\OO:\ r\mid\nrd(x)\}$, the two-sided ideal of $\OO$ above $r$, and $J^0=J\cap B^0$. Then $\OO/J\cong\F_{r^2}$. For $p\neq r$ we identify $B\otimes\Q_p=M_2(\Q_p)$ with $\OO\otimes\Z_p=M_2(\Z_p)$, and $O_r=\OO\otimes\Z_r$ is the maximal order of the division algebra $B_r$, with a uniformiser $\varpi$; then $J\otimes\Z_r=\varpi O_r$.
+
+On $\DK=B\otimes_\Q\Kf$ the conjugation, $\nrd$ and $\trd$ are extended $\Kf$-linearly, and $\sigma$ acts on the second factor. Let $\DK^0$ be the trace-zero part and $\OD=\OO\otimes\OO_\Kf$, a maximal order of $\DK$. For $p\neq r$, $\DK\otimes\Q_p=M_2(\Kf_p)$ and $\OD\otimes\Z_p=M_2(\OO_{\Kf,p})$, with $\sigma$ acting on the entries and the conjugation equal to the adjugate. At $r$, the two embeddings of $\Kf$ into $\Q_r$ (at $\mathfrak p$ and at $\mathfrak p'$) give $\DK\otimes\Q_r=B_r\times B_r$ and $\OD\otimes\Z_r=O_r\times O_r$. Here $\sqrt d\mapsto(s,-s)$ with $s\in\Z_r^\times$, and $\sigma$ swaps the two factors.
+
+\begin{lem}\label{lem:unitsK}\leavevmode
+\begin{enumerate}
+\item The fundamental unit $\varepsilon$ of $\Kf$ has $N(\varepsilon)=-1$, so the totally positive units are the squares of units.
+\item The narrow class group $\mathrm{Cl}^+(\Kf)$ has odd order.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Since $d$ is the only prime that ramifies in $\Kf$, a fractional ideal $\mathfrak b$ with $\sigma(\mathfrak b)=\mathfrak b$ has the form $c\,(\sqrt d)^e$ with $c\in\Q^\times$ and $e\in\{0,1\}$.
+
+\emph{(1).} Suppose $N(\varepsilon)=1$. By Hilbert's Theorem~90, $\varepsilon=\mu/\sigma(\mu)$ with $\mu\in\Kf^\times$. Then $(\mu)$ is $\sigma$-invariant, so $\mu=c\,(\sqrt d)^e\eta$ with $\eta$ a unit. Hence $\varepsilon=(-1)^e\eta/\sigma(\eta)=\pm\eta^2/N(\eta)=\pm\eta^2$, which is impossible for a fundamental unit. A unit $\pm\varepsilon^k$ is totally positive only if its norm $(-1)^k$ is positive, so the totally positive units are the $\varepsilon^{2m}$.
+
+\emph{(2).} Let $\mathfrak a$ have order at most $2$ in $\mathrm{Cl}^+(\Kf)$. Since $\mathfrak a\,\sigma(\mathfrak a)=(N\mathfrak a)$ with $N\mathfrak a>0$, the narrow classes of $\sigma(\mathfrak a)$ and $\mathfrak a$ agree. So $\sigma(\mathfrak a)=\lambda\mathfrak a$ with $\lambda$ totally positive, and $N(\lambda)=1$. By Hilbert's Theorem~90, $\lambda=\sigma(\mu)/\mu$, so $\mu^{-1}\mathfrak a$ is $\sigma$-invariant, and $\mathfrak a=(\alpha)$ with $\alpha=\mu c(\sqrt d)^e$. By (1), one of $\pm\alpha$, $\pm\alpha\varepsilon$ is totally positive. So $\mathfrak a$ is trivial in $\mathrm{Cl}^+(\Kf)$.
+\end{proof}
+
+\subsection{The space \texorpdfstring{$V'$}{V'}}\label{sec:space}
+
+Put
+\[
+V'=\{w\in\DK:\ \sigma(w)=-\bar w\}=\Q\sqrt d\oplus B^0 ,\qquad q(w)=\nrd(w),\qquad \bil(w,w')=\trd(\bar w\,w') .
+\]
+For $w=a\sqrt d+x$ with $a\in\Q$ and $x\in B^0$, $q(w)=da^2+\nrd(x)\in\Q$; so $(V',q)$ is a positive definite quaternary quadratic space over $\Q$. The map
+\[
+\iota\colon B\to V',\qquad \iota(x)=x+\tfrac12(\sqrt d-1)\trd(x),
+\]
+is a linear isomorphism with $q(\iota(x))=\nrd(x)+\frac{d-1}4\trd(x)^2$. So $\iota$ is an isometry from $L_0=(\OO,q)$ onto $\iota(\OO)$, and from now on $L_0$ denotes the lattice $\iota(\OO)\subset V'$. Every lattice of $\Gen$ is isometric to a lattice in $V'$, by the Hasse--Minkowski theorem.
+
+For $g\in\DK^\times$ put
+\[
+\tau_g(w)=g\,w\,\sigma(\bar g).
+\]
+Let $G_1$ be the algebraic group over $\Q$ with $G_1(A)=\{g\in(\DK\otimes A)^\times:\ \nrd(g)\in A^\times\}$ for $\Q$-algebras $A$, acting on $V'$ by $\rho(g)w=g\,w\,\sigma(g)^{-1}$.
+
+\begin{lem}\label{lem:space}\leavevmode
+\begin{enumerate}
+\item $L_0=V'\cap\OD$, and $L_0\supset\Z\sqrt d\oplus\OO^0$ with index $2$.
+\item For $g\in(\DK\otimes\Q_p)^\times$ or $g\in\DK^\times$, $\tau_g$ preserves $V'$ and $q(\tau_g w)=N(\nrd g)\,q(w)$. For $g\in G_1$, $\tau_g=\nrd(g)\rho(g)$. The map $\sigma$ is an isometry of $V'$ of determinant $-1$, and $\sigma(L_0)=L_0$.
+\item $\rho\colon G_1\to\SO(V')$ is surjective with kernel the scalars $\mathbb G_m$. Hence $\rho\colon G_1(F)\to\SO(V')(F)$ is onto with kernel $F^\times$ for every field $F\supseteq\Q$.
+\item For a $\Z$-basis $x_1,\dots,x_4$ of $\OO$, the Gram matrix of $\bil$ on $L_0$ is $\bigl(\trd(x_k\bar x_l)+\frac{d-1}2\trd(x_k)\trd(x_l)\bigr)_{k,l}$, of determinant $dr^2$. If $r\equiv3\pmod4$, $B=(-1,-r)_\Q$ and $\OO=\Z+\Z i+\Z\frac{1+j}2+\Z\frac{i+k}2$, then in the basis $\iota(1),\iota(\frac{1+j}2),i,\frac{i+k}2$ the Gram matrix of $\bil$ on $L_0$ is
+\[
+\begin{pmatrix}2d&d\\d&\frac{r+d}2\end{pmatrix}\oplus\begin{pmatrix}2&1\\1&\frac{r+1}2\end{pmatrix},
+\]
+of determinant $dr^2$.
+\end{enumerate}
+\end{lem}
+
+Parts~(2) and~(3) of Lemma~\ref{lem:space} are proved directly. Parts~(1) and~(4) use the discriminant of a maximal order \cite[Thm.~15.5.5, p.~249, and Lemma~15.4.7, p.~247]{Voight2021}, which~(1) uses for $\trd(\OO)=\Z$ and which gives the value $\det\OO^0=2r^2$ in the proof of Theorem~\ref{thm:frame}(2).
+
+\begin{proof}
+\emph{(1).} An element $u+\sqrt d\,v$ of $\DK$ with $u,v\in B$ lies in $V'$ if and only if $u\in B^0$ and $v\in\Q$. We have $\iota(x)=-\bar x+\trd(x)\,\omega_\Kf\in\OD$ for $x\in\OO$. Conversely, $a+b\,\omega_\Kf\in V'$ with $a,b\in\OO$ forces $b=-\trd(a)\in\Z$, and then $a+b\omega_\Kf=\iota(-\bar a)$. Next, $\iota(m+x)=m\sqrt d+x$ for $m\in\Z$ and $x\in\OO^0$, and $\Z+\OO^0=\{x\in\OO:\trd x\in2\Z\}$. Since the discriminant $r$ of $\OO$ is odd, $\trd(\OO)=\Z$, so this subgroup has index $2$.
+
+\emph{(2).} One checks $\sigma(\tau_gw)=-\overline{\tau_gw}$, and $\nrd(\tau_gw)=\nrd(g)\nrd(w)\sigma(\nrd g)$. For $g\in G_1$, $\sigma(\bar g)=\nrd(g)\sigma(g)^{-1}$. The map $\sigma$ is $-1$ on $\Q\sqrt d$ and $1$ on $B^0$, and $\sigma(\iota(x))=\iota(-\bar x)$.
+
+\emph{(3).} Over $\bar\Q$, $V'\otimes\bar\Q=\{(w,-\bar w)\}\subset M_2(\bar\Q)\times M_2(\bar\Q)$ and $\rho(g_1,g_2)$ is $w\mapsto g_1wg_2^{-1}$ with $\det g_1=\det g_2$. This fixes every $w$ only if $g_1=g_2$ is a scalar. So $\ker\rho=\mathbb G_m$, and the image is a closed connected subgroup of dimension $7-1=6=\dim\SO(V')$. Since $\SO(V')$ is connected, $\rho$ is onto. The statement on $F$-points follows from Hilbert's Theorem~90 for $\mathbb G_m$.
+
+\emph{(4).} The first formula is the polarisation of $q$. Its determinant is $dr^2$ because $L_0\supset\Z\sqrt d\perp\OO^0$ with index $2$ by (1), and $\det(\Z\sqrt d)\det(\OO^0)=2d\cdot2r^2$ (the value $\det\OO^0=2r^2$ is shown in the proof of Theorem~\ref{thm:frame}(2)). The explicit matrix is a direct computation. For instance $\bil(\iota(1),\iota(\tfrac{1+j}2))=\trd\bigl(\sqrt d(\sqrt d+j)/2\bigr)=d$, and $\bil(i,\tfrac{i+k}2)=\trd\bigl((1+j)/2\bigr)=1$.
+\end{proof}
+
+By Lemma~\ref{lem:space}(2) and~(3), $\sigma$ is an improper automorphism of $L_0$ and of $L_0\otimes\Z_p$ for every $p$. By the local-global dictionary for lattices \cite[Thm.~9.4.9, p.~145]{Voight2021}, the lattices in $V'$ that are isometric to $L_0$ locally at every prime are the lattices $V'\cap\rho(g)\widehat L_0$ with $g\in G_1(\A_f)$; here $\widehat L_0=L_0\otimes\widehat\Z$. Two of them are properly isometric if and only if they differ by an element of $\rho(G_1(\Q))$. So, with
+\[
+U_1=\{g\in G_1(\A_f):\ \rho(g)\widehat L_0=\widehat L_0\},
+\]
+the proper isometry classes ($\SO$-classes) of $\Gen$ are the double cosets $G_1(\Q)\backslash G_1(\A_f)/U_1$, and the classes of $\Gen$ are the $\SO$-classes modulo $\sigma$.
+
+\subsection{The frame}\label{sec:frame}
+
+For $w_1,w_2\in V'$ put
+\[
+\phi(w_1\wedge w_2)=\bar w_1w_2-\bar w_2w_1 ,
+\]
+and for a lattice $L\subset V'$ let $\Lambda(L)=\phi(\wedge^2L)$. Two quadratic forms on $\wedge^2V'$ enter.
+\begin{itemize}
+\item $G$ is the form induced by $\bil$: $G(\omega)=B_G(\omega,\omega)$ with $B_G(w_1\wedge w_2,w_3\wedge w_4)=\bil(w_1,w_3)\bil(w_2,w_4)-\bil(w_1,w_4)\bil(w_2,w_3)$. So $G(w_1\wedge w_2)$ is the determinant of the even Gram matrix of $w_1,w_2$.
+\item $P$ is the Pfaffian: $\omega\wedge\omega=2P(\omega)\,e$, where $e$ generates $\wedge^4L_0$. Its sign is fixed by $\mu(e)>0$, where $\mu\colon\wedge^4V'\to\Q$ is the linear form with $\mu(\sqrt d\wedge y_1\wedge y_2\wedge y_3)=\trd(y_1y_2y_3)$ for $y_i\in B^0$. All lattices of $\Gen$ have the same covolume, so $\wedge^4L=\wedge^4L_0$ for $L\in\Gen$, and $P$ is integral on $\wedge^2L$.
+\end{itemize}
+For a lattice $\Lambda\subset\DK^0$ and a rational integer $m$ let $Z_m(\Lambda)=\#\{z\in\Lambda:\nrd(z)=m\}$.
+
+\begin{thm}\label{thm:frame}\leavevmode
+\begin{enumerate}
+\item $\phi$ is an isomorphism of $\Q$-vector spaces $\wedge^2V'\to\DK^0$. For $g\in\DK^\times$,
+\[
+\phi(\tau_gw_1\wedge\tau_gw_2)=N(\nrd g)\,\sigma(g)\,\phi(w_1\wedge w_2)\,\sigma(g)^{-1},\qquad \phi(\sigma w_1\wedge\sigma w_2)=\sigma\bigl(\phi(w_1\wedge w_2)\bigr),
+\]
+and the same holds locally at every prime.
+\item For every $\omega\in\wedge^2V'$,
+\[
+\nrd\bigl(\phi(\omega)\bigr)=G(\omega)+2r\sqrt d\,P(\omega).
+\]
+\item $\nrd(\phi(\omega))\in\Q$ if and only if $\omega$ is decomposable. If $w_1,w_2\in L\in\Gen$ span a rank-two sublattice $M$, then $\nrd(\phi(w_1\wedge w_2))$ is the determinant of the even Gram matrix of $M$.
+\item For $L\in\Gen$ and every integer $D\ge1$,
+\[
+\ND{D}(L)=\frac12\sum_{k^2\mid D}k\,Z_{D/k^2}\bigl(\Lambda(L)\bigr).
+\]
+In particular $\ND{D}(L)=\frac12Z_D(\Lambda(L))$ for squarefree $D$.
+\item $\Lambda(L_0)=\{z_a+\sqrt d\,z_b:\ z_b\in\OO^0,\ z_a\in J^0,\ z_a-z_b\in S\}$. It has index $2r$ in $S\otimes\OO_\Kf$.
+\item Locally, with the identifications of Section~\ref{sec:notation2}:
+\begin{itemize}
+\item for $p\neq2,r$: $\Lambda(L_0)\otimes\Z_p=\sltwo(\OO_{\Kf,p})$;
+\item for $p=2$: $\Lambda(L_0)\otimes\Z_2=\{X\in\sltwo(\OO_{\Kf,2}):\ X\equiv cI\bmod 2M_2(\OO_{\Kf,2})\text{ for some }c\in\{0,1\}\}$;
+\item for $p=r$: $\Lambda(L_0)\otimes\Z_r=\{(z_1,z_2)\in O_r^0\times O_r^0:\ z_1+z_2\in\varpi O_r\}$.
+\end{itemize}
+\end{enumerate}
+\end{thm}
+
+The proof of Theorem~\ref{thm:frame} uses the discriminant of a maximal order \cite[Thm.~15.5.5, p.~249, and Lemma~15.4.7, p.~247]{Voight2021}.
+
+\begin{proof}
+Write $w_i=\sqrt d\,t_i/2+x_i$ with $t_i\in\Q$ and $x_i\in B^0$. Since $\bar x_i=-x_i$,
+\begin{equation}\label{eq:phiformula}
+\phi(w_1\wedge w_2)=-[x_1,x_2]+\sqrt d\,(t_1x_2-t_2x_1).
+\end{equation}
+
+\emph{(1).} By \eqref{eq:phiformula}, $\trd\phi=0$. The identities follow from $\overline{\tau_gw}=\sigma(g)\,\bar w\,\bar g$, $\bar gg=\nrd(g)$ and $\sigma(\bar g)=\sigma(\nrd g)\sigma(g)^{-1}$; for $\sigma$, from $\overline{\sigma(w)}=\sigma(\bar w)$. Injectivity follows from (2): if $\phi(\omega)=0$ then $G(\omega)=0$, and $G$ is positive definite because $\bil$ is. Both spaces have dimension $6$.
+
+\emph{(2).} Let $W=B^0$, so $\wedge^2V'=(\sqrt d\wedge W)\oplus\wedge^2W$. Every element of $\wedge^2W$ is decomposable, since $\dim W=3$. So $\omega=\sqrt d\wedge a+x_1\wedge x_2$ with $a,x_1,x_2\in W$, and $\phi(\omega)=z_a+\sqrt d\,z_b$ with $z_a=-[x_1,x_2]$ and $z_b=2a$. For $u,v\in B$,
+\[
+\nrd(u+\sqrt d\,v)=\nrd(u)+d\,\nrd(v)+\sqrt d\,\trd(u\bar v).
+\]
+\begin{itemize}
+\item \emph{Rational part.} Since $\sqrt d\perp W$, $G(\omega)=G(\sqrt d\wedge a)+G(x_1\wedge x_2)$ with $G(\sqrt d\wedge a)=(2d)(2\nrd a)=d\,\nrd(z_b)$. For $x_1,x_2\in W$, $x_1x_2+x_2x_1=-\bil(x_1,x_2)$, so $[x_1,x_2]=2x_1x_2+\bil(x_1,x_2)$ and $\nrd[x_1,x_2]=4\nrd(x_1)\nrd(x_2)-\bil(x_1,x_2)^2=G(x_1\wedge x_2)$.
+\item \emph{Irrational part.} $\trd(z_a\bar z_b)=2\trd([x_1,x_2]a)=4\,t(x_1,x_2,a)$ with $t(y_1,y_2,y_3)=\trd(y_1y_2y_3)$, since $\trd(x_2x_1a)=-\trd(x_1x_2a)$ for $x_i,a\in W$. The form $t$ is alternating on $W$, and $\omega\wedge\omega=2\sqrt d\wedge x_1\wedge x_2\wedge a$. So the irrational part is $2\mu(\omega\wedge\omega)=4P(\omega)\mu(e)$.
+\item \emph{The value $\mu(e)=r/2$.} For $y_i\in W$, $t(y_1,y_2,y_3)^2=\frac12\det\bigl(\bil(y_i,y_j)\bigr)$; this holds for an orthogonal basis $i,j,ij$ of $B^0$ with $i^2=-\alpha$, $j^2=-\beta$, where both sides are $4\alpha^2\beta^2$, and both sides scale by the square of the determinant. Next, $\det(\bil|_\OO)=r^2$. Indeed, $\OO$ is maximal, so its discriminant is $(r)^2$ \cite[Thm.~15.5.5, p.~249, and Lemma~15.4.7, p.~247]{Voight2021}; and $\bil(x,y)=\trd(x\bar y)$ is the trace pairing composed with the conjugation, which has determinant $-1$ on $\OO$, while $\bil$ is positive definite. Also $\Z+2\OO=\Z\perp S$ for $\bil$, and $[\OO:\Z+2\OO]=8$, so $\det(S)=\det(\Z+2\OO)/2=64r^2/2=32r^2$. Also $2\OO^0\subset S\subset\OO^0$ with $[S:2\OO^0]=[\OO:\Z+\OO^0]=2$, so $[\OO^0:S]=4$ and $\det(\OO^0)=2r^2$. Hence $t=\pm r$ on a basis of $\OO^0$. By Lemma~\ref{lem:space}(1), $\sqrt d\wedge(\text{a basis of }\OO^0)=\pm2e$, so $\mu(e)=\pm r/2$; the sign is $+$ by the choice of $e$.
+\end{itemize}
+So $\nrd\phi(\omega)=G(\omega)+\sqrt d\cdot4P(\omega)\cdot r/2$.
+
+\emph{(3).} By (2), $\nrd\phi(\omega)\in\Q$ if and only if $\omega\wedge\omega=0$, which for $\dim V'=4$ means that $\omega$ is decomposable. Then $\nrd\phi(w_1\wedge w_2)=G(w_1\wedge w_2)$.
+
+\emph{(4).} By (1) and (3), the $z\in\Lambda(L)$ with $\nrd z\in\Q$ are the $\phi(\omega)$ with $\omega=\pm j\,\omega_\Pi$, where $j\ge1$, $\Pi$ runs over the saturated rank-two sublattices of $L$, and $\omega_\Pi$ generates $\wedge^2\Pi$; then $\nrd z=j^2\det\Pi$. Let $Y_m$ be the number of saturated $\Pi$ with $\det\Pi=m$. Then $Z_m(\Lambda(L))=2\sum_{j^2\mid m}Y_{m/j^2}$. A rank-two lattice has $\sigma_1(k)$ sublattices of index $k$, so $\ND{D}(L)=\sum_{k^2\mid D}\sigma_1(k)\,Y_{D/k^2}$. Since $\sum_{kj=n}k=\sigma_1(n)$,
+\[
+\frac12\sum_{k^2\mid D}k\,Z_{D/k^2}=\sum_{n^2\mid D}Y_{D/n^2}\sum_{kj=n}k=\ND{D}(L).
+\]
+
+\emph{(5).} \emph{Containment.} Let $x,y\in\OO$ with traces $t,s$, and $w_1=\iota(x)$, $w_2=\iota(y)$. By \eqref{eq:phiformula}, $z_b=ty-sx\in\OO^0$ and $z_a=-[x,y]$. Since $\OO/J$ is commutative, $z_a\in J^0$. Modulo $2\OO$, $[x,y]\equiv(x+y)^2-x^2-y^2$, and $x^2=tx-\nrd(x)$; so $[x,y]\equiv sx+ty+c$ with $c\in\Z$, and $z_a-z_b\equiv-c\pmod{2\OO}$. Hence $z_a-z_b\in(\Z+2\OO)\cap B^0=S$.
+
+\emph{Index of the right side $M$.} We have $S\otimes\OO_\Kf=\{z_a+\sqrt d\,z_b:\ z_b\in\frac12S,\ z_a-z_b\in S\}$, and $[\frac12S:\OO^0]=[S:2\OO^0]=2$. The map $S\to\OO^0/J^0$ is onto, and $|\OO^0/J^0|=r$.
+\begin{itemize}
+\item The reduction of $\trd$ is the trace of $\F_{r^2}/\F_r$, so $\OO^0/J^0$ embeds in the trace-zero line of $\F_{r^2}$.
+\item For $x\in\OO$ with residue $\bar x\notin\F_r$, the element $2x-\trd x\in S$ has residue $\bar x-\bar x^r\neq0$.
+\end{itemize}
+The trace-zero line has $r$ elements, so the image of $S$, a nonzero subgroup, is all of it. Hence $[S\otimes\OO_\Kf:M]=2\cdot r$.
+
+\emph{Index of $\Lambda(L_0)$.} Use the positive definite form $\mathrm{Tr}_{\Kf/\Q}\circ\nrd$ on $\DK^0$. By (2), $\mathrm{Tr}\,\nrd\phi(\omega)=2G(\omega)$. The bilinear form of $2G$ is $4B_G$, and the Gram matrix of $B_G$ on $\wedge^2L_0$ is the second compound of that of $\bil$, of determinant $(dr^2)^3$. So $\det\Lambda(L_0)=4^6(dr^2)^3$. On $S\otimes\OO_\Kf$ the bilinear form is the tensor product of $\bil$ on $S$ (determinant $32r^2$) and of $\mathrm{Tr}(\alpha\alpha')$ on $\OO_\Kf$ (determinant $d$). So $\det(S\otimes\OO_\Kf)=(32r^2)^2d^3$, and
+\[
+[S\otimes\OO_\Kf:\Lambda(L_0)]^2=\frac{4^6(dr^2)^3}{(32r^2)^2d^3}=4r^2 .
+\]
+Since $\Lambda(L_0)\subseteq M\subseteq S\otimes\OO_\Kf$ and both indices are $2r$, $\Lambda(L_0)=M$.
+
+\emph{(6).} For $p\neq2,r$: $S\otimes\Z_p=\OO^0\otimes\Z_p$ and $J\otimes\Z_p=\OO\otimes\Z_p$, so $\Lambda\otimes\Z_p=(\OO^0\otimes\Z_p)\otimes\Z_p[\sqrt d]$, and $\Z_p[\sqrt d]=\OO_{\Kf,p}$ (also for $p=d$).
+For $p=2$: write $z=(z_a-z_b)+2\omega_\Kf z_b$. Here $z_a-z_b$ runs over $S\otimes\Z_2=\{Y\in\sltwo(\Z_2):Y\equiv cI\bmod2\}$ and $z_b$ over $\sltwo(\Z_2)$. Conversely, write $X=Y+\omega_\Kf Z$ with $Y,Z\in M_2(\Z_2)$. Then $X\equiv cI\pmod 2$ with $c\in\{0,1\}$ forces $Y\equiv cI$ and $Z\in2M_2(\Z_2)$, and $\mathrm{tr}X=0$ forces $\mathrm{tr}\,Y=\mathrm{tr}\,Z=0$.
+For $p=r$: $S\otimes\Z_r=O_r^0$ and $(z_1,z_2)=(z_a+sz_b,\,z_a-sz_b)$. So $z_1+z_2=2z_a$ and $z_1-z_2=2sz_b$, and $2s$ is a unit.
+\end{proof}
+
+\subsection{The dictionary}\label{sec:dictionary}
+
+Let $\widehat{\DK}{}^\times$ and $\widehat\Kf^\times$ be the finite ideles, $\widehat{\OO}_{\DK}=\OD\otimes\widehat\Z$, and $\widehat\Lambda=\Lambda(L_0)\otimes\widehat\Z$. Put
+\[
+\widetilde U=\{g\in\widehat{\DK}{}^\times:\ \tau_g(\widehat L_0)=\widehat L_0\},\qquad X=\DK^\times\backslash\widehat{\DK}{}^\times/\widetilde U\,\widehat\Kf^\times .
+\]
+For $x\in X$ represented by $g$, let $\Gamma_x=(\DK^\times\cap g\widetilde U\widehat\Kf^\times g^{-1})/\Kf^\times$; it is finite because $\DK$ is totally definite. Write $(\varpi,\varpi^{-1})_r$ for the idele that is $(\varpi,\varpi^{-1})\in B_r^\times\times B_r^\times$ at $r$ and $1$ elsewhere.
+
+For a prime $p\nmid dr$, $p=2$ included, a \emph{$p$-neighbour} of a lattice $L\in\Gen$ is a lattice $L'\subset V'$ with $q(L')\subseteq\Z$ and $[L:L\cap L']=[L':L\cap L']=p$; it lies in $\Gen$, and $L$ has $(p+1)^2$ of them if $p$ splits in $\Kf$ and $p^2+1$ if $p$ is inert (Lemma~\ref{lem:neighbours}). The neighbour operator on functions on the classes is $(A_pv)(L)=\sum_{L'}v(L')$, the sum over the $p$-neighbours $L'$ of $L$. For a prime $\mathfrak q\nmid r$ of $\Kf$, with $\DK\otimes_\Kf\Kf_{\mathfrak q}=M_2(\Kf_{\mathfrak q})$, the Hecke operator $T_{\mathfrak q}$ on functions on $X$ is
+\[
+(T_{\mathfrak q}\phi)(x)=\sum_h\phi(xh),\qquad h\in\GL_2(\OO_{\mathfrak q})\begin{pmatrix}\varpi_{\mathfrak q}&0\\0&1\end{pmatrix}\GL_2(\OO_{\mathfrak q})/\GL_2(\OO_{\mathfrak q}),
+\]
+with $N\mathfrak q+1$ terms.
+
+\begin{prop}\label{prop:dictionary}\leavevmode
+\begin{enumerate}
+\item $\widetilde U\,\widehat\Kf^\times=\widehat{\OO}_{\DK}^\times\,\widehat\Kf^\times\langle(\varpi,\varpi^{-1})_r\rangle$, and the factor of $\widetilde U$ at $r$ is the group $\widetilde U_r$ generated by $O_r^\times\times O_r^\times$ and $(\varpi,\varpi^{-1})$. Moreover $\sigma(\widetilde U)=\widetilde U$, and conjugation by $\widetilde U$ preserves $\widehat\Lambda$.
+\item Every $x\in X$ contains an element $g\in G_1(\A_f)$. The lattice $L_x=V'\cap\rho(g)\widehat L_0$ lies in $\Gen$, its $\SO$-class depends only on $x$, and $x\mapsto L_x$ is a bijection from $X$ onto the set of $\SO$-classes of $\Gen$.
+\item $|\SO(L_x)|=2|\Gamma_x|$.
+\item $\sigma$ acts on $X$ by $\sigma(\DK^\times g\widetilde U\widehat\Kf^\times)=\DK^\times\sigma(g)\widetilde U\widehat\Kf^\times$, and $L_{\sigma(x)}=\sigma(L_x)$ is improperly isometric to $L_x$. So the classes of $\Gen$ are the orbits of $\sigma$ on $X$: either one $x$ with $\sigma(x)=x$, when $L_x$ has an improper automorphism, or a pair $\{x,\sigma(x)\}$.
+\item $\Lambda_x:=\Lambda(L_x)=\DK^0\cap\sigma(g)\widehat\Lambda\sigma(g)^{-1}$ for $g\in x\cap G_1(\A_f)$.
+\item Let $v$ be a function on the classes of $\Gen$, and $\phi_v(x)=v(L_x)$ the $\sigma$-invariant function on $X$ that it defines. For $p\nmid dr$,
+\[
+\phi_{A_pv}=\begin{cases}T_{\mathfrak q}T_{\mathfrak q'}\,\phi_v&\text{if }p\OO_\Kf=\mathfrak q\mathfrak q',\\ T_{(p)}\,\phi_v&\text{if }p\text{ is inert.}\end{cases}
+\]
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:dictionary} uses the Hasse--Schilling norm theorem \cite[Main Thm.~14.7.4, p.~234]{Voight2021} and the local-global dictionary for lattices \cite[Thm.~9.4.9, p.~145]{Voight2021}. Part (6) also uses Lemma~\ref{lem:neighbours}, whose proof does not depend on this section.
+
+\begin{proof}
+For $g\in G_1$ we have $\tau_g=\nrd(g)\rho(g)$ with $\nrd(g)$ rational, so Theorem~\ref{thm:frame}(1) gives
+\begin{equation}\label{eq:rhoequiv}
+\phi\circ\wedge^2\rho(g)=\mathrm{Ad}(\sigma(g))\circ\phi ,
+\end{equation}
+locally at every prime as well.
+
+\emph{Step 1: the normaliser of $\widehat\Lambda$.} Let $\widetilde U_r$ denote the group generated by $O_r^\times\times O_r^\times$ and $(\varpi,\varpi^{-1})$; Step~2 shows that it is the factor of $\widetilde U$ at $r$. Let $\mathcal N_p$ be the normaliser of $\Lambda_p=\Lambda(L_0)\otimes\Z_p$ in $(\DK\otimes\Q_p)^\times$. We show
+\[
+\mathcal N_p=\Kf_p^\times\,(\OD\otimes\Z_p)^\times\ (p\neq r),\qquad \mathcal N_r=\Kf_r^\times\,\widetilde U_r .
+\]
+We use a fact about a local field $E$, or a product of two: if $h\in\GL_2(E)$ normalises $\sltwo(\OO_E)$, then $h\in E^\times\GL_2(\OO_E)$. Indeed, write $h=k_1\,\mathrm{diag}(\varpi^a,\varpi^b)\,k_2$ with $k_i\in\GL_2(\OO_E)$ (in each factor). Then $\mathrm{diag}(\varpi^a,\varpi^b)$ normalises $\sltwo(\OO_E)$. It sends $E_{12}$ to $\varpi^{a-b}E_{12}$ and $E_{21}$ to $\varpi^{b-a}E_{21}$, so $a=b$.
+\begin{itemize}
+\item $p\neq2,r$. By Theorem~\ref{thm:frame}(6), $\Lambda_p=\sltwo(\OO_{\Kf,p})$. The fact applies.
+\item $p=2$. For $X=cI+2Y\in\Lambda_2$, $\mathrm{tr}\,Y=-c$ and $\nrd X=-c^2+4\det Y$. So the elements of $\Lambda_2$ whose reduced norm is not a unit are exactly those of $2\,\sltwo(\OO_{\Kf,2})$. Conjugation preserves $\nrd$, so $h$ normalises $\sltwo(\OO_{\Kf,2})$, and the fact applies. Conversely, $\GL_2(\OO_{\Kf,2})$ preserves $\Lambda_2$.
+\item $p=r$. Modulo $\Kf_r^\times(O_r^\times\times O_r^\times)$, every element is one of $(1,1)$, $(\varpi,1)$, $(1,\varpi)$, $(\varpi,\varpi)$. Conjugation by a unit of $O_r$ is the identity on $O_r^0/(O_r^0\cap\varpi O_r)\subset\F_{r^2}$, since $\F_{r^2}$ is commutative. Conjugation by $\varpi$ acts there as the Frobenius, which is $-1$ on the trace-zero residues. So, by Theorem~\ref{thm:frame}(6), the units and $(\varpi,\varpi)$ preserve $\Lambda_r$. The element $(\varpi,1)$ maps $(z,-z)\in\Lambda_r$, with $z\in O_r^0\smallsetminus\varpi O_r$, to an element congruent to $(-z,-z)$, which is not in $\Lambda_r$ because $r$ is odd; likewise $(1,\varpi)$. Finally $(\varpi,\varpi)=(\varpi,\varpi^{-1})(1,\varpi^2)$ with $(1,\varpi^2)\in\Kf_r^\times(O_r^\times\times O_r^\times)$.
+\end{itemize}
+
+\emph{Step 2: part (1).} If $u\in\widetilde U$, then $N(\nrd u)$ is a unit, since $\tau_u$ preserves the covolume of $\widehat L_0$. So by Theorem~\ref{thm:frame}(1), conjugation by $\sigma(u)$ preserves $\widehat\Lambda$, and $\widetilde U\subseteq\sigma(\mathcal N)=\mathcal N$; here $\mathcal N=\prod'_p\mathcal N_p$, and $\sigma(\mathcal N)=\mathcal N$ because $\sigma(\widehat\Lambda)=\widehat\Lambda$ by Theorem~\ref{thm:frame}(1). Conversely, $\widehat{\OO}_{\DK}^\times\subseteq\widetilde U$ by Lemma~\ref{lem:space}(1), because $\tau_u(\OD\otimes\widehat\Z)=\OD\otimes\widehat\Z$ for $u\in\widehat{\OO}_{\DK}^\times$. Also $(\varpi,\varpi^{-1})_r\in\widetilde U$. Indeed, at $r$, $V'\otimes\Q_r=\{(w,-\bar w)\}\cong B_r$, $L_0\otimes\Z_r\cong O_r$, and $\tau_{(g_1,g_2)}$ is $w\mapsto g_1w\bar g_2$. So $\tau_{(\varpi,\varpi^{-1})}(w)=\varpi w\varpi/\nrd(\varpi)$, which preserves $O_r$ because $\varpi O_r=O_r\varpi$. So $\widetilde U\subseteq\mathcal N=\widehat\Kf^\times\widehat{\OO}_{\DK}^\times\langle(\varpi,\varpi^{-1})_r\rangle\subseteq\widetilde U\widehat\Kf^\times$, which gives the first statement.
+\begin{itemize}
+\item For the factor at $r$: by Step~1, an element of it is $g=zh$ with $z\in\Kf_r^\times$ and $h\in\widetilde U_r$. Since $\tau_h$ preserves $L_0\otimes\Z_r$, so does $\tau_z$, which is multiplication by $N(z)$. So $z=(a,b)$ with $ab$ a unit, and $z\in(r,r^{-1})^{\Z}(\Z_r^\times\times\Z_r^\times)\subset\widetilde U_r$, because $(r,r^{-1})\in(\varpi,\varpi^{-1})^2(O_r^\times\times O_r^\times)$.
+\item $\sigma(\widetilde U)=\widetilde U$ because $\sigma(L_0)=L_0$ and $\tau_{\sigma(g)}=\sigma\circ\tau_g\circ\sigma$.
+\item The last statement follows from $\widetilde U\subseteq\mathcal N$ and $\sigma(\widetilde U)=\widetilde U$.
+\end{itemize}
+
+\emph{Step 3: part (2).} By Section~\ref{sec:space}, the $\SO$-classes of $\Gen$ are $G_1(\Q)\backslash G_1(\A_f)/U_1$, with $L=V'\cap\rho(g)\widehat L_0$. We show that the inclusion $G_1(\A_f)\subset\widehat{\DK}{}^\times$ induces a bijection $\Psi\colon G_1(\Q)\backslash G_1(\A_f)/U_1\to X$.
+\begin{itemize}
+\item \emph{$\Psi$ is well defined.} For $u\in U_1$, $\rho(u)$ preserves $\widehat L_0$, so by \eqref{eq:rhoequiv} conjugation by $\sigma(u)$ preserves $\widehat\Lambda$. By Steps~1 and~2, $u\in\sigma(\mathcal N)=\mathcal N=\widetilde U\widehat\Kf^\times$.
+\item \emph{$\Psi$ is onto.} Let $h\in\widehat{\DK}{}^\times$ and $a=\nrd(h)\in\widehat\Kf^\times$. By Lemma~\ref{lem:unitsK}(2), the class of $a$ in $\mathrm{Cl}^+(\Kf)=\Kf^\times_{>0}\backslash\widehat\Kf^\times/\widehat\OO_\Kf^\times$ is a square, so $a=\gamma'c'^2u'$ with $\gamma'\in\Kf^\times_{>0}$, $c'\in\widehat\Kf^\times$ and $u'\in\widehat\OO_\Kf^\times$. By the Hasse--Schilling theorem there is $\gamma\in\DK^\times$ with $\nrd\gamma=\gamma'^{-1}$, since $\DK$ is ramified at both real places. There is $u\in\widehat{\OO}_{\DK}^\times$ with $\nrd u=u'^{-1}$: for $p\neq r$ take a diagonal matrix, and at $r$ use that $O_r$ contains the integers of the unramified quadratic extension of $\Q_r$, whose norm is onto $\Z_r^\times$. Then $\gamma hu\,c'^{-1}$ lies in $G_1(\A_f)$ and represents the class of $h$.
+\item \emph{$\Psi$ is injective.} Let $g_1,g_2\in G_1(\A_f)$ with $g_2=\gamma g_1uc$, where $\gamma\in\DK^\times$, $u\in\widetilde U$ and $c\in\widehat\Kf^\times$. Then $\nrd(\gamma)=q\,\nrd(u)^{-1}c^{-2}$ with $q=\nrd(g_2)/\nrd(g_1)\in\widehat\Q^\times$, and $\nrd(\gamma)$ is totally positive.
+  \begin{itemize}
+  \item Since $N(\nrd u)$ is a unit, the ideal of $\nrd u$ is a product of factors $(\mathfrak q\mathfrak q'^{-1})^e=\mathfrak q^{2e}(p)^{-e}$ over split primes $p=\mathfrak q\mathfrak q'$. So the ideal of $\nrd\gamma$ is $(q_1)\,\mathfrak b^2$ with $q_1\in\Q_{>0}$ and $\mathfrak b$ a fractional ideal of $\Kf$.
+  \item Then $\mathfrak b^2$ has the totally positive generator $\nrd(\gamma)/q_1$, so by Lemma~\ref{lem:unitsK}(2) $\mathfrak b=(\beta)$ with $\beta$ totally positive.
+  \item By Lemma~\ref{lem:unitsK}(1), the totally positive unit $\nrd(\gamma)/(q_1\beta^2)$ is a square $\eta^2$.
+  \end{itemize}
+  Put $\beta'=\beta\eta$ and $\gamma'=\gamma\beta'^{-1}$. Then $\nrd(\gamma')=q_1$, so $\gamma'\in G_1(\Q)$, and $g_2=\gamma'g_1y$ with $y=\beta'uc\in G_1(\A_f)$. Now $\rho(y)\widehat L_0=s\widehat L_0$ with $s=N(\beta'c)/\nrd(y)\in\widehat\Q^\times$. Since $\rho(y)$ is an isometry, $s$ is a unit, so $y\in U_1$.
+\end{itemize}
+
+\emph{Step 4: part (3).} For $g\in x\cap G_1(\A_f)$, $\SO(L_x)=\rho\bigl(G_1(\Q)\cap gU_1g^{-1}\bigr)\cong(G_1(\Q)\cap gU_1g^{-1})/\Q^\times$. The map $\gamma\mapsto\gamma\Kf^\times$ from $G_1(\Q)\cap gU_1g^{-1}$ to $\Gamma_x$ is onto, by the argument for injectivity applied with $g_1=g_2=g$. Its kernel is $G_1(\Q)\cap\Kf^\times=\Q^\times\cup\Q^\times\sqrt d$, which lies in $gU_1g^{-1}$ because $\rho(\sqrt d)=-1$. So $(G_1(\Q)\cap gU_1g^{-1})/\Q^\times\to\Gamma_x$ is onto with a kernel of order $2$, and $|\SO(L_x)|=2|\Gamma_x|$.
+
+\emph{Step 5: parts (4) and (5).} We have $\sigma\circ\rho(g)\circ\sigma=\rho(\sigma(g))$, $\sigma(\widehat L_0)=\widehat L_0$, $\sigma(G_1)=G_1$ and $\sigma(U_1)=U_1$. So $L_{\sigma(x)}=\sigma(L_x)$, which is improperly isometric to $L_x$. Every improper isometry of $V'$ is $\sigma$ followed by a proper one. So the $\SO$-classes $x$ and $\sigma(x)$, and only these, have the same class. Part (5) follows from \eqref{eq:rhoequiv} at every prime and the local-global dictionary.
+
+\emph{Step 6: part (6).} Fix $p\nmid dr$.
+\begin{itemize}
+\item \emph{$p$ split.} $V'\otimes\Q_p=\{(w,-\bar w)\}\cong(M_2(\Q_p),\det)$ with $L_0\otimes\Z_p\cong M_2(\Z_p)$, and $\tau_{(h_1,h_2)}$ is $w\mapsto h_1w\bar h_2$. Put $\delta=(\mathrm{diag}(p,1),\mathrm{diag}(p,1))$.
+\item \emph{$p$ inert.} $V'\otimes\Q_p=\bigl\{\bigl(\begin{smallmatrix}a&b\\c&-\sigma(a)\end{smallmatrix}\bigr):\ a\in\Kf_p,\ b,c\in\Q_p\bigr\}$ with $q=\det$ and $L_0\otimes\Z_p$ its intersection with $M_2(\OO_{\Kf,p})$. Put $\delta=\mathrm{diag}(p,1)$.
+\end{itemize}
+In both cases $p^{-1}\tau_\delta$ maps $\bigl(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\bigr)$ to $\bigl(\begin{smallmatrix}a&pb\\c/p&e\end{smallmatrix}\bigr)$, so $p^{-1}\tau_\delta(L_0\otimes\Z_p)$ is a $p$-neighbour of $L_0\otimes\Z_p$.
+\begin{itemize}
+\item For $h=u\delta u'$ with $u,u'\in(\OD\otimes\Z_p)^\times$, $p^{-1}\tau_h(L_0\otimes\Z_p)$ is again a $p$-neighbour: $\tau_{u'}$ fixes $L_0\otimes\Z_p$, and $\tau_u$ is a similitude by a unit that fixes it.
+\item Distinct cosets $h(\OD\otimes\Z_p)^\times$ give distinct neighbours. If two agree, then $h^{-1}h'\in\widetilde U_p\subseteq\Kf_p^\times(\OD\otimes\Z_p)^\times$ by Step~2, and $\nrd(h^{-1}h')$ is a unit; so $h^{-1}h'\in(\OD\otimes\Z_p)^\times$.
+\item There are $(p+1)^2$, respectively $p^2+1$, cosets. This is the number of $p$-neighbours, so these are all of them.
+\end{itemize}
+Choose the representatives $h$ with $\nrd(h)=p$; then $h\in G_1(\Q_p)$ and $p^{-1}\tau_h=\rho(h)$. For $x\in X$ and $g\in x\cap G_1(\A_f)$, the $p$-neighbours of $L_x$ are therefore the lattices $V'\cap\rho(gh)\widehat L_0=L_{xh}$. So $\phi_{A_pv}(x)=\sum_h\phi_v(xh)$. This is $T_{\mathfrak q}T_{\mathfrak q'}\phi_v(x)$ in the split case and $T_{(p)}\phi_v(x)$ in the inert case.
+\end{proof}
+
+\subsection{The mass}\label{sec:mass}
+
+\begin{prop}\label{prop:mass}
+\[
+\sum_{i=1}^h\frac1{|\Aut L_i|}=\frac{(r-1)^2}{16}\,\zeta_\Kf(-1).
+\]
+\end{prop}
+
+The proof of Proposition~\ref{prop:mass} uses Eichler's mass formula in the form \cite[Thm.~26.1.12 and (26.1.8), pp.~432--433]{Voight2021}, and Proposition~\ref{prop:dictionary}.
+
+\begin{proof}
+\emph{The Eichler mass.} $\DK$ is a totally definite quaternion algebra over the real quadratic field $\Kf$, of discriminant $\mathfrak p\mathfrak p'$, and $\OD$ is a maximal order. By \cite[Thm.~26.1.12 and (26.1.8)]{Voight2021}, the right ideal classes $[I]$ of $\OD$ satisfy
+\[
+\sum_{[I]}\frac1{[\OO_L(I)^\times:\OO_\Kf^\times]}=\frac{|\zeta_\Kf(-1)|}{2}\,h_\Kf\,(r-1)^2 ,
+\]
+where $\OO_L(I)$ is the left order and $h_\Kf$ the class number of $\Kf$.
+
+\emph{Removing the ideal classes of $\Kf$.} The right ideal classes are $\DK^\times\backslash\widehat{\DK}{}^\times/\widehat{\OO}_{\DK}^\times$. The group $\mathrm{Cl}(\Kf)$ acts on them by multiplication by ideals of $\Kf$, with orbit set $X'=\DK^\times\backslash\widehat{\DK}{}^\times/\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$, and the action is free. Indeed, $\gamma I=I\mathfrak a$ gives $(\nrd\gamma)=\mathfrak a^2$, and $h_\Kf$ is odd because $\mathrm{Cl}(\Kf)$ is a quotient of $\mathrm{Cl}^+(\Kf)$ (Lemma~\ref{lem:unitsK}(2)). So each orbit has $h_\Kf$ elements, all with the same left order. Let $x'\in X'$ be represented by $g$, with $I=\DK\cap g\widehat{\OO}_{\DK}$, and let $\Gamma'_{x'}=(\DK^\times\cap g\widehat{\OO}_{\DK}^\times\widehat\Kf^\times g^{-1})/\Kf^\times$. If $\gamma=guzg^{-1}$ with $u\in\widehat{\OO}_{\DK}^\times$ and $z\in\widehat\Kf^\times$, then $(\nrd\gamma)=(z)^2$, so $z\in\Kf^\times\widehat\OO_\Kf^\times$ and $\gamma\in\Kf^\times\OO_L(I)^\times$. Hence $\Gamma'_{x'}\cong\OO_L(I)^\times/\OO_\Kf^\times$, and
+\[
+\sum_{x'\in X'}\frac1{|\Gamma'_{x'}|}=\frac{\zeta_\Kf(-1)}2(r-1)^2 ,
+\]
+where $\zeta_\Kf(-1)>0$ because $\Kf$ is real quadratic.
+
+\emph{Passing to $X$.} By Proposition~\ref{prop:dictionary}(1), $\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$ has index $2$ in $\widetilde U\widehat\Kf^\times$. Indeed, $(\varpi,\varpi^{-1})$ has reduced norm of valuations $(1,-1)$ at $(\mathfrak p,\mathfrak p')$, which no element of $\Kf_r^\times(O_r^\times\times O_r^\times)$ has, while its square lies in that group. For $x\in X$ represented by $g$, the group $g^{-1}\Gamma_xg$ acts on the two cosets of $\widehat{\OO}_{\DK}^\times\widehat\Kf^\times$ in $\widetilde U\widehat\Kf^\times$. The orbits are the points $x'\in X'$ above $x$, with stabilisers $\Gamma'_{x'}$. So $\sum_{x'\mapsto x}1/|\Gamma'_{x'}|=2/|\Gamma_x|$, and
+\[
+\sum_{x\in X}\frac1{|\Gamma_x|}=\frac{\zeta_\Kf(-1)}4(r-1)^2 .
+\]
+
+\emph{Passing to the classes.} By Proposition~\ref{prop:dictionary}(2) and~(3), $\sum1/|\SO(L)|$ over the $\SO$-classes is half of this. By Proposition~\ref{prop:dictionary}(4), a class of $\Gen$ is either one $\SO$-class with $|\Aut L|=2|\SO(L)|$, or two $\SO$-classes with $|\Aut L|=|\SO(L)|$. In both cases $1/|\Aut L|$ is half the sum of $1/|\SO|$ over its $\SO$-classes. This gives the factor $\frac1{16}$.
+\end{proof}

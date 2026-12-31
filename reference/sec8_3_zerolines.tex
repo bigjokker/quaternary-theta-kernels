@@ -1,0 +1,47 @@
+\subsection{The six lines of Computation~\ref{comp:curves}(5)}\label{sec:sixlines}
+
+Computation~\ref{comp:curves}(5) leaves six lines: $\ell_5$ at $(d,r)=(157,19)$, and the five lines with $r=11$ at $d=53$, $257$, $353$ (two) and $389$. By Remark~\ref{rem:curves}(2) and~(4), each is the block of an elliptic curve over $\Kf$, or of a newform with a quadratic eigenvalue field and $F^\sigma=F^\tau$. Two of them are blocks of elliptic curves (Proposition~\ref{prop:twocurves}). The other four are not: at $d=53$ the eigenvalue field is $\Q(\sqrt6)$ (Computation~\ref{comp:curves}(5)), at $d=389$ it is quadratic (Computation~\ref{comp:curves}(5)), and at $d=353$ the newform decomposition in Magma \cite{Magma} gives $\Q(\sqrt3)$ for the line with eigenvalues $(-2,0,-4,-9)$ and $\Q(\sqrt5)$ for the line with $(1,-4,-2,-4)$, with $F^\sigma=F^\tau$ in both cases. All six lines are zero lines: the two of Proposition~\ref{prop:twocurves} by Theorem~\ref{thm:curves}(3), and the other four by Proposition~\ref{prop:toriczerolines} below.
+
+\begin{prop}\label{prop:twocurves}
+Let $E_5$ and $E_6$ be the curves of Table~\ref{tab:curves}, over $\Q(\sqrt{157})$ and $\Q(\sqrt{257})$.
+\begin{enumerate}
+\item $\ell_5$ is the line of the newform $F_{E_5}$, and the line at $(d,r)=(257,11)$ of Computation~\ref{comp:curves}(5), on which $(A_2,A_3,A_5,A_7)$ acts by $(1,-5,1,-2)$, is the line of $F_{E_6}$. So both lines are blocks of elliptic curves over $\Kf$.
+\item Both lines are zero lines.
+\end{enumerate}
+\end{prop}
+
+The proof of Proposition~\ref{prop:twocurves} uses Theorem~\ref{thm:curves}, Computation~\ref{comp:curves}(3) and~(5) (the joint eigenspaces are lines) and the properties of $E_5$ and $E_6$ listed in Computation~\ref{comp:twocurves}.
+
+\begin{proof}
+By Computation~\ref{comp:twocurves}(1), the conductor of $E_5$ is $19\,\OO_\Kf$ and that of $E_6$ is $11\,\OO_\Kf$, with non-split multiplicative reduction at both primes above $r$. So Theorem~\ref{thm:curves} applies. By Theorem~\ref{thm:curves}(1), $F_{E_i}$ is a newform of Theorem~\ref{thm:forms}(1), and $A_p$ acts on its block by $\lambda_p(E_i)$ for every $p\nmid dr$.
+
+Next, $F_{E_i}\neq F_{E_i}^\sigma$. Indeed $a_{\mathfrak q}(F^\sigma)=a_{\mathfrak q'}(F)$ at the two primes $\mathfrak q,\mathfrak q'$ above a split prime (the proof of Theorem~\ref{thm:forms}(2)). For $E_5$ the prime $13$ splits in $\Q(\sqrt{157})$, and $\lambda_{13}(E_5)=6$ is not the square of an integer. For $E_6$ the prime $17$ splits in $\Q(\sqrt{257})$, and the traces at the two primes above $17$ are $4$ and $-6$. So, by Theorem~\ref{thm:forms}(2), the block of $F_{E_i}$ is a line. It lies in the joint eigenspace of $A_2,A_3,A_5,A_7$ with the eigenvalues $\lambda_p(E_i)$ of Computation~\ref{comp:twocurves}(2), which are $(-1,0,-1,-1)$ for $E_5$ and $(1,-5,1,-2)$ for $E_6$. By Computation~\ref{comp:curves}(3) and~(5), these joint eigenspaces are $\ell_5$ and the line at $d=257$. This proves~(1).
+
+By Computation~\ref{comp:twocurves}(3), $E_i(\Kf)$ has no torsion and contains an affine point, which therefore has infinite order. By Theorem~\ref{thm:curves}(3), $L(F_{E_i},s)$ vanishes to order at least $2$ at $s=\frac12$, and the line is a zero line.
+\end{proof}
+
+\begin{comp}\label{comp:twocurves}
+The curves are, with $w=\sqrt d$,
+\[
+E_5:\ \Bigl(\tfrac{w+1}2,\ 0,\ \tfrac{w+3}2,\ 15564w-194999,\ 3600973w-45120022\Bigr)\quad(d=157),
+\]
+\[
+E_6:\ \Bigl(1,\ 0,\ 0,\ \tfrac{-1765w-28295}2,\ \tfrac{114127w+1829595}2\Bigr)\quad(d=257),
+\]
+in the notation of Table~\ref{tab:curves}.
+\begin{enumerate}
+\item $E_5$ has conductor $19\,\OO_\Kf$, and $E_6$ is a global minimal model with discriminant of norm $-11^5$ and conductor $11\,\OO_\Kf$, of type $\mathrm{I}_4$ and $\mathrm{I}_1$ at the primes above $11$ with $w\equiv2$ and $w\equiv9\pmod{11}$. Both have non-split multiplicative reduction at both primes above $r$.
+\item $\lambda_p(E_5)=-1,0,-1,-1$ at $p=2,3,5,7$, and $\lambda_{13}(E_5)=6$. $\lambda_p(E_6)=1,-5,1,-2$ at $p=2,3,5,7$; at the inert primes $3$, $5$, $7$ the point counts are $15$, $25$ and $52$, and at the two primes above $17$ the traces are $4$ and $-6$. At the fifteen primes $p=2,3,5,7,13,17,23,29,31,59,61,67,73,79,89$, that is, the inert primes $3$, $5$, $7$ and the split primes $p\le89$ other than $r=11$, the eigenvalues $\lambda_p(E_6)$ are those of the line at $d=257$.
+\item $E_5(\Kf)$ and $E_6(\Kf)$ have no torsion. They contain the points of Table~\ref{tab:curves}. For $E_6$ the two points are independent modulo $2E_6(\Kf)$, by the argument of Computation~\ref{comp:curves}(2): the groups $E_6(\OO_\Kf/\mathfrak q)$ at the primes above $13$ and $113$ given by $w\mapsto6$ and $w\mapsto12$ have orders $14$ and $98$, and the images of the two points are $(0,1)$ and $(1,0)$.
+
+For $E_5$ take the primes above $11$ and $31$ defined by $w\mapsto5$ and $w\mapsto23$, respectively. The reduced groups have orders $14$ and $38$. Modulo doubles, the images of the two points are $(0,1)$ and $(1,1)$. These assertions can be checked by listing the points and their doubles, as in \file{check_curves.py}. The determinant of the two rows is odd. Thus a relation over $\Kf$ would have both coefficients even. At the prime above $13$ given by $w\mapsto1$ the curve has good reduction and the group has order $17$, so $E_5(\Kf)[2]=0$. Dividing any nontrivial relation by the largest common power of two would now give a relation with an odd coefficient. This proves independence without using a descent. The upper bound on the rank still uses the descent below.
+\item A $2$-descent with class groups certified in PARI \cite{PARI} gives rank exactly $2$ for both curves, and the $2$-part of the Tate--Shafarevich group is $0$. The height determinants of the two points are $10.576550$ for $E_5$ and $0.504954$ for $E_6$.
+\end{enumerate}
+Items~(1) to~(3) were computed in Magma and in Sage \cite{Magma,Sage}, and for $E_6$ they were checked again by a separately written program in exact arithmetic. The exact rank in~(4) is not needed for Proposition~\ref{prop:twocurves}. The program \file{check_ranks.py} reads the equations and points from Table~\ref{tab:curves} and repeats the certified descent and numerical height computations in~(4). The original Magma runs are outside the package.
+\end{comp}
+
+\begin{rem}\label{rem:fiftythree}
+At $d=53$ the newform of the line is, up to $\sigma$, the Hilbert newform of level $11\,\OO_\Kf$ over $\Q(\sqrt{53})$ in the database \cite{LMFDB} with the label 2.2.53.1-121.1-f. With its Hecke eigenvalues at the primes of norm at most $9973$, the approximate functional equation, and a bound for the tail from \cite[Thm.~1]{Blasius2006}, the value $\Lfun{F\otimes\chiq{-3}}{1/2}$ lies in $[0.4718,0.5156]$ (approximately $0.4937347$). This agrees with Proposition~\ref{prop:toriczerolines}, which proves the nonvanishing exactly. These runs are not part of the package.
+\end{rem}
+
+\input{SEC8_TORIC_ZERO_LINES.tex}

@@ -1,0 +1,67 @@
+\subsection{Zero lines from twisted toric periods}\label{sec:toriczerolines}
+
+The four lines in Computation~\ref{comp:curves}(5) at $d=53$, $353$ and $389$ are zero lines by an exact period calculation. We use the same twist by $\chiq{-3}$ in all four cases.
+
+\begin{prop}\label{prop:toriczerolines}
+Let $F$ be the newform of the line at $d=53$ or $389$, or of either line at $d=353$, in Computation~\ref{comp:curves}(5). Then
+\[
+  \Lfun{F\otimes\chiq{-3}}{1/2}\ne0,\qquad \Lfun F{1/2}=0 .
+\]
+In particular all four lines are zero lines.
+\end{prop}
+
+The proof of Proposition~\ref{prop:toriczerolines} uses Waldspurger's theorem \cite[Thm.~2 and Prop.~7, pp.~221--222]{Waldspurger1985}, quadratic base change \cite[\S3.2]{FeigonLapidOffen2012}, Theorems~\ref{thm:admissible} and~\ref{thm:vanish}, and the exact computations in Computations~\ref{comp:curves} and~\ref{comp:toriczerolines}.
+
+\begin{proof}
+Let $\pi$ be the automorphic representation of $F$, let $v$ span its line, and view the function $\phi_v$ on $X$ of Proposition~\ref{prop:dictionary} as an automorphic form on $\DK^\times(\A_\Kf)$. Computation~\ref{comp:curves}(5) gives $F\ne F^\sigma$, so the two components of $\phi_v$ are in the transfers of $\pi$ and $\pi^\sigma$, by Theorem~\ref{thm:forms}. Let $\eta=\chiq{-3}\circ N_{\Kf/\Q}$. For either of the two quadratic extensions $E=\Kf(i)$ and $\Kf(\sqrt{-5})$, embedded in $\DK$ as in Computation~\ref{comp:toriczerolines}, put $\Omega=\eta\circ N_{E/\Kf}$. Its restriction to $\A_\Kf^\times$ is trivial since $\eta$ is quadratic.
+
+Since $E/\Kf$ is a field extension, the torus quotient in the period
+\[
+  P_\Omega(\phi_v)=
+  \int_{E^\times\A_\Kf^\times\backslash\A_E^\times}
+  \phi_v(t)\,\Omega(t)^{-1}\,dt
+\]
+is compact. If the period is nonzero, at least one of the two components of $\phi_v$ has nonzero period. Let $\pi_0$ be the corresponding cuspidal representation on $\GL_2(\A_\Kf)$, with trivial central character. Waldspurger's theorem gives
+\[
+  L\bigl(1/2,\BC_{E/\Kf}(\pi_0)\otimes\Omega\bigr)\ne0 .
+\]
+We use only this direction of the theorem. Here $\Omega^{-1}=\Omega$. The local base-change identity of \cite[\S3.2]{FeigonLapidOffen2012}, with the second representation the $\GL_1$ character $\eta$, gives
+\[
+  L\bigl(s,\BC_{E/\Kf}(\pi_0)\otimes\Omega\bigr)
+  = L(s,\pi_0\otimes\eta)\,L(s,\pi_0\otimes\eta\chi_{E/\Kf}).
+\]
+Here $\chi_{E/\Kf}$ is the quadratic Hecke character of $E/\Kf$. Base change on $\GL_1$ is the pullback by the norm, so multiplying the local identities gives the global identity. Both factors on the right are entire. Since $\eta$ is invariant under $\sigma$, $L(s,\pi_0\otimes\eta)=L(s,\pi\otimes\eta)$ for either component.
+
+By Computation~\ref{comp:toriczerolines} at least one of the two periods is nonzero for each of the four lines. Hence $\Lfun{F\otimes\chiq{-3}}{1/2}\ne0$. The integer $3$ is admissible (Definition~\ref{defn:admissible}) because $3$ is squarefree, $3\equiv3\pmod4$, $r=11$, $\gcd(3,11d)=1$ and $\leg{-3}{11}=-1$. Computation~\ref{comp:curves}(5) gives $\Bv v3=0$. Theorem~\ref{thm:admissible} now gives $\Lfun F{1/2}=0$, and Theorem~\ref{thm:vanish} proves the assertion about the lines.
+\end{proof}
+
+\begin{comp}\label{comp:toriczerolines}
+We describe the finite sums used in Proposition~\ref{prop:toriczerolines}. Take $r=11$, $B=(-1,-11)_\Q$ with generators $i,j$ and $k=ij$, and put $u=(1+j)/2$. Use the order in Lemma~\ref{lem:space}(4), with basis $1,i,u,iu$. For $m=1,5$, write $E=\Kf(\sqrt{-m})$ and embed $\sqrt{-m}$ as $u^{-1} h u$, where $h=i$ when $m=1$ and $h=(3i+k)/2$ when $m=5$. In each case $h^2=-m$.
+
+For the embedding $\sqrt{-m}\mapsto h$, the maximal order of $E$ is contained in $\OD$: the two quadratic discriminants are coprime and $\sqrt{-m}$ generates the integers of $\Q(\sqrt{-m})$. After conjugation the intersection with $\OD$ is
+\[
+  R=\OO_\Kf+3\OO_E .
+\]
+Away from $3$ this follows because $\nrd u=3$. At $3$ the prime is inert in $\Kf$, and $E/\Kf$ splits there. Choose a split matrix model modulo $3$ over $\F_3$ with $j=\operatorname{diag}(1,-1)$. Then $i$ interchanges the two coordinate lines. The image of $u$ is the first of these lines, and it is not an eigenline of $h$ for either $m$. Thus the lattice for $u$ is one step off the apartment of the split torus. For an element of the torus algebra to preserve that lattice, both diagonal entries must be integral and their residues must agree, which is the order $R$ above $3$.
+
+Take one integral ideal $a$ prime to $3$ for each ray class modulo $3\OO_E$, and put $n=N_{E/\Q}a$. The finite torus quotient modulo $\widehat R^\times$ and the center is a quotient of this ray class group. The fibers all have the same size. Both the weight-$2$ transfer at infinity and $\Omega$ are trivial on the archimedean torus. Also $\Omega$ is trivial on $\widehat R^\times$, since at $3$ the norm on a pair of congruent unit entries is a square modulo $3$. Therefore, up to a fixed nonzero factor, the integral is the finite sum
+\begin{equation}\label{eq:toricraysum}
+   \sum_{[a]\in\mathrm{Cl}_{3\OO_E}(E)} \chiq{-3}(n)\,v(L(a)).
+\end{equation}
+
+For the class $L(a)$ we use the following lattice construction. Embed $A=a\cap R=3a+n\OO_\Kf$ in $\OD$, and put $I=A\OD$ and $J=I\sigma(\overline I)$. These products are spans of products of elements. The formula for $A$ follows locally, since $n$ is a unit above $3$ and $n\OO_E\subset a$. If $t$ is a torus idele for $a$ with value $1$ above $3$, then $\widehat I=t\widehat\OD$ and $\widehat J=t\widehat\OD\sigma(\bar t)$. In $V'$ of Section~\ref{sec:space}, take $L(a)=V'\cap J$ with form $q/n$. To see that this is the class used by $\phi_v$, use the narrow class number $1$ of $\Kf$. Choose a totally positive generator $\alpha$ of the ideal determined by $\nrd(t)$. Its norm to $\Q$ is $n$. By the reduced-norm theorem \cite[Main Thm.~14.7.4, p.~234]{Voight2021}, choose $\gamma\in\DK^\times$ with $\nrd(\gamma)=\alpha$. Then $\gamma^{-1}t$ has local unit reduced norms. Multiplying on the right by maximal-order units makes its reduced norms $1$ without changing the class. The map $\tau_\gamma^{-1}$ is the isometry from $(L(a),q/n)$ to the representative of Proposition~\ref{prop:dictionary}(2).
+
+The genus classes were enumerated by $2$-neighbours. The masses, in order of $d=53,353,389$, are $175/24$, $200$, and $3775/24$, with $31$, $486$, and $410$ classes, respectively. The vectors used in \eqref{eq:toricraysum} are primitive integral eigenvectors, with the first nonzero coordinate positive. The exact sums are
+\[
+\begin{array}{c|c|r|r}
+d & (A_2,A_3,A_5,A_7)\text{ eigenvalues} & E=\Kf(i) & E=\Kf(\sqrt{-5})\\ \hline
+53  & (-2,-3,-7,-2) & 4 & -8\\
+353 & (-2,0,-4,-9)  & 0 & -64\\
+353 & (1,-4,-2,-4)  & 8 & 0\\
+389 & (-2,0,1,7)    & 16 & -16
+\end{array}
+\]
+The genus enumeration was checked against the masses, and the class of every $L(a)$ was found by exact lattice isometry. The ordinary class groups underlying the narrow and ray class calculations were certified in PARI. The class maps, eigenspaces and all eight sums were recomputed by a separately written program, with the same results. The computations used Sage and PARI \cite{Sage,PARI}. The package includes the class representatives, the maps and the summands. The Sage program \file{toric_map.py} reconstructs them. The separate Python check \file{check_periods.py} uses the stored assignments and recomputes the sums. It also checks vanishing for $D\le300$, a finite test distinct from the period argument.
+\end{comp}
+
+\input{SEC_S12_TORIC_SELECTION.tex}

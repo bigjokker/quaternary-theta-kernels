@@ -1,0 +1,227 @@
+\subsection{The orbit identity at squarefree quaternion discriminant}
+\label{sec:composite-level-orbits}
+
+Let \(B\) be definite over \(\Q\), with finite discriminant \(N\), and
+let \(\OO\) be a maximal order. Thus the number of primes dividing
+\(N\) is odd. Let \(d\equiv1\pmod4\) be prime and suppose that each
+\(r\mid N\) splits in \(\Kf=\Q(\sqrt d)\). In this subsection put
+\(q(x)=\nrd x+\frac{d-1}{4}(\trd x)^2\), \(M=(\OO,q)\), and let
+\(\mathcal G_N\) be the genus of \(M\).
+
+\begin{thm}[The weights at squarefree discriminant]
+\label{thm:composite-level-weight}
+Formula~\eqref{eq:eta} defines the sign of a weight of \(L\in\mathcal G_N\)
+independently of the choice of \(g\). Its value is invariant under
+rational isometries acting on the lattice and the weight together, and
+reversing the weight reverses the sign. In particular the weights
+\(\psi_L\) of sign \(+1\) are compatible with isometries. For
+\(p\nmid dN\) their transport along a \(p\)-neighbour step multiplies
+the weight by \(\chiq d(p)\), as in Theorem~\ref{thm:signrule}.
+\end{thm}
+
+Theorem~\ref{thm:composite-level-weight} is proved directly for
+\(d\equiv1\pmod8\), and uses
+\cite[Thm.~9.5, p.~397]{OMearaPollak1965} for \(d\equiv5\pmod8\).
+
+\begin{proof}
+The norm pairing on a maximal order has determinant \(N^2\). The twist
+scales its scalar line by \(d\), so the determinant of \(M\) is \(dN^2\).
+At \(d\) the algebra is split, and its maximal orders are conjugate.
+The radical of the reduction is the scalar line, and the weight and
+its transformation under the local stabiliser are those in
+Lemmas~\ref{lem:weightaction} and~\ref{lem:placed}.
+At every \(r\mid N\) the character \((d,\cdot)_r\) is trivial,
+as it is at the real place. At any other odd prime away from \(d\),
+the lattice is unimodular and the unit spinor-norm argument of
+Lemma~\ref{lem:stab} applies. At \(2\) the character is trivial
+if \(d\equiv1\pmod8\). If \(d\equiv5\pmod8\), then \(2\nmid N\);
+the even unimodular lattice at \(2\) has the same norm ideal and
+determinant square class as in Lemma~\ref{lem:stab}.
+These checks give independence of \(g\) as in
+Theorem~\ref{thm:signrule}. Rational invariance follows from Hilbert
+reciprocity. The isometry of a local hyperbolic plane used in
+Lemma~\ref{lem:neighbourspin} gives the transport factor
+\((d,p)_p\) at each \(p\nmid dN\).
+\end{proof}
+
+For a negative fundamental discriminant \(-D\), define \(\ell_N(A)\)
+as \(\ell(A)\) in Section~\ref{sec:orbits}, with these weights on
+\(\mathcal G_N\). Thus a pair \((x,\Lambda)\) has \(q(x)=d\),
+\(\det\Lambda=D\), \(P=\Lambda\otimes\Q\), and
+\(A=2Dq(x_P)\), where \(x_P\) is the orthogonal projection onto \(P\).
+For a maximal-order type \(t\), choose a representative \(\OO_t\), put
+\(S_t=(\Z+2\OO_t)^0\), \(M_t=(\OO_t,q)\), and let \(\Gamma_t\)
+be the rational normaliser of \(\OO_t\) modulo \(\Q^\times\).
+Define
+\[
+ R_N(c)=\frac14\sum_t\frac1{|\Gamma_t|}
+  \sum_{\substack{y_1,y_2\in S_t\\
+       \nrd y_1=D,\ \nrd y_2=d^2D\\ \trd(y_1\bar y_2)=c}}
+       \psi_{M_t}(y_2/2).
+\]
+The last weight is evaluated on \((M_t)_d\).
+Writing \(n_t\) for the number of right ideal classes with left
+order of type \(t\), and \(w_t=|\OO_t^\times|/2\), one has
+\(|\Gamma_t|=2^{\omega(N)}w_t/n_t\).
+Indeed, the adelic normaliser modulo local units and centre has order
+\(2^{\omega(N)}\), with one generator at each division prime.
+Its \(2^{\omega(N)}\) cosets over a type are acted upon by
+\(\Gamma_t\), by translation through a homomorphism into this abelian
+group. The orbits correspond to the \(n_t\) classes, and every
+stabiliser is the kernel \(\Q^\times\OO_t^\times/\Q^\times\), of order \(w_t\).
+
+\begin{thm}[Orbit identity at squarefree discriminant]
+\label{thm:composite-level-orbit}
+Put \(\Lambda_N(a)=\prod_{r\mid N}\mathbf1_{r\mid a}\). For every
+integer \(0<A_0<dD\), put \(A_1=dD-A_0\) and \(c=2A_0-2A_1\).
+Then
+\begin{align}
+ \ell_N(2A_0)&=\Lambda_N(A_1)R_N(c),
+      \label{eq:composite-level-oriented}\\
+ \ell_N(2A_0)+\ell_N(2A_1)
+    &=\bigl(\Lambda_N(A_1)+\Lambda_N(A_0)\bigr)R_N(c).
+      \label{eq:composite-level-reflected}
+\end{align}
+Moreover \(\ell_N(A)=0\) unless \(A=2A_0\) for an integer \(A_0\) with
+\(0<A_0<dD\), and \(R_N(c)=0\) unless \(c+2dD=4A_0\) for such an \(A_0\);
+in particular both sides vanish at the endpoints. If \(R_N(c)\ne0\), every \(r\mid N\) with
+\(r\mid D\) divides both \(A_i\), and each remaining \(r\mid N\)
+divides exactly one of them. In that case, the multiplier in
+\eqref{eq:composite-level-reflected} is \(2\) if \(N\mid D\),
+\(1\) if the nonempty set of primes of \(N\) outside \(D\) all divide
+the same \(A_i\), and \(0\) if they divide different \(A_i\).
+\end{thm}
+
+The proof of Theorem~\ref{thm:composite-level-orbit} uses
+Theorem~\ref{thm:composite-level-weight}, Lemmas~\ref{lem:atr}, \ref{lem:orbitsum},
+\ref{lem:localgenus}, \ref{lem:localproduct} and~\ref{lem:brauer},
+Propositions~\ref{prop:Tp}, \ref{prop:Tdgeneric} and~\ref{prop:Td}, and,
+when \(2\mid N\), Lemma~\ref{lem:composite-level-dyadic} below.
+
+\begin{proof}
+The rational unfolding in Lemma~\ref{lem:orbitsum} applies with
+\(\Gamma_t\) as above. The left stabiliser of the fixed vector and
+plane has order \(4\). On the right, conjugation is transitive on
+the pairs with the prescribed Gram matrix, and the stabiliser of a
+noncollinear pair is trivial. Thus \(4\ell_N(2A_0)\) and \(4R_N(c)\)
+unfold to a sum over lattices and a sum over maximal orders,
+respectively. The parity calculation in Lemma~\ref{lem:orbitsum}
+uses only the norm and trace in an order. The right endpoints have
+weight zero because \(y_2=\pm dy_1\). For the left endpoints the
+stabilising plane has an imaginary quadratic splitting field, distinct
+from \(\Kf\). Choose a prime away from \(2dND\) split in this field
+and inert in \(\Kf\). Changing variables by the local hyperbolic
+isometry of spinor norm \(p\) gives the endpoint integral its negative.
+
+For the nonendpoint terms write the left pair as \(u,v\) with
+\(\nrd u=A_1/d\), \(\nrd v=A_0/d^2\), and the right pair as
+\(u,w\) with \(\nrd w=A_0/d\), as in Lemma~\ref{lem:orbitsum}.
+The local products in Lemma~\ref{lem:localproduct} apply after
+restoring a factor at every \(r\mid N\). At odd \(r\mid N\) there
+is only one local genus lattice containing \(1\): the odd-prime
+reflection of Lemma~\ref{lem:localgenus} and uniqueness of the maximal
+order in a division algebra give this assertion. The left factor is
+\(\mathbf1_{r\mid A_1}\) by the local calculation of
+Lemma~\ref{lem:atr}. The right factor is \(1\): the two vectors have
+integral reduced norms and hence belong to the division maximal
+order, and \(2\) is a unit. The character is trivial at all such
+primes. The same factors at \(2\mid N\) are proved below. At
+\(p\nmid N\), the local lattice and pair calculations involve the
+same split quaternion algebra as in Lemma~\ref{lem:localgenus}
+and Propositions~\ref{prop:Tp}, \ref{prop:Tdgeneric} and~\ref{prop:Td},
+including the common factor \(\chiq d(2)\) in the left unfolding
+at \(d\).
+
+By Lemma~\ref{lem:brauer}, the right pair algebra is
+\((-D,-A_0A_1)\), and the left pair algebra is its Brauer product
+with \((d,A_1)\). Pair existence means that the relevant algebra
+is ramified exactly at infinity and every prime of \(N\).
+If \((d,A_1)\) is nontrivial, the places where \((d,A_1)_v=-1\) lie
+among the odd primes inert in \(\Kf\) with \(v_p(A_1)\) odd, the prime
+\(2\) when \(d\equiv5\pmod8\) and \(v_2(A_1)\) is odd, and \(d\); the real
+place and the primes of \(N\) do not occur, since \(d\) is a square there.
+By reciprocity their number is even, so one of them is an inert prime
+\(p\nmid dN\) with \(v_p(A_1)\) odd, possibly \(p=2\).
+The vanishing assertion of Proposition~\ref{prop:Tp}, which covers
+\(p=2\), at this prime kills each sum for which a rational pair exists, and
+nonexistence kills the other sums. If \((d,A_1)\) is trivial, the
+two pair algebras agree. When they are \(B\), choose
+\(\rho\in\Q(u)\) of norm \(d\) and take \(w=v\rho\). The local
+transfer signs \((d,\mathfrak q(\rho))_p\) at \(p\nmid N\)
+have product \(1\) by reciprocity, since the omitted signs and
+the real sign are all \(1\). The factors at \(N\) now give
+\eqref{eq:composite-level-oriented}.
+
+Since changing the sign of \(y_1\) preserves the weight,
+\(R_N(c)=R_N(-c)\). This gives~\eqref{eq:composite-level-reflected}.
+On its right support \(B_r\cong(-A_1/d,-A_0/d)\) is division.
+At an odd \(r\mid N\), both \(A_i\) cannot be units, since the
+Hilbert symbol of two units is \(+1\). Their sum is \(dD\),
+which determines whether one or both are divisible by \(r\).
+At \(2\mid N\), if \(D\) is odd then one \(A_i\) is even.
+If \(D\) is even then \(4\mid D\), and two odd \(A_i\) would give
+opposite odd residue classes modulo \(4\) in the two Hilbert
+symbol entries, making the symbol \(+1\). Thus both \(A_i\)
+are even in that case. This proves the claimed values of the
+multiplier.
+\end{proof}
+
+\begin{lem}[The division prime \(2\)]\label{lem:composite-level-dyadic}
+If \(2\mid N\), the local factors in the proof of
+Theorem~\ref{thm:composite-level-orbit} are
+\(\mathbf1_{2\mid A_1}\) on the left and \(1\) on the right.
+\end{lem}
+
+\begin{proof}
+Since \(2\) splits in \(\Kf\), choose \(s\in\Z_2^\times\) with
+\(s^2=d\). The isometry \(X\mapsto X^0+s\trd(X)/2\) between \(q\)
+and the reduced norm preserves the unique maximal order \(O\) in
+\(B_2\), because \(s-1\) is even. A vector in \(O\) of norm \(d\)
+can be moved to \(s\) by multiplication by a norm-one unit.
+The reduction to isometries fixing \(1\) in
+Lemma~\ref{lem:localgenus} therefore gives \(O\) as the only local
+genus lattice containing \(1\).
+
+Write \(F=\Q_2(\omega)\), with \(\omega^2+\omega+1=0\). Use the
+division model \(B_2=F+F\pi\), with \(\pi^2=2\) and
+\(\pi a=\bar a\pi\) for \(a\in F\). Its norm is
+\(\nrd(a+b\pi)=N_{F/\Q_2}(a)-2N_{F/\Q_2}(b)\).
+The two terms have opposite valuation parities, so the maximal order
+is \(O=O_F+O_F\pi\), and its radical is \(2O_F+O_F\pi\).
+With \(h=2\omega+1\), the Gross lattice is
+\(S=(\Z_2+2O)^0=\Z_2h+2O_F\pi\).
+Each of \(y_1\) and \(y_2/d\) has square \(-D\). For either such
+vector \(Y\), the element \((Y+e)/2\), with \(e=1\) if \(D\) is
+odd and \(e=0\) otherwise, has integral norm because \(-D\)
+is fundamental. It belongs to \(O\), so \(Y\in S\).
+This proves the assertion on the right.
+
+For comparison work locally at \(2\) and take \(w=sv\); in this
+paragraph \(w\), \(y_1\) and \(y_2\) denote these local vectors. The
+two split components of the wedge of a left pair are \(u+w=y_1\) and \(u-w=-y_2/d\).
+On \(O\) their alternating map, up to simultaneous sign and after
+the isometry above, is
+\[
+ (X,Y)\longmapsto
+ (X\bar Y-Y\bar X,\ \bar X Y-\bar Y X).
+\]
+In the basis \(1,\omega,\pi,\omega\pi\), the pairs
+\((1,\omega)\) and \((\pi,\omega\pi)\) give
+\((-h,h)\) and \((2h,2h)\). The four other images, after removing
+the factor \(2\pi\) on the right of each coordinate, are
+\[
+ (-1,1),\quad (-\omega,\omega),\quad
+ (-\omega,\bar\omega),\quad(-\omega^2,1).
+\]
+The third minus the second and the fourth plus the first and second
+give \((0,-h)\) and \((0,2+\omega)\), a basis of the second
+coordinate over \(\Z_2\). The first coordinates span \(O_F\).
+Thus the wedge image consists of pairs in \(S^2\) whose
+\(h\)-coefficients sum to a multiple of \(4\).
+This congruence says that \(u=(y_1-y_2/d)/2\) lies in the
+radical of \(O\), which is equivalent to \(2\mid A_1\).
+By Lemma~\ref{lem:wedge}(1) it is precisely the determinant condition
+on the left. The replacement of a local norm-\(d\) element by \(s\)
+is allowed here since the transfer character \((d,\cdot)_2\) is
+trivial.
+\end{proof}

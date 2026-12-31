@@ -1,0 +1,424 @@
+\clearpage
+\section{The norm law}\label{sec:norm}
+
+\noindent\textbf{What the norm determines.}
+An eigenvalue calculation locates the candidate vector but leaves its scale, and even its nonvanishing, to be determined. Theorem~\ref{thm:normconstant} computes its mass pairing with itself. Corollary~\ref{cor:normevery} then gives the full line. For the signed product law in Section~\ref{sec:product}, this corollary is the main input from the present section.
+
+The remaining arguments study the ordinary theta coefficients and the dependence on the determinant. For the identity at fundamental discriminants see Theorem~\ref{thm:plaincounts} and the subsequent cases at the primes dividing $dr$. For the reduction from general determinants to fundamental ones see Theorem~\ref{thm:alldet}.
+
+In this section $f\in S_2(\Gamma_0(r))$ is a normalised newform, $\sigma=\otimes_v\sigma_v$ is the cuspidal automorphic representation of $\GL_2(\A)$ that it generates, and $\chi=\chiq d$. For a class $L_i$ of $\Gen$ let $\beta_i(f)$ be the coefficient of $f$ in $g_{L_i}$ (Theorem~\ref{thm:theta}), formed with the weight $\psi_i$ of Theorem~\ref{thm:signrule}(2). By Corollary~\ref{cor:eigen}, the function $\beta(f)\colon L_i\mapsto\beta_i(f)$ has the Hecke eigenvalues of $\BC(f)$. We write
+\[
+\ip vw=\sum_i\frac{v(L_i)\,w(L_i)}{|\Aut L_i|},\qquad M=\ip11,
+\]
+so that $M$ is the mass of Proposition~\ref{prop:mass}.
+
+\emph{Symmetric square $L$-functions.} Write $a_p(f)=\sqrt p\,(\alpha_p+\alpha_p^{-1})$ for $p\neq r$. For $\chi'\in\{1,\chi\}$ let $\Lfun{\Sym^2f\otimes\chi'}{s}$ be the Euler product with factor
+\[
+\bigl[(1-\chi'(p)\alpha_p^2p^{1-s})(1-\chi'(p)p^{1-s})(1-\chi'(p)\alpha_p^{-2}p^{1-s})\bigr]^{-1}
+\]
+at $p\nmid r$ (this is $1$ at $p=d$ when $\chi'=\chi$), and factor $(1-r^{-s})^{-1}$ at $r$; recall $\chi(r)=1$. With $\Lfun{\Ad\sigma\otimes\chi'}{s}$ the finite part of the automorphic $L$-function, $\Lfun{\Sym^2f\otimes\chi'}{s+1}=\Lfun{\Ad\sigma\otimes\chi'}{s}$ away from $r$. For $11a$ and $19a$ the factor at $r$ is the one used by PARI/GP's \texttt{lfunsympow} (Computation~\ref{comp:normlaw}(4)).
+
+\subsection{The norm of the theta coefficients}\label{sec:normtheta}
+
+\begin{thm}\label{thm:norm}
+There is a real number $C_f$, depending only on $f$, such that for every prime $d\equiv1\pmod4$ in which $r$ splits,
+\[
+\sum_i\frac{\beta_i(f)^2}{|\Aut L_i|}=C_f\,d^2\,\Lfun{\Sym^2f\otimes\chi}{2}.
+\]
+\end{thm}
+
+The proof of Theorem~\ref{thm:norm} uses the following cited results, whose hypotheses are checked in the proof:
+\begin{itemize}
+\item the Rallis inner product formula in the form of \cite[Prop.~11.2, p.~53]{GanQiuTakeda2014}, with the Euler product of \cite[\S11.6, p.~54]{GanQiuTakeda2014}, the restriction of the Siegel--Weil section of \cite[p.~52]{GanQiuTakeda2014}, and $\tau(\mathrm O(V))=1$ for the anisotropic space $V$ of dimension $4$ \cite[\S2.5, p.~11]{GanQiuTakeda2014};
+\item \cite[Thm.~(2.2)(4), p.~482]{GelbartJacquet1978} and the factorisation of \cite[p.~473]{GelbartJacquet1978};
+\item Proposition~\ref{prop:mass}.
+\end{itemize}
+The proof also uses standard local facts, each stated where it is used: the invariance of the spherical Schwartz function under $\SL_2(\Z_p)$, Macdonald's spherical function, the Iwahori-fixed matrix coefficient of the Steinberg representation, and the lowest-weight matrix coefficient of a holomorphic discrete series. The pages of \cite{GanQiuTakeda2014} are those of the arXiv version. Theorem~\ref{thm:normconstant} below gives the value $C_f=1/(4\Lfun{\Sym^2f}{2})$ for every newform $f$ of level $r$.
+
+\begin{proof}
+\emph{The dual pair.} Let $V=L_0\otimes\Q$ with the quadratic form $Q=q/d$ and the bilinear form $\bil/d$. It is positive definite of dimension $4$, and its discriminant is $d$ modulo squares, so $\chi_V=\chi$. Let $\omega$ be the Weil representation of $\SL_2(\A)\times\mathrm O(V_\A)$ on the Schwartz space $\mathcal S(V_\A)$ for the standard character $\psi_\A$ of $\A/\Q$, with $\psi_\infty(x)=e(x)$. In the notation of \cite[\S11.4, p.~53]{GanQiuTakeda2014} this is the case $\epsilon_0=1$, $n=2$, $m=4$, Witt index $0$. Then $d(n)=3<m\le 6$, the triple lies in the convergent range, and $s_{m,n}=\frac12$. We fix the Haar measure $dg=\prod_vdg_v$ on $\SL_2(\A)$ with $\mathrm{vol}\,\SL_2(\Z_p)=1$ for every $p$. Both sides of \cite[Prop.~11.2]{GanQiuTakeda2014} are homogeneous of degree $2$ in this measure, so we may use it in place of the Tamagawa measure.
+
+\emph{The Schwartz function.} Fix $\psi_0\in\Psi(L_0)$, extended to $L_{0,d}$ through $U(L_0)$. Put $\phi=\otimes_v\phi_v$ with:
+\begin{itemize}
+\item $\phi_\infty(x)=e^{-2\pi Q(x)}$;
+\item $\phi_p=\mathbf 1_{L_{0,p}}$ for $p\neq d$;
+\item $\phi_d=\psi_0$ on $L_{0,d}$ and $\phi_d=0$ outside $L_{0,d}$.
+\end{itemize}
+Let $K_H=\mathrm O(V_\R)\times\prod_p\mathrm O(L_{0,p})$. For $k\in K_H$ we have $\omega(k)\phi=\nu(k)\phi$ with $\nu(k)=\chi_d(\theta_d(k_d))=\pm1$, by Lemma~\ref{lem:placed} at $d$; at the other places $\phi_v$ is fixed.
+
+\emph{Invariance under $\SL_2(\Z_p)$, $p\neq r$.} For $p\nmid dr$, $L_{0,p}$ is even and self-dual for $Q$, and $\chi_V$ and $\psi_p$ are unramified at $p$. So $\phi_p$ is the spherical vector, fixed by $\SL_2(\Z_p)$. At $d$, $\SL_2(\Z_d)$ is generated by the $n(b)=\left(\begin{smallmatrix}1&b\\0&1\end{smallmatrix}\right)$ with $b\in\Z_d$ and by $w=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+\begin{itemize}
+\item $\omega(n(b))\phi_d(x)=\psi_d(bQ(x))\phi_d(x)=\phi_d(x)$, since $Q(x)\in\Z_d$ wherever $\phi_d(x)\neq0$.
+\item $\omega(w)\phi_d=\gamma_d\,\widehat{\phi_d}$, with $\gamma_d$ the Weil index of $(V_d,Q)$. By the proof of Lemma~\ref{lem:weight}(1), $L_{0,d}=\Z_dz\perp N$ with $q(z)=d$ and $(N,q)\cong(\sltwo(\Z_d),\det)$, which is a hyperbolic plane plus $\langle-1\rangle$. So $(V_d,Q)\cong\langle1\rangle\perp H\perp\langle-d^{-1}\rangle$, and $\gamma_d$ is the normalised Gauss sum $d^{-1/2}\sum_{x\bmod d}e(\pm x^2/d)=1$, since $d\equiv1\pmod4$.
+\item The dual of $L_{0,d}$ for $\bil/d$ is $dL_{0,d}^\#=R(L_0)$. So the self-dual measure gives $\mathrm{vol}\,R(L_0)=d^{-3/2}$, and
+\[
+\widehat{\phi_d}(y)=d^{-3/2}\,\mathbf 1_{L_{0,d}}(y)\sum_{u\in U(L_0)}\psi_0(u)\,e\bigl(-\bil(u,y)/d\bigr)=\phi_d(y)
+\]
+by Lemma~\ref{lem:weight}(5).
+\end{itemize}
+
+\emph{The theta function at a class.} Let $\theta(g,h;\phi)=\sum_{x\in V(\Q)}\omega(g,h)\phi(x)$. Choose $h_i\in\mathrm O(V_\A)$ with $h_iL_0=L_i$. Then $\phi_d\circ h_{i,d}^{-1}\in\Psi(L_i)=\{\pm\psi_i\}$, as in the definition of $\eta$ (Section~\ref{sec:signrule}). For $\tau=u+iy$ and $g_\tau=n(u)\,\mathrm{diag}(y^{1/2},y^{-1/2})$ we have $\omega(g_\tau)\phi_\infty(x)=y\,e(\tau Q(x))$, so
+\[
+\theta(g_\tau,h_i;\phi)=\pm\,y\,g_{L_i}(\tau).
+\]
+
+\emph{The lift at a class.} Put $\theta(\phi,f)(h)=\int_{[\SL_2]}\theta(g,h;\phi)\overline{f(g)}\,dg$, where $f$ also denotes the adelic form with $f(g_\tau)=y\,f(\tau)$.
+\begin{itemize}
+\item Let $K_r'\subset\SL_2(\Z_r)\cap K_0(r)$ be an open subgroup fixing $\phi_r$, and $K_f=K_r'\times\prod_{p\neq r}\SL_2(\Z_p)$. Both $\theta(\cdot,h_i;\phi)$ and $f$ are right $K_f$-invariant, and their product is right $\mathrm{SO}_2(\R)$-invariant.
+\item By strong approximation, $\int_{[\SL_2]}F\,dg=c\int_{\Gamma\backslash\Hh}F(g_\tau)\,y^{-2}du\,dy$ for right $K_f\mathrm{SO}_2(\R)$-invariant $F$, with $\Gamma=\SL_2(\Q)\cap\SL_2(\R)K_f$ and $c>0$ depending only on $K_f$.
+\item By Theorem~\ref{thm:theta}(1), $g_{L_i}\in S_2(\Gamma_0(r))$. This space is spanned by newforms, since $S_2(\SL_2(\Z))=0$, and distinct newforms are orthogonal. The group $\Gamma$ is of finite index in $\Gamma_0(r)$. For the Petersson product of two level-$r$ forms the integral over $\Gamma\backslash\Hh$ is $[\Gamma_0(r):\Gamma]$ times the integral over $\Gamma_0(r)\backslash\Hh$. Thus passing to $\Gamma$ multiplies both the product with $f$ and $\ip ff$ by the same constant.
+\end{itemize}
+Hence, with $\ip ff=\int_{[\SL_2]}|f|^2\,dg$,
+\[
+\theta(\phi,f)(h_i)=\pm\,\beta_i(f)\,\ip ff .
+\]
+
+\emph{The class side.} By the invariance under $K_H$, $|\theta(\phi,f)|$ is a function on $\mathrm O(V)(\Q)\backslash\mathrm O(V_\A)/K_H$. These double cosets are the classes of $\Gen$, through $h\mapsto hL_0$, and the stabiliser of $h_i$ is $\Aut L_i$. With the Tamagawa measure, $\tau(\mathrm O(V))=1$, so $\mathrm{vol}(K_H)=1/M$ and
+\begin{equation}\label{eq:classside}
+\ip{\theta(\phi,f)}{\theta(\phi,f)}=\frac{\ip ff^2}{M}\sum_i\frac{\beta_i(f)^2}{|\Aut L_i|}.
+\end{equation}
+
+\emph{The representation of $\SL_2(\A)$.} The restriction of $f$ to $\SL_2(\A)$ lies in an irreducible cuspidal representation $\pi=\otimes_v\pi_v$, where $\pi_v$ is the constituent of $\sigma_v|_{\SL_2(\Q_v)}$ that contains $f_v$:
+\begin{itemize}
+\item for $p\neq r$, $\GL_2(\Q_p)=B(\Q_p)\SL_2(\Z_p)$, so the $\SL_2(\Z_p)$-fixed space of $\sigma_p$ is a line;
+\item at $r$, $\sigma_r$ is a twist of the Steinberg representation by an unramified character, whose space of vectors fixed by the Iwahori subgroup of $\SL_2(\Z_r)$ is a line;
+\item at $\infty$, the vector of weight $2$ lies in the holomorphic summand.
+\end{itemize}
+In each case the projections of $f_v$ to two different constituents cannot both be nonzero. So the $\SL_2(\A)$-span of $f$ is a quotient of the irreducible $\otimes_v\pi_v$. It is nonzero and cuspidal.
+
+\emph{The spectral side.} The lift of \cite{GanQiuTakeda2014} is formed with the form itself, so we apply their results to $\bar f$, which lies in the complex conjugate representation $\bar\pi$. By \cite[Prop.~11.2, p.~53]{GanQiuTakeda2014}, which applies in the convergent range by \cite[Prop.~11.1(ii)]{GanQiuTakeda2014},
+\[
+\ip{\theta(\phi,f)}{\theta(\phi,f)}=\mathrm{Val}_{s=1/2}\,Z(s),\qquad Z(s)=Z\bigl(s,\Phi(\delta(\phi\otimes\phi)),\bar f,\bar f\bigr).
+\]
+By \cite[\S11.6, p.~54]{GanQiuTakeda2014}, for $\mathrm{Re}\,s$ large, $Z(s)=\ip ff\prod_vZ_v(s)$, with
+\[
+Z_v(s)=\int_{\SL_2(\Q_v)}\Phi_v(s)(\iota(g,1))\,\overline{\langle\pi_v(g)f_v,f_v\rangle}\,dg_v,\qquad\langle f_v,f_v\rangle=1 .
+\]
+Here $\Phi_v(s)$ is the standard section with $\Phi_v(\frac12)=\delta(\phi_v\otimes\phi_v)$, and $\delta(\phi_v\otimes\phi_v)(\iota(g,1))=\langle\omega_v(g)\phi_v,\phi_v\rangle$, by the identity $\delta(\phi_1\otimes\phi_2)(0)=\langle\phi_1,\phi_2\rangle$ of \cite[p.~52]{GanQiuTakeda2014} and the equivariance of $\delta$. At the finite places the matrix coefficients of $f_v$ used below are real. Let $\mu_v(g)=|a(\iota(g,1))|_v$, the modulus of the Levi component in an Iwasawa decomposition for the Siegel parabolic of $\mathrm{Sp}_4$. It depends only on $g$, and $\frac12+\rho=2$. Hence
+\begin{equation}\label{eq:section}
+\Phi_v(s)(\iota(g,1))=\mu_v(g)^{s-1/2}\langle\omega_v(g)\phi_v,\phi_v\rangle,\qquad |\langle\omega_v(g)\phi_v,\phi_v\rangle|=\mu_v(g)^2\,|\delta(\phi_v\otimes\phi_v)(k)|
+\end{equation}
+for some $k$ in the maximal compact subgroup of $\mathrm{Sp}_4(\Q_v)$. Write $a_n=\mathrm{diag}(p^n,p^{-n})$ and $a_t=\mathrm{diag}(e^t,e^{-t})$.
+\begin{itemize}
+\item \emph{The function $\mu_v$.} For unramified data, $\delta$ is invariant under the maximal compact subgroup with value $1$ at the identity, and $\langle\omega(a_n)\phi_p,\phi_p\rangle=\chi(p)^np^{-2n}$. For Gaussian data, $\delta$ transforms by a unitary character, and $\langle\omega(a_t)\phi_\infty,\phi_\infty\rangle/\langle\phi_\infty,\phi_\infty\rangle=(\cosh t)^{-2}$. So \eqref{eq:section} gives $\mu_p(g)=p^{-n}$ on $\SL_2(\Z_p)a_n\SL_2(\Z_p)$, and $\mu_\infty(g)=(\cosh t)^{-1}$ on $\mathrm{SO}_2(\R)a_t\mathrm{SO}_2(\R)$. In particular $|\Phi_v(s)(\iota(g,1))|\le C_v\,\mu_v(g)^{\mathrm{Re}\,s+3/2}$ at every place.
+\item \emph{$p\nmid dr$.} The matrix coefficient of $f_p$ at $a_n$ is Macdonald's spherical function $\Omega(2n)$, where
+\[
+\Omega(k)=p^{-k/2}\bigl(c(\alpha_p)\alpha_p^{k}+c(\alpha_p^{-1})\alpha_p^{-k}\bigr),\qquad c(\alpha)=\frac{1-p^{-1}\alpha^{-2}}{(1+p^{-1})(1-\alpha^{-2})}.
+\]
+This is the solution of $\Omega(0)=1$, $a_p(f)\Omega(0)=(p+1)\Omega(1)$ and $a_p(f)\Omega(k)=p\,\Omega(k+1)+\Omega(k-1)$ for $k\ge1$. With $\mathrm{vol}(\SL_2(\Z_p)a_n\SL_2(\Z_p))=(p+1)p^{2n-1}$ for $n\ge1$ and $y=\chi(p)p^{-s-1/2}$, summing the geometric series gives the identity of rational functions
+\[
+Z_p(s)=\frac{(1+y)(1-y/p)}{(1-y\alpha_p^2)(1-y\alpha_p^{-2})}=\frac{\Lfun{\Ad\sigma_p\otimes\chi}{s+\frac12}}{\zeta_p(2s+1)\,\Lfun{\chi_p}{s+\frac32}} .
+\]
+\item \emph{$p=d$.} For $n\ge1$, $\omega(a_n)\phi_d(x)=\pm d^{-2n}\phi_d(d^nx)$ vanishes on the support of $\phi_d$: there $d^nx\in dL_{0,d}\subset R(L_0)$, and $\psi_0$ vanishes on $R(L_0)$. By the invariance under $\SL_2(\Z_d)$, the integrand of $Z_d$ is supported on $\SL_2(\Z_d)$, where $\mu_d=1$. So for every $s$,
+\[
+Z_d(s)=\langle\phi_d,\phi_d\rangle=(d^2-1)\,d^{-3/2}=d^{1/2}\zeta_d(2)^{-1},
+\]
+because $C(L_0)$ has $d^2-1$ elements, the nonzero isotropic vectors of a non-degenerate ternary space over $\F_d$.
+\item \emph{$v=r$ and $v=\infty$.} Put $G(s)=Z_r(s)Z_\infty(s)$. This function does not depend on $d$. At $r$, $(L_{0,r},Q)\cong(\OO_r,\nrd)$ (Section~\ref{sec:weighted}, the splitting in the proof of Theorem~\ref{thm:theta}). At $\infty$, $(V_\infty,Q)$ is positive definite of rank $4$. An isometry carries $\phi_v$ to the corresponding function and intertwines $\omega_v$, and $\pi_v,f_v$ depend only on $f$. The integrals converge absolutely for $\mathrm{Re}\,s>-\frac32$, so $G$ is holomorphic at $s=\frac12$:
+  \begin{itemize}
+  \item At $r$, $f_r$ spans the Iwahori-fixed line of $\pi_r$. Its normalised matrix coefficient has absolute value $r^{-\ell(w)}$ on the Iwahori double coset of $w$, and $\ell\ge2n-2$ on $\SL_2(\Z_r)a_n\SL_2(\Z_r)$. The $n$-th term is at most $C(r+1)r^{2n-1}\,r^{-n(\mathrm{Re}\,s+3/2)}\,r^{2-2n}$.
+  \item At $\infty$, $|\langle\pi_\infty(g)f_\infty,f_\infty\rangle|=(\cosh t)^{-2}$ on $\mathrm{SO}_2(\R)a_t\mathrm{SO}_2(\R)$, and the Haar measure is a multiple of $\sinh(2t)\,dt$ there.
+  \end{itemize}
+\end{itemize}
+
+\emph{Holomorphy of the partial $L$-function.} Let $S=\{\infty,r,d\}$ and $L^S$ the product of the local factors outside $S$. Put $\pi_1=\sigma\otimes\chi$ and $\pi_2=\tilde\sigma$.
+\begin{itemize}
+\item By \cite[p.~473]{GelbartJacquet1978}, $\Lfun{\pi_1\times\pi_2}{s}=\Lfun{\Ad\sigma\otimes\chi}{s}\Lfun{\chi}{s}$; the central character of $\sigma$ is trivial.
+\item By \cite[Thm.~(2.2)(4), p.~482]{GelbartJacquet1978}, $s_0$ is a pole of $\Lfun{\pi_1\times\pi_2}{s}$ if and only if $\alpha^{s_0}\otimes\tilde\pi_1\cong\pi_2$ or $\alpha^{1-s_0}\otimes\pi_1\cong\tilde\pi_2$, where $\alpha=|\det|$. At $s_0=1$ these read $\alpha\otimes\tilde\pi_1\cong\pi_2$ and $\pi_1\cong\tilde\pi_2$. Neither holds at the place $d$: $\pi_{2,d}=\tilde\sigma_d$ and $\tilde\pi_{2,d}=\sigma_d$ are unramified, while $\pi_{1,d}=\sigma_d\otimes\chi_d$ and its contragredient, twisted by any unramified character, have conductor $d^2$.
+\item Removing the factors at $S$, whose reciprocals are entire, $L^S(s,\pi_1\times\pi_2)$ is holomorphic at $s=1$. Also $L^S(1,\chi)=(1-r^{-1})\Lfun{\chi}{1}\neq0$.
+\end{itemize}
+So $L^S(s,\Ad\sigma\otimes\chi)$ is holomorphic at $s=1$.
+
+\emph{Conclusion.} For $\mathrm{Re}\,s$ large,
+\[
+Z(s)=\ip ff\,\frac{L^S(s+\frac12,\Ad\sigma\otimes\chi)}{\zeta^S(2s+1)\,L^S(s+\frac32,\chi)}\;d^{1/2}\zeta_d(2)^{-1}\,G(s).
+\]
+The right side is holomorphic at $s=\frac12$, so $\mathrm{Val}_{s=1/2}Z(s)=Z(\frac12)$. Now use:
+\begin{itemize}
+\item $\zeta^S(2)\zeta_d(2)=\zeta(2)(1-r^{-2})$;
+\item $L^S(2,\chi)=(1-r^{-2})\Lfun{\chi}{2}$;
+\item $L^S(1,\Ad\sigma\otimes\chi)=(1-r^{-2})\Lfun{\Sym^2f\otimes\chi}{2}$.
+\end{itemize}
+These give
+\[
+\ip{\theta(\phi,f)}{\theta(\phi,f)}=\ip ff\,\frac{d^{1/2}\,\Lfun{\Sym^2f\otimes\chi}{2}\,G(\frac12)}{\zeta(2)\,(1-r^{-2})\,\Lfun{\chi}{2}} .
+\]
+Compare with \eqref{eq:classside}. By Proposition~\ref{prop:mass} and the functional equation of $\zeta_\Kf=\zeta\cdot\Lfun{\chi}{\cdot}$,
+\[
+M=\frac{(r-1)^2}{16}\,\zeta_\Kf(-1),\qquad \zeta_\Kf(-1)=\frac{d^{3/2}\,\zeta(2)\,\Lfun{\chi}{2}}{4\pi^4} .
+\]
+Hence the theorem holds with
+\begin{equation}\label{eq:normconstant}
+C_f=\frac{(r-1)^2\,G(\frac12)}{64\pi^4\,(1-r^{-2})\,\ip ff},
+\end{equation}
+which does not depend on $d$.
+\end{proof}
+
+\subsection{The squared product law}\label{sec:squared}
+
+In this subsection $c_f(n)$ and $\ipS{e_f}{e_f}$ are as in Section~\ref{sec:grossform}, and $\epsilon_r(D)=2$ if $r\mid D$, $\epsilon_r(D)=1$ otherwise. We call $D$ \emph{$r$-admissible} if $D>3$ is squarefree, $D\equiv3\pmod4$, $\gcd(D,d)=1$ and $r\mid D$. The functions on the classes of $\Gen$ with the Hecke eigenvalues of $\BC(f)$ form a line, the line of $\BC(f)$, and $\beta(f)$ spans it: this is Corollary~\ref{cor:normevery}(2) below, whose proof uses Theorem~\ref{thm:norm} and, from this subsection, only Lemma~\ref{lem:symnonzero} (see also Remark~\ref{rem:bconce}).
+
+\emph{Gross points over $\Q$.} Let $D'>3$ be squarefree with $D'\equiv3\pmod4$ and $\leg{-D'}{r}\neq1$, and $F'=\Q(\sqrt{-D'})$. A Gross point of discriminant $-D'$ is a pair $(I,\iota)$ of a left ideal class $I$ of $\OO$ and an embedding $\iota\colon\OO_{F'}\to\OO_r(I)$, up to conjugation by $\OO_r(I)^\times$.
+
+\begin{lem}\label{lem:grossQ}\leavevmode
+\begin{enumerate}
+\item $2c_f(D')=\sum e_f(I)$, the sum over all Gross points $(I,\iota)$ of discriminant $-D'$.
+\item The Gross points form two orbits under $\mathrm{Pic}(\OO_{F'})$ if $\leg{-D'}{r}=-1$, and one orbit if $r\mid D'$. Each orbit is a principal homogeneous space.
+\item The sum $S_f(D')=\sum_{t\in\mathrm{Pic}(\OO_{F'})}e_f(t\cdot y)$ does not depend on the Gross point $y$. Hence $c_f(D')=S_f(D')$ if $\leg{-D'}{r}=-1$, and $c_f(D')=S_f(D')/2$ if $r\mid D'$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) Let $y\in S_t$ with $\nrd y=D'$. Write $y=a+2x$ with $a\in\Z$ and $x\in\OO_t$. Then $a=-\trd x$ and $D'=\nrd y=4\nrd x-\trd(x)^2$, so $\trd x$ is odd and $(1+y)/2=x+(1-\trd x)/2\in\OO_t$. Hence $\iota(\sqrt{-D'})=y$ defines an embedding $\iota\colon\OO_{F'}\to\OO_t$. Conversely, an embedding gives $y=\iota(\sqrt{-D'})=2\iota\bigl((1+\sqrt{-D'})/2\bigr)-1\in S_t$. So $\theta_t(D')$ is the number of embeddings $\OO_{F'}\to\OO_t$. Since $\OO_{F'}^\times=\{\pm1\}$, the group $\OO_t^\times$ acts on them with orbits of size $w_t$. Each ideal class of type $t$ therefore carries $\theta_t(D')/w_t$ Gross points, and the sum is $\sum_tn_te_f(t)\theta_t(D')/w_t=2c_f(D')$.
+
+(2) This is the argument of Proposition~\ref{prop:gross}(2) with $\Q$, $B$, $F'$ in place of $\Kf$, $\DK$, $E$. By the Skolem--Noether theorem the Gross points form $F'^\times\backslash\widehat F'^\times/\widehat\OO_{F'}^\times\widehat\Q^\times$ times the set of local orientations at $r$. There are two orientations when $F'_r$ is unramified and one when it is ramified. An element of $\widehat F'^\times$ preserves the orientation when $F'_r$ is unramified. The stabilisers are trivial, because $\OO_{F'}^\times=\{\pm1\}$.
+
+(3) Precomposing $\iota$ with complex conjugation of $F'$ maps Gross points to Gross points on the same ideal classes, commutes with $\mathrm{Pic}(\OO_{F'})$ up to the inverse, and exchanges the two orientations when there are two. So the two orbit sums are equal. Now use (1) and (2).
+\end{proof}
+
+\begin{lem}\label{lem:grossr}
+Let $D$ be $r$-admissible, $E=\Kf(\sqrt{-D})$ and $G_E=\mathrm{Pic}(\OO_E)/\mathrm{Pic}(\OO_\Kf)$. For every function $v$ on the classes of $\Gen$, with $\phi=\phi_v$ as in Section~\ref{sec:central}, and any Gross point $x_D$,
+\[
+\Bv vD=\frac1{16}\sum_{t\in G_E}\phi(t\cdot x_D).
+\]
+\end{lem}
+
+\begin{proof}
+We follow the proof of Proposition~\ref{prop:gross}; only the place $r$ changes.
+\begin{itemize}
+\item \emph{Vectors and embeddings.} At $r$, $E_{\mathfrak p}/\Kf_{\mathfrak p}$ and $E_{\mathfrak p'}/\Kf_{\mathfrak p'}$ are ramified, and $z=\iota(\sqrt{-D})$ has residue $0$ at $\mathfrak p$ and $\mathfrak p'$. So the condition at $r$ in Proposition~\ref{prop:gross}(1) is empty, and the vectors $z\in\Lambda_x$ with $\nrd z=D$ correspond to all $K$-embeddings $\iota$ with $\iota(\OO_E)\subset\OO_x$.
+\item \emph{Orbits.} Fix the embedding $E\hookrightarrow\DK$ as in Proposition~\ref{prop:gross}(2). At $r$ the local transporter allows both parity cosets of $\widetilde U_r\Kf_r^\times$, since the residue condition is empty. By Proposition~\ref{prop:dictionary}(1), these are indexed by $v_{\mathfrak p}(\nrd g)-v_{\mathfrak p'}(\nrd g)$ modulo $2$. A uniformiser of the ramified quadratic extension at $\mathfrak p$ has norm of valuation $1$ and exchanges the two cosets. Together with the single torus orbit at each other finite place, this gives a transitive $G_E$-action on the Gross points.
+\item \emph{Stabilisers.} Put $U_E=\widehat\OO_E^\times\widehat\Kf^\times$. In the adelic transporter the stabiliser in $\widehat E^\times$ is $H_E=U_E\langle t_0\rangle$, where $t_0$ is a uniformiser at both places above $r$ and $1$ elsewhere. Indeed, the torus intersects the stabiliser at $r$ in pairs of matching valuation parity, and the intersection away from $r$ is as in Proposition~\ref{prop:gross}(2). Thus $H_E/U_E$ has order $2$. The image of $H_E$ in $G_E$ is the stabiliser of a Gross point for this action. Let $\epsilon=2$ if $[t_0]=1$ in $G_E$ and $\epsilon=1$ otherwise. This image has order $2/\epsilon$. Its kernel in $H_E/U_E$ is the image of $E^\times\cap H_E$ and has order $\epsilon$. Moreover $(E^\times\cap U_E)/\Kf^\times=\OO_E^\times/\OO_\Kf^\times=1$ by the ideal-class injectivity and unit calculation in Proposition~\ref{prop:gross}. Hence the stabiliser $(E^\times\cap H_E)/\Kf^\times$ of the embedding in $\Gamma_x$ has order $\epsilon$.
+\end{itemize}
+By orbit counting, $Z_D(\Lambda_x)/|\Gamma_x|$ is the number of Gross points over $x$ divided by $\epsilon$. By Lemma~\ref{lem:sumrule},
+\[
+\Bv vD=\frac1{8\epsilon}\sum_{\text{Gross points }y}\phi(y)=\frac1{8\epsilon}\cdot\frac\epsilon2\sum_{t\in G_E}\phi(t\cdot x_D). \qedhere
+\]
+\end{proof}
+
+\emph{Waldspurger's formula in class-number form.} Let $F_0\in\{\Q,\Kf\}$, and let $B_0$ be $B$ or $\DK$. Let $Y$ be the class set of $\OO$ (left ideal classes) or the set $X$ of Section~\ref{sec:central}, with stabilisers $\Gamma_y$ (of order $w_t$, resp.\ $|\Gamma_x|$). Put $M_Y=\sum_y1/|\Gamma_y|$ and $\ip\varphi\varphi_Y=\sum_y\varphi(y)^2/|\Gamma_y|$. Let $\varphi$ be a nonzero real vector on $Y$ in the fixed line of an irreducible automorphic representation $\pi_0$ of $B_0^\times$ with trivial central character and cuspidal Jacquet--Langlands transfer. Fix an embedding of a CM quadratic extension $T/F_0$ and a Gross point $y_T$ for that embedding, represented by an adelic element $g_T$. Put $G_T=\mathrm{Pic}(\OO_T)/\mathrm{Pic}(\OO_{F_0})$, $N_T=|G_T|$ and $S_T(\varphi)=\sum_{t\in G_T}\varphi(t\cdot y_T)$, where the summand denotes evaluation at the class in $Y$ below the Gross point.
+
+\begin{lem}\label{lem:walds}
+In this situation
+\[
+S_T(\varphi)^2\,\frac{M_Y}{\ip\varphi\varphi_Y}=\frac{N_T^2\,\zeta_{F_0}(2)\,\Lfun{\pi_{0,T}}{\tfrac12}}{4\,\Lfun{\eta_T}{1}^2\,\Lfun{\Ad\pi_0}{1}}\prod_v\alpha_v ,
+\]
+with complete $L$-functions, $\pi_{0,T}$ the base change of the Jacquet--Langlands transfer of $\pi_0$ to $T$, $\eta_T$ the quadratic character of $T/F_0$, and $\alpha_v$ the local factors of \cite[p.~222]{Waldspurger1985} for the translated local vectors of $R(g_T)\varphi$. They equal $1$ for almost all $v$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:walds} uses \cite[Prop.~7, p.~222]{Waldspurger1985} with the measures of \cite[p.~175]{Waldspurger1985}, the factorisation \cite[Prop.~4, p.~196]{Waldspurger1985}, and the volume $\mathrm{vol}(T(F_0)Z(\A)\backslash T(\A))=2\Lfun{\eta_T}{1}$ \cite[p.~180]{Waldspurger1985}.
+
+\begin{proof}
+The local fixed lines are one-dimensional, so the translated vector is a pure tensor. Apply Proposition~7 of \cite[p.~222]{Waldspurger1985} with $\Omega=1$, $g=1$ and the vector $\varphi_T=R(g_T)\varphi$:
+\[
+\frac{|p(\varphi_T,T)|^2}{(\varphi_T,\varphi_T)}
+ =\frac{\zeta_{F_0}(2)\,\Lfun{\pi_{0,T}}{\frac12}}{2\,\Lfun{\Ad\pi_0}{1}}\prod_v\alpha_v.
+\]
+The norms of $\varphi_T$ and $\varphi$ agree by right invariance. With Tamagawa volume $2$ on the quaternionic quotient, $(\varphi,\varphi)=2\ip\varphi\varphi_Y/M_Y$. The integral defining $p(\varphi_T,T)$ evaluates $\varphi(tg_T)$. The fibers of the map from the torus quotient to the finite orbit of $y_T$ have equal measure. Each orbit point also occurs with the same multiplicity in the sum over $G_T$, even when the action has a stabiliser. Hence $p(\varphi_T,T)=2\Lfun{\eta_T}{1}S_T(\varphi)/N_T$. Since $\varphi$ is real, substitution gives the claimed square.
+\end{proof}
+
+\begin{lem}\label{lem:localratio}
+Let $D$ be admissible or $r$-admissible, let $E=\Kf(\sqrt{-D})$, and take $v$ to be a nonzero real vector on the line of $\BC(f)$. The product of the local factors of Lemma~\ref{lem:walds} for $(\DK,\phi_v,E)$ equals the product of the local factors for $(B,e_f,\Q(\sqrt{-D}))$ and $(B,e_f,\Q(\sqrt{-dD}))$. When the latter product is nonzero, the ratio is $1$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:localratio} uses the measures of \cite[p.~175]{Waldspurger1985}.
+
+\begin{proof}
+\emph{Places where the local data agree.} These are $\infty$, $r$, the primes dividing $D$ that split in $\Kf$, and the primes not dividing $dDr$ that split in $\Kf$. There the local data on the $\Kf$ side at the two places above $v$ are isomorphic to those on the two $\Q$ sides, so the factors agree, including when they vanish. At $r$ this uses $d\in\Q_r^{\times2}$, so that $\Q_r(\sqrt{-D})\cong\Q_r(\sqrt{-dD})$, and $\phi$ at $\mathfrak p,\mathfrak p'$ is a vector of the one-dimensional representations of $D_{\mathfrak p}^\times,D_{\mathfrak p'}^\times$.
+
+\emph{The remaining places.} These are the primes dividing $d$, the primes dividing $D$ that are inert in $\Kf$, and the primes not dividing $dDr$ that are inert in $\Kf$, including $2$. At each of them the group is split, $\pi$ is unramified, the vector is spherical and the torus is optimally embedded. The integrand of $\alpha_v$ is Macdonald's spherical function. With the measures of \cite[p.~175]{Waldspurger1985}, $\mathrm{vol}(\OO_T^\times/\OO_{F_0}^\times)=\mathfrak d^{1/2}\mathfrak d_T^{-1/2}$, with $\mathfrak d,\mathfrak d_T$ the absolute discriminants. So $\alpha_v=\mathfrak d^{1/2}\mathfrak d_T^{-1/2}\rho$, with:
+\begin{itemize}
+\item $T$ an unramified field: $Z\backslash T$ is compact and fixes the vertex, and $\rho=1$;
+\item $T$ ramified: $Z\backslash T$ has two cosets, the second at distance $1$, and $\rho=(1+q^{-1})(1+\Omega(1))/(1+\lambda q^{-1/2}+q^{-1})=1$, where $\lambda=\alpha+\alpha^{-1}$ and $\Omega(1)=\lambda/(q^{1/2}+q^{-1/2})$;
+\item $T$ split: $\rho=\zeta(1)L(\Ad\pi,1)\bigl(1+2\sum_{n\ge1}\Omega(n)\bigr)/\bigl(\zeta(2)L(\pi,\frac12)^2\bigr)=1$, from the closed form
+\[
+1+2\sum_{n\ge1}\Omega(n)=\frac{(1-x^2)(1+ax)(a+x)}{(1+x^2)(1-ax)(a-x)},\qquad x=q^{-1/2},\ a=\alpha .
+\]
+\end{itemize}
+The discriminant powers cancel:
+\begin{itemize}
+\item at $v\mid d$: $d^{1/2}d^{-1}$ on the $\Kf$ side, against $1\cdot d^{-1/2}$;
+\item at $p\mid D$ inert in $\Kf$: $p^{-1}$, against $p^{-1/2}p^{-1/2}$;
+\item at the other inert primes: $1$ against $1$.
+\end{itemize}
+Since $D\equiv3\pmod4$, the prime $2$ is unramified in $E/\Kf$, in $\Q(\sqrt{-D})$ and in $\Q(\sqrt{-dD})$.
+\end{proof}
+
+\begin{thm}\label{thm:squared}
+Let $v$ lie on the line of $\BC(f)$, and let $D>3$ be admissible or $r$-admissible. Then
+\begin{multline*}
+4\,d^{3/2}\,\ipS{e_f}{e_f}^2\,\Lfun f1\,\Lfun{\Sym^2f\otimes\chi}{2}\,\Bv vD^2\\
+=\epsilon_r(D)^2\,\ip vv\,\Lfun{f\otimes\chi}{1}\,\Lfun{\Sym^2f}{2}\,c_f(D)^2\,c_f(dD)^2 .
+\end{multline*}
+\end{thm}
+
+The proof of Theorem~\ref{thm:squared} uses Lemmas~\ref{lem:walds} and~\ref{lem:localratio} (that is, \cite[Prop.~7, p.~222; Prop.~4, p.~196; pp.~175, 180]{Waldspurger1985}), Proposition~\ref{prop:gross} and Proposition~\ref{prop:mass}.
+
+\begin{proof}
+The identity is immediate for $v=0$. For a nonzero $v$, the line is stable under complex conjugation because the rational neighbour eigenvalues of $\BC(f)$ are real. By homogeneity we can take $v$ to be real. Apply Lemma~\ref{lem:walds} three times:
+\begin{itemize}
+\item over $\Kf$ to $\phi=\phi_v$ and $T=E$. Then $S_E=8\Bv vD$ (Proposition~\ref{prop:gross}(3)) or $16\Bv vD$ (Lemma~\ref{lem:grossr}), and $N_E=h(-D)h(-dD)/2$ (Proposition~\ref{prop:gross}(2), whose proof applies to both kinds of $D$). By the proof of Lemma~\ref{lem:sumrule}, $M_X/\ip\phi\phi_X=M/\ip vv$.
+\item over $\Q$ to $e_f$ and $T=\Q(\sqrt{-D})$, with $N_T=h(-D)$, and to $e_f$ and $T=\Q(\sqrt{-dD})$, with $N_T=h(-dD)$. Here $M_Y=\sum_tn_t/w_t=(r-1)/12$ \cite[Thm.~25.1.1, p.~415]{Voight2021}, $\ip{e_f}{e_f}_Y=\ipS{e_f}{e_f}$, and $S_T=c_f$ or $2c_f$ by Lemma~\ref{lem:grossQ}.
+\end{itemize}
+The $L$-values factor: $\Lfun{\pi_{0,E}}{\frac12}=\Lfun f1\Lfun{f\otimes\chi}{1}\Lfun{f\otimes\chiq{-D}}{1}\Lfun{f\otimes\chiq{-dD}}{1}$ in the normalisation centred at $1$, $\Lfun{\eta_E}{1}=\Lfun{\chiq{-D}}{1}\Lfun{\chiq{-dD}}{1}$, and $\Lfun{\Ad\BC(f)}{1}=\Lfun{\Sym^2f}{2}\Lfun{\Sym^2f\otimes\chi}{2}$ up to archimedean factors. Over $\Q$ the corresponding base-change central values are $\Lfun f1\Lfun{f\otimes\chiq{-D}}{1}$ and $\Lfun f1\Lfun{f\otimes\chiq{-dD}}{1}$ in the same normalisation. The archimedean factors on the two sides match, since $\chi$ is even.
+
+Write the three identities as $S_E^2=C_E\,\Lfun f1\Lfun{f\otimes\chi}{1}\Lfun{f\otimes\chiq{-D}}{1}\Lfun{f\otimes\chiq{-dD}}{1}A_E$ and $S_J^2=C_J\,\Lfun f1\Lfun{f\otimes\chiq{-J}}{1}A_J$ for $J=D,dD$. Here $C_E,C_D,C_{dD}$ are the prefactors, and $A_E,A_D,A_{dD}$ are the local products. By Lemma~\ref{lem:localratio}, $A_E=A_DA_{dD}$. Cross-multiplication gives
+\[
+C_DC_{dD}\,\Lfun f1\,S_E^2=C_E\,\Lfun{f\otimes\chi}{1}\,S_D^2S_{dD}^2.
+\]
+No central value or local period factor has been divided out. The adjoint values in the prefactors are nonzero by Lemma~\ref{lem:symnonzero} and the same argument with trivial twist. To simplify the prefactors, use:
+\begin{itemize}
+\item $N_E^2/(h(-D)h(-dD))^2=\frac14$, and the factors $4$ give $\frac14\cdot16=4$;
+\item $\zeta_\Kf(2)/\zeta(2)^2=144\,\zeta_\Kf(-1)/d^{3/2}$;
+\item $M/M_Y^2=\frac{(r-1)^2}{16}\zeta_\Kf(-1)\cdot\frac{144}{(r-1)^2}=9\,\zeta_\Kf(-1)$ by Proposition~\ref{prop:mass}.
+\end{itemize}
+The result is
+\[
+S_E^2\,\ipS{e_f}{e_f}^2\,\Lfun f1\,\Lfun{\Sym^2f\otimes\chi}{2}\,d^{3/2}=16\,\ip vv\,\Lfun{f\otimes\chi}{1}\,\Lfun{\Sym^2f}{2}\,S_{D}^2S_{dD}^2 .
+\]
+For admissible $D$, $S_E=8\Bv vD$, $S_D=c_f(D)$ and $S_{dD}=c_f(dD)$. For $r$-admissible $D$, $S_E=16\Bv vD$, $S_D=2c_f(D)$ and $S_{dD}=2c_f(dD)$. In both cases this is the theorem.
+
+In particular, if $\Lfun f1=0$, both rational toric central values vanish regardless of the two twisted values. Lemma~\ref{lem:walds} then gives $c_f(D)=c_f(dD)=0$ and $\Bv vD=0$.
+\end{proof}
+
+\begin{lem}\label{lem:symnonzero}
+$\Lfun{\Sym^2f\otimes\chi}{2}\neq0$.
+\end{lem}
+
+The proof of Lemma~\ref{lem:symnonzero} uses \cite[Thm.~(9.3)(3), p.~534]{GelbartJacquet1978} and \cite[Thm.~(1.3), p.~1]{JacquetShalika1976}.
+
+\begin{proof}
+Suppose $\sigma\cong\sigma\otimes\eta$ for a quadratic character $\eta$. For $p\neq r$, $\sigma_p$ is an unramified principal series, so $\eta_p$ is unramified. At $r$, $\sigma_r$ is a twist of the Steinberg representation, and twists of the Steinberg representation by different characters are not isomorphic, so $\eta_r=1$. Hence $\eta$ is unramified at every finite place, so $\eta=1$, and $\sigma$ is not dihedral. By \cite[Thm.~(9.3)(3), p.~534]{GelbartJacquet1978}, $\Ad\sigma$ is a cuspidal automorphic representation of $\GL_3(\A)$, and so is $\Ad\sigma\otimes\chi$. By \cite[Thm.~(1.3), p.~1]{JacquetShalika1976}, $\Lfun{\Ad\sigma\otimes\chi}{1}\neq0$. Its local factors are those of $\Lfun{\Sym^2f\otimes\chi}{s+1}$: at $p\nmid dr$ by definition, at $r$ both are $(1-r^{-2})^{-1}$ at $s=1$, and at $d$ both are $1$, since $\Ad\sigma_d$ is unramified and $\chi_d$ is ramified.
+\end{proof}
+
+\begin{cor}\label{cor:normlaw}
+Let $D>3$ be admissible or $r$-admissible. Then
+\[
+16\,\ipS{e_f}{e_f}^2\,\Lfun f1\,\Bv{\beta(f)}{D}^2=\kappa_f\,\epsilon_r(D)^2\,\sqrt d\,\Lfun{f\otimes\chi}{1}\,c_f(D)^2c_f(dD)^2,
+\]
+where $\kappa_f=4\,C_f\,\Lfun{\Sym^2f}{2}$ does not depend on $d$ or $D$. Put $v_{\mathrm{nat}}=\beta(f)/2$. Statements (1) and (2) below are equivalent. If a pair $(d,D_0)$ exists with $D_0>3$ admissible or $r$-admissible, $\Lfun f1\Lfun{f\otimes\chi}{1}\ne0$ and $c_f(D_0)c_f(dD_0)\ne0$, fix such a pair. For this $d$, statements (1) and (2) are also equivalent to (3).
+\begin{enumerate}
+\item $\kappa_f=1$, that is, $C_f=1/(4\Lfun{\Sym^2f}{2})$;
+\item the norm law $\ip{v_{\mathrm{nat}}}{v_{\mathrm{nat}}}=d^2\Lfun{\Sym^2f\otimes\chi}{2}/(16\Lfun{\Sym^2f}{2})$ holds for one $d$, and then it holds for all $d$;
+\item the squared product law
+\[
+\Bv{v_{\mathrm{nat}}}{D}^2=\frac{\epsilon_r(D)^2\,\sqrt d\,\Lfun{f\otimes\chi}{1}}{64\,\ipS{e_f}{e_f}^2\,\Lfun f1}\,c_f(D)^2c_f(dD)^2
+\]
+holds for all admissible and $r$-admissible $D>3$ at the fixed $d$.
+\end{enumerate}
+\end{cor}
+
+The proof of Corollary~\ref{cor:normlaw} uses Theorems~\ref{thm:norm} and~\ref{thm:squared} and Lemma~\ref{lem:symnonzero}.
+
+\begin{proof}
+By Corollary~\ref{cor:eigen}, $\beta(f)$ lies on the line of $\BC(f)$. Insert $\ip{\beta(f)}{\beta(f)}=C_fd^2\Lfun{\Sym^2f\otimes\chi}{2}$ from Theorem~\ref{thm:norm} into Theorem~\ref{thm:squared}, and cancel $\Lfun{\Sym^2f\otimes\chi}{2}$, which is nonzero by Lemma~\ref{lem:symnonzero}. The equivalence of (1) and (2) is Theorem~\ref{thm:norm} with $\ip{v_{\mathrm{nat}}}{v_{\mathrm{nat}}}=\frac14\ip{\beta(f)}{\beta(f)}$. If the pair $(d,D_0)$ exists, (1) gives (3) by the first identity and $\Bv{v_{\mathrm{nat}}}{D}=\frac12\Bv{\beta(f)}{D}$. Conversely, compare the two formulas at $D_0$, where the factor multiplying $\kappa_f$ is nonzero.
+\end{proof}
+
+By Theorem~\ref{thm:normconstant}, statement~(1) of Corollary~\ref{cor:normlaw} holds for every newform $f$ of level $r$.
+
+\begin{prop}\label{prop:kappaone}
+Let $f$ be the newform of one of the nine elliptic curves $11a$, $17a$, $19a$, $37b$, $67a$, $73a$, $89b$, $139a$, $179a$, and let $r$ be its level. Then $\kappa_f=1$. Consequently, for every $d$ that satisfies the standing hypotheses with this $r$, the norm law of Corollary~\ref{cor:normlaw}(2) holds, and
+\[
+\Bv{v_{\mathrm{nat}}}{D}^2=\frac{\epsilon_r(D)^2\,\rho_d}{64\,\ipS{e_f}{e_f}^2}\,c_f(D)^2c_f(dD)^2,\qquad \rho_d=\frac{\sqrt d\,\Lfun{f\otimes\chi}{1}}{\Lfun f1},
+\]
+for every admissible and every $r$-admissible $D>3$. The number $\rho_d$ is rational.
+\end{prop}
+
+The proof of Proposition~\ref{prop:kappaone} uses Corollary~\ref{cor:normlaw}, Birch's formula in the form of \cite[(8.6), p.~10, with Ch.~II, \S8, p.~36]{MazurTateTeitelbaum1986}, and the exact computations recorded in Table~\ref{tab:kappaone}.
+
+\begin{proof}
+Write $\lambda(a,m)=2\pi i\int_{i\infty}^{-a/m}f(z)\,dz$. Then $\Lfun f1=\lambda(0,1)$ \cite[Ch.~I, \S7, p.~9]{MazurTateTeitelbaum1986}. The character $\chi$ is primitive of conductor $d$, real and even, so its Gauss sum is $\sqrt d$, and \cite[(8.6), p.~10]{MazurTateTeitelbaum1986} with $n=0$ reads
+\[
+\sqrt d\,\Lfun{f\otimes\chi}{1}=\sum_{a\bmod d}\chi(a)\,\lambda(a,d)=\tfrac12\sum_{a\bmod d}\chi(a)\bigl(\lambda(a,d)+\lambda(-a,d)\bigr).
+\]
+The numbers $\lambda(a,m)+\lambda(-a,m)$ are rational multiples of one real period \cite[Ch.~II, \S8, p.~36]{MazurTateTeitelbaum1986}. So, when $\lambda(0,1)\neq0$, $\rho_d$ is a rational number, and it is a quotient of two finite sums of modular symbols; see also \cite[Sec.~2.11, pp.~38--39]{Cremona1997}. For the nine curves $\lambda(0,1)\neq0$.
+
+Now take a row of Table~\ref{tab:kappaone}. Let $v$ be the primitive vector of the line that the programs use, and $\beta(f)=k\,v$. The table gives an admissible $D_0>3$ with $c_f(D_0)c_f(dD_0)\neq0$ and
+\[
+\Bv v{D_0}=\kappa_d\,c_f(D_0)\,c_f(dD_0).
+\]
+All numbers here are computed exactly. Since $\Bv{\beta(f)}{D_0}=k\,\Bv v{D_0}$ and $\epsilon_r(D_0)=1$, the first identity of Corollary~\ref{cor:normlaw} at $D_0$, divided by $c_f(D_0)^2c_f(dD_0)^2\,\Lfun f1$, reads
+\[
+16\,\ipS{e_f}{e_f}^2\,k^2\kappa_d^2=\kappa_f\,\rho_d .
+\]
+In every row $16\,\ipS{e_f}{e_f}^2k^2\kappa_d^2=\rho_d\neq0$. Hence $\kappa_f=1$. The remaining statements are Corollary~\ref{cor:normlaw}(2) and the first identity of that corollary with $\kappa_f=1$ and $\Bv{v_{\mathrm{nat}}}{D}=\frac12\Bv{\beta(f)}{D}$.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{llrrrrr}
+\toprule
+curve & $d$ & $\rho_d$ & $\ipS{e_f}{e_f}$ & $k$ & $\kappa_d$ & $D_0$ \\
+\midrule
+$11a$ & $5$ & $25$ & $5$ & $2$ & $-\tfrac{1}{8}$ & $23$ \\
+$11a$ & $37$ & $25$ & $5$ & $2$ & $-\tfrac{1}{8}$ & $15$ \\
+$11a$ & $53$ & $100$ & $5$ & $2$ & $-\tfrac{1}{4}$ & $15$ \\
+$11a$ & $157$ & $225$ & $5$ & $2$ & $-\tfrac{3}{8}$ & $15$ \\
+$19a$ & $5$ & $9$ & $3$ & $2$ & $\tfrac{1}{8}$ & $7$ \\
+$19a$ & $17$ & $9$ & $3$ & $2$ & $\tfrac{1}{8}$ & $7$ \\
+$19a$ & $73$ & $9$ & $3$ & $2$ & $\tfrac{1}{8}$ & $7$ \\
+$19a$ & $101$ & $36$ & $3$ & $2$ & $\tfrac{1}{4}$ & $11$ \\
+$19a$ & $149$ & $81$ & $3$ & $6$ & $\tfrac{1}{8}$ & $7$ \\
+$17a$ & $13$ & $16$ & $4$ & $4$ & $\tfrac{1}{16}$ & $7$ \\
+$17a$ & $53$ & $64$ & $4$ & $8$ & $\tfrac{1}{16}$ & $23$ \\
+$37b$ & $41$ & $9$ & $6$ & $1$ & $\tfrac{1}{8}$ & $15$ \\
+$67a$ & $17$ & $25$ & $5$ & $\tfrac{2}{5}$ & $\tfrac{5}{8}$ & $15$ \\
+$73a$ & $37$ & $4$ & $6$ & $\tfrac{4}{3}$ & $-\tfrac{1}{16}$ & $7$ \\
+$89b$ & $17$ & $4$ & $10$ & $\tfrac{4}{5}$ & $\tfrac{1}{16}$ & $7$ \\
+$139a$ & $5$ & $1$ & $6$ & $\tfrac{1}{3}$ & $-\tfrac{1}{8}$ & $7$ \\
+$179a$ & $5$ & $1$ & $9$ & $\tfrac{2}{9}$ & $-\tfrac{1}{8}$ & $19$ \\
+\bottomrule
+\end{tabular}
+\caption{The exact data behind Proposition~\ref{prop:kappaone}. Here $\beta(f)=k\,v$ for the primitive vector $v$ of the programs, $\kappa_d$ is the constant with $\Bv vD=\kappa_d\,\epsilon_r(D)\,c_f(D)c_f(dD)$, and $D_0$ is the least admissible $D>3$ with $c_f(D)c_f(dD)\neq0$. In every row $16\,\ipS{e_f}{e_f}^2k^2\kappa_d^2=\rho_d$. The sign of $\kappa_d$ changes with $v$; only its square is used.}\label{tab:kappaone}
+\end{table}
+
+One row for each form proves the proposition; the other eight rows show the same $\kappa_f$ at further fields, as Corollary~\ref{cor:normlaw} requires. The values $\rho_d$ were computed with two implementations of modular symbols, which agree. A second set of programs, which forms its own sums of modular symbols (with the same two libraries) and its own vectors $\beta(f)$, finds $16\,\ipS{e_f}{e_f}^2k^2\kappa_d^2=\rho_d$ at all $35$ genera with $\rho_d\neq0$ among the $41$ it treats; these cover the same nine forms, and its values of $\rho_d$ agree with the first set at the eighteen genera common to both. These runs are not part of the package. Theorem~\ref{thm:normconstant} below proves $\kappa_f=1$ for every newform of level $r$ by another route, without computation; Proposition~\ref{prop:kappaone} is an independent check of it for these nine forms.
+
+\begin{rem}\label{rem:kappa}
+Let $v$ be a real vector on the line. Suppose $\Lfun f1\neq0$. Lemma~\ref{lem:symnonzero} gives $\Lfun{\Sym^2f\otimes\chi}{2}\ne0$. By Theorem~\ref{thm:twistvalue}(3) the ratio $\sqrt d\,\Lfun{f\otimes\chi}{1}/\Lfun f1$ is a real square. Theorem~\ref{thm:squared} then gives $|\Bv vD|=\kappa\,\epsilon_r(D)\,|c_f(D)c_f(dD)|$ with $\kappa\ge0$ for admissible and $r$-admissible $D>3$. Here
+\[
+\kappa^2=\frac{\ip vv\,\Lfun{f\otimes\chi}{1}\,\Lfun{\Sym^2f}{2}}{4\,d^{3/2}\,\ipS{e_f}{e_f}^2\,\Lfun f1\,\Lfun{\Sym^2f\otimes\chi}{2}},
+\]
+and, for $v=v_{\mathrm{nat}}$, since $\kappa_f=1$ (Theorem~\ref{thm:normconstant}), $\kappa^2=\sqrt d\,\Lfun{f\otimes\chi}{1}/(64\,\ipS{e_f}{e_f}^2\Lfun f1)$; by Proposition~\ref{prop:kappaone} this is $\rho_d/(64\,\ipS{e_f}{e_f}^2)$, a rational number, for the nine forms there. The theorems of this section give neither the sign of $\Bv vD$ nor the equality $\kappa=|\kappa_d|$ with the constant $\kappa_d$ of Theorem~\ref{conj:product}. Both come from Theorem~\ref{thm:productlaw}(3): there $\Bv vD=\epsilon_r(D)\,\kappa_d(v)\,c_f(D)\,c_f(dD)$ with one number $\kappa_d(v)$ for all $D$, and $\kappa_d(v)^2=\kappa^2$ (Remark~\ref{rem:lawproved}(1)). Remark~\ref{rem:shape} compares the shapes of the constants.
+\end{rem}
+
+\begin{rem}\label{rem:shape}
+This remark is about the shape of the constant in Theorem~\ref{conj:product} only. Write $P_v=\ipS{v|_S}{e_f}$, with $v|_S$ and $\tau_f$ as in Section~\ref{sec:product}.
+\begin{itemize}
+\item The seed classes are the classes of $\Gen$ that come from $\widehat B^\times\subset\widehat{\DK}{}^\times$. So $P_v$ is, up to a constant, the period of $\phi_v$ against $e_f$ over $B^\times\A^\times\backslash B_\A^\times$, a Gross--Prasad period for $\SO(4)\supset\SO(3)$. Its square is the subject of Ichino's formula~\cite{Ichino2008} for the cubic algebra $\Kf\times\Q$. Since $\mathrm{As}(\BC(f))\otimes f=\Sym^3f\oplus f\oplus(f\otimes\chi)$, with $\mathrm{As}$ the Asai lift (tensor induction), and $\Ad\BC(f)=\Ad f\oplus(\Ad f\otimes\chi)$, that formula gives $P_v^2/(\ip vv\,\ipS{e_f}{e_f})$ as constants and local factors times
+\[
+\frac{\Lfun{\Sym^3f}{2}\,\Lfun f1\,\Lfun{f\otimes\chi}{1}}{\Lfun{\Sym^2f}{2}^2\,\Lfun{\Sym^2f\otimes\chi}{2}} .
+\]
+\item By~\cite[Cor.~11.3, p.~200]{GrossKudla1992}, $\tau_f^2$ is an explicit multiple of $\ipS{e_f}{e_f}^3\,\Lfun{f\otimes f\otimes f}{2}/(f,f)^3$. Here $(f,f)$ is the Petersson norm, a multiple of $\Lfun{\Sym^2f}{2}$, and $\Lfun{f\otimes f\otimes f}{2}=\Lfun{\Sym^3f}{2}\,\Lfun f1^2$.
+\end{itemize}
+Hence, up to constants and local factors, $P_v^2/\tau_f^2$ is
+\[
+\frac{\ip vv\,\Lfun{f\otimes\chi}{1}\,\Lfun{\Sym^2f}{2}}{\ipS{e_f}{e_f}^2\,\Lfun f1\,\Lfun{\Sym^2f\otimes\chi}{2}} ,
+\]
+and in Theorem~\ref{thm:squared} the quotient $\Bv vD^2/(\epsilon_r(D)^2c_f(D)^2c_f(dD)^2)$ has the same shape. The factor $\Lfun{\Sym^3f}{2}$ and one factor $\Lfun f1$ cancel. So, up to sign, the identity of Theorem~\ref{conj:product} would also follow from Ichino's formula together with a computation of the local integrals at $2$, $d$, $r$ and $\infty$; this computation is not done. When $\Lfun{\Sym^3f}{2}=0$ both periods are expected to vanish, as they do at $r=139$ in Computation~\ref{comp:types}.
+\end{rem}
+
+\begin{comp}\label{comp:normlaw}
+The constant of Theorem~\ref{thm:norm} was checked numerically, with $v_{\mathrm{nat}}=\beta(f)/2$ as in Section~\ref{sec:signedcomp}.
+\begin{enumerate}
+\item \emph{$f=11a$, sixteen fields.} The norm law of Corollary~\ref{cor:normlaw}(2) holds at the sixteen fields
+\[
+d=5,157,181,257,269,397,401,421,433,521,617,641,653,1093,1109,1181 .
+\]
+The relative error is at most $10^{-11}$ at the first thirteen fields, computed to $12$--$15$ digits, and at most $3\cdot10^{-5}$ at $1093$, $1109$, $1181$, computed to $6$ digits. Here $\Lfun{\Sym^2f}{2}=1.0575992445\ldots$, and $\Lfun{\Sym^2f\otimes\chi}{2}$ is computed by PARI/GP's \texttt{lfuntwist}.
+\item \emph{$f=11a$, eighteen fields, by Euler products.} At the sixteen fields of (1) and at $d=37,53$, let $L_N$ be the Euler product of $\Lfun{\Sym^2f\otimes\chi}{2}$ over $p\le N$. For $N=4\cdot10^6$, $\ip{v_{\mathrm{nat}}}{v_{\mathrm{nat}}}/(d^2L_N)$ agrees with $1/(16\Lfun{\Sym^2f}{2})$ to within $3.1\cdot10^{-4}$ relative error at every field.
+\item \emph{$f=19a$, four fields.} The norm law holds at $d=73,101,137,149$ to $15$ digits, with $\Lfun{\Sym^2f}{2}=0.9279031293\ldots$. It was not computed at $d=701$. At $d=149$ the computation uses the primitive vector, $v_{\mathrm{nat}}/3$.
+\item \emph{The factor at $r$.} For $11a$ and $19a$, the Dirichlet coefficients of PARI/GP's \texttt{lfunsympow} at $r$ and $r^2$ are $1$. So its Euler factor at $r$ is $(1-r^{-s})^{-1}$, as in our definition.
+\item \emph{Other levels.} At the seven genera $(d,r)=(5,11)$, $(13,17)$, $(5,139)$, $(5,179)$, $(17,67)$, $(17,89)$, $(13,139)$, with $2$ to $13$ types, let $\kappa_d$ be the rational number with $\Bv vD=\kappa_d\,\epsilon_r(D)\,c_f(D)c_f(dD)$ at every fundamental discriminant $-D$ with $D\le300$, for a primitive $v$ on the line ($\kappa_d$ changes sign with $v$). Its square satisfies the formula for $\kappa^2$ in Remark~\ref{rem:kappa} to $15$ digits. This tests Theorem~\ref{thm:squared} at levels other than $11$ and $19$, including $r\equiv1\pmod 4$. The $L$-values were computed by PARI/GP to $30$ digits.
+\item \emph{The norm law at other levels.} Take the eight genera
+\[
+(d,r)=(13,17),\ (17,67),\ (17,89),\ (5,139),\ (5,179),\ (13,139),\ (41,37),\ (37,73),
+\]
+with the curves $17a$, $67a$, $89b$, $139a$, $179a$, $139a$, $37b$, $73a$. There $\ip{v_{\mathrm{nat}}}{v_{\mathrm{nat}}}$, computed exactly from the classes, is
+\[
+16,\quad \tfrac{64}5,\quad \tfrac{68}5,\quad \tfrac76,\quad \tfrac79,\quad \tfrac{77}6,\quad 198,\quad \tfrac{284}3 .
+\]
+The norm law of Corollary~\ref{cor:normlaw}(2) holds at all eight with relative error at most $1.3\cdot10^{-57}$. The two $L$-values were computed by PARI/GP's \texttt{lfunsympow} and \texttt{lfuntwist} with $192$ bits, and \texttt{lfuncheckfeq} returns at most $-199$ for both at every genus. This agrees with Proposition~\ref{prop:kappaone}, and it does not use the counts $\Bv vD$; four of the seven levels have $r\equiv1\pmod4$.
+\end{enumerate}
+The items above test the norm law by numerical values of $L$-functions. Proposition~\ref{prop:kappaone} proves it for the nine forms from exact data, and it gives the squared product law at every field: for $11a$ ($\ipS{e_f}{e_f}=5$) with constant $\rho_d/1600$, and for $19a$ ($\ipS{e_f}{e_f}=3$) with constant $\rho_d/576$. The law itself, with its sign, is tested directly in Computation~\ref{comp:product}. These runs are not part of the package.
+\end{comp}

@@ -1,0 +1,199 @@
+\subsection{The local sets at the odd primes other than \texorpdfstring{$d$}{d}}\label{sec:localsets}
+
+This subsection carries out the local part of the plan of Remark~\ref{rem:orbitroute} at every odd prime $p\neq d$. The results are statements about maximal orders of $B\otimes\Q_p$; they do not use the weights $\psi$.
+
+\emph{The tree.} Let $p$ be a prime and $B_p=M_2(\Q_p)$. The maximal orders of $B_p$ are the rings $\operatorname{End}(\Lambda)$ of the $\Z_p$-lattices $\Lambda\subset\Q_p^2$, and $\operatorname{End}(\Lambda)=\operatorname{End}(\Lambda')$ exactly when $\Lambda'=c\Lambda$ with $c\in\Q_p^\times$. They are the vertices of a tree: two vertices are joined when they are the classes of lattices $\Lambda\supset\Lambda'\supset p\Lambda$ with $\Lambda/\Lambda'$ of order $p$ \cite[Sec.~23.5, Prop.~23.5.8]{Voight2021}. We write $\delta(\OO,\OO')$ for the distance in the tree. If $\Lambda$ has the basis $x_1,x_2$ and $\Lambda'$ the basis $p^ix_1,p^jx_2$, then $\delta(\operatorname{End}\Lambda,\operatorname{End}\Lambda')=|i-j|$ \cite[Lemma~23.5.15]{Voight2021}. A \emph{geodesic with $n+1$ vertices} is a sequence of distinct vertices $x_0,\dots,x_n$ with $\delta(x_i,x_j)=|i-j|$; a \emph{line} is such a sequence indexed by $\Z$. We use two facts.
+\begin{itemize}
+\item[(T1)] $\delta(\OO,\OO'')\equiv\delta(\OO,\OO')+\delta(\OO',\OO'')\pmod2$ for all vertices, as in every tree.
+\item[(T2)] For $g\in B_p^\times$ and every vertex, $\delta(\OO,g\OO g^{-1})\equiv v_p(\nrd g)\pmod2$. Indeed $g\operatorname{End}(\Lambda)g^{-1}=\operatorname{End}(g\Lambda)$, and $\Lambda$ has a basis $x_1$, $x_2$ such that $g\Lambda$ has the basis $p^ix_1$, $p^jx_2$ \cite[Lemma~23.5.1]{Voight2021}; then $\delta=|i-j|$ and $v_p(\nrd g)=i+j$.
+\end{itemize}
+Fix a vertex $\OO_0$ and a sign $e\in\{\pm1\}$, and put
+\[
+s(\OO)=e^{\,\delta(\OO_0,\OO)},\qquad \Sigma(X)=\sum_{\OO\in X}s(\OO)
+\]
+for a finite set $X$ of vertices. If $X=\{x_0,\dots,x_n\}$ is a geodesic, then $s(x_j)=e^{\,j}s(x_0)$ by (T1), so
+\begin{equation}\label{eq:pathsum}
+\Sigma(X)=\begin{cases}(n+1)\,s(x_0)&\text{if }e=1,\\ 0&\text{if }e=-1\text{ and }n\text{ is odd},\\ (-1)^{n/2}\,s(x_{n/2})&\text{if }e=-1\text{ and }n\text{ is even}.\end{cases}
+\end{equation}
+For $a,b\in B_p$ we write $X(a,b)$ for the set of maximal orders of $B_p$ that contain $a$ and $b$.
+
+\begin{lem}\label{lem:chain}
+Let $p$ be an odd prime. Let $a,b\in B_p$ have reduced trace $0$, with $ab=-ba$, $\nrd a\in\Z_p^\times$ and $\nrd b\in\Z_p\smallsetminus\{0\}$. Put $n=v_p(\nrd b)$.
+\begin{enumerate}
+\item If $-\nrd a$ is a square in $\Q_p$, then the maximal orders that contain $a$ are the vertices of a line $\mathcal A_a$, and $X(a,b)$ is a geodesic with $n+1$ vertices on $\mathcal A_a$.
+\item If $-\nrd a$ is not a square in $\Q_p$, then $n$ is even, exactly one maximal order contains $a$, and $X(a,b)$ consists of this order.
+\item Conjugation by $b$ maps $X(a,b)$ onto itself. In case~(1) it reverses the geodesic; so if $n$ is even, the middle vertex is the only vertex of $X(a,b)$ fixed by it.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Put $F=\Q_p[a]\subset B_p$. Since $a^2=-\nrd a$, the algebra $F$ is a field when $-\nrd a$ is not a square, and $F\cong\Q_p\times\Q_p$ otherwise. In both cases $\Z_p[a]$ is the maximal order $\OO_F$ of $F$, because $p$ is odd and $\nrd a$ is a unit. Let $\sigma$ be the nontrivial automorphism of $F$ over $\Q_p$, and $N$ the norm. The module $\Q_p^2$ is free of rank one over $F$; we identify it with $F$. Then $B_p=\operatorname{End}_{\Q_p}(F)$, and $a$ acts as the multiplication by an element of $\OO_F^\times$ that $\sigma$ maps to its negative.
+
+\emph{The element $b$.} The map $b\sigma$ commutes with $a$, hence it is the multiplication by some $\gamma\in F$, and $b=\gamma\sigma$, that is $b(z)=\gamma\,\sigma(z)$. Since $\det\sigma=-1$, we get $\nrd b=-N(\gamma)$, so $v_p(N\gamma)=n$.
+
+\emph{The orders containing $a$.} The order $\operatorname{End}(\Lambda)$ contains $a$ exactly when $\OO_F\Lambda=\Lambda$, that is, when $\Lambda=\lambda\OO_F$ with $\lambda\in F^\times$.
+
+(2) Let $F$ be a field. It is unramified, so $\lambda\OO_F=p^k\OO_F$, and only the order $\operatorname{End}(\OO_F)$ contains $a$. It contains $b$ exactly when $\gamma\OO_F\subset\OO_F$, that is, when $n\ge0$. Here $n=v_p(N\gamma)$ is even.
+
+(1) Let $F=\Q_p\times\Q_p$; then $\sigma$ exchanges the coordinates. Every lattice $\lambda\OO_F$ is a multiple of exactly one of the lattices $\Lambda_k=\Z_p\times p^k\Z_p$, $k\in\Z$, and $\delta(\operatorname{End}\Lambda_k,\operatorname{End}\Lambda_l)=|k-l|$. So the orders containing $a$ form a line. Write $\gamma=(\gamma_1,\gamma_2)$. Then
+\[
+b\,\Lambda_k=\gamma_1p^k\Z_p\times\gamma_2\Z_p ,
+\]
+which lies in $\Lambda_k$ exactly when $-v_p(\gamma_1)\le k\le v_p(\gamma_2)$. These are $v_p(\gamma_1)+v_p(\gamma_2)+1=n+1$ consecutive values of $k$.
+
+(3) If $\OO$ contains $a$ and $b$, then $b\OO b^{-1}$ contains $bab^{-1}=-a$ and $b$. In case~(1), $b\Lambda_k$ is a multiple of $\Lambda_{c-k}$ with $c=v_p(\gamma_2)-v_p(\gamma_1)$, so conjugation by $b$ acts on $\mathcal A_a$ by $k\mapsto c-k$; it maps the interval of~(1) to itself and reverses it.
+\end{proof}
+
+\begin{lem}\label{lem:edge}
+Let $p$ be an odd prime. Let $a,b\in B_p$ have reduced trace $0$, with $ab=-ba$, $v_p(\nrd a)=1$ and $\nrd b\in p\Z_p\smallsetminus\{0\}$. Then exactly two maximal orders contain $a$; they are adjacent, and both contain $b$.
+\end{lem}
+
+\begin{proof}
+Now $F=\Q_p[a]$ is a ramified quadratic field, $a$ is a uniformiser, and $\Z_p[a]=\OO_F$. With the identifications of the previous proof, the orders containing $a$ are the $\operatorname{End}(a^k\OO_F)$. Since $a^2\in p\Z_p^\times$, these are two orders, $\operatorname{End}(\OO_F)$ and $\operatorname{End}(a\OO_F)$, and they are adjacent because $\OO_F\supset a\OO_F\supset p\OO_F$. Again $b=\gamma\sigma$ with $v_p(N\gamma)=v_p(\nrd b)\ge1$, so $\gamma\in\OO_F$ and $b\,a^k\OO_F=\gamma a^k\OO_F\subset a^k\OO_F$.
+\end{proof}
+
+\begin{prop}\label{prop:goodprime}
+Let $p$ be an odd prime, $\delta_0\in\Z_p^\times$, and $e=\leg{\delta_0}{p}$ in the definition of $s$ and $\Sigma$. Let $u,v\in B_p$ have reduced trace $0$, with $uv=-vu$ and $\nrd u,\nrd v\in\Z_p\smallsetminus\{0\}$. Put
+\[
+n_0=v_p(\nrd v),\qquad n_1=v_p(\nrd u),\qquad n=n_0+n_1,\qquad \Delta=\nrd u+\delta_0\nrd v ,
+\]
+and suppose that $v_p(\Delta)\le1$. Let $\rho\in\Q_p[u]$ have norm $\delta_0$, and $w=v\rho$. Then $w$ has trace $0$, $uw=-wu$ and $\nrd w=\delta_0\nrd v$. Put $X_L=X(u,v)$ and $X_R=X(u,w)$.
+\begin{enumerate}
+\item \emph{Shapes and sizes, $p\nmid\Delta$.} Then $n_0=0$ or $n_1=0$. Put $e'=\leg{-\Delta}{p}$.
+\begin{itemize}
+\item $X_L$ is a geodesic with $n+1$ vertices if $n_0>0$ and $e'=1$, or if $n_1>0$ and $ee'=1$. Otherwise it is one vertex, and $n$ is even.
+\item $X_R$ is a geodesic with $n+1$ vertices if $n>0$ and $e'=1$. Otherwise it is one vertex, and $n$ is even.
+\item $|\Sigma(X_L)|=|\Sigma(X_R)|=E$, where $E=n+1$ if $e=e'=1$; otherwise $E=1$ for $n$ even and $E=0$ for $n$ odd.
+\end{itemize}
+\item \emph{Shapes and sizes, $v_p(\Delta)=1$.} Either $n=0$, and $X_L$ and $X_R$ are single vertices; or $n_0,n_1\ge1$, and each of $X_L$, $X_R$ consists of two adjacent vertices, so that $\Sigma(X_L)=\Sigma(X_R)=1+e$.
+\item \emph{Comparison, $p\nmid\nrd u$.} Put $m=0$ if $\Q_p[u]$ is a field. If $\Q_p[u]\cong\Q_p\times\Q_p$, let $(\rho_1,\rho_2)$ be the image of $\rho$ and $m=v_p(\rho_1)$. Then there is $\tau\in\Q_p[u]^\times$ with $v_p(N\tau)=m$ and
+\[
+X_R=\tau X_L\tau^{-1},\qquad \Sigma(X_R)=e^{\,m}\,\Sigma(X_L).
+\]
+In particular $X_R=X_L$ when $m=0$, that is, when $\rho$ is a unit of $\Z_p[u]$.
+\item \emph{Comparison, $p\mid\nrd u$ and $p\nmid\Delta$.} If $e=1$, then $\Sigma(X_R)=\Sigma(X_L)=E$. Let $e=-1$. Then $n_1$ is even; with $m$ as in~(3), one of $X_L$, $X_R$ is a single vertex, the other is a geodesic with $n_1+1$ vertices, and
+\[
+\Sigma(X_R)=(-1)^{m+n_1/2}\,\Sigma(X_L).
+\]
+\end{enumerate}
+\end{prop}
+
+In~(3) the two sets have the same shape, and when $\Q_p[u]$ is split, $X_R$ is $X_L$ moved by $m$ steps along the line of $\Q_p[u]$. In~(4) with $e=-1$ the two sets are never equal. The parity of $m$ does not depend on the order of the two factors of $\Q_p[u]$, since exchanging them replaces $m$ by $-m$.
+
+\begin{proof}
+For $z\in\Q_p[u]$ we have $vz=\bar zv$. So $w=v\rho$ anticommutes with $u$, has trace $0$ like every element that anticommutes with the invertible $u$, and $\nrd w=\nrd v\,N\rho$.
+
+(1) Since $\Delta$ is a unit, $\nrd u$ and $\nrd v$ are not both divisible by $p$.
+\begin{itemize}
+\item If $n_1=0$, apply Lemma~\ref{lem:chain} to $(a,b)=(u,v)$ and to $(u,w)$; in both, $n=n_0$. If $n_0>0$, then $-\nrd u\equiv-\Delta\pmod p$, so $-\nrd u$ is a square exactly when $e'=1$. If $n_0=0$, both cases of the lemma give one vertex.
+\item If $n_1>0$, then $n_0=0$; apply Lemma~\ref{lem:chain} to $(a,b)=(v,u)$ and to $(w,u)$. Here $-\nrd v\equiv-\Delta/\delta_0$ is a square exactly when $ee'=1$, and $-\nrd w\equiv-\Delta$ is a square exactly when $e'=1$.
+\end{itemize}
+This gives the shapes, and $n$ is even whenever part~(2) of the lemma is used. The sizes follow from~\eqref{eq:pathsum}: a geodesic with $n+1$ vertices has $|\Sigma|=n+1$ for $e=1$, and $|\Sigma|=1$ or $0$ for $e=-1$ according to the parity of $n$; a single vertex has $|\Sigma|=1$. Going through the four pairs $(e,e')$ gives $E$ in every case.
+
+(2) If $p\nmid\nrd u$, then $\delta_0\nrd v\equiv-\nrd u$ is a unit as well, and conversely; so $n=0$ or $n_0,n_1\ge1$. For $n=0$ apply Lemma~\ref{lem:chain} as in~(1). Let $n_0,n_1\ge1$. Then $1=v_p(\Delta)\ge\min(n_0,n_1)$, so $n_1=1$ or $n_0=1$. Apply Lemma~\ref{lem:edge} to $(u,v)$ and $(u,w)$ in the first case, and to $(v,u)$ and $(w,u)$ in the second. Two adjacent vertices $x,x'$ have $s(x')=e\,s(x)$; so their sum is $s(x)(1+e)$, which is $2$ for $e=1$ and $0$ for $e=-1$.
+
+(3) Put $F=\Q_p[u]$; then $\Z_p[u]=\OO_F$. If $F$ is a field, it is unramified and $\rho\in\OO_F^\times$; put $\tau=1$ and $\rho_0=\rho$. If $F=\Q_p\times\Q_p$, put $\tau=(1,p^m)$ and $\rho_0=\rho\,\tau/\bar\tau=(\rho_1p^{-m},\rho_2p^{m})\in\OO_F^\times$. In both cases $\rho=\rho_0\,\bar\tau/\tau$ with $\rho_0\in\Z_p[u]^\times$ and $v_p(N\tau)=m$. Since $v\bar\tau=\tau v$,
+\[
+w=v\,\bar\tau\,\tau^{-1}\rho_0=\tau v\tau^{-1}\cdot\rho_0 .
+\]
+An order that contains $u$ contains $\rho_0$ and $\rho_0^{-1}$; so it contains $w$ exactly when it contains $\tau v\tau^{-1}$. As $\tau u\tau^{-1}=u$, this shows $X_R=X(\tau u\tau^{-1},\tau v\tau^{-1})=\tau X_L\tau^{-1}$. By (T1) and (T2), $s(\tau\OO\tau^{-1})=e^{\,m}s(\OO)$.
+
+(4) Now $n_0=0$ and $n=n_1>0$. For $e=1$ we have $s=1$, and both sums are the numbers of vertices, equal to $E$ by~(1). Let $e=-1$. If $n_1$ were odd, $\Q_p[u]$ would be a ramified quadratic extension of $\Q_p$; then $\rho$, whose norm $\delta_0$ is a unit, would be a unit of its ring of integers, hence congruent to some $a\in\Z_p^\times$ modulo the maximal ideal, and $\delta_0=N\rho\equiv a^2\pmod p$, against $e=-1$. So $n_1=2c$ is even. This step uses only that $e=-1$ and that $\rho$ exists. The element $u_1=p^{-c}u$ has unit norm and $\Q_p[u_1]=\Q_p[u]$. By Lemma~\ref{lem:chain} with $n=0$, $X(u_1,v)$ is one vertex $\OO_L$ and $X(u_1,w)$ is one vertex $\OO_R$; by~(3) applied to $u_1,v,\rho$, which does not use the hypothesis on $\Delta$, $s(\OO_R)=(-1)^ms(\OO_L)$. Since $u=p^cu_1$, we have $\OO_L\in X_L$ and $\OO_R\in X_R$. By~(1), $X_L$ is a geodesic with $n_1+1$ vertices when $e'=-1$ and a single vertex when $e'=1$, and $X_R$ the other way round. Suppose $X_L$ is the geodesic. By Lemma~\ref{lem:chain}(3) with $(a,b)=(v,u)$, conjugation by $u$ fixes exactly one vertex of $X_L$, the middle one. Conjugation by $u$ is conjugation by $u_1\in\OO_L^\times$, which fixes $\OO_L$. So $\OO_L$ is the middle vertex, and by~\eqref{eq:pathsum}
+\[
+\Sigma(X_L)=(-1)^c s(\OO_L),\qquad \Sigma(X_R)=s(\OO_R)=(-1)^m s(\OO_L).
+\]
+If $X_R$ is the geodesic, the same argument with $w$ gives $\Sigma(X_R)=(-1)^cs(\OO_R)$ and $\Sigma(X_L)=s(\OO_L)$.
+\end{proof}
+
+\emph{The data of the orbits.} We now connect these sets with the two sides of Theorem~\ref{thm:orbits}. Let $X,Y\in B$ be linearly independent, $P$ the plane they span, and
+\[
+u=[X,Y],\qquad v=\trd(X)\,Y-\trd(Y)\,X ,
+\]
+as in Remark~\ref{rem:orbitroute}. Another basis of $P$ multiplies $u$ and $v$ by the determinant of the change of basis. The Gram determinant of $X,Y$ for $\bil$ is $\nrd u+d\,\nrd v$. We assume $u\neq0$ and $v\neq0$. Then
+\begin{equation}\label{eq:planecoord}
+P=\Q\,v\oplus\Q\,(uv-\nrd v),\qquad q\bigl(\alpha v+\beta(uv-\nrd v)\bigr)=\nrd v\,\bigl(\alpha^2+(\nrd u+d\,\nrd v)\,\beta^2\bigr),
+\end{equation}
+and the reduced norm of the same element is $\nrd v\,(\alpha^2+(\nrd u+\nrd v)\beta^2)$. Indeed $v\in P$; a direct computation with the trace-zero parts of $X$ and $Y$ shows $uv-\nrd v\in P$; and the element $\alpha v+\beta(uv-\nrd v)$ has the scalar part $-\beta\nrd v$ and the trace-zero part $(\alpha+\beta u)v$, of reduced norm $(\alpha^2+\beta^2\nrd u)\nrd v$.
+
+\begin{lem}\label{lem:localsets}
+Let $-D<0$ be a fundamental discriminant and $p$ an odd prime, $p\neq d,r$. Let $\OO$ be a maximal order of $B\otimes\Q_p$.
+\begin{enumerate}
+\item Let $X,Y\in B$ span a plane $P$, with Gram determinant $D$ for $\bil$ and with $u,v$ as above. Then the lattice $(P\otimes\Q_p)\cap\OO$ has determinant in $D\,\Z_p^\times$ exactly when $u\in\OO$ and $v\in\OO$.
+\item Let $y_1,y_2\in B$, and $u=(y_1-y_2/d)/2$, $w=(y_1+y_2/d)/2$. Then $y_1,y_2\in\OO$ exactly when $u,w\in\OO$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(2) holds because $2$ and $d$ are units of $\Z_p$.
+
+(1) Let $X',Y'$ be a $\Z_p$-basis of $\Lambda'=(P\otimes\Q_p)\cap\OO$, with $u'=[X',Y']$ and $v'=\trd(X')Y'-\trd(Y')X'$. Then $(u',v')=c\,(u,v)$ for some $c\in\Q_p^\times$, the determinant of $\Lambda'$ is $c^2D$, and $u',v'\in\OO$. If the determinant lies in $D\Z_p^\times$, then $c$ is a unit and $u,v\in\OO$.
+
+Conversely let $u,v\in\OO$. The form $q$ has values in $\Z_p$ on $\OO$, so $c^2D\in\Z_p$; as $v_p(D)\le1$, this gives $v_p(c)\ge0$. Suppose $v_p(c)>0$. Then $u',v'\in p\OO$. The lattice $\Lambda'$ is primitive in $\OO$, so the images $\bar X,\bar Y$ of $X',Y'$ in $\OO/p\OO\cong M_2(\F_p)$ are linearly independent; $v'\in p\OO$ gives $\trd(\bar X)=\trd(\bar Y)=0$, and $u'\in p\OO$ gives $[\bar X,\bar Y]=0$. But the centraliser of a nonzero element $\bar X$ of $\sltwo(\F_p)$ in $\sltwo(\F_p)$ is $\F_p\bar X$, because $p$ is odd. This contradiction shows that $c$ is a unit.
+\end{proof}
+
+\begin{cor}\label{cor:localfactors}
+Let $-D<0$ be a fundamental discriminant, and $A_0,A_1\ge1$ integers with $A_0+A_1=dD$. Let $u,v,w\in B$ have trace $0$, with $u$ orthogonal to $v$, $\nrd u=A_1/d$, $\nrd v=A_0/d^2$, and $w=v\rho$ with $\rho\in\Q(u)$ of norm $d$. Let $p$ be an odd prime, $p\neq d,r$, fix an isomorphism $B\otimes\Q_p\cong M_2(\Q_p)$, and let $e=\chiq d(p)$. Then Proposition~\ref{prop:goodprime} applies with $\delta_0=d$, $\Delta=D$, $n_0=v_p(A_0)$, $n_1=v_p(A_1)$ and $e'=\chiq{-D}(p)$, and
+\[
+|\Sigma(X_L)|=|\Sigma(X_R)|=E_p(A_0,A_1),
+\]
+the factor of Section~\ref{sec:orbits}, both for $p\nmid D$ and for $p\mid D$. If $\chiq d(p)=1$, both sums are equal to $E_p(A_0,A_1)$. If $\chiq d(p)=-1$, then $v_p(A_1)$ is even and
+\[
+\Sigma(X_R)=(-1)^{\,m+v_p(A_1)/2}\,\Sigma(X_L)=(-1)^{\,v_p(\mathfrak q(\rho))}\,\Sigma(X_L),\qquad \mathfrak q(\rho)=-\trd(\rho u),
+\]
+with $m$ as in Proposition~\ref{prop:goodprime}(3). Here $(-1)^{v_p(x)}$ is the Hilbert symbol $(d,x)_p$.
+\end{cor}
+
+The proof of Corollary~\ref{cor:localfactors} uses Proposition~\ref{prop:goodprime}.
+
+\begin{proof}
+We have $\nrd u+d\,\nrd v=D$, and $v_p(D)\le1$ because $-D$ is fundamental and $p$ is odd. For $p\nmid D$ the number $E$ of Proposition~\ref{prop:goodprime}(1) is $E_p(A_0,A_1)$. For $p\mid D$, part~(2) gives $1$ if $p\nmid A_0A_1$ and $1+\chiq d(p)$ otherwise, which again is $E_p(A_0,A_1)$. For $\chiq d(p)=1$ all signs are $1$, and the two sums are numbers of vertices.
+
+Let $\chiq d(p)=-1$. Then $v_p(A_1)$ is even, by the first step of the proof of Proposition~\ref{prop:goodprime}(4). If $p\nmid A_1$, part~(3) gives the first equality. If $p\mid A_1$ and $p\nmid D$, part~(4) gives it. If $p\mid A_1$ and $p\mid D$, both sums are $0$ by part~(2). For the second equality we show
+\[
+v_p(\mathfrak q(\rho))\equiv m+\tfrac12\,v_p(A_1)\pmod2 .
+\]
+Write $\rho=x+yu$ with $x,y\in\Q_p$. Then $\mathfrak q(\rho)=2y\,\nrd u$, so $v_p(\mathfrak q(\rho))\equiv v_p(y)\pmod2$, because $v_p(\nrd u)=v_p(A_1)$ is even; and $y\neq0$, since $d$ is not a square in $\Q_p$. Suppose first that $-\nrd u=t^2$ with $t\in\Q_p$. The two components of $\rho$ in $\Q_p\times\Q_p$ are $x\pm yt$, of valuations $m$ and $-m$, and $2yt$ is their difference. For $m\neq0$ it has the valuation $-|m|$. For $m=0$ both components are units, so $x$ and $yt$ lie in $\Z_p$, and $(yt)^2=x^2-d$ is not divisible by $p$, because $d$ is not a square modulo $p$; so $yt$ is a unit. In both cases $v_p(y)\equiv m+v_p(t)\pmod2$, and $v_p(t)=v_p(A_1)/2$. Now let $\Q_p[u]$ be a field; then $m=0$. Write $v_p(A_1)=2k$ and $u=p^ku_1$. Then $\rho=x+p^ky\,u_1$ has unit norm, so it is a unit of $\Z_p[u_1]$, the ring of integers of $\Q_p[u]$; hence $x,p^ky\in\Z_p$, and $x^2+(p^ky)^2\nrd u_1=d$. As before $p^ky$ is a unit, so $v_p(y)=-k$.
+\end{proof}
+
+\emph{The prime $r$.} The algebra $B\otimes\Q_r$ is a division algebra. Its maximal order $\OO_r$ consists of the elements with reduced norm in $\Z_r$.
+
+\begin{lem}\label{lem:atr}
+Let $-D<0$ be a fundamental discriminant, and let $A_0,A_1$ be nonzero elements of $\Z_r$ with $A_0+A_1=dD$. Let $X,Y\in B\otimes\Q_r$ span a plane $P$ over $\Q_r$, with $\nrd u=A_1/d$ and $\nrd v=A_0/d^2$. Then the lattice $P\cap\OO_r$ has determinant in $D\,\Z_r^\times$ exactly when $v_r(A_1)\ge1$.
+\end{lem}
+
+It applies in particular to $X,Y\in B$ and the plane $P\otimes\Q_r$, when $A_0$ and $A_1$ are nonzero rational numbers that are integral at $r$; for integers $A_0,A_1\ge1$ the condition is $r\mid A_1$.
+
+\begin{proof}
+The formulas~\eqref{eq:planecoord} hold over $\Q_r$, by the same computation. Put $n_0=v_r(A_0)$ and $n_1=v_r(A_1)$; these are integers $\ge0$, and they are the valuations of $\nrd v$ and $\nrd u$. We use that a diagonal binary form $c_1\alpha^2+c_2\beta^2$ which is anisotropic over $\Q_r$ satisfies
+\begin{equation}\label{eq:aniso}
+v_r(c_1\alpha^2+c_2\beta^2)=\min\bigl(v_r(c_1\alpha^2),v_r(c_2\beta^2)\bigr):
+\end{equation}
+if the two terms had the same valuation and the sum a larger one, then $-c_2\beta^2/(c_1\alpha^2)\equiv1\pmod r$ would be a square, and the form would be isotropic. The reduced norm is anisotropic on $B\otimes\Q_r$.
+
+\emph{Three facts.} (i) $\min(n_0,n_1)\le v_r(A_0+A_1)=v_r(D)\le1$. (ii) $v_r(\nrd u+\nrd v)=\min(n_0,n_1)$, by~\eqref{eq:aniso} for the form $\nrd(\alpha u+\beta v)=\alpha^2\nrd u+\beta^2\nrd v$. (iii) $n_0$ and $n_1$ are not both even: $B\otimes\Q_r$ is the algebra $(-\nrd u,-\nrd v)$, and the Hilbert symbol at $r$ of two elements of even valuation is $1$.
+
+\emph{The lattice.} By~\eqref{eq:planecoord} and~\eqref{eq:aniso}, the element $\alpha v+\beta(uv-\nrd v)$ lies in $\OO_r$ exactly when $n_0+2v_r(\alpha)\ge0$ and $n_0+\min(n_0,n_1)+2v_r(\beta)\ge0$. So
+\[
+P\cap\OO_r=r^{-i}\Z_r\,v\oplus r^{-j}\Z_r\,(uv-\nrd v),\qquad i=\Bigl\lfloor\frac{n_0}2\Bigr\rfloor,\quad j=\Bigl\lfloor\frac{n_0+\min(n_0,n_1)}2\Bigr\rfloor .
+\]
+By~\eqref{eq:planecoord} its determinant is $4(\nrd v)^2D\,r^{-2i-2j}$, which lies in $D\Z_r^\times$ exactly when $i+j=n_0$.
+
+\emph{The cases.} Since $n_0,n_1\ge0$, by (i) and (iii) there are four cases. For $n_0=0$, $n_1$ odd: $i=j=0$, and the condition holds. For $n_0=1\le n_1$: $i=0$, $j=1$; it holds. For $n_1=1<n_0$: $i+j=\lfloor n_0/2\rfloor+\lfloor(n_0+1)/2\rfloor=n_0$; it holds. For $n_1=0$, $n_0$ odd: $i=j=(n_0-1)/2$, and it fails. So the condition holds exactly when $n_1\ge1$.
+\end{proof}
+
+\begin{comp}\label{comp:goodprime}
+All statements of Proposition~\ref{prop:goodprime} were also checked by enumeration, at $15{,}000$ random admissible triples $(u,v,\rho)$ with integral $u,v$: $3{,}000$ at each of $p=3,5,7,11,13$, among them $2{,}715$ with $v_p(\Delta)=1$ and $1{,}769$ with $p\mid\nrd u$, $p\nmid\Delta$ and $e=-1$. For each triple the sets $X_L$ and $X_R$ were found completely, by a search in the tree that starts at $M_2(\Z_p)$ and stays inside a convex set; the shapes, the sums, the sign relations of (3) and (4), the statement that $X_R$ is $X_L$ moved by $m$ steps, and the distance $|m|$ between the middle vertices in~(4) agreed with the proposition at every triple. The program, written for this project, uses exact integer arithmetic. A second enumeration, with a program written separately and without sight of the first, covers $16{,}392$ triples at $p=3,5,7,11,13,17,19$, with $\rho$ of denominators up to $p^2$ for $p\le7$ and up to $p$ otherwise. It lists the vertices at each distance from $M_2(\Z_p)$ by explicit basis matrices, searches the orders that contain $u$, starting from $M_2(\Z_p)$, and finds $X_L$ and $X_R$ among them; at $600$ of the triples, $300$ at each of $p=3$ and $p=5$, every vertex of the full ball was tested as well, with the same sets. No statement of the proposition fails, and in the case $n_0,n_1\ge1$ of part~(2) the two sums are equal at every triple. These runs are not part of the package.
+\end{comp}
+
+\begin{rem}\label{rem:goodprime}
+\leavevmode
+\begin{enumerate}
+\item \emph{What the results say for the plan of Remark~\ref{rem:orbitroute}.} Let $p$ be an odd prime, $p\neq d,r$. A lattice of the genus that contains $1$ is a maximal order $\OO$ at $p$ (Lemma~\ref{lem:localgenus}(1)). By Lemma~\ref{lem:localsets}, the left configurations at $p$ are the $\OO\in X_L$ and the right ones the $\OO\in X_R$; this also holds when $p\mid D$. By Corollary~\ref{cor:localfactors} their signed numbers, for the signs $\chiq d(p)^{\delta(\OO_0,\OO)}$, are $\pm E_p(A_0,A_1)$ on both sides. At $r$ there is one maximal order. On the left it counts exactly when $r\mid A_1$ (Lemma~\ref{lem:atr}); on the right it always counts, since $y_1$ and $y_2$ have reduced norms in $\Z$. This is the factor $E_r=1$, the condition $r\mid A_1$ of Theorems~\ref{thm:orbits}(2) and~\ref{thm:orbitsizes}, and the reason why $\ell(2A_0)$ and $\ell(2A_1)$ both occur on the left of Theorem~\ref{thm:orbits}(1): when $u$ and $v$ exist in $B$, exactly one of $A_0,A_1$ is divisible by $r$ for $r\nmid D$, and both are for $r\mid D$, by the facts (i) and (iii) of the proof of Lemma~\ref{lem:atr}.
+\item \emph{The sign ratio.} The two sets are equal when $\rho$ is a unit of $\Z_p[u]$. For $p\nmid A_1$ the set $X_R$ is $X_L$ moved by $m$ steps, and the ratio of the two sums is $\chiq d(p)^m$. For $p\mid A_1$, $p\nmid D$ and $\chiq d(p)=-1$ this is no longer so. Then $\rho$ is never a unit of $\Z_p[u]$, since the norms of the units of $\Z_p[u]$ are squares modulo $p$. If $v_p(A_1)$ is even, one of the sets is a single vertex, the other is a geodesic with $v_p(A_1)+1$ vertices, and the ratio is $(-1)^{m+v_p(A_1)/2}$; if $v_p(A_1)$ is odd, there is no $\rho$. So for an orbit with $W(A_0)\neq0$ the part of the reciprocity statement of Remark~\ref{rem:orbitroute} that comes from the odd primes $p\nmid dr$ is
+\[
+\prod_p\chiq d(p)^{m_p}\cdot\prod_{\substack{p\,\mid\,A_1\\ \chiq d(p)=-1}}(-1)^{v_p(A_1)/2}.
+\]
+By Corollary~\ref{cor:localfactors} this is $\prod_p(d,\mathfrak q(\rho))_p$, the product over the odd primes $p\nmid dr$.
+\item \emph{What is shown elsewhere.} This subsection treats the odd primes $p\neq d$ only. The primes $2$ and $d$, the passage from the sums $\ell(A)$ and $R(c)$ to products of local sums, which needs Theorem~\ref{thm:signrule} for all lattices at once, and the reciprocity statement are the subject of Sections~\ref{sec:reduction} and~\ref{sec:Td}. There the comparison of the two sums is proved again, in another way, at every prime $p\neq d,r$ (Proposition~\ref{prop:Tp}).
+\end{enumerate}
+\end{rem}

@@ -1,0 +1,81 @@
+For $k=2$ the law of Theorem~\ref{thm:higherpowers} holds. The proof takes the counts of the proof of Proposition~\ref{prop:nonfund} one level further.
+
+\begin{prop}\label{prop:pfour}
+Let $p$, $D_1$, $c$ and $e$ be as in Theorem~\ref{thm:higherpowers}, and put $\mathcal M_p=0$ if $e=-1$. Then
+\[
+\ND{p^4D_1}=\bigl(A_p+(1+e)p\bigr)\ND{p^2D_1}-p\,(\mathcal M_p-c)^2\,\ND{D_1}.
+\]
+Hence $\ND{p^4D_1}=\mathcal U_2\,\ND{D_1}$: the case $k=2$ of Theorem~\ref{thm:higherpowers} holds, with $A_p\mathcal M_p$ in $\mathcal U_2$ read as the composite, $(A_p\mathcal M_p)N=A_p(\mathcal M_pN)$.
+\end{prop}
+
+The proof of Proposition~\ref{prop:pfour} uses Lemma~\ref{lem:similitude}, Corollary~\ref{cor:severalprimes}(1) and the proof of Proposition~\ref{prop:nonfund}, read as in the proof of Corollary~\ref{cor:severalprimes}(1).
+
+\begin{proof}
+Fix $L$. As in the proofs of Proposition~\ref{prop:nonfund} and Corollary~\ref{cor:severalprimes}(1), write $\bar U$ for the image of a plane $U$ in $L/pL$, and \emph{saturated} for \emph{$p$-saturated}. A plane $U$ is saturated exactly when $U\cap pL=pU$, that is, when $\bar U$ has dimension~$2$. For the planes of determinant $p^2D_1$ we use the four kinds of those proofs, with $D_0=D_1$. Let $N^{\mathrm P}$, $N^{\mathrm{SC}}$, $N^{\mathrm{N1}}$ and $N^{\mathrm{Np}}$ be their numbers in $L$, and put $N_j=\ND{p^{2j}D_1}(L)$ for $j=0,1,2$. By the identities in the proof of Corollary~\ref{cor:severalprimes}(1), which hold for every lattice of $\Gen$,
+\[
+N^{\mathrm{N1}}=(p-c)N_0,\qquad N^{\mathrm{Np}}=(1+c)N_0,
+\]
+and $N^{\mathrm{SC}}=(\mathcal M_p\ND{D_1})(L)-2(1+c)N_0$ if $e=1$, while $N^{\mathrm{SC}}=0$ if $e=-1$.
+
+\emph{Step 1: the planes of determinant $p^4D_1$.} Let $U$ be one. Exactly one of the following holds.
+\begin{itemize}
+\item[(a)] $U$ is saturated. Let $p^j$ be the largest power of $p$ that divides the content of its form. Then $j\le2$, since $p^{2j}$ divides $p^4D_1$ and $p^2\nmid D_1$. Let $N^{\mathrm{sat}}_j$ be the number of saturated planes with this $j$.
+\item[(b)] $U$ is not saturated, and $U\not\subset pL$. Then $\bar U$ is a line, so $(U\cap pL)/pU$ is a line of $U/pU$. An overlattice $U+\Z u/p$ of $U$ of index $p$ lies in $L$ exactly when $u\in pL$. So exactly one of them, $W=U+\frac1p(U\cap pL)$, lies in $L$, and $W$ is a plane of determinant $p^2D_1$. Conversely, every sublattice of index $p$ of a plane $W$ of determinant $p^2D_1$ that is not contained in $pL$ is a plane of this case, with this $W$.
+\item[(c)] $U\subset pL$. Then $U=pU'$ for a plane $U'$ of determinant $D_1$.
+\end{itemize}
+
+\emph{Step 2: the count.} If $W$ is saturated (kinds P and SC), then $W\cap pL=pW$, and none of the $p+1$ sublattices of index $p$ of $W$ lies in $pL$. If not (kinds N1 and Np), then $W$ has index $p$ in its saturation $S$, a plane of determinant $D_1$, and $W\cap pL=W\cap pS=pS$, so exactly one of them lies in $pL$. Hence, by Step~1 and the identities above,
+\begin{align*}
+N_2&=N^{\mathrm{sat}}_0+N^{\mathrm{sat}}_1+N^{\mathrm{sat}}_2+(p+1)\bigl(N^{\mathrm P}+N^{\mathrm{SC}}\bigr)+p\bigl(N^{\mathrm{N1}}+N^{\mathrm{Np}}\bigr)+N_0\\
+&=N^{\mathrm{sat}}_0+N^{\mathrm{sat}}_1+N^{\mathrm{sat}}_2+(p+1)N_1-pN_0.
+\end{align*}
+
+\emph{Step 3: neighbours.} Count the pairs $(L',W')$ with $L'$ a $p$-neighbour of $L$ and $W'$ a plane of $L'$ of determinant $p^2D_1$; their number is $(A_p\ND{p^2D_1})(L)$. Let $L'$ belong to the isotropic line $\F_p\bar x$, with $L\cap L'=L_x$, as in the proof of Proposition~\ref{prop:nonfund}.
+\begin{itemize}
+\item If $W'\subset L_x$, then $W'$ is a plane $W$ of $L$ of determinant $p^2D_1$, and the lattices $L'$ with $W\subset L'$ are those of the isotropic lines of $\bar W^\perp$. Kind P: the radical of $\bar W^\perp$ is $\bar W^\perp\cap\bar W$, the radical line of $\bar W$, so the form on $\bar W^\perp$ has rank one and one isotropic line. Kind SC: $\bar W^\perp=\bar W$ is totally isotropic, with $p+1$ lines. Kind N1: $\bar W=\F_p\bar z$ with $q(z)\not\equiv0\pmod p$, and $\bar z^\perp$ is a non-degenerate ternary space, with $p+1$ isotropic lines. Kind Np: $\bar W=\F_p\bar z$ with $\bar z$ isotropic. Then $\bar z^\perp$ has radical $\F_p\bar z$, and $\bar z^\perp/\F_p\bar z$ is a non-degenerate binary space whose Witt index is one less than that of $L/pL$, so it has $1+e$ isotropic lines. The isotropic lines of $\bar z^\perp$ are $\F_p\bar z$ and, for each of these $1+e$ lines, the $p$ other lines of its preimage: $1+p(1+e)$ in all.
+\item If $W'\not\subset L_x$, then $U=W'\cap L$ is a plane of $L$ of determinant $p^4D_1$. As in the proof of Proposition~\ref{prop:nonfund}, the pairs with $W'\cap L=U$ correspond to the overlattices $U+\Z u/p$ of $U$ of index $p$ that are integral and not contained in $L$. Such an overlattice is integral exactly when $\bil(u,U)\subset p\Z$ and $q(u)\equiv0\pmod{p^2}$.
+\begin{itemize}
+\item Case (a). No overlattice of index $p$ lies in $L$, as $U$ is saturated. For $j=0$ there is one integral overlattice, as for the kind P in the proof of Proposition~\ref{prop:nonfund}, with the discriminant $-p^4D_1$ in place of $-p^2D_0$. For $j=1$ the condition $\bil(u,U)\subset p\Z$ always holds, and the other condition says that $u$ is isotropic for the form $q/p$ modulo $p$. This form has content prime to $p$ and discriminant $-p^2D_1$, so modulo $p$ it has rank one, with one isotropic line: one overlattice. For $j=2$ all $p+1$ are integral.
+\item Case (b), with $U\subset W$ as in Step~1. Of the $p+1$ overlattices of index $p$ of $U$, $W$ lies in $L$ and the other $p$ do not. Let $W$ be saturated. Each of its $p+1$ sublattices of index $p$ is $U=\Z z+p\Z w$ for a basis $(z,w)$ of $W$, and the other overlattices of $U$ are $U+\Z(z+tpw)/p$ for $t\bmod p$. Such a lattice is integral if and only if $p\mid q(z)$ and $q(z)+tp\,\bil(z,w)\equiv0\pmod{p^2}$. For the kind P, $p\mid q(z)$ only when $\bar z$ spans the radical of $\bar W$, and then $p\mid\bil(z,w)$ and $p^2\mid q(z)$, as in the proof of Proposition~\ref{prop:nonfund}. So all $p$ are integral, for one of the $p+1$ planes $U$ in $W$. For the kind SC, $p$ divides $q(z)$ and $\bil(z,w)$ for all $z$ and $w$, and the condition is $q(z)/p\equiv0\pmod p$. It holds for the $1+c$ isotropic lines $\F_p\bar z$ of the form $q/p$ on $W/pW$, whose discriminant is $-D_1$; in all $p(1+c)$. Now let $W=\Z z+p\Z w$ be of kind N1 or Np, inside $S=\Z z+\Z w$. Its $p$ sublattices of index $p$ not contained in $pL$ are $U=\Z z_s+p^2\Z w$ with $z_s=z+spw$ for $s\bmod p$, and the other overlattices of $U$ are $U+\Z(z_s+tp^2w)/p$. Such a lattice is integral if and only if $p^2\mid q(z_s)$, since $\bil(z_s,z_s)=2q(z_s)$ and $q(z_s+tp^2w)\equiv q(z_s)\pmod{p^2}$. For the kind N1, $p\nmid q(z)$: none. For the kind Np, $q(z_s)\equiv q(z)+sp\,\bil(z,w)\pmod{p^2}$. As in the proof of Proposition~\ref{prop:nonfund}, the condition holds for exactly one $s$ if $p\nmid D_1$ and for none if $p\mid D_1$, and for that $s$ all $p$ values of $t$ work; in all $pc^2$.
+\item Case (c). Every overlattice of index $p$ lies in $\frac1pU=U'\subset L$: none.
+\end{itemize}
+\end{itemize}
+So
+\begin{multline*}
+(A_p\ND{p^2D_1})(L)=N^{\mathrm P}+(p+1)N^{\mathrm{SC}}+(p+1)N^{\mathrm{N1}}+\bigl(1+p(1+e)\bigr)N^{\mathrm{Np}}\\
++N^{\mathrm{sat}}_0+N^{\mathrm{sat}}_1+(p+1)N^{\mathrm{sat}}_2+pN^{\mathrm P}+p(1+c)N^{\mathrm{SC}}+pc^2N^{\mathrm{Np}}.
+\end{multline*}
+
+\emph{Step 4: similitudes, for $e=1$.} Count the pairs $(M,V)$ with $M\in\mathcal M_p(L)$ and $V$ a plane of $(M,q/p)$ of determinant $p^2D_1$ that is of kind SC there. Since $(M,q/p)$ lies in $\Gen$ (Lemma~\ref{lem:similitude}(1)), the identities above hold for it, and the number of pairs is
+\[
+\sum_{M\in\mathcal M_p(L)}\Bigl((\mathcal M_p\ND{D_1})(M)-2(1+c)\ND{D_1}(M)\Bigr)=\bigl((\mathcal M_p^2-2(1+c)\mathcal M_p)\ND{D_1}\bigr)(L),
+\]
+where a function on the classes is evaluated at $M$ through the class of $(M,q/p)$. A plane $V$ of $(M,q/p)$ of determinant $p^2D_1$ is a plane of $L$ of determinant $p^4D_1$, and it is of kind SC in $(M,q/p)$ exactly when the content of its form $q$ is divisible by $p^2$ and $V$ is saturated in $M$, that is, no overlattice of $V$ of index $p$ lies in $M$. For each plane $V$ of $L$ of determinant $p^4D_1$ we count these $M$.
+\begin{itemize}
+\item Case (a). The content is divisible by $p^2$ only for $j=2$. Then $\bar V$ is a totally isotropic plane, and $V\subset M$ only for $M=V+pL$, in which $V$ is saturated: one.
+\item Case (b), with $V\subset W$ as in Step~1. Since $W$ is the only overlattice of $V$ of index $p$ in $L$, $V$ is saturated in $M$ exactly when $W\not\subset M$. For the kinds N1 and Np, $W=V+\Z pw$ with $pw\in pL\subset M$, so $V\subset M$ implies $W\subset M$: none. For the kind P, the content of $V=\Z z+p\Z w$ involves $q(z)$ and $\bil(z,pw)=p\,\bil(z,w)$, so by Step~3 it is divisible by $p^2$ only when $\bar z$ spans the radical of $\bar W$. The isotropic line $\bar V=\F_p\bar z$ then lies in exactly two planes $M/pL$, and $W$ lies in neither, as $\bar W$ is not totally isotropic: two for each $W$. For the kind SC, the content of $V=\Z z+p\Z w$ is divisible by $p^2$ for the $1+c$ planes $V$ with $q(z)/p\equiv0\pmod p$. The line $\bar V=\F_p\bar z$ lies in $\bar W$ and in one plane of the other family, and $W$ lies only in the first: $1+c$ for each $W$.
+\item Case (c). $V=pU'$ lies in every $M$, and its overlattices of index $p$ lie in $U'$. So $V$ is saturated in $M$ exactly when $M\cap U'=pU'$, that is, when $(M/pL)\cap\bar U'=0$, as $U'$ is saturated. The plane $\bar U'$ is not totally isotropic and has $1+c$ isotropic lines; each of them lies in exactly two planes $M/pL$, and no $M/pL$ contains two of them. So $2(p+1)-2(1+c)=2(p-c)$ of the $M$.
+\end{itemize}
+So
+\[
+\bigl((\mathcal M_p^2-2(1+c)\mathcal M_p)\ND{D_1}\bigr)(L)=N^{\mathrm{sat}}_2+2N^{\mathrm P}+(1+c)N^{\mathrm{SC}}+2(p-c)N_0.
+\]
+
+\emph{Step 5.} By Steps~2 and~3, with $N_1=N^{\mathrm P}+N^{\mathrm{SC}}+N^{\mathrm{N1}}+N^{\mathrm{Np}}$,
+\[
+N_2=(A_p\ND{p^2D_1})(L)-p\,\Bigl(N^{\mathrm{sat}}_2+(1+c)N^{\mathrm{SC}}+(e+c^2)N^{\mathrm{Np}}+N_0\Bigr).
+\]
+If $e=-1$, then $N^{\mathrm{sat}}_2=N^{\mathrm{SC}}=0$, as $L/pL$ has no totally isotropic plane, and with $N^{\mathrm{Np}}=(1+c)N_0$ and $c^3=c$ the bracket is $c^2N_0$. If $e=1$, Step~4, the identities above and $N^{\mathrm P}=N_1-N^{\mathrm{SC}}-(p+1)N_0$ give, again with $c^3=c$, the bracket $\bigl((\mathcal M_p-c)^2\ND{D_1}\bigr)(L)-2N_1$. This is the first formula. Expanding it with Corollary~\ref{cor:severalprimes}(1), $\ND{p^2D_1}=(A_p-c\,\mathcal M_p+c^2e+p)\ND{D_1}$, gives $\mathcal U_2\ND{D_1}$ for both values of $e$.
+\end{proof}
+
+\begin{rem}\label{rem:pfour}\leavevmode
+\begin{enumerate}
+\item \emph{The first form.} For $e=1$, $\mathcal U_2$ minus the first form of Computation~\ref{comp:higherpowers} for $k=2$ is $p\,(4A_p-\mathcal M_p^2)$. So by Proposition~\ref{prop:pfour} that form holds at $D_1$, class by class, exactly when $(\mathcal M_p^2-4A_p)\ND{D_1}=0$, as at the genus $(d,r)=(37,7)$ of that computation.
+\item \emph{Which $D$ are covered.} In Remark~\ref{rem:severalprimes}(2) the condition $v_p(\mathfrak f)\le1$ can be weakened to $v_p(\mathfrak f)\le2$. A prime $p$ with $v_p(\mathfrak f)=2$ is removed by Proposition~\ref{prop:pfour}, applied to $D_1'=\mathfrak f^2D_1/p^4$, which is not divisible by $p^2$ and has the same symbol $c$ at $p$, in the induction of the proof of Corollary~\ref{cor:severalprimes}(3). Remark~\ref{rem:highersplit}(1) removes the condition on $v_p(\mathfrak f)$.
+\item \emph{Higher $k$.} For $k\ge3$ the same method, with the planes of determinant $p^{2k}D_1$ sorted by saturation and content at each level and the counts of their overlattices of index $p$ in the neighbours and in the lattices $(M,q/p)$, proves the theorem for every $k$: Propositions~\ref{prop:higherinert} and~\ref{prop:highersplit}.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:pfour}
+The identities of Steps~2, 3 and~4 and of the proposition, and the statement of Remark~\ref{rem:pfour}(1), were checked class by class in exact arithmetic, with the prediction fixed before the program was written, by a program that sorts all planes of determinants $D_1$, $p^2D_1$ and $p^4D_1$ by the content of their form and their index in their saturation, and builds $A_p$ and $\mathcal M_p$ from the $p$-neighbours and the totally isotropic planes. The genera were the eleven of Computation~\ref{comp:higherpowers} with $p^4D_1\le2916$, for $p=3$ and, where $5\nmid dr$, for $p=5$, and $(5,11)$, $(5,19)$, $(29,7)$, $(37,7)$, $(13,17)$, $(13,3)$, $(37,3)$ and $(61,3)$ with $p^4D_1\le5832$: $310$ cases (genus, $p$, $D_1$), each at every class, and all of them hold. A second program, independent of the package, with its predictions also fixed first, checked the proposition and every count of Steps~1 to~5 plane by plane, class by class, at $192$ cases: for $p=3$ at the eleven genera of Computation~\ref{comp:higherpowers} and the $16$ values $D_1\le36$, and for $p=5$ at $(29,7)$, $(37,7)$, $(13,23)$ and $(109,7)$ and $D_1=3$, $4$, $7$, $8$. All of them hold. These runs are not part of the package.
+\end{comp}

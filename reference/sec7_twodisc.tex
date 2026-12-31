@@ -1,0 +1,159 @@
+\providecommand{\End}{\operatorname{End}}
+\providecommand{\Fix}{\mathrm{Fix}}
+\subsection{Two discriminants}\label{sec:twodisc}
+
+Computation~\ref{comp:after}(4) found a size formula and a sign rule for the orbit sums with two fundamental discriminants. We prove both, in every case, by the method of Sections~\ref{sec:reduction} and~\ref{sec:signs}. For $D_1=D_2$ they are Theorems~\ref{thm:orbitsizes} and~\ref{thm:orbitsigns}.
+
+The setting is that of Section~\ref{sec:orbits}: $d\equiv1\pmod4$ is a prime, $r$ is an odd prime that splits in $\Q(\sqrt d)$, and the types $t$, the sets $S_t$, the weights $\psi_{M_t}$ and the numbers $n_t$, $w_t$ are as there. We write $\chi=\chiq d$ on $\Z_d^\times$ and $\chi^*(t)=\chi(d^{-v_d(t)}t)$. Let $-D_1,-D_2<0$ be fundamental discriminants. For $c\in\Z$ put
+\[
+R_{D_1,D_2}(c)=\frac18\sum_t\frac{n_t}{w_t}\sum_{\substack{y_1,y_2\in S_t\\ \nrd y_1=D_1,\ \nrd y_2=d^2D_2\\ \trd(y_1\bar y_2)=c}}\psi_{M_t}(y_2/2).
+\]
+For an integer $x$ put $m=m(x)=(d^2D_1D_2-x^2)/4$. Let $\beta(m)=1$ if $m>0$ and the Hilbert symbols $(-D_1,-m)_p$ are $-1$ exactly at $p=r$, and $\beta(m)=0$ otherwise. For a prime $p$, with $v=v_p(m)$, define $E_p=E_p(m)$ as follows.
+\begin{enumerate}
+\item[(i)] $p\nmid dD_1D_2r$: $E_p=v+1$ if $\chiq{-D_1}(p)=\chiq d(p)=1$; otherwise $E_p=1$ for $v$ even and $0$ for $v$ odd. At $p=2$ these are Kronecker symbols.
+\item[(ii)] $p\mid D_1D_2$, $p\neq d,r$: $E_p=1$ if $p\nmid m$, and $1+\chiq d(p)$ if $p\mid m$.
+\item[(iii)] $p=d\nmid D_1$: $E_d=1$ if $d\nmid m$, and $1+\chiq{-D_1}(d)$ if $d\mid m$.
+\item[(iv)] $p=d\mid D_1$: $E_d=1$ if $v\le2$, and $0$ if $v\ge3$.
+\item[(v)] $p=r$: $E_r=1$.
+\end{enumerate}
+
+\begin{thm}\label{thm:twodiscsizes}\leavevmode
+\begin{enumerate}
+\item $R_{D_1,D_2}(c)=0$ unless $c=2x$ with $x\equiv D_1D_2\pmod2$ and $m(x)>0$.
+\item For such $x$, $|4R_{D_1,D_2}(2x)|=\beta(m)\prod_pE_p(m)$.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{thm:twodiscsigns}
+Let $x$ and $x^*$ be as in Theorem~\ref{thm:twodiscsizes}(1), with $R_{D_1,D_2}(2x)\neq0$ and $R_{D_1,D_2}(2x^*)\neq0$, and put $m=m(x)$, $m^*=m(x^*)$. Let $K_1=\Q(\sqrt{-D_1})$, and let $\Xi_v$ and $H_v$ be as in Section~\ref{sec:orbits} for $D=D_1$. Then there is $\xi_0\in K_1^\times$ with $N\xi_0=m^*/m$, and
+\[
+\operatorname{sign}R_{D_1,D_2}(2x)\cdot\operatorname{sign}R_{D_1,D_2}(2x^*)=\prod_vH'_v,
+\]
+where:
+\begin{itemize}
+\item for $p\neq d$ split in $K_1$, $H'_p=H_p(\xi_0)$;
+\item for $p\neq d$ inert in $K_1$, for $v=r$ and for $v=\infty$, $H'_v=1$;
+\item for odd $p\mid D_1$, $p\neq d$, $H'_p=H_p(\xi_0x/x^*)$;
+\item for $p=2\mid D_1$, $H'_2=H_2(\xi_0x_o/x^*_o)$, where $x_o$ and $x^*_o$ are the odd parts of $x$ and $x^*$;
+\item if $d$ splits in $K_1$, $H'_d=H_d(\xi_0)$; if $d$ is inert in $K_1$ or $d\mid D_1$, $H'_d=\chi^*(xx^*)\,H_d(\xi_0x/x^*)$.
+\end{itemize}
+Each argument lies in $\Xi_v$, almost all factors are $1$, and the product depends neither on $\xi_0$ nor on the primes $w$ in the definition of $H_v$.
+\end{thm}
+
+The proofs of Theorems~\ref{thm:twodiscsizes} and~\ref{thm:twodiscsigns} use Theorem~\ref{thm:signrule}, as for Theorems~\ref{thm:orbitsizes} and~\ref{thm:orbitsigns}. The other inputs are results proved above, each proved or proved using Theorem~\ref{thm:signrule}: \eqref{eq:weightproduct} (through \eqref{eq:canonweight}), \eqref{eq:signorder}, (T1), \eqref{eq:pathsum}, \eqref{eq:psiM} and \eqref{eq:kappaconj}; Lemma~\ref{lem:orbitsum}(1), and the proof of Lemma~\ref{lem:orbitsum}(3) with \eqref{eq:weightinv} and the stabiliser count of Section~\ref{sec:grossform}; the proof of Lemma~\ref{lem:localproduct}(2), and Lemma~\ref{lem:localgenus}(2); the shapes of the fixed sets in Lemmas~\ref{lem:overlap} and~\ref{lem:overlapsharp}(3), and Lemma~\ref{lem:overlapsharp}(1); and the model of Section~\ref{sec:signs} with (M), Lemma~\ref{lem:hsymbol}(1) and the proofs of parts (c) to (f) of Proposition~\ref{prop:localsigns}. The classical inputs are Witt's theorem, the Skolem--Noether theorem, the Hasse norm theorem, Hilbert's Theorem~90 and Hilbert's reciprocity law.
+
+\begin{rem}\label{rem:twodisc}\leavevmode
+\begin{enumerate}
+\item Let $D_1=D_2=D$. Then $m=A_0A_1$ for $x=A_0-A_1$, so that $c=2A_0-2A_1$. Theorem~\ref{thm:twodiscsizes} is Theorem~\ref{thm:orbitsizes} for $R$, together with its mirror under $A_0\leftrightarrow A_1$, since $R(c)=R(-c)$. For $r\nmid A_0A_1$ it also gives $R=0$: then $\beta(m)=0$, because $-A_0A_1$ is a unit at $r$, and a square modulo $r$ when $r\mid D$. Theorem~\ref{thm:twodiscsigns} is the statement about $R$ that Section~\ref{sec:signs} proves, and with Theorem~\ref{thm:orbits}(2) it gives Theorem~\ref{thm:orbitsigns}, with $\xi=\xi_0A_1/A_1^*$. Indeed $N\xi=A_1A_0^*/(A_0A_1^*)$; at odd $p\mid D$, $x/x^*\equiv A_1/A_1^*\pmod p$, since $A_0\equiv-A_1\pmod p$; at split $p\neq d$, $H_p(A_1/A_1^*)=1$; at split $d$, $H_d(A_1/A_1^*)=\chi^*(A_1)\chi^*(A_1^*)=1$; at inert $d$ and at $d\mid D$, $x/x^*\equiv A_1/A_1^*\pmod d$ and $\chi^*(xx^*)=\chi^*(A_1A_1^*)=1$; and at $2\mid D$, $x_o/x_o^*\equiv A_1/A_1^*\pmod4$ when $D/4\equiv2\pmod4$, while $H_2$ is trivial on odd rationals when $D/4\equiv1\pmod4$.
+\item The table of Computation~\ref{comp:after}(4) is (i)--(v), since every factor is $1$ at $p\nmid m$, and its sign rule is Theorem~\ref{thm:twodiscsigns} where $\gcd(mm^*,dD_1D_2)=1$ and $r\nmid D_1D_2$. Theorem~\ref{thm:twodiscsigns} holds also outside that range.
+\item With every weight replaced by $1$, $R_{D_1,D_2}$ counts pairs of embeddings of the orders of discriminants $-D_1$ and $-d^2D_2$, and Lauter and Viray give that count as a product of local factors (Remark~\ref{rem:orbitvalues}(2)). The numbers $\#C_p$ of Lemma~\ref{lem:tdsizes} are their factors at $p\neq d$; here only the shape of $C_p$ and the weights are needed.
+\item Nothing here uses modular forms. The sum of $R_{D_1,D_2}(2x)$ over $x$ is
+\[
+\frac18\sum_tn_t\,\theta_t(D_1)\,\theta_t^{(d)}(dD_2)/w_t;
+\]
+the two theorems give the absolute values and the relative signs of its terms.
+\end{enumerate}
+\end{rem}
+
+\begin{lem}\label{lem:tdreduction}\leavevmode
+\begin{enumerate}
+\item Let $y_1,y_2\in B^0$ with $\nrd y_1=D_1$, $\nrd y_2=d^2D_2$ and $\trd(y_1\bar y_2)=2x$. Then $4m$ is the determinant of their Gram matrix $\left(\begin{smallmatrix}D_1&x\\x&d^2D_2\end{smallmatrix}\right)$ for $b(a,b)=\trd(a\bar b)/2$, so $m>0$ unless $D_1=D_2$, $m=0$ and $y_2=\pm dy_1$. Also $B\cong(-D_1,-m)\cong(-D_2,-m)$. Conversely, if $\beta(m)=1$, such a pair exists in $B$.
+\item $R_{D_1,D_2}(c)=0$ for odd $c$, and for $c=2x$ with $x\not\equiv D_1D_2\pmod2$.
+\item Let $\beta(m)=1$, and fix a pair as in~(1). Then $4R_{D_1,D_2}(2x)=\chi(2)\prod_{p\neq r}S_p$. Here, for $p\neq d,r$, $S_p=\sum_{\Lambda\in C_p}s(\Lambda)$, where $C_p$ is the set of vertices $\Lambda$ of the tree of $B_p=M_2(\Q_p)$ with $y_1$ and $y_2/d$ in $\Z_p+2\End(\Lambda)$, and $s(\Lambda)=\chiq d(p)^{\delta(M_2(\Z_p),\Lambda)}$; and $S_d$ is the sum of $\kappa_\Lambda(y_2)$ over the $\Lambda$ with $y_1,y_2\in\End(\Lambda)$. Almost all factors are $1$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) The element $z=y_2-(x/D_1)y_1$ is orthogonal to $y_1$, with $\nrd z=d^2D_2-x^2/D_1=4m/D_1$. Since $B^0$ is positive definite, and $y_1$, $y_2$ are linearly independent unless $D_1=D_2$ and $y_2=\pm dy_1$ ($D_2/D_1$ is not a rational square when $D_1\neq D_2$), we get $m>0$ in the other cases. Since $y_1$ and $z$ anticommute, $B\cong(-D_1,-\nrd z)=(-D_1,-mD_1)=(-D_1,-m)$, using $(-D_1,D_1)=1$; the same holds with $1$ and $2$ exchanged. Conversely, let $B\cong(-D_1,-m)$. Then $(B^0,\nrd)\cong\langle D_1,m,D_1m\rangle$. The binary form of the Gram matrix is isometric over $\Q$ to $\langle D_1,4m/D_1\rangle\cong\langle D_1,D_1m\rangle$, an orthogonal summand of $\langle D_1,m,D_1m\rangle$; by Witt's theorem $B^0$ contains a pair with this Gram matrix. For $m=0$ ($D_1=D_2$ only), $R(\pm2dD)=0$ by Lemma~\ref{lem:orbitsum}(1).
+
+(2) As in Lemma~\ref{lem:orbitsum}(1): $y_i=2o_i-t_i$ with $o_i\in\OO'$ and $t_i\equiv D_i\pmod2$, so $c=4\trd(o_1\bar o_2)-2t_1t_2$ is even and $x=c/2\equiv t_1t_2\equiv D_1D_2\pmod2$.
+
+(3) This is the right half of Lemma~\ref{lem:orbitsum}(3) and of Lemma~\ref{lem:localproduct}(2); their proofs do not use $\nrd y_1=\nrd(y_2/d)$. The group $\SO(B^0)=B^\times/\Q^\times$ acts transitively, with trivial stabilisers, on the pairs with a given nondegenerate Gram matrix, by Witt's theorem and the symmetry that fixes the plane of $y_1,y_2$ pointwise. So $4R_{D_1,D_2}(2x)$ is the sum over the maximal orders $\OO'$ with $y_1,y_2\in(\Z+2\OO')^0$ of $\psi_{(\OO',q)}(y_2/2)$. The conditions are local; at $p\neq d$ they read $y_1,y_2/d\in\Z_p+2\End(\Lambda)$, since $d$ is a unit there. The weight is a product of local factors, by \eqref{eq:weightproduct}; by \eqref{eq:signorder}, the sign $s$ at $p\neq d,r$; by the formula $\omega_d((\End\Lambda,q);y)=\kappa_\Lambda(y^0)$ of Lemma~\ref{lem:localgenus}(2), which with $\kappa(ta)=\chi(t)\kappa(a)$ gives $\omega_d((\End\Lambda,q);y_2/2)=\chi(2)\kappa_\Lambda(y_2)$, as in the proof of Lemma~\ref{lem:localproduct}; and by the sign $1$ at $r$, where $\OO_r$ is the only maximal order and contains $y_1$ and $y_2$. Since $y_1y_2+y_2y_1=-2x$, the ring $\Z\langle1,y_1,y_2,y_1y_2\rangle$ is an order of rank four, and it lies in finitely many maximal orders. For almost all $p$, $y_1$ and $y_2/d$ lie in $M_2(\Z_p)$ and generate maximal quadratic orders, and $p\nmid m$; then $C_p=\{M_2(\Z_p)\}$ by Lemma~\ref{lem:tdsizes}.
+\end{proof}
+
+\begin{lem}\label{lem:tdsizes}
+Let $p\neq d,r$. Put $y=y_1$, $y'=y_2/d$, $x'=x/d$ and $4m'=D_1D_2-x'^2$, so that $v_p(m')=v_p(m)$.
+\begin{enumerate}
+\item $\Fix(y)$ is a line if $-D_1$ is a square in $\Q_p$, one vertex if $-D_1$ is a nonsquare unit, and two adjacent vertices if $p\mid D_1$. So $C_p$ is a set of consecutive vertices of a geodesic.
+\item $\#C_p=v_p(m)+1$ if $p\nmid D_1D_2$ and $-D_1$ is a square in $\Q_p$.
+\item $\#C_p=1$ if $p\nmid D_1D_2$ and $-D_1$ is not a square; then $v_p(m)$ is even.
+\item If $p\mid D_1D_2$: $\#C_p=1$ if $p\nmid m$, and $\#C_p=2$ if $p\mid m$.
+\end{enumerate}
+Hence $|S_p|=E_p(m)$.
+\end{lem}
+
+\begin{proof}
+Part~(1) is in the proofs of Lemmas~\ref{lem:overlap}(1), (2) and~\ref{lem:overlapsharp}(3), for $y_+=y$. Write $y'=ay+z$ with $a=x'/D_1$ and $z$ anticommuting with $y$, so that $\nrd z=4m'/D_1$; local existence gives $(-D_1,-m)_p=1$.
+
+\emph{Odd $p$.} If $-D_1=\delta^2$, then in a basis of eigenvectors of $y=\delta h$ we have $y'=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&-\alpha\end{smallmatrix}\right)$ with $\alpha=-x'/\delta$ (from $yy'+y'y=-2x'$) and $\beta\gamma=-4m'/D_1$ (from $\det y'=D_2$). Then $\Fix(y)=\{\Lambda_j=\Z_px_++p^j\Z_px_-\}$, and $y'\in\End(\Lambda_j)$ if and only if $-v(\beta)\le j\le v(\gamma)$: these are $v(m)+1$ values, since $\alpha$ is integral. If $-D_1$ is a nonsquare unit, then $\Fix(y)=\{\OO_E\}$ with $E=\Q_p(y)$ unramified and $\End(\OO_E)=\OO_E+\OO_E\sigma$ \eqref{eq:modelend}; here $z=\zeta\sigma$ with $\zeta\in E$ and $N\zeta=-\nrd z=-4m'/D_1$, so $\zeta$ is integral, $ay\in\OO_E$, $y'\in\End(\OO_E)$ and $\#C_p=1$; local existence forces $v(m)$ even. If $p\mid D_1$, then $\Fix(y)=\{\OO_E,\pi\OO_E\}$ with $\pi=y$ a uniformiser. By \eqref{eq:modelend} and \eqref{eq:modelendc}, $\alpha+\beta\sigma\in\End(\OO_E)$ if and only if $\alpha+\beta\in\OO_E$ and $(\alpha-\beta)\pi\in\OO_E$, and it lies in $\End(\pi\OO_E)$ if and only if the same holds for $\alpha-\beta\sigma$. Here $\alpha=ay=-x'/\pi$ and $\beta=\zeta$ with $N\zeta=-4m'/D_1$. If $p\nmid m$, then $p\nmid x'$, since $4m'\equiv-x'^2\pmod p$, and $v_\pi(\alpha)=v_\pi(\zeta)=-1$; with $\zeta=w/\pi$, $w\in\OO_E^\times$, we get $Nw=D_1N\zeta=-4m'\equiv x'^2\pmod p$ and $Nw\equiv w^2\pmod\pi$, so $w\equiv\pm x'\pmod\pi$; then $\alpha+\beta=(w-x')/\pi$ and $(\alpha-\beta)\pi=-(w+x')$, so $\OO_E$ qualifies if and only if $w\equiv x'$, and $\pi\OO_E$ if and only if $w\equiv-x'\pmod\pi$: $\#C_p=1$. If $p\mid m$ (so $p\mid x'$), then $v_\pi(\alpha)\ge1$ and $N\zeta\in\Z_p$, so both lattices qualify: $\#C_p=2$. If $p\nmid D_1$ and $p\mid D_2$, the first two cases apply; there $v(m)\in\{0,1\}$, and the inert case with $p\mid m$ is excluded by local existence.
+
+\emph{$p=2$.} The condition for $y$ is $(1+y)/2\in\End(\Lambda)$ if $D_1$ is odd and $y/2\in\End(\Lambda)$ if $4\mid D_1$ (Lemma~\ref{lem:overlap}), and likewise for $y'$ and $D_2$. If $D_1$ is odd and $-D_1\equiv1\pmod8$, then in the eigenbasis the condition on $y'$ reads $2^j\beta/2,\ 2^{-j}\gamma/2\in\Z_2$; the diagonal entries are in $\Z_2$, namely $(1\pm\alpha)/2$ for $D_2$ odd ($\alpha$ odd) and $\alpha/2$ for $D_2$ even ($x'$ even). So $1-v(\beta)\le j\le v(\gamma)-1$, and since $v(\beta\gamma)=v(m)+2$, $\#C_2=v(m)+1$. For $4\mid D_2$, with $D_2=4n_2$ and $x'=2x''$, we have $m'=D_1n_2-x''^2$, where $D_1n_2\equiv2,3\pmod4$ and $x''^2\equiv0,1\pmod4$; so $m'\not\equiv0\pmod4$ and $v(m)\in\{0,1\}$. If $D_1$ is odd and $-D_1\equiv5\pmod8$, then $\OO_E=\Z_2[(1+y)/2]$ is unramified, $\End(\OO_E)=\OO_E+\OO_E\sigma$ and $\Fix(y)=\{\OO_E\}$. The part of the $y'$-condition in $E$ always holds: $a\in\Z_2^\times$ for $D_2$ odd, and then $(1+ay)/2=(1-a)/2+a(1+y)/2\in\OO_E$; $a\in2\Z_2$ for $4\mid D_2$, and then $ay/2\in\OO_E$. So the condition is $\zeta/2\in\OO_E$, with $v(N\zeta)=v(m)+2$; local existence makes $v(m)$ even, and $\#C_2=1$. For $4\mid D_2$ the same check modulo $4$ gives $v(m)\le1$, so $2\mid m$ would give $v(m)=1$, which local existence excludes. If $4\mid D_1$ and $D_2$ is odd, the case is that of $D_1$ odd and $4\mid D_2$ with $1$ and $2$ exchanged, since $C_2$ is symmetric in $y$ and $y'$.
+
+Let $4\mid D_1$ and $4\mid D_2$, $D_i=4n_i$, $x'=2x''$, $m'=4n_1n_2-x''^2$, and put $Y=y/2$, $Y'=y'/2$. The set $C_2$ is not empty: $Y^2=-n_1$, $Y'^2=-n_2$ and $YY'+Y'Y=-x''$ lie in $\Z_2$, so $\Z_2+\Z_2Y+\Z_2Y'+\Z_2YY'$ is an order of rank four of $M_2(\Q_2)$; it lies in some $\End(\Lambda)$, and that vertex is in $C_2$ (as in the proof of Lemma~\ref{lem:overlapsharp}(1)). This $\Lambda$ is free of rank one over $\Z_2[Y]$, the maximal order of $\Q_2(Y)$, since $-D_1$ is fundamental. In a basis $e_1=e$, $e_2=Ye$ we have $Y=\left(\begin{smallmatrix}0&-n_1\\1&0\end{smallmatrix}\right)$ and $Y'=\left(\begin{smallmatrix}p'&q\\s'&-p'\end{smallmatrix}\right)$ with entries in $\Z_2$, and $YY'+Y'Y=-x''$ gives $q-n_1s'=-x''$. Here $\Fix(Y)=\{\Lambda,\varpi\Lambda\}$ with $\varpi\Lambda=\langle2e_1,e_2\rangle$ for $n_1\equiv2\pmod4$ and $\varpi\Lambda=\langle e_1+e_2,2e_1\rangle$ for $n_1\equiv1\pmod4$. In both cases, if $Y'\in\End(\Lambda)$, then $Y'\in\End(\varpi\Lambda)$ if and only if $x''$ is even ($q$ even, respectively $q-s'$ even), and conjugation by $\varpi$, which fixes $Y$, gives the converse. So $\#C_2=1$ if $x''$ is odd ($2\nmid m$) and $\#C_2=2$ if $x''$ is even ($2\mid m$).
+
+Finally, by (T1) the sign $s$ changes by $\chiq d(p)$ at each step of $C_p$, and \eqref{eq:pathsum} gives $|S_p|=\#C_p$ for $\chiq d(p)=1$ and $|S_p|=0$ or $1$ according as $\#C_p$ is even or odd, for $\chiq d(p)=-1$. This is $E_p(m)$ in each case.
+\end{proof}
+
+\begin{lem}\label{lem:tdplaced}
+Put $y=y_1$ and $Y=y_2$, so that $Y^2=-d^2D_2$, and write $v=v_d(m)$.
+\begin{enumerate}
+\item If $d$ is inert in $K_1$: $|S_d|=1$ if $d\nmid m$, and $S_d=0$ if $d\mid m$.
+\item If $d$ splits in $K_1$: $|S_d|=1$ if $d\nmid m$; if $d\mid m$, then $S_d=\epsilon(1+\chi^*(m))$ with $\epsilon=\pm1$.
+\item If $d\mid D_1$: $|S_d|=1$ if $v\le2$, and $S_d=0$ if $v\ge3$; here $v\in\{0,2\}$ or $v\ge3$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We have $\kappa_\Lambda(Y)\neq0$ if and only if $Y\in\End(\Lambda)$ and $Y\notin d\End(\Lambda)$, since $Y$ has trace $0$ and $\det Y=d^2D_2\equiv0\pmod d$. Write $Y=(x/D_1)y+Z'$ with $Z'$ anticommuting with $y$; then $\nrd Z'=4m/D_1$.
+
+(1) Here $\Fix(y)=\{\OO_E\}$, $\End(\OO_E)=\OO_E+\OO_E\sigma$ and $Z'=\zeta\sigma$ with $N\zeta=-4m/D_1$. If $d\mid m$, then $d\mid x$, by $x^2+4m=d^2D_1D_2$, and $v$ is even and at least $2$ by local existence; so $Y\in d\End(\OO_E)$ and $S_d=0$. If $d\nmid m$, then $Y\notin d\End(\OO_E)$ and $|S_d|=1$.
+
+(2) With $y=\delta h$, $Y=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&-\alpha\end{smallmatrix}\right)$ in the eigenbasis, with $\alpha=-x/\delta$ and $\beta\gamma=-4m/D_1$. The vertices $\Lambda_k$ with $Y\in\End(\Lambda_k)$ are the $v+1$ values of $t=k+v(\beta)$ in $[0,v]$; for $d\mid m$ also $d\mid\alpha$, and the terms with $0<t<v$ vanish. In the basis $e_1=x_+$, $e_2=d^kx_-$, with $\omega(x_+,x_-)=1$, the definition of $\kappa$ gives $\chi(d^k\beta)$ at $t=0$ (take $x=e_2$) and $\chi(-d^{-k}\gamma)$ at $t=v$ (take $x=e_1$). So $S_d=\chi(\beta_u)+\chi(\gamma_u)$, with $u$ for unit parts. Since $\chi(\beta_u\gamma_u)=\chi((-4m/D_1)_u)=\chi^*(m)\chi(D_1)$, and $\chi(D_1)=\chi(-1)\chi(-D_1)=1$ because $-D_1$ is a square modulo $d$, this gives~(2) for $d\mid m$. For $d\nmid m$ there is one vertex and one unit entry.
+
+(3) Let $D_1=dD_1'$. Then $\Fix(y)=\{\OO_E,\pi\OO_E\}$ with $\pi=y$, and, from $\omega(x,y)=(x\bar y-\bar xy)/(2\pi)$ as in Proposition~\ref{prop:localsigns}(f), $Y=\alpha'+\beta'\sigma$ with $\alpha'=-x/\pi$ and $\beta'=2Z/\pi$, where $NZ=-m$. Here $Y\in\End(\OO_E)$ if and only if $\alpha'+\beta'\in\OO_E$ and $(\alpha'-\beta')\pi\in\OO_E$; for $\pi\OO_E$ the same holds with $\beta'$ replaced by $-\beta'$ \eqref{eq:modelendc}, and $\kappa_{\pi\OO_E}(\alpha'+\beta'\sigma)=\chi(D_1')\,\kappa_{\OO_E}(\alpha'-\beta'\sigma)$ \eqref{eq:modelpi}. The value $v=1$ is impossible, since $4m=d^2D_1D_2-x^2$ and $v_d(d^2D_1D_2)\ge3$. If $v=0$, then $d\nmid x$, $Z^2=NZ\equiv x^2/4\pmod\pi$, so $2Z/x\equiv\pm1\pmod\pi$, and exactly one vertex holds $Y$; it holds $Y$ outside $d\End$, since $Y$ has unit entries. If $v=2$, then $v(x)=1$; write $x=dx_1$ and $Z=dZ_1$. Then $Y=(\pi/D_1')(x_1-2Z_1\sigma)$ lies in $\End$ of both vertices, and $Y(\pi)\in d\OO_E$. So $Y\notin d\End(\OO_E)$ if and only if $Y(1)=(\pi/D_1')(x_1-2Z_1)\notin\pi^2\OO_E$, that is, if and only if $2Z_1/x_1\equiv-1\pmod\pi$; by \eqref{eq:modelpi}, $Y\notin d\End(\pi\OO_E)$ if and only if $2Z_1/x_1\equiv1\pmod\pi$. Since $4m/d^2\equiv-x_1^2\pmod d$, $2Z_1/x_1\equiv\pm1\pmod\pi$, so $|S_d|=1$. If $v\ge3$, then $v(x)\ge2$, $v_\pi(\alpha')\ge3$ and $v_\pi(\beta')\ge2$, so both $\alpha'\pm\beta'$ lie in $\pi^2\OO_E$, both lattices hold $Y$ in $d\End$, and $S_d=0$. (If $d\nmid D_2$, then $v\in\{0,2,3\}$; if $d\mid D_2$, then $v\in\{0,2\}$ or $v\ge4$; the cases above cover both.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twodiscsizes}]
+Part~(1) is Lemma~\ref{lem:tdreduction}(1) and~(2): for $m<0$ there is no pair, and $m=0$ occurs only for $D_1=D_2$. For~(2), if $\beta(m)=0$ there is no pair and $R=0$. Let $\beta(m)=1$. By Lemma~\ref{lem:tdreduction}(3), $|4R|=\prod_{p\neq r}|S_p|$, and by Lemma~\ref{lem:tdsizes}, $|S_p|=E_p$ for $p\neq d,r$; also $E_r=1$. If some $E_p=0$ with $p\neq d$, both sides vanish. Otherwise every prime $p\neq d$ with $\chiq d(p)=-1$ divides $m$ to an even power: in case~(i) because $E_p\neq0$, in case~(ii) because then $p\nmid m$, at $p=2$ likewise, and $r$ splits in $\Q(\sqrt d)$. So $(d,m)_p=\chiq d(p)^{v_p(m)}=1$ for all $p\neq d$, and $(d,m)_\infty=1$; Hilbert's reciprocity law gives $(d,m)_d=\chi^*(m)=1$. Lemma~\ref{lem:tdplaced} then gives $|S_d|=E_d$ in every case; for split $d$ with $d\mid m$, $|S_d|=2=1+\chiq{-D_1}(d)$.
+\end{proof}
+
+We use the model of Section~\ref{sec:signs}: $E=K_1\otimes\Q_p=\Q_p[\pi]$ with $\pi^2=-D_1$, $\End_{\Q_p}(E)=E+E\sigma$, and \eqref{eq:modelconj}, \eqref{eq:modelend}, \eqref{eq:modelendc}, \eqref{eq:modelpi}. For $Y$ of trace $0$ with $\nrd Y=d^2D_2$, define $S_p(\pi,Y)$ as in Section~\ref{sec:signs}, before Proposition~\ref{prop:localsigns}: the sum over the vertices $\Lambda$ of $E$ with $\pi,Y/d\in\Z_p+2\End(\Lambda)$ of $\chiq d(p)^{\delta(\Lambda_*,\Lambda)}$ for $p\neq d$, and the sum over the $\Lambda$ with $\pi,Y\in\End(\Lambda)$ of $\kappa_\Lambda(Y)$ for $p=d$. The statement (M) holds for these sums, with the same proof: a change of basis, and conjugation by $h$ multiplying all sums by $(d,\det h)_p$, as in Lemma~\ref{lem:rhochoice}. Write $Y/d=y'=\alpha+\beta\sigma$. Then $\alpha=-x/(d\pi)$, since $\trd(\pi\bar y')=2x/d$, and $\nrd y'=N\alpha-N\beta=D_2$; with $\beta=2Z/(d\pi)$ this reads $NZ=-m$. For $D_1=D_2$, $Z=A_1X$ \eqref{eq:modelab}.
+
+\begin{lem}\label{lem:tdsigns}
+Let $p\neq r$ with $S_p(\pi,Y)\neq0$, and write $s=\chiq d(p)^{\delta(\Lambda_*,\OO_E)}$.
+\begin{enumerate}
+\item[(a)] $p\neq d$ split in $K_1$: $\operatorname{sign}S_p=s\,H_p(Z)$, for both choices of $w$.
+\item[(b)] $p\neq d$ inert in $K_1$: $\operatorname{sign}S_p=s$.
+\item[(c)] Odd $p\mid D_1$, $p\neq d$: if $\chiq d(p)=-1$, then $p\nmid xm$, $2Z/x\in\Xi_p$ and $\operatorname{sign}S_p=s\,H_p(2Z/x)$; if $\chiq d(p)=1$, $\operatorname{sign}S_p=s$.
+\item[(d)] $p=2\mid D_1=4n_1$ with $\chiq d(2)=-1$: $2\nmid m$, and with $Z=z_0+z_1\theta$, $\theta=\pi/2$: if $4\mid D_2$, then $x=2x''$ with $x''$ odd and $\operatorname{sign}S_2=s\,H_2(2Z/x)$; if $D_2$ is odd and $n_1\equiv1\pmod4$, then $4\mid x$ and $\operatorname{sign}S_2=-s\,H_2(Z)$; if $D_2$ is odd and $n_1\equiv2\pmod4$, then $x=2x''$ with $x''$ odd, $z_0$ and $z_1$ are odd, and $\operatorname{sign}S_2=s\,\chiq{-4}(z_0/x'')$. If $\chiq d(2)=1$, $\operatorname{sign}S_2=s$.
+\item[(e)] $p=d$ split in $K_1$, $\pi=\delta e_1-\delta e_2$: $\operatorname{sign}S_d=\chi(2\delta)\,H_d(Z)$.
+\item[(f)] $p=d$ inert in $K_1$: $d\nmid xm$, $-2Z/x\in\Xi_d$, and $\operatorname{sign}S_d=\phi(1)\chi(D_1)\chi(x)\,H_d(-2Z/x)$, with $\phi$ as in Proposition~\ref{prop:localsigns}(e).
+\item[(g)] $p=d\mid D_1$: $\operatorname{sign}S_d=\chi(2)\chi^*(x)\,H_d(2Z/x)$, and $2Z/x\in\Xi_d$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+The sets are those of Lemmas~\ref{lem:tdsizes} and~\ref{lem:tdplaced}, read in the model.
+
+(a) In the basis $e_1,p^ke_2$, $y'$ has the diagonal entries $\alpha_1,\alpha_2$ (integral, or with $(1\pm\alpha_i)/2$ integral at $p=2$) and the off-diagonal entries $p^k\beta_1$, $p^{-k}\beta_2$, where $\beta=2Z/(d\pi)$ has the components $(2Z_1/(d\delta),-2Z_2/(d\delta))$. So the vertices are those with $-v(Z_1)\le k\le v(Z_2)$; at $p=2$ the extra factor $1/2$ cancels the $2$ in $\beta$ for either parity of $D_2$. With $e=\chiq d(p)$ and $s(\Lambda_k)=e^ks$ (T1): for $e=1$, $S_p>0$ and $H_p=1$; for $e=-1$ the number $v(Z_1)+v(Z_2)=v(m)$ of steps is even, and $S_p=s(-1)^{v(Z_1)}=s(-1)^{v(Z_2)}=s\,H_p(Z)$.
+
+(b) There is one vertex, $\OO_E$.
+
+(c) As in Lemma~\ref{lem:tdsizes} for $p\mid D_1$: $\OO_E$ is in the set if and only if $2Z\equiv x\pmod\pi$, and $\pi\OO_E$ if and only if $2Z\equiv-x\pmod\pi$; the two vertices have the signs $s$ and $-s$. If $\chiq d(p)=-1$, then $E_p\neq0$ forces $p\nmid m$ (case~(ii)), hence $p\nmid x$; and $N(2Z/x)=-4m/x^2\equiv1\pmod p$, so $2Z/x\equiv\pm1\pmod\pi$ lies in $\Xi_p$, and $S_p=s\,H_p(2Z/x)$.
+
+(d) $E_2\neq0$ with $\chiq d(2)=-1$ forces $2\nmid m$. If $4\mid D_2$, the $y'$-condition is $y'/2\in\End(\Lambda)$, with $y'/2=(-x''+Z\sigma)/(2d\theta)$; by \eqref{eq:modelend}, $\OO_E$ qualifies if and only if $Z-x''\in2\theta\OO_E$ and $Z+x''\in2\OO_E$. For $n_1\equiv2\pmod4$, $NZ=-m\equiv1\pmod8$ forces $z_1$ even, so $v_\theta(z_1\theta)\ge3$ and the condition is $z_0\equiv x''\pmod4$; the other vertex $\theta\OO_E$ gives the condition for $-Z$. For $n_1\equiv1\pmod4$ the condition is $z_1$ even, and for $\varpi\OO_E$ it is $z_0$ even ($c=1+\theta$, $\bar c/c\equiv\theta\pmod{2\OO_E}$, as in Proposition~\ref{prop:localsigns}(c)). In both cases this is $H_2(Z/x'')=H_2(2Z/x)$. If $D_2$ is odd, the condition is $(1+y')/2\in\End(\Lambda)$, that is, $(d\theta+Z-x'')/(2d\theta)$ and $(d\theta-Z-x'')/(2d)$ in $\OO_E$; $m$ odd forces $x''$ even for $n_1$ odd and $x''$ odd for $n_1$ even. For $n_1\equiv1\pmod4$ the condition is $z_0$ even, so $\OO_E$ qualifies if and only if $z_1$ is odd, and $S_2=-s\,H_2(Z)$. For $n_1\equiv2\pmod4$, $NZ=-m=x''^2-d^2n_1D_2\equiv3\pmod4$ forces $z_0$ and $z_1$ odd; since $d$ and $z_1$ are odd, $v_\theta((d+z_1)\theta)\ge3$, so the condition is $z_0\equiv x''\pmod4$ for $\OO_E$ and $z_0\equiv-x''\pmod4$ for $\theta\OO_E$. If $\chiq d(2)=1$, both vertices have the sign $s$.
+
+(e) As in Proposition~\ref{prop:localsigns}(d), with $m_{12}=2d^kZ_1/\delta$ and $m_{21}=-2d^{-k}Z_2/\delta$: $S_d=\chi(2\delta)\chi^*(Z_2)$ for $d\nmid m$, and $\chi^*(Z_1)=\chi^*(Z_2)$ there, since $Z_1Z_2=-m$ and $-m\equiv(x/2)^2\pmod d$; and $S_d=\chi(2\delta)(\chi^*(Z_1)+\chi^*(Z_2))$ for $d\mid m$. In both cases $\operatorname{sign}S_d=\chi(2\delta)\,H_d(Z)$.
+
+(f) $S_d\neq0$ forces $d\alpha$ and $d\beta$ to be units (Proposition~\ref{prop:localsigns}(e)), so $d\nmid xm$. Then $dy'=-x/\pi+(2Z/\pi)\sigma=(x/D_1)\pi(1+X'\sigma)$ with $X'=-2Z/x$ and $NX'=-4m/x^2\equiv1\pmod d$, and Proposition~\ref{prop:localsigns}(e) gives $S_d=\chi(x/D_1)\phi(X')=\phi(1)\chi(D_1)\chi(x)\,H_d(X')$.
+
+(g) If $v=0$: by Lemma~\ref{lem:tdplaced}(3), $\OO_E$ holds $Y$ if and only if $2Z\equiv x\pmod\pi$. Then $Y(\pi)=(\alpha'-\beta')\pi=-x-2Z\equiv-2x\pmod\pi$ and $\omega(Y(\pi),\pi)\equiv2x\pmod d$, so $\kappa_{\OO_E}(Y)=\chi(2x)$; if $2Z\equiv-x\pmod\pi$, \eqref{eq:modelpi} gives $\chi(D_1')\chi(2x)$. So $S_d=\chi(2x)\,H_d(2Z/x)$. If $v=2$: by Lemma~\ref{lem:tdplaced}(3), with $x=dx_1$ and $Z=dZ_1$, $\OO_E$ counts if and only if $2Z_1/x_1\equiv-1\pmod\pi$, with $\kappa=\chi(\eta_1)$ for $Y(1)=\eta_0+\eta_1\pi$, $\eta_1=2x_1/D_1'$, that is $\chi(2x_1D_1')$; and $\pi\OO_E$ counts if and only if $2Z_1/x_1\equiv1$, with $\chi(D_1')\chi(2x_1D_1')=\chi(2x_1)$. So $S_d=\chi(2x_1)\,H_d(2Z/x)=\chi(2)\chi^*(x)\,H_d(2Z/x)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twodiscsigns}]
+\emph{Global normal form.} As in the proof of Theorem~\ref{thm:orbitsigns}, fix $y_1=\pi$ in $B$ with $\Q(y_1)=K_1$, and $j\in B^0$ with $j\pi=-\pi j$; put $N_j=\nrd j$, so that $B=K_1+K_1j$. For every $p\neq r$ fix $z_p\in E_p$ with $Nz_p=-N_j$, and the isomorphism $\iota_p:x+yj\mapsto x+yz_p\sigma$. By the Skolem--Noether theorem each orbit has a pair $(\pi,y_2)$ with $y_2/d=a\pi+\gamma j$, $a\in\Q$, $\gamma\in K_1^\times$. Then $\iota_p(y_2/d)=\alpha+\beta\sigma$ with $\beta=\gamma z_p$, so $Z_p=\Gamma z_p$ with $\Gamma=d\pi\gamma/2\in K_1^\times$, and $N\Gamma\cdot Nz_p=NZ_p=-m$. The same holds for $x^*$, with $\Gamma^*$. Put $\xi_0=\Gamma^*/\Gamma$. Then $\xi_0=Z_p^*/Z_p$ in every $E_p$, and $N\xi_0=m^*/m$. Another choice of the pair changes $\gamma$ by $\lambda/\bar\lambda$ for some $\lambda\in K_1^\times$ \eqref{eq:modelconj}, and $\xi_0$ by such a factor.
+
+\emph{Product.} By Lemma~\ref{lem:tdreduction}(3), (M) and Lemma~\ref{lem:tdsigns}, with the constants $s$, $\chi(2\delta)$, $\phi(1)$ and so on, which are the same for both orbits, $\operatorname{sign}R(2x)\cdot\operatorname{sign}R(2x^*)$ is the product over $p\neq r$ of the ratios of the local symbols. At $p$ as in Lemma~\ref{lem:tdsigns}(a), $H_p(Z_p)H_p(Z_p^*)=H_p(\xi_0)H_p(Z_p^2)=H_p(\xi_0)$. At (c), (f) and (g), $H(tZ_p^*)H(t'Z_p)$ with $t=2/x^*$ and $t'=2/x$ is $H(\xi_0x/x^*)$, since $H(w^2)=1$ on $\Xi$; similarly for $\chi(x)\chi(x^*)$ and $\chi^*(x)\chi^*(x^*)$. At (e) the ratio is $H_d(\xi_0)$. At (d) it is $H_2(\xi_0x''/x''^*)$ in the first case, $H_2(\xi_0)$ in the second, where $H_2$ is trivial on odd rationals since $n_1\equiv1\pmod4$, and $\chiq{-4}(z_0z_0^*x''x''^*)$ in the third. In all three cases this is $H_2(\xi_0x_o/x_o^*)$. For the third, write $\xi_0=Z^*\bar Z/NZ$ with $n_1=2u$, $u$ odd; then $Z^*\bar Z=(z_0z_0^*+2uz_1z_1^*)+(z_0z_1^*-z_0^*z_1)\theta$. All of $z_0,z_1,z_0^*,z_1^*$ are odd, so the constant coefficient is $\equiv z_0z_0^*+2\pmod4$ and the coefficient of $\theta$ is even. Since $NZ\equiv3\pmod4$, $\xi_0$ lies in $\Xi_2$, and its constant coefficient $a$ has $\chiq{-4}(a)=\chiq{-4}(z_0z_0^*+2)\chiq{-4}(NZ)=\chiq{-4}(z_0z_0^*)$. Hence $H_2(\xi_0x''/x''^*)=\chiq{-4}(ax''/x''^*)=\chiq{-4}(z_0z_0^*x''x''^*)$. Here $x_o=x''$ keeps the sign of $x$, and a change of sign of $x''$ changes both sides by $\chiq{-4}(-1)$. Almost all local sums are $1$ (Lemma~\ref{lem:tdreduction}(3)).
+
+\emph{Existence of $\xi_0$, and independence.} The number $m^*/m$ is a local norm from $K_1$ everywhere: $(-D_1,m^*m)_v=(-D_1,-m)_v(-D_1,-m^*)_v=1$, since both are $-1$ exactly at $r$ and $\infty$. So the Hasse norm theorem gives elements of norm $m^*/m$ (as in Lemma~\ref{lem:hsymbol}(3)), and every such element is $\xi_0\lambda/\bar\lambda$, by Hilbert's Theorem~90. Replacing $\xi_0$ by $\xi_0\lambda/\bar\lambda$ multiplies every argument by $\lambda/\bar\lambda$, so the product changes by $\prod_vH_v(\lambda/\bar\lambda)=1$ (Lemma~\ref{lem:hsymbol}(1)). Replacing $w$ by $\bar w$ at a split $p\neq d$ multiplies $H_p(\xi_0)$ by $\chiq d(p)^{v_p(m^*/m)}=1$, since $v_p(m)$ and $v_p(m^*)$ are even when $\chiq d(p)=-1$ and the sizes are nonzero. At a split $d$ it multiplies $H_d(\xi_0)$ by $\chi^*(m^*/m)=1$: for $d\nmid mm^*$ by the local reason of Lemma~\ref{lem:tdsigns}(e), and for $d\mid mm^*$ because $S_d\neq0$ (Lemma~\ref{lem:tdplaced}(2)). The prime $r$ does not split in $K_1$, since $K_1$ embeds in $B$.
+\end{proof}

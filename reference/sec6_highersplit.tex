@@ -1,0 +1,98 @@
+When $p$ splits in $\Kf$ the law of Theorem~\ref{thm:higherpowers} holds for every $k$ as well. The proof adds to the counts of the proof of Proposition~\ref{prop:higherinert} two counts with the similitudes, which extend Step~4 of the proof of Proposition~\ref{prop:pfour}.
+
+\begin{prop}\label{prop:highersplit}
+Let $p$, $D_1$ and $c$ be as in Theorem~\ref{thm:higherpowers}, let $e=1$, and put
+\[
+\mathcal D(X)=1-A_pX+p\,(\mathcal M_p^2-2A_p-2p)X^2-p^2A_pX^3+p^4X^4.
+\]
+Then, as power series in $X$ whose coefficients are functions on the classes,
+\[
+\sum_{k\ge0}\ND{p^{2k}D_1}\,X^k=\mathcal D(X)^{-1}\bigl(1+(p+c^2-c\,\mathcal M_p)X+c^2pX^2\bigr)\ND{D_1}.
+\]
+This is equivalent to $\ND{p^{2k}D_1}=\mathcal U_k\,\ND{D_1}$ for every $k\ge0$. So Theorem~\ref{thm:higherpowers} holds when $e=1$, and, with Proposition~\ref{prop:higherinert}, for every $p$ and every $k$.
+\end{prop}
+
+The proof of Proposition~\ref{prop:highersplit} uses Lemma~\ref{lem:similitude} and the proof of Proposition~\ref{prop:nonfund}, read as in the proof of Corollary~\ref{cor:severalprimes}(1); from the latter the proof takes, as in the proof of Proposition~\ref{prop:higherinert}, the facts about the planes of level~$0$ that it quotes. It uses the counts of Steps~3 and~4 of the proof of Proposition~\ref{prop:pfour}, and the commutation of $A_p$ and $\mathcal M_p$ only for the equivalence of the two forms of the statement.
+
+\begin{proof}
+\emph{The polynomials.} For $i=1$ and $i=2$ let $\alpha_i$ and $\beta_i$ be the roots of $T^2-x_iT+p$. Put $u_m=\mathcal Q_m(x_1,c)\,\mathcal Q_m(x_2,c)$. By the formula for $(\alpha-\beta)\mathcal Q_m(x,y)$ in the proof of Proposition~\ref{prop:higherinert}, for $x_1,x_2$ in general position $u_m$ is a combination of the $m$-th powers of the four products $\gamma\gamma'$ of Remark~\ref{rem:higherinert}(1). So the denominator of that remark times $\sum_mu_mX^m$ is a polynomial in $X$ of degree at most $3$, as an identity in $x_1$ and $x_2$. Comparing the coefficients of $X^0,\dots,X^3$, a short computation, shows that this polynomial is
+\[
+(1-pX)\bigl(1+(p+c^2-c(x_1+x_2))X+c^2pX^2\bigr);
+\]
+we also checked this by computer algebra. Since $\sum_k\mathcal R_k(x_1,x_2)X^k=(1-pX)^{-1}\sum_mu_mX^m$ for $e=1$, this proves the formula of Remark~\ref{rem:higherinert}(1). The operators $A_p$ and $\mathcal M_p$ commute, as both act by scalars on the constants and on the line of each $F$ (Theorem~\ref{thm:forms}(2), Remark~\ref{rem:mlines}(1), Lemma~\ref{lem:mlines}(4) and Remark~\ref{rem:nonfund}(1)). So the generating function of the $\mathcal U_k$ is that formula with $\mathcal M_p$ in place of $x_1+x_2$ and $A_p$ in place of $x_1x_2$, and the two forms of the statement are equivalent.
+
+\emph{The space $L/pL$.} Fix $L$. Since $e=1$, $L/pL$ is a split quaternary space. Its totally isotropic planes are the $2(p+1)$ planes $M/pL$ with $M\in\mathcal M_p(L)$. They form two families of $p+1$; each isotropic line lies in exactly one plane of each family; two distinct planes of one family meet in $0$, and two planes of different families meet in a line.
+
+\emph{Kinds.} Write $\bar U$, \emph{saturated}, \emph{level} and $N_j$ as in the proof of Proposition~\ref{prop:higherinert}. Let $U$ be a plane of level $j$.
+\begin{itemize}
+\item[(a)] $U$ is saturated. Let $p^m$ be the largest power of $p$ that divides the content of its form; then $m\le j$, as $p^2\nmid D_1$. Let $N^{\mathrm P}_j$, $N^{\mathrm{SC}}_j$ and $N^{\mathrm{SCC}}_j$ be the numbers of saturated planes of level $j$ with $m=0$, $m=1$ and $m\ge2$; so $N^{\mathrm P}_0=N_0$, and $N^{\mathrm P}_1$, $N^{\mathrm{SC}}_1$ are $N^{\mathrm P}$, $N^{\mathrm{SC}}$ of the proof of Proposition~\ref{prop:pfour}, and $N^{\mathrm{SCC}}_1=0$. If $m=0$ and $j\ge1$, then $\bar U$ has rank one and one isotropic line, its radical; if $j=0$, it has $1+c$ isotropic lines. If $m\ge1$, then $\bar U$ is totally isotropic, so it is one of the planes $M/pL$, and all its $p+1$ lines are isotropic. If $m=1$, the form $q/p$ on $U$ has content prime to $p$ and determinant $p^{2j-2}D_1$, so modulo $p$ it has one isotropic line if $j\ge2$ and $1+c$ if $j=1$.
+\item[(b)] $U$ is not saturated, and $U\not\subset pL$. Then $U=\Z z+p^aS$ as in the proof of Proposition~\ref{prop:higherinert}, with direction $\bar U=\F_p\bar z$, and $N^{\mathrm{N1}}_j$, $N^{\mathrm{Np}}_j$ are defined as there. The content of $U$ is divisible by $p$ exactly when $p\mid q(z)$, that is, when its direction is isotropic. Let $I_i$ and $J_i$ be the numbers of pairs $(S,\ell)$ of a saturated plane $S$ of level $i$ and an isotropic, respectively anisotropic, line $\ell$ of $\bar S$. By~(a), $I_0=(1+c)N_0$, $J_0=(p-c)N_0$, and $I_i=N^{\mathrm P}_i+(p+1)(N^{\mathrm{SC}}_i+N^{\mathrm{SCC}}_i)$, $J_i=p\,N^{\mathrm P}_i$ for $i\ge1$. So
+\[
+N^{\mathrm{Np}}_j=\sum_{a=1}^{j}p^{a-1}I_{j-a},\qquad N^{\mathrm{N1}}_j=\sum_{a=1}^{j}p^{a-1}J_{j-a}.
+\]
+\item[(c)] $U\subset pL$. Then $U=pU'$ for a plane $U'$ of level $j-2$.
+\end{itemize}
+So $N_j=N^{\mathrm P}_j+N^{\mathrm{SC}}_j+N^{\mathrm{SCC}}_j+N^{\mathrm{N1}}_j+N^{\mathrm{Np}}_j+N_{j-2}$.
+
+\emph{Neighbours.} Let $k\ge1$. As in the proof of Proposition~\ref{prop:higherinert}, $(A_p\ND{p^{2k-2}D_1})(L)$ is the sum over the planes $W$ of level $k-1$ of the number of isotropic lines of $\bar W^\perp$, plus the sum over the planes $U$ of level $k$ of the number of overlattices of $U$ of index $p$ that are integral and not contained in $L$.
+\begin{itemize}
+\item The isotropic lines of $\bar W^\perp$ are counted as there, except for these kinds. For $W$ saturated with content divisible by $p$, $\bar W^\perp=\bar W$ is totally isotropic, with $p+1$ lines, as for the kind SC in Step~3 of the proof of Proposition~\ref{prop:pfour}. For $W$ saturated of level $0$ there are $1+ce=1+c$. For $W$ of kind~(b) with isotropic direction there are $1+p(1+e)=1+2p$. For $W\subset pL$ there are $(p+1)^2$.
+\item The overlattices. For $U$ saturated with $m=0$ there is one, as there. For $m=1$ an overlattice $U+\Z u/p$ is integral exactly when $u$ is isotropic for $q/p$ modulo $p$: one if $k\ge2$, and $1+c$ if $k=1$. For $m\ge2$ all $p+1$ are integral. For $U\subset pL$ there is none. Let $U=\Z z+p^aS$ be of kind~(b), with $S=\Z z+\Z w$; its overlattices of index $p$ not contained in $L$ are $U+\Z(z+tp^aw)/p$ for $t\bmod p$, integral exactly when $p\mid q(z)$ and $q(z+tp^aw)\equiv0\pmod{p^2}$. If $S$ has content prime to $p$, they are counted as there: $p^a$ for each $S$ of level at least $1$, and $c^2(1+c)p^{k-1}$ for each $S$ of level $0$. If the content of $S$ is divisible by $p$, then $p\mid q(z)$ and $p\mid\bil(z,w)$ for every direction, so $q(z+tp^aw)\equiv q(z)\pmod{p^2}$; and $p^2\mid q(z)$ depends only on $\bar z$, as $q(z+py)\equiv q(z)\pmod{p^2}$ for $y\in S$. So all $p$ overlattices are integral for the $p^{a-1}$ planes over each line $\F_p\bar z$ that is isotropic for $q/p$ modulo $p$, and none for the other planes. These lines are all $p+1$ lines if the content of $S$ is divisible by $p^2$, and one, respectively $1+c$, if it is $p$ and $S$ has level at least $2$, respectively $1$.
+\end{itemize}
+Hence, for $k\ge1$,
+\begin{multline*}
+(A_p\ND{p^{2k-2}D_1})(L)=N^{\mathrm P}_{k-1}+(p+1)\bigl(N^{\mathrm{SC}}_{k-1}+N^{\mathrm{SCC}}_{k-1}\bigr)+(p+1)N^{\mathrm{N1}}_{k-1}+(1+2p)N^{\mathrm{Np}}_{k-1}+(p+1)^2N_{k-3}\\
++\sum_{a=0}^{k-1}p^a\bigl(N^{\mathrm P}_{k-a}+N^{\mathrm{SC}}_{k-a}+(p+1)N^{\mathrm{SCC}}_{k-a}\bigr)+c^2(1+c)\,p^{k-1}N_0+c\,p^{k-1}N^{\mathrm{SC}}_1,
+\end{multline*}
+except that for $k=1$ a further term $cN_0$ is added on the right; it turns the count $1$ for $W$ of level $0$ into $1+c$. The term $c\,p^{k-1}N^{\mathrm{SC}}_1$ accounts for the factor $1+c$ in place of $1$ for the planes of content $p$ of level $1$.
+
+\emph{Similitudes: all planes.} Let $k\ge1$. Count the pairs $(M,V)$ with $M\in\mathcal M_p(L)$ and $V$ a plane of $(M,q/p)$ of level $k-1$; as $(M,q/p)$ lies in $\Gen$ (Lemma~\ref{lem:similitude}(1)), their number is $(\mathcal M_p\ND{p^{2k-2}D_1})(L)$. These $V$ are the planes of $L$ of level $k$ contained in $M$. A plane $V$ of $L$ lies in some $M$ exactly when $\bar V$ is totally isotropic, that is, when the content of its form is divisible by $p$. It then lies in one $M$ if $\bar V$ is a plane, in two if $\bar V$ is a line, and in all $2(p+1)$ if $V\subset pL$. By~(a) and~(b),
+\[
+(\mathcal M_p\ND{p^{2k-2}D_1})(L)=N^{\mathrm{SC}}_k+N^{\mathrm{SCC}}_k+2N^{\mathrm{Np}}_k+2(p+1)N_{k-2}.
+\]
+
+\emph{Similitudes: planes of content divisible by $p$.} Let $k\ge1$. The numbers $N^{\mathrm{SC}}_{k-1}$ and $N^{\mathrm{SCC}}_{k-1}$ do not change under isometries, so they are functions on the classes. Count the pairs $(M,V)$ with $M\in\mathcal M_p(L)$ and $V$ a saturated plane of $(M,q/p)$ of level $k-1$ whose form $q/p$ has content divisible by $p$; their number is $\bigl(\mathcal M_p(N^{\mathrm{SC}}_{k-1}+N^{\mathrm{SCC}}_{k-1})\bigr)(L)$. Such a $V$ is a plane of $L$ of level $k$ whose form $q$ has content divisible by $p^2$, and $V$ is saturated in $M$ exactly when none of its overlattices of index $p$ lies in $M$. For each plane $V$ of $L$ of level $k$ with content divisible by $p^2$ we count the $M$ that contain $V$ and in which $V$ is saturated.
+\begin{itemize}
+\item $V$ saturated. Then $\bar V$ is totally isotropic, $V$ lies only in $M=V+pL$, and $V$ is saturated in $M$, as $V\cap pM\subset V\cap pL=pV$: one.
+\item $V=\Z z+p^aS$ of kind~(b). Since $V\cap pL=\Z pz+p^aS$, the only overlattice of $V$ of index $p$ in $L$ is $\Z z+p^{a-1}S$. The $M$ that contain $V$ are the two with $\bar z\in M/pL$. If $a\ge2$, then $\Z z+p^{a-1}S\subset M$, so $V$ is saturated in no $M$. Let $a=1$. The overlattice is then $S$, which lies in $M$ exactly when $\bar S=M/pL$; so $V$ is saturated in two of the $M$ if the content of $S$ is prime to $p$, and in one if it is divisible by $p$. The content of $\Z z+pS$ is divisible by $p^2$ exactly when $p^2\mid q(z)$ and $p\mid\bil(z,w)$. If $S$ has content $1$ and level at least $1$, this holds exactly when $\bar z$ spans the radical of $\bar S$, as then $p^2\mid q(z)$ (Step~3 of the proof of Proposition~\ref{prop:pfour}). If $S$ has level $0$, it never holds: for $c\neq0$, $\bar S$ is non-degenerate, and for $c=0$, $p\,\|\,q(z)$. If the content of $S$ is $p$, it holds exactly when $\bar z$ is isotropic for $q/p$ modulo $p$, and if it is divisible by $p^2$, it always holds.
+\item $V=pV'\subset pL$, with $V'$ of level $k-2$. Then $V$ lies in every $M$, and its overlattices of index $p$ are $pV'+\Z v'$ with $v'\in V'\smallsetminus pV'$. If $V'$ is not saturated, one such $v'$ lies in $pL\subset M$ (for $V'=\Z z+p^aS$ as in~(b), with $S=\Z z+\Z w$, take $v'=p^aw$), and $V$ is saturated in no $M$. If $V'$ is saturated, $V$ is saturated in $M$ exactly when $(M/pL)\cap\bar V'=0$. If $\bar V'$ is not totally isotropic, each of its isotropic lines lies in exactly two planes $M/pL$, and no $M/pL$ contains two of them; so this holds for $2(p+1)-2$ of the $M$ if $V'$ has level at least $1$, and for $2(p+1)-2(1+c)$ if it has level $0$. If $\bar V'$ is totally isotropic, $M/pL$ meets it for $M/pL=\bar V'$ and for the $p+1$ planes of the other family, so this holds for $p$ of the $M$.
+\end{itemize}
+Hence, for $k\ge1$,
+\begin{multline*}
+\bigl(\mathcal M_p(N^{\mathrm{SC}}_{k-1}+N^{\mathrm{SCC}}_{k-1})\bigr)(L)=N^{\mathrm{SCC}}_k+2N^{\mathrm P}_{k-1}+N^{\mathrm{SC}}_{k-1}+(p+1)N^{\mathrm{SCC}}_{k-1}\\
++2p\,N^{\mathrm P}_{k-2}+p\,\bigl(N^{\mathrm{SC}}_{k-2}+N^{\mathrm{SCC}}_{k-2}\bigr),
+\end{multline*}
+with these corrections: for $k=1$ the terms of level $0$ and $-1$ are absent; for $k=2$ a further term $c\,N^{\mathrm{SC}}_1$ is added, for the $1+c$ lines of $q/p$ on $\bar S$, and the term $2p\,N^{\mathrm P}_0$ is replaced by $2(p-c)N_0$.
+
+\emph{Generating functions.} Put $\mathbf N(X)=\sum_{j\ge0}N_jX^j$, and let $\mathbf S(X)$, $\mathbf C(X)$ and $\mathbf C_2(X)$ be the series of the numbers of saturated planes of level $j$ whose content is arbitrary, divisible by $p$ and divisible by $p^2$. By~(b), as in the proof of Proposition~\ref{prop:higherinert},
+\[
+\sum_{j\ge1}N^{\mathrm{Np}}_jX^j=\frac{X\bigl(\mathbf S+p\,\mathbf C+cN_0\bigr)}{1-pX},\qquad\sum_{j\ge1}N^{\mathrm{N1}}_jX^j=\frac{X\bigl(p\,\mathbf S-p\,\mathbf C-cN_0\bigr)}{1-pX},
+\]
+and $\mathbf S=(1-X)(1-pX)\,\mathbf N$. The count of all planes with the similitudes at $k=1$, with $N^{\mathrm{SCC}}_1=0$ and $N^{\mathrm{Np}}_1=I_0=(1+c)N_0$, gives $N^{\mathrm{SC}}_1=(\mathcal M_p-2(1+c))N_0$ as functions, as in the proof of Corollary~\ref{cor:severalprimes}(1). Multiply the three identities by $X^k$ and sum over $k\ge1$. With $c^3=c$ this gives, from the two counts with the similitudes and then from the neighbours,
+\begin{align*}
+(1+pX)\,\mathbf C&=X(1-pX)(\mathcal M_p-2-2pX)\,\mathbf N-2cX\,N_0,\\
+(1+pX)\,\mathbf C_2&=\mathcal M_pX\,\mathbf C-X(1+pX)(2\mathbf S-\mathbf C)+\bigl(2X+(4c+2c^2-c\,\mathcal M_p)X^2\bigr)N_0,\\
+X(1-pX)A_p\mathbf N&=\bigl(1+X+(p+1)^2X^2\bigr)\mathbf S+pX\,\mathbf C+p\,\mathbf C_2\\
+&\qquad+(p+1)^2X^3(1-pX)\,\mathbf N-\bigl(1+(c^2-c\,\mathcal M_p)X\bigr)N_0,
+\end{align*}
+where $A_p$ and $\mathcal M_p$ act on each coefficient, as functions of $L$. Substitute $\mathbf S$ in the first identity, $\mathbf S$ and $\mathbf C$ in the second, and $\mathbf S$, $\mathbf C$ and $\mathbf C_2$ in the third, and multiply the result by $(1+pX)^2$. No product of $A_p$ and $\mathcal M_p$ occurs, so this is a computation with polynomials in $X$, $A_p$ and $\mathcal M_p$ that does not use their commutation; we also checked it by computer algebra, and it gives
+\[
+(1-pX)\Bigl(\mathcal D(X)\,\mathbf N-\bigl(1+(p+c^2-c\,\mathcal M_p)X+c^2pX^2\bigr)N_0\Bigr)=0
+\]
+as functions of $L$. As $1-pX$ is invertible, this is the statement.
+\end{proof}
+
+\begin{rem}\label{rem:highersplit}\leavevmode
+\begin{enumerate}
+\item \emph{All $D$ prime to $2dr$ in the conductor.} By Propositions~\ref{prop:higherinert} and~\ref{prop:highersplit}, applied one prime at a time as in the proof of Corollary~\ref{cor:severalprimes}(3), $\ND{\mathfrak f^2D_1}$ is $\prod_p\mathcal U^{(p)}_{v_p(\mathfrak f)}\,\ND{D_1}$ for every $\mathfrak f$ prime to $2dr$ such that $p^2\nmid D_1$ for each prime $p\mid\mathfrak f$ (for instance when $-D_1$ is a fundamental discriminant), where $\mathcal U^{(p)}_k$ is the operator $\mathcal U_k$ for $p$ and the symbol $c$ of $D_1$ at $p$. So in Remark~\ref{rem:severalprimes}(2) the condition on $v_p(\mathfrak f)$ for the primes $p\nmid dr$ is not needed. By Proposition~\ref{prop:ptwo}, as in Remark~\ref{rem:ptwo}(1), the same holds for $\mathfrak f$ prime to $dr$, if $D_1$ is also $2$-fundamental when $\mathfrak f$ is even. With the primes $d$ and $r$ added, this becomes Theorem~\ref{thm:alldet}, which covers every $D$.
+\item \emph{Saturated planes.} For both values of $e$ the $p$-saturated planes have the series $\mathbf S=(1-X)(1-pX)\,\mathbf N$. So the number $B_n$ of $p$-saturated planes of $L$ of level at most $n$ has the series $\sum_nB_nX^n=(1-pX)\,\mathbf N$, and the generating functions in the proofs give, for every $n\ge0$,
+\[
+B_n=\mathcal Q_n(x_1,c)\,\mathcal Q_n(x_2,c)\,\ND{D_1}\quad\text{if }e=1,\qquad B_n=\mathcal Q^{(p^2)}_n(A_p,c^2)\,\ND{D_1}\quad\text{if }e=-1.
+\]
+For $e=1$ the product is expanded in $x_1+x_2$ and $x_1x_2$, which are then replaced by $\mathcal M_p$ and $A_p$; for $e=-1$, $\mathcal Q^{(p^2)}_n$ is defined by the recursion of $\mathcal Q_n$ with $p^2$ in place of $p$. So there is one factor for each prime of $\Kf$ above $p$.
+\end{enumerate}
+\end{rem}
+
+\begin{comp}\label{comp:highersplit}
+The identities of the proof (the counts of the kinds, $\mathbf S=(1-X)(1-pX)\mathbf N$, the identities of the neighbours and of the two counts with the similitudes) and the proposition were checked class by class in exact arithmetic, with the prediction fixed before the program was written, by a program that sorts all planes by the content of their form and their index in their saturation and builds $A_p$ and $\mathcal M_p$ from their definitions: for $p=3$ at $(13,17)$, $(13,23)$, $(37,7)$, $(37,11)$, $(61,5)$ with $p^{2k}D_1\le5832$, and at $(37,7)$, $(61,5)$ with $p^{2k}D_1\le8748$; for $p=5$ at $(29,7)$, $(61,3)$, $(109,3)$ with $p^{2k}D_1\le5832$; and for $p=7$ at $(29,5)$, $(37,3)$ with $p^{2k}D_1\le7500$. All of them hold. In $15$ of these cases the planes of level $3$ are not all zero, and these include every value of $c$. A second program, written separately and with its prediction fixed first, checked every step of the proof plane by plane in $47$ cases: for $p=3$ with $k\le3$ at $(37,11)$, $(13,23)$, $(37,7)$, $(109,7)$, $(13,43)$, $(61,19)$ and $(97,11)$, and with $k\le4$ in three further cases at $(37,11)$ and $(13,43)$; for $p=5$ with $k\le2$ at $(109,7)$, $(61,19)$ and $(29,7)$; and for $p=7$ with $k\le2$ at $(37,11)$. In $31$ of these cases $\ND{D_1}$ is not zero, every value of $c$ occurs, and the planes of level $4$ are not all zero in two of the three cases with $k\le4$. The same program checked Remark~\ref{rem:highersplit}(2) in these cases and in $8$ cases with $e=-1$, and Remark~\ref{rem:highersplit}(1) in $7$ cases in which $\mathfrak f$ has two prime factors. These runs are not part of the package.
+\end{comp}
