@@ -4,7 +4,7 @@ title: "Sublattice counts on quaternary theta kernels and central values of base
 type: software
 authors:
   - name: "bigjokker"
-version: "0.2.1"
+version: "0.2.2"
 license:
   - MIT
   - CC-BY-4.0
@@ -21,5 +21,5 @@ preferred-citation:
     - name: "bigjokker"
   title: "Sublattice counts on quaternary theta kernels and central values of base-change L-functions"
   year: 2026
-  version: "0.2.1"
+  version: "0.2.2"
   notes: "Research preprint, reference edition, 31 December 2026. Companion article by the same author, A signed product formula for plane counts in quaternary theta kernels."

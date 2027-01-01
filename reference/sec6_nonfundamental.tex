@@ -19,7 +19,7 @@ Besides the operator $A_p$ of the $p$-neighbours we use a second one. Let $\math
 \end{enumerate}
 \end{lem}
 
-The proof of Lemma~\ref{lem:similitude} uses the even unimodular classification over $\Z_2$ \cite[Lemma~3.1 and Thm.~5.1]{AllcockGalMark2020}, the Hasse--Minkowski theorem and Witt cancellation \cite[Thms.~14.3.3 and~4.2.22(b)]{Voight2021}.
+The proof of Lemma~\ref{lem:similitude} uses the even unimodular classification over $\Z_2$ \cite[Lemma~3.1 and Thm.~5.1]{AllcockGalMark2020}, the Hasse--Minkowski theorem and Witt cancellation \cite[Thms.~14.3.3 and~4.2.22(a)]{Voight2021}.
 
 \begin{proof}
 \emph{(1).} The space $L/pL$ is non-degenerate of dimension $4$, with discriminant $d$ up to squares. It has Witt index $2$ if $e=1$ and $1$ if $e=-1$. In the first case its totally isotropic planes form two families of $p+1$. Let $M\in \mathcal M_p(L)$. The form $q$ is divisible by $p$ on $M$, and the even Gram matrix of $(M,q/p)$ has the determinant of $L$, since $[L:M]=p^2$. At $p$, $(M_p,q/p)$ is integral of unit determinant, as is $L_p$, with the same determinant square class. Over $\Z_\ell$ for odd $\ell$, unimodular lattices of a fixed rank and determinant square class are isometric. Over $\F_\ell$, a non-degenerate binary form represents every nonzero scalar, by the split form or the surjective norm from the quadratic extension. Successively splitting off vectors of norm $1$ reduces the classification over $\F_\ell$ to the determinant of a line. Isometric unimodular reductions lift to isometric lattices: lift an orthogonal basis of the reduction, orthogonalize over $\Z_\ell$, and rescale the lifts by square roots of units congruent to $1$ modulo $\ell$. This gives $(M_p,q/p)\cong L_p$. At a prime $\ell\neq p$, $(M_\ell,q/p)=(L_\ell,p^{-1}q)$. For odd $\ell$ the Jordan components of $L_\ell$ have odd rank at $\ell=d$ and even rank otherwise, and $p$ is a square in $\Z_d^\times$ because $\leg pd=\leg dp=e=1$; so scaling by the unit $p^{-1}$ changes no Jordan component. At $\ell=2$, $L_2$ is an orthogonal sum of copies of $H=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $A=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$, and $uH\cong H$, $uA\cong A$ for every unit $u$: use $(x,y)\mapsto(ux,y)$ on $H$, and on $A$, the norm form of the unramified quadratic extension of $\Q_2$, multiplication by an element of norm $u$. So $(M,q/p)$ is locally isometric to $L$ everywhere. The orthogonal sum of $(\Q M,q/p)$ and $(V',-q)$ is hyperbolic at every place. Applying Hasse--Minkowski successively to split off hyperbolic planes shows it is hyperbolic over $\Q$. Witt cancellation gives $(\Q M,q/p)\cong (V',q)$, so $(M,q/p)$ is isometric to a lattice of $\Gen$.
@@ -40,7 +40,7 @@ In particular
 \[
 \Bv v{p^2D_0}=(\mu-c\lambda+c^2e+p)\,\Bv v{D_0},
 \]
-and the saturated planes contribute $(\mu-c\lambda+c^2e-1)\,\Bv v{D_0}$. For $c=\pm1$ the factor $c^2(1+c)$ is $1+c$, and $c^2e=e$. If $e=-1$, then $\lambda=0$, and $v$ need only be an eigenvector of $A_p$. If $c=0$, the formulas for the total and for the saturated planes hold for every $v$ with $A_pv=\mu v$.
+and the saturated planes contribute $(\mu-c\lambda+c^2e-1)\,\Bv v{D_0}$. For $c=\pm1$ the factor $c^2(1+c)$ is $1+c$, and $c^2e=e$. If $e=-1$, then one may take $\lambda=0$, and $v$ need only be an eigenvector of $A_p$. If $c=0$, the formulas for the total and for the saturated planes hold for every $v$ with $A_pv=\mu v$.
 \end{prop}
 
 The proof of Proposition~\ref{prop:nonfund} uses Lemma~\ref{lem:similitude}.

@@ -1,5 +1,15 @@
 # Sources and revisions
 
+## Edition 0.2.2
+
+Two further internal readings covered the 69 numbered statements from 6.28 to 6.96. They used edition 0.2.1, reference PDF SHA-256 `ef54ffd54e45a6ec903117de6f3e30c879eb647949f5cbf7112192e125c5fe1f`.
+
+- Theorem 6.30 now explains the equivalence of the two genus descriptions, the normalization of a hyperbolic pair, the scale at the division prime and the test functions in the Siegel–Weil step. Propositions 6.33 and 6.35 include the local justification for the ramified case and the coprimality used in the genus character.
+- Computations 6.31 and 6.37 identify sample overlap and the 210 fitted cases among 377. In the discussion of Proposition 6.33, the local sign forces the count to vanish in all 99 cases. A threshold on 96 numerical values is reported separately.
+- Computation 6.60 corrects a statement that assigned the same sign to all embeddings at levels 43 and 79. The 49 vanishing counts at level 43 refer specifically to 43a. The negative root number cases in Remarks 6.32, 6.55, 6.63 and 6.96 and Question 6.65 use Theorem 4.3.
+- Remark 6.73 includes the coefficient weight and all the square divisors in the comparison with the Koecher–Maass series. The higher-power arguments distinguish the local part of the content from the full content. Theorem 6.94 and Remark 6.96 give the zero-exponent convention and both multipliers at the level prime.
+- The main conclusions and constants are unchanged. The companion cites this edition. See [VERIFY.md](VERIFY.md) for two new checks and their dependencies.
+
 ## Edition 0.2.1
 
 This revision follows a review of version 0.2.0. Its reference PDF had SHA-256 digest `d945e32b7ddfc5edf8f52c5fc0c6a47702b376ff067547fdb794eac78ad81667`. The edition retains the main theorem and the 374 reference statement numbers.
@@ -27,6 +37,8 @@ All calculation files in this package come from the author's project. The [bibli
 | Material | Origin and processing |
 | --- | --- |
 | [Lattice algorithms](verify/lattice.py), [example](verify/example_5_11.py), [two-level](verify/law_check.py) and [higher-level](verify/law_check_types.py) tests | Revisions of the original verification programs. Vector enumeration now uses integer bounds from rational completions of squares. The extra cases with d dividing D are checked on each run. |
+| [Operators](verify/check_operators.py) | A separate implementation developed during the internal readings. The program constructs classes, matrices and counts from the Gram formula in §11.1. It uses the five-genus ranges specified in Computations 6.56 and 6.95. It does not import the earlier lattice routines. |
+| [Sign check](verify/check_signs.py) | A rational modular-symbol calculation developed during the same review. Its sign multiplicities and polynomials at 43 and 79 were also compared with SageMath. |
 | [Table records](verify/expected.json) | Arguments and comparison fields from the original suite, omitting elapsed time. The revised programs reproduce the saved mathematical fields. |
 | `BRANDT_*.json` in [data](verify/data/) | Type data for seven rational newforms, regenerated with [brandt_types.py](verify/brandt_types.py). |
 | `s2_toric_*.json` in [data](verify/data/) | Class representatives, eigenvectors and ideal maps for discriminants 53, 353 and 389. Reconstructed with [toric_map.py](verify/toric_map.py). |
@@ -36,6 +48,8 @@ All calculation files in this package come from the author's project. The [bibli
 | [Evidence](verify/evidence/) | Five CSV files and three JSON reports for the original descent, the second descent and the reduction calculations. The tests in [VERIFY.md](VERIFY.md) specify which quantities are compared exactly. |
 
 ## Which calculations share inputs?
+
+Three genera occur in both operator tests. Counts and matrices for each such genus are computed once and used in both comparisons. The two totals describe distinct experiments and should be reported separately. The sign check tests only the sign spaces, selected Hecke polynomials and dimension totals of Computation 6.60. The original numerical eigenvector runs remain outside this edition.
 
 The historical experiments of Computation 6.27 and parts (1)–(4) of Computation 6.31 used a single implementation. Its central values are inputs for the recovered numerical quotient check. Part (5) contains three sets of class-number tests. The nine-genus sample used the same family of enumeration programs as the verification package. The nineteen-genus sample used the implementation of parts (1)–(4). The eleven-genus sample used a separately written enumeration. Some genera occur in several samples. The older nine-genus records repeated 33 triples at (41,37). The 419 rows supplied here count each distinct triple once. The formula uses 6, 4 and 2 proper automorphisms at D equal to 3, 4 and greater than 4 respectively.
 

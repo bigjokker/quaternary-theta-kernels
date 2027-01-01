@@ -70,6 +70,31 @@ This command runs six more tests. Use the individual scripts below for detailed 
 
 In the toric data, each `power_basis` array gives four generators as rows of rational coefficients on the powers 0 through 3 of θ = √d + √(−m). Here m is 1 or 5. The field discriminants d and −4m are coprime, so the products of the two quadratic integral bases form an integral basis. The Python check converts to that basis, tests closure under the two ring generators, constructs the quaternion ideal and takes the fixed sublattice using integer row operations. The choices of ray representatives and completeness of the ray class lists are checked in the SageMath run.
 
+## Additional checks for Section 6
+
+These programs use SymPy. The operator program also uses NumPy. The tested versions were SymPy 1.14.0 and NumPy 2.2.6 with CPython 3.11.9. Run from the project root with assertions enabled. Neither script downloads data or writes files.
+
+```sh
+python -I -B verify/check_signs.py
+python -I -B verify/check_operators.py
+```
+
+[Sign check](verify/check_signs.py) builds the plus space of modular symbols over the rationals. It restricts to the kernel of the boundary map. On that subspace the root number is the negative of the Fricke eigenvalue W. The two columns below count embeddings and give the characteristic polynomial of the Hecke operator at 2. The script also checks the totals of 125 and 99 character lines in the two groups of genera in Computation 6.60.
+
+| Level | Negative sign, W = 1 | Positive sign, W = −1 |
+| --- | --- | --- |
+| 43 | 1 · t + 2 | 2 · t² − 2 |
+| 79 | 1 · t + 1 | 5 · t⁵ − 6t³ + 8t − 1 |
+
+[Operator check](verify/check_operators.py) constructs the genus from a single Gram matrix, checks its mass and compares the predicted vector with the counts in every class. It uses integral bounds for short vectors and counts reduced basis pairs, including the equal-length and hexagonal cases. The seed may itself be nonfundamental. The tests apply at the fixed inputs and bounds in the file.
+
+| Computation | Sample | Expected comparisons |
+| --- | --- | --- |
+| 6.56 | First five genera, target determinant through 1,600 | 403 cases for a good prime, 56 at d, 5 for two good primes and 6 for a good prime with d. All 470 pass. Reversing the character signs changes 66 predictions. |
+| 6.95 | All 350 eligible determinants through 700 in each of five genera | All 1,750 vectors agree in either operator order. Of the 1,015 nonzero vectors, 403 have conductor greater than one. |
+
+The program deliberately substitutes five incorrect factors in 6.95. Replacing the operator at r by a scalar changes 34 predictions. Dropping the involution changes 53. Negating the symbol at d changes 78, negating it at the good primes changes 80 and switching the splitting type at 2 changes 197. These are expected discrepancies for the altered formulas. The original formulas have zero discrepancies.
+
 ## Additional arithmetic with SageMath
 
 A single command runs the twist check, both descents and all ten input regenerations. It compares the two Selmer dimensions and verifies that each pair of points provides the lower bound.

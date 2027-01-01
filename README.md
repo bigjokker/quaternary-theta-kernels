@@ -1,6 +1,6 @@
 # Quaternary theta kernels
 
-**bigjokker · Research preprint · Version 0.2.1 · 31 December 2026**
+**bigjokker · Research preprint · Version 0.2.2 · 31 December 2026**
 
 Two pairs of lattices can have exactly the same vector counts at every norm. Can counts of rank-two sublattices tell them apart? For four lattices of determinant 605, just one lattice contains a plane of determinant three. This example leads to a signed product formula involving coefficients of a modular form of weight 3/2.
 
@@ -10,7 +10,7 @@ Two pairs of lattices can have exactly the same vector counts at every norm. Can
 
 Start here for the four matrices, the count by hand, the sign and the local factor at the level prime. The article derives the product formula from specific results of the reference and explains how to count saturated planes by inversion. The two calculations at determinant 12 distinguish the conductor correction from the passage to saturated planes.
 
-[**Sublattice counts on quaternary theta kernels and central values of base-change L-functions**](reference/paper.pdf) · 464 pages · [TeX](reference/paper.tex) · [Statement index](reference/statements.csv)
+[**Sublattice counts on quaternary theta kernels and central values of base-change L-functions**](reference/paper.pdf) · 467 pages · [TeX](reference/paper.tex) · [Statement index](reference/statements.csv)
 
 The reference contains the proofs, including the local comparisons, norm identities and separation of newforms. Page 2 works through four small determinants. Page 3 gives a guide to the proofs. The PDF bookmarks include all 374 numbered statements and all six tables.
 
@@ -19,6 +19,8 @@ The reference contains the proofs, including the local comparisons, norm identit
 | The line of the base change | Theorem 3.2 and Corollary 6.15 |
 | Why the signs can be chosen coherently | Theorem 5.9 |
 | The normalization of the norm | Theorem 6.14 |
+| Counts when a prime square divides the determinant | Corollary 6.54 and Theorems 6.66 and 6.94 |
+| The signs at levels 43 and 79 | Computation 6.60, page 150 |
 | The comparison on a single orbit | Theorems 7.26 and 7.65 |
 | The signed product and its vanishing cases | Theorems 7.119, 7.151 and 7.164 |
 | What changes for nonfundamental discriminants | Theorem 7.167 |
@@ -39,9 +41,11 @@ See [Verification](VERIFY.md) for the other tests, the SageMath calculations, ex
 
 ## Changes in this edition
 
-The orbit formula now distinguishes the different selection factors at composite discriminant. See Remark 7.165 and the nonzero example on page 456. The comparison of signs also distinguishes two normalization factors. The main product theorem and the companion's saturated count formula retain their conclusions.
+Computation 6.60 now gives the sign for each embedding at levels 43 and 79. At both levels only the rational newform has negative sign. The new check via modular symbols also recovers the four characteristic polynomials printed on page 150.
 
-The added checks cover individual orbits, ideal assignments, five joint eigenspaces, curve reductions and a second computation of the six Selmer groups. The [test instructions](VERIFY.md) separate the standard-library checks from the calculations that need SageMath.
+The reference explains how the ideal classes give the local lattice genera in Theorem 6.30 and how the complement acquires its scale at the division prime. The negative root number case follows from a vanishing theorem. The signed product theorem retains its positive root number hypothesis.
+
+Two [optional checks](VERIFY.md) cover these signs and the class-by-class experiments in Computations 6.56 and 6.95. Both papers use the same edition number. The 374 statement numbers and labels in the reference are unchanged.
 
 ## Status and citation
 

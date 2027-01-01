@@ -76,14 +76,14 @@ and by Proposition~\ref{prop:plaincountsr}(1) this is $\alpha w_g(2\,\mathrm{Re}
 \end{proof}
 
 \begin{rem}\label{rem:plaincountsdr}
-Theorem~\ref{thm:plaincounts} and Propositions~\ref{prop:plaincountsr}, \ref{prop:plaincountsd} and~\ref{prop:plaincountsdr} give the counts on the line of $\BC(g)$ at every fundamental $-D$ with $\chiq{-D}(r)\neq1$; at the others all the counts vanish (Remark~\ref{rem:plaincounts}(4)). For $g=1$, with $D'=D/d$ and $\delta=\chi(D')$ when $d\mid D$, the four cases give
+Theorem~\ref{thm:plaincounts} and Propositions~\ref{prop:plaincountsr}, \ref{prop:plaincountsd} and~\ref{prop:plaincountsdr} give the counts on the line of $\BC(g)$ at every fundamental $-D$ with $\chiq{-D}(r)\neq1$; at the others all the counts vanish (Remark~\ref{rem:plaincounts}(4)). For $g=1$ we likewise have $B_1(D)=0$ if $\chiq{-D}(r)=1$. For $\chiq{-D}(r)\ne1$, with $D'=D/d$ and $\delta=\chi(D')$ when $d\mid D$, the four cases give
 \begin{align*}
 \gcd(D,dr)=1:&\quad B_1(D)=\frac{h(-D)\,h(-dD)}{8\,\varrho_D},\\
 r\mid D,\ d\nmid D:&\quad B_1(D)=\frac{h(-D)\,h(-dD)}{16\,\varrho_D},\\
 d\mid D,\ r\nmid D:&\quad B_1(D)=(d+1-\delta)\,\frac{h(-D)\,h(-D')}{4\,\varrho_D\,\varrho_{D'}},\\
 dr\mid D:&\quad B_1(D)=(d+1-\delta)\,\frac{h(-D)\,h(-D')}{8\,\varrho_D\,\varrho_{D'}} .
 \end{align*}
-Corollaries~\ref{cor:countshift} and~\ref{cor:countshiftr} give the counts at $dD'$ on the lines of $\BC(g)$ and $\BC(f)$ and on the constants from those at $D'$, with no central values, for every fundamental $-D'$ with $d\nmid D'$. For maximal lattices of odd squarefree determinant, Schulze-Pillot \cite{SchulzePillot2017} (Theorem~7 and Proposition~10 of the arXiv version) relates the average over the binary forms of a given discriminant of the numbers of representations by the genus to a ternary lattice over the integers of a real quadratic field. Our genus, with $r$ ramified in $B$ and split in $\Kf$, is outside his hypotheses.
+Corollaries~\ref{cor:countshift} and~\ref{cor:countshiftr} give the counts at $dD'$ from those at $D'$ on the constants, the lines of $\BC(g)$ and the lines of $\BC(f)$ with $a_r(f)=1$, for every fundamental $-D'$ with $d\nmid D'$. For $a_r(f)=-1$ both counts on the line of $\BC(f)$ vanish by Theorem~\ref{thm:vanish}, since $\Lfun{\BC(f)}{1/2}=\Lfun f1\,\Lfun{f\otimes\chi}{1}=0$. For maximal lattices of odd squarefree determinant, Schulze-Pillot \cite{SchulzePillot2017} (Theorem~7 and Proposition~10 of the arXiv version) relates the average over the binary forms of a given discriminant of the numbers of representations by the genus to a ternary lattice over the integers of a real quadratic field. Our genus, with $r$ ramified in $B$ and split in $\Kf$, is outside his hypotheses.
 \end{rem}
 
 \begin{comp}\label{comp:plaincountsdr}
@@ -98,4 +98,4 @@ Earlier computations with $dr\mid D$, made before the proof, are in Computations
 \begin{question}\label{q:shiftclasses}
 Let $-D'<0$ be a fundamental discriminant with $d\nmid D'$, and put $\delta=\chi(D')$. Is $\ND{dD'}=\bigl((\mathcal M_d-\delta)\ND{D'}\bigr)^\dagger$ as functions on the classes of $\Gen$?
 \end{question}
-On the lines of $\BC(g)$ and $\BC(f)$ and on the constants this is Corollaries~\ref{cor:countshift} and~\ref{cor:countshiftr}. Computation~\ref{comp:plaincountsdr} found it in every case tested, also at genera where the functions $\ND{D'}$ are not in the span of these lines. Since $d$ is a square in $\Kf$, $\Kf(\sqrt{-dD'})=\Kf(\sqrt{-D'})$, and one may expect the counts at $D'$ and at $dD'$ to differ only by factors at $d$ and at $r$ on every line. Theorem~\ref{thm:dtowerodd} answers the question: yes, for every $D'\ge3$ with $d\nmid D'$, fundamental or not.
+On the constants and on the lines of the base changes, pair both sides with an eigenvector and use Lemma~\ref{lem:mlines}(4), Corollaries~\ref{cor:countshift} and~\ref{cor:countshiftr} and, for $a_r(f)=-1$, the vanishing just noted in Remark~\ref{rem:plaincountsdr}. Computation~\ref{comp:plaincountsdr} found it in every case tested, also at genera where the functions $\ND{D'}$ are not in the span of these lines. Since $d$ is a square in $\Kf$, $\Kf(\sqrt{-dD'})=\Kf(\sqrt{-D'})$, and one may expect the counts at $D'$ and at $dD'$ to differ only by factors at $d$ and at $r$ on every line. Theorem~\ref{thm:dtowerodd} answers the question: yes, for every $D'\ge3$ with $d\nmid D'$, fundamental or not.

@@ -87,6 +87,11 @@ The script \file{check_605.py} gives a second enumeration for the example. A pri
 
 The scripts \file{check_631.py} and \file{check_quotients.py} separate the exact class-number test from the numerical fit of Computation~\ref{comp:plaincounts}. The latter reuses the recorded numerical central values.
 \par\medskip
+\noindent\textbf{Checking the operators in Section~6.}
+Two further programs use SymPy, and the first also uses NumPy.
+The file \file{check_operators.py} starts with the Gram matrix of Section~\ref{sec:algorithms}. It constructs the classes by neighbours and similitudes, checks their mass, and counts planes independently of the operator formulas. For each reduced binary Gram matrix with entries $a,b,c$ satisfying $2|b|\le a\le c$, the program takes basis vectors up to individual signs. A plane contributes one ordered pair in the interior, two on a single equality boundary and six when $2|b|=a=c$. After correcting for these multiplicities, the program compares the full vectors of counts in Computations~\ref{comp:severalprimes} and~\ref{comp:alldet}. For the first computation it checks the initial five-genus sample.
+The file \file{check_signs.py} computes the Fricke action on the plus space of modular symbols at prime level. It removes the boundary and checks the characteristic polynomial of $T_2$ on each sign space at levels $43$ and $79$ in Computation~\ref{comp:mlines}.
+\par\medskip
 \noindent\textbf{Two checks on individual orbits.}
 For the four lattices, \file{check_orbit.py} compares the two sides of Theorem~\ref{thm:alldorbit} at $24{,}799$ pairs $(D,A)$ with $D\le99$ and $0\le A\le 10D$. For example, choose the sign with $\beta=(4,4,-6,-6)$. At $D=27$ and $A=72$, the uncorrected sum is zero. Since $\chiq{5}(3)=-1$, the term of conductor $3$ gives
 \[
