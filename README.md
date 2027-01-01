@@ -45,7 +45,7 @@ Computation 6.60 now gives the sign for each embedding at levels 43 and 79. At b
 
 The reference explains how the ideal classes give the local lattice genera in Theorem 6.30 and how the complement acquires its scale at the division prime. The negative root number case follows from a vanishing theorem. The signed product theorem retains its positive root number hypothesis.
 
-Two [optional checks](VERIFY.md) cover these signs and the class-by-class experiments in Computations 6.56 and 6.95. Both papers use the same edition number. The 374 statement numbers and labels in the reference are unchanged.
+Two [optional checks](VERIFY.md) cover these signs and the class-by-class experiments in Computations 6.56 and 6.95. The check at level 43 also shows how all 25 nonempty targets in the sample can have zero weighted count. Both papers use the same edition number. The 374 statement numbers and labels in the reference are unchanged.
 
 ## Status and citation
 

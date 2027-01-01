@@ -80,7 +80,6 @@ Lemma~\ref{lem:mlines} was checked in exact arithmetic, with its consequences fi
 \end{itemize}
 No case failed. A second program, written separately and with its prediction fixed before the run, built $\mathcal M_p$, $\mathcal M_d$ and $v\mapsto v^\dagger$ class by class at eleven genera, $(d,r)=(5,11)$, $(5,19)$, $(17,19)$, $(37,11)$, $(13,3)$, $(37,3)$, $(29,7)$, $(53,7)$, $(53,11)$, $(13,43)$ and $(5,79)$. It used two split primes $p$ at each genus, the largest $p=43$, and took the newforms from PARI. The three operators act on each line of $\BC(f)$ by $2a_p(f)$, $a_d(f)$ and $a_r(f)$, respectively. Counting each embedding once per genus gives $14$ lines across these eleven genera. Seven come from rational forms, two from a quadratic orbit at level $43$ and five from a quintic orbit at level $79$. The comparisons were exact on the seven rational lines. For the other seven the reported tolerance was $10^{-6}$.
 
-
 The rational newforms $43\mathrm{a}$ and $79\mathrm{a}$ have $a_r(f)=-1$ at their respective levels. The other two embeddings at $43$ and the other five at $79$ have $a_r(f)=1$. For a direct check, the characteristic polynomials of $T_2$ on the two sign spaces are
 \[
 \begin{array}{c|cc}
@@ -91,10 +90,9 @@ r & a_r(f)=-1 & a_r(f)=1\\ \hline
 \]
 The four polynomials are irreducible over $\Q$.
 
-
 On each of the $125$ lines $\gamma(g)$ the three operators act by $2a_p(g)$, $2\,\mathrm{Re}\,a_d(g)$ and $a_r(g)$. At each genus the kernels of $\mathcal M_p^2-4A_p$ meet in a space of dimension $h_{\mathrm a}=1+n_f+n_2/2$, with $n_f$ and $n_2$ the numbers of newforms $f$ and $g$. On the orthogonal complement of that space the bounds of the last item hold. With $-a_d(f)$, $-2\,\mathrm{Re}\,a_d(g)$, $-a_r(f)$ in place of the predicted values, or $a_p(f)$ in place of $2a_p(f)$, every case failed.
 
-For the rational form $f=43\mathrm{a}$ at $(d,r)=(13,43)$, an earlier program found $\Bv{\beta(f)}{43D'}=0$ for all $49$ values $43D'\le2150$ tested. This vanishing also follows from the negative root number by Theorem~\ref{thm:vanish}.
+For the rational form $f=43\mathrm{a}$ at $(d,r)=(13,43)$, the negative root number forces every count on the line to vanish by Theorem~\ref{thm:vanish}. An earlier program found this at $D=43D'$ for $1\le D'\le50$, $43\nmid D'$. Of these $49$ targets, $24$ are excluded by $D\bmod4$. At each of the other $25$ there are planes, but their weighted sum is zero. The program \file{check_operators.py} checks this directly in the $55$ classes. Since $3$ splits and $a_3(f)=-2$, the line is in the $4$-eigenspace of $A_3$. This eigenspace has dimension one. The involution acts on it by $-1$ and fixes each of the $49$ count vectors.
 
 The second program also checked the three operator actions at seven further choices of a genus and two split primes, with the predictions fixed before each run. The choices were $(d,r)=(17,67)$ for $p=13$, $19$, where $h=226$, $h_{\mathrm a}=56$, and the newforms $f$ of level $67$ with $a_{67}(f)=-1$ form one Galois orbit of degree~$2$; $(5,29)$, $(13,17)$ and $(5,61)$, where $r\equiv1\pmod4$, for $p=11$, $19$; $3$, $23$; and $11$, $19$, with the Gram matrix of Lemma~\ref{lem:space}(4) for a maximal order of $B$ as the seed; and $(5,11)$, $(13,3)$ and $(17,19)$ for $p=59$, $61$; $53$, $61$; and $47$, $53$. On the $14$ lines of $\BC(f)$ and the $99$ lines $\gamma(g)$ of these runs the three operators act as predicted. In particular $v\mapsto v^\dagger$ acts by $-1$ on the two lines of the orbit of degree~$2$ at $r=67$ and on the line of the newform of level $61$ with $a_{61}(f)=-1$, and by $+1$ on the other $11$ lines of $\BC(f)$.
 

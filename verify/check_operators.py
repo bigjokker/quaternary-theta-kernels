@@ -1,7 +1,8 @@
-"""Exact finite tests for Computations 6.56 and 6.95.
+"""Exact finite tests for Computations 6.56, 6.60 and 6.95.
 
 All inputs are below. The first check covers the five-genus range of
-6.56. The second uses the five genera of 6.95. Three genera occur in both.
+6.56. Three of these genera recur among the five in 6.95.
+At (13,43) we check the 49 targets of Computation 6.60 separately.
 The class order is local to this program. Run with NumPy and SymPy.
 """
 
@@ -274,7 +275,13 @@ def ops(g, d, r):
         yield "Md", sub(g, [d * I, z, t @ U], d)
     # At bound 700 a good prime with p^2 times a seed of at least
     # 3 is at most 13. The other test uses its own prime list.
-    for p in sy.primerange(2, 16) if (d, r) in ALL else FIRST[d, r]:
+    if (d, r) == (13, 43):
+        primes = (2, 3)
+    elif (d, r) in ALL:
+        primes = sy.primerange(2, 16)
+    else:
+        primes = FIRST[d, r]
+    for p in primes:
         if d * r % p:
             for name, h in neighbors(g, p):
                 yield (p, name), h
@@ -445,6 +452,31 @@ def all_determinants(d, r, mat, N):
     return stats
 
 
+def level_43():
+    """The weighted count vanishes even for the 25 nonempty targets."""
+    mat, reps = assemble(13, 43)
+    assert len(reps) == 55
+    A = sy.Matrix(mat[3, "A"].tolist())
+    J = sy.Matrix(mat["J"].tolist())
+    # At 3, split in Q(sqrt(13)), the eigenvalue is a_3(43a)^2.
+    # check_signs.py verifies a_3(43a) = -2. By self-adjointness
+    # the left eigenvector includes the reciprocal automorphism orders.
+    basis = (A.T - 4 * sy.eye(55)).nullspace()
+    assert len(basis) == 1
+    v = basis[0]
+    assert A.T * v == 4 * v and J.T * v == -v and any(v)
+    counts = np.array([direct(g, 2150) for g in reps], dtype=object)
+    targets = [43 * t for t in range(1, 51) if t % 43]
+    nonempty = 0
+    for D in targets:
+        n = sy.Matrix(counts[:, D].tolist())
+        assert J * n == n and (v.T * n)[0] == 0
+        assert any(n) == (D % 4 in (0, 3))
+        nonempty += int(any(n))
+    assert len(targets) == 49 and nonempty == 25
+    print("6.60 passed. All 49 weighted counts vanish, including 25 nonempty targets.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions, omit -O")
@@ -484,6 +516,7 @@ def main():
     }
     assert dict(total) == expected, dict(total)
     print("6.95 passed.", dict(total))
+    level_43()
 
 
 if __name__ == "__main__":

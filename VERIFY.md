@@ -86,11 +86,14 @@ python -I -B verify/check_operators.py
 | 43 | 1 · t + 2 | 2 · t² − 2 |
 | 79 | 1 · t + 1 | 5 · t⁵ − 6t³ + 8t − 1 |
 
+The sign check also computes the coefficient at 3 of the rational form 43a. Its value is ?2. Since 3 splits in the field of discriminant 13, the corresponding neighbour eigenvalue is 4. The operator check finds that eigenspace is a line in the genus of 55 classes. The involution negates the line and fixes the count vectors. Their weighted pairings with the line are zero.
+
 [Operator check](verify/check_operators.py) constructs the genus from a single Gram matrix, checks its mass and compares the predicted vector with the counts in every class. It uses integral bounds for short vectors and counts reduced basis pairs, including the equal-length and hexagonal cases. The seed may itself be nonfundamental. The tests apply at the fixed inputs and bounds in the file.
 
 | Computation | Sample | Expected comparisons |
 | --- | --- | --- |
 | 6.56 | First five genera, target determinant through 1,600 | 403 cases for a good prime, 56 at d, 5 for two good primes and 6 for a good prime with d. All 470 pass. Reversing the character signs changes 66 predictions. |
+| 6.60 | D = 43t for 1 ? t ? 50, excluding t = 43 | All 49 weighted sums vanish. The 25 eligible determinants have nonzero count vectors. The other 24 are excluded modulo 4. |
 | 6.95 | All 350 eligible determinants through 700 in each of five genera | All 1,750 vectors agree in either operator order. Of the 1,015 nonzero vectors, 403 have conductor greater than one. |
 
 The program deliberately substitutes five incorrect factors in 6.95. Replacing the operator at r by a scalar changes 34 predictions. Dropping the involution changes 53. Negating the symbol at d changes 78, negating it at the good primes changes 80 and switching the splitting type at 2 changes 197. These are expected discrepancies for the altered formulas. The original formulas have zero discrepancies.

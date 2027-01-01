@@ -37,7 +37,7 @@ All calculation files in this package come from the author's project. The [bibli
 | Material | Origin and processing |
 | --- | --- |
 | [Lattice algorithms](verify/lattice.py), [example](verify/example_5_11.py), [two-level](verify/law_check.py) and [higher-level](verify/law_check_types.py) tests | Revisions of the original verification programs. Vector enumeration now uses integer bounds from rational completions of squares. The extra cases with d dividing D are checked on each run. |
-| [Operators](verify/check_operators.py) | A separate implementation developed during the internal readings. The program constructs classes, matrices and counts from the Gram formula in §11.1. It uses the five-genus ranges specified in Computations 6.56 and 6.95. It does not import the earlier lattice routines. |
+| [Operators](verify/check_operators.py) | A separate implementation developed during the internal readings. The program constructs classes, matrices and counts from the Gram formula in §11.1. It uses the five-genus ranges specified in Computations 6.56 and 6.95. It also recounts the 49 targets for the line of 43a in Computation 6.60. It does not import the earlier lattice routines. |
 | [Sign check](verify/check_signs.py) | A rational modular-symbol calculation developed during the same review. Its sign multiplicities and polynomials at 43 and 79 were also compared with SageMath. |
 | [Table records](verify/expected.json) | Arguments and comparison fields from the original suite, omitting elapsed time. The revised programs reproduce the saved mathematical fields. |
 | `BRANDT_*.json` in [data](verify/data/) | Type data for seven rational newforms, regenerated with [brandt_types.py](verify/brandt_types.py). |
@@ -49,7 +49,7 @@ All calculation files in this package come from the author's project. The [bibli
 
 ## Which calculations share inputs?
 
-Three genera occur in both operator tests. Counts and matrices for each such genus are computed once and used in both comparisons. The two totals describe distinct experiments and should be reported separately. The sign check tests only the sign spaces, selected Hecke polynomials and dimension totals of Computation 6.60. The original numerical eigenvector runs remain outside this edition.
+Three genera occur in both operator tests. Counts and matrices for each such genus are computed once and used in both comparisons. The two totals describe distinct experiments and should be reported separately. The sign check tests the sign spaces, selected Hecke polynomials, dimension totals and the coefficient of 43a at 3 in Computation 6.60. The original numerical eigenvector runs remain outside this edition.
 
 The historical experiments of Computation 6.27 and parts (1)–(4) of Computation 6.31 used a single implementation. Its central values are inputs for the recovered numerical quotient check. Part (5) contains three sets of class-number tests. The nine-genus sample used the same family of enumeration programs as the verification package. The nineteen-genus sample used the implementation of parts (1)–(4). The eleven-genus sample used a separately written enumeration. Some genera occur in several samples. The older nine-genus records repeated 33 triples at (41,37). The 419 rows supplied here count each distinct triple once. The formula uses 6, 4 and 2 proper automorphisms at D equal to 3, 4 and greater than 4 respectively.
 

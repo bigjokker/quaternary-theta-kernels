@@ -95,6 +95,12 @@ def signs(N):
             T0 = basis.solve_least_squares(T * basis)
             assert basis * T0 == T * basis
             assert tuple(T0.charpoly().all_coeffs()) == expected[N][int(w == -1)]
+            if N == 43 and w == 1:
+                # Identify the level-43 line used by the plane-count check.
+                T3 = hecke(3)
+                a3 = basis.solve_least_squares(T3 * basis)[0, 0]
+                assert T3 * basis == a3 * basis and a3 == -2
+                print("  Rational form at level 43, a_3 =", a3)
             if N in (43, 79):
                 assert T0.charpoly().is_irreducible
             print(
