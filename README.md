@@ -1,5 +1,7 @@
 # Quaternary theta kernels
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25858532.svg)](https://doi.org/10.5281/zenodo.25858532)
+
 **bigjokker · Research preprint · Version 0.2.2 · 31 December 2026**
 
 Two pairs of lattices can have exactly the same vector counts at every norm. Can counts of rank-two sublattices tell them apart? For four lattices of determinant 605, just one lattice contains a plane of determinant three. This example leads to a signed product formula involving coefficients of a modular form of weight 3/2.
