@@ -130,7 +130,8 @@ def lll(G):
         for i in range(n):
             for j in range(i):
                 mu[i][j] = (ip(B[i], B[j]) - sum(mu[j][t] * mu[i][t] * bs[t] for t in range(j))) / bs[j]
-            bs[i] = ip(B[i], B[i]) - sum(mu[i][t] ** 2 * bs[t] for t in range(i))
+            # Keep the first denominator rational even when the sum is empty.
+            bs[i] = Fr(ip(B[i], B[i])) - sum(mu[i][t] ** 2 * bs[t] for t in range(i))
         return mu, bs
 
     k = 1

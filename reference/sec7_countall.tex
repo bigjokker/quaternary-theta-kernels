@@ -100,7 +100,17 @@ Part~(1) was tested in exact arithmetic before the proof was written, with the s
 
 \begin{rem}\label{rem:countall}\leavevmode
 \begin{enumerate}
-\item \emph{Orbits.} Summed over $A$, the identity of Computation~\ref{comp:after}(3) is part~(1), just as Theorem~\ref{thm:count} is the sum over $A$ of Theorem~\ref{thm:orbits}(1): the sum of $L_{D'}(A)$ over $A$ is $2\Bv{\beta}{D'}$, and the sum of $R_D(c)$ over $c$ is $\frac18\sum_tn_t\,\theta_t(D)\,\theta_t^{(d)}(dD)/w_t$. Theorem~\ref{thm:alldorbit}(1) proves the identity for each orbit. The argument above gives a separate proof of the summed identity.
+\item \emph{Orbits.}
+Theorem~\ref{thm:alldorbit}(1) proves the identity in
+Computation~\ref{comp:after}(3) for every $A$.
+For a fixed $k\mid\mathfrak f$, summing over $k^2\mid A$
+and putting $A'=A/k^2$ gives
+$\sum_{A'}L_{D/k^2}(A')=2\Bv{\beta}{D/k^2}$.
+On the right, $2A-2dD$ runs once over the even integers,
+which contain the support of $R_D$. The sum of $R_D$ is
+$\frac18\sum_t n_t\,\theta_t(D)\,\theta_t^{(d)}(dD)/w_t$.
+Dividing by two gives Theorem~\ref{thm:countall}(1).
+The proof above establishes the summed identity independently.
 \item \emph{The heuristic for the higher powers.} The second form of~(2) is the supposition from which the formula of Theorem~\ref{thm:higherpowers} was found (Remark~\ref{rem:higherpowers}(1)); for $\mathfrak f=p$ it is Remark~\ref{rem:nonfund}(2). For a function $v$ on the line of $\BC(f)$ both forms hold with the factor $\ip v{\beta(f)}/\ip{\beta(f)}{\beta(f)}$ on the right, as in Theorem~\ref{thm:productlaw}(2).
 \end{enumerate}
 \end{rem}

@@ -5,9 +5,9 @@
 \definecolor{accent}{RGB}{0,102,101}
 \definecolor{linecolor}{RGB}{188,207,212}
 \usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={A signed product formula for plane counts in quaternary theta kernels},pdfauthor={bigjokker},pdfsubject={Companion article, edition 0.2.0}}
+\hypersetup{pdftitle={A signed product formula for plane counts in quaternary theta kernels},pdfauthor={bigjokker},pdfsubject={Companion article, edition 0.2.1}}
 \makeatletter
-\def\ps@note{\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}Companion article 0.2.0\hfill\thepage}}\let\@evenfoot\@oddfoot
+\def\ps@note{\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}Companion article 0.2.1\hfill\thepage}}\let\@evenfoot\@oddfoot
 \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hfill A signed product formula for plane counts}\vskip4pt\color{linecolor}\hrule height .45pt}}\let\@evenhead\@oddhead}
 \renewcommand\section{\@startsection{section}{1}{\z@}{-1.5ex}{.9ex}{\normalfont\Large\bfseries\color{ink}}}
 \makeatother
@@ -37,7 +37,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \thispagestyle{empty}
-\noindent{\sffamily\color{accent}NUMBER THEORY\hfill COMPANION ARTICLE\quad 0.2.0}\par
+\noindent{\sffamily\color{accent}NUMBER THEORY\hfill COMPANION ARTICLE\quad 0.2.1}\par
 \vspace{4pt}
 {\color{ink}\hrule height 1.25pt}
 \vspace{22pt}
@@ -174,7 +174,7 @@ $\kappa_d(v)=a\lambda_d(f)/(4H_f)$. Otherwise the factor $c_f(D)$ makes~\eqref{e
 
 \clearpage
 \section{Normalizing the constant}\label{s:constant}
-Reversing all local weights reverses both $\beta(f)$ and $T_{f,d}$. For fixed $v$ the scalars $a$ and $\lambda_d(f)$ both change sign, so their product is unchanged. Rescaling $e_f$ by a real number $u\ne0$ multiplies $H_f$ by $u^2$ and each coefficient by $u$. The two changes cancel in~\eqref{eq:law}.
+Reversing the common sign of the weights negates both $\beta(f)$ and $T_{f,d}$. When $L(f,1)\ne0$, it also negates $a$ and $\lambda_d(f)$ for fixed $v$, preserving $\kappa_d(v)$. Rescaling $e_f$ by a real $u\ne0$ multiplies $H_f$ by $u^2$ and each coefficient by $u$. In~\eqref{eq:law} the factor $u^{-2}$ in $\kappa_d(v)$ cancels the two coefficient factors.
 
 If $L(f,1)\ne0$, squaring the expression for $\kappa_d(v)$ and using $\ip{v}{v}=a^2 M_f$ gives
 \[
@@ -182,20 +182,20 @@ If $L(f,1)\ne0$, squaring the expression for $\kappa_d(v)$ and using $\ip{v}{v}=
  \frac{\ip{v}{v}\,L(f\otimes\chi_d,1)\,L(\Sym^2 f,2)}
  {4d^{3/2}H_f^2\,L(f,1)\,L(\Sym^2 f\otimes\chi_d,2)} .
 \]
-In particular a vanishing quadratic twist forces a zero count even when the untwisted central value is nonzero.
+In particular, if $L(f,1)\ne0$ and $L(f\otimes\chi_d,1)=0$, then $\lambda_d(f)=0$ and every count in~\eqref{eq:law} vanishes.
 
 \lead{An alternative when the cubic moment is nonzero.}
 For the seed classes $M_t=(\OO_t,q_d)$ write $v_S(t)=v(M_t)$.
 Set $\seed{x}{y}=\sum_t n_t x(t)y(t)/w_t$ and
 $\tau_f=\sum_t n_t e_f(t)^3/w_t$.
-Corollary~7.121 of \cite{ref} gives
+Corollary~7.121 of \cite{ref} gives the identity for $\beta(f)$. Scaling by $a$ as in Theorem~7.164(1) there gives
 \begin{equation}\label{eq:moment}
  \tau_f B_v(D)=\epsilon_r(D)\,
        \frac{\seed{v_S}{e_f}}{8}\,c_f(D)c_f(dD).
 \end{equation}
 When $L(f,1)\ne0$ the same corollary gives
 $H_f\seed{\beta(f)_S}{e_f}=2\tau_f\lambda_d(f)$.
-Thus for $\tau_f\ne0$ we may take $\kappa_d(v)=\seed{v_S}{e_f}/(8\tau_f)$.
+If in addition $\tau_f\ne0$, this gives $\kappa_d(v)=\seed{v_S}{e_f}/(8\tau_f)$.
 If $\tau_f=0$, use~\eqref{eq:compare} instead.
 
 \lead{Return to determinant 605.}
@@ -229,7 +229,7 @@ $D$&$c(D)$&$c(5D)$&$\epsilon_{11}(D)$&$B_v(D)$&
 \end{center}
 At $D=11$ the two coefficients are the same as at $4$, so a constant alone cannot account for both values. At $12$ the difference between the last two columns has a different cause. The discriminant $-12$ has conductor $2$.
 
-Return to the general setting of Theorem~\ref{t:law} with $L(f,1)\ne0$. Fix a fundamental $-D_0$ and put $D_n=D_0n^2$. For $n\ge1$ set
+Return to the general setting of Theorem~\ref{t:law} with $L(f,1)\ne0$. Use the constant $\kappa_d(v)=a\lambda_d(f)/(4H_f)$ from the proof of Theorem~\ref{t:law}. Fix a fundamental $-D_0$ and put $D_n=D_0n^2$. For $n\ge1$ set
 \[
  B(n)=B_v(D_n),\qquad
  A(n)=\epsilon_r(D_n)\kappa_d(v)c_f(D_n)c_f(dD_n).
@@ -259,9 +259,18 @@ The weight is multiplicative. At a prime $p$ its generating series is
 \]
 \end{proposition}
 \begin{proof}
-A sublattice of index $m$ in a saturated plane multiplies its determinant by $m^2$. The smaller determinant must itself be a binary discriminant in absolute value. Since $-D_0$ is fundamental this forces $m\mid n$. Indeed, at odd primes the valuation of $D_0$ is at most one. At $2$, if $4\mid D_0$ then $D_0/4$ is $1$ or $2$ modulo $4$ and cannot be the absolute value of a negative discriminant after multiplication by an odd square.
+Let $m=[\overline U:U]$. Then
+$\det\overline U=D_0n^2/m^2$ is an integer congruent to $0$ or $3$
+modulo $4$. At odd $p$, $v_p(D_0)\le1$ forces $v_p(m)\le v_p(n)$.
+If $D_0$ is odd this also holds at $2$. Otherwise $v_2(D_0)=2$ or $3$,
+so the only possible excess at $2$ is one. Then $2n/m$ is an odd
+integer, and $(D_0/4)(2n/m)^2$ is $1$ or $2$ modulo $4$,
+respectively. This is impossible. Thus $m\mid n$.
 
-Hermite normal form gives $\sigma_1(m)=\sum_{a\mid m}a$ sublattices of index $m$ in any fixed plane. Each plane has a unique saturation, hence $B=\sigma_1*P$. Since $\sigma_1=\mathbf1*\mathrm{id}$, with $\mathrm{id}(k)=k$, its convolution inverse is $\mu*(\mu\,\mathrm{id})$. Substitute $B=u*A$ and multiply the three local series.
+For each factorization $ab=m$ the row Hermite forms with diagonal $(a,b)$
+have $b$ choices above the second pivot. This counts
+$\sigma_1(m)=\sum_{b\mid m}b$ sublattices of a fixed saturated plane, each once
+without an orientation. Each plane has a unique saturation, hence $B=\sigma_1*P$. Since $\sigma_1=\mathbf1*\mathrm{id}$, with $\mathrm{id}(k)=k$, its convolution inverse is $\mu*(\mu\,\mathrm{id})$. Substitute $B=u*A$ and multiply the three local series.
 \end{proof}
 For a prime conductor,
 \[
@@ -313,7 +322,7 @@ The two tables of product tests in \cite[Tables~3 and~6]{ref} cover $27$ runs. T
 The proof of Theorem~\ref{t:law} uses the signed comparison, the norm computation and the proportionality of the half-integral weight forms in the reference. The finite tests do not prove these inputs. The argument here assumes prime $d$ and prime level $r$ throughout. The changes in the local weights and the selection of orbits at composite discriminant are treated separately in \cite[Sections~8--9]{ref}.
 
 \begin{thebibliography}{R}
-\bibitem[R]{ref} bigjokker, \emph{Sublattice counts on quaternary theta kernels and central values of base-change $L$-functions}, reference edition 0.2.0, 31 December 2026. Distributed with this article as \code{reference/paper.pdf}. All references to numbered results in that work use this edition.
+\bibitem[R]{ref} bigjokker, \emph{Sublattice counts on quaternary theta kernels and central values of base-change $L$-functions}, reference edition 0.2.1, 31 December 2026. Distributed with this article as \code{reference/paper.pdf}. All references to numbered results in that work use this edition.
 \end{thebibliography}
 \par\vfill
 {\color{linecolor}\hrule}\vskip 7pt

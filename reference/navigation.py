@@ -124,7 +124,10 @@ def outline(doc,positions,rows):
             row=rows[k]
             toc.append([depth+1,row['Type']+' '+row['Number'],n,y-14])
     for key in ('notes.1','biblio.1'):
-        toc.append([*sections[key],40])
+        depth,title,n = sections[key]
+        matches = doc[n-1].search_for(title)
+        require(matches, title)
+        toc.append([depth,title,n,matches[0].y0-14])
     for i,title in enumerate(table_titles,1):
         n=doc.resolve_names()[f'table.{i}']['page']+1
         y=doc[n-1].search_for(f'Table {i}:')[0].y0-14

@@ -254,10 +254,13 @@ def compute(d, choices, output):
         summands = []
         class_weights = Counter()
         for exponents, norm, coefficients in ray_class_ideals(d, m):
-            index = genus.class_of(order.lattice(coefficients, norm))
+            gram = order.lattice(coefficients, norm)
+            index = genus.class_of(gram)
             sign = 1 if norm % 3 == 1 else -1
             class_weights[index] += sign
-            summands.append({"ray_class": exponents, "norm": norm, "class": index, "sign": sign})
+            summands.append({"ray_class": exponents, "norm": norm, "class": index, "sign": sign,
+                             "power_basis": [[str(v) for v in row] for row in coefficients],
+                             "gram": [[int(v) for v in row] for row in gram.rows()]})
         assert sum(class_weights.values()) == 0
         values = {label: sum(v[index]*n for index, n in class_weights.items())
                   for label, v in vectors.items()}

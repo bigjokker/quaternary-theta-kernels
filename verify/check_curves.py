@@ -94,6 +94,7 @@ def certificates(i,d,r,values):
            2:[(3,1,2,1,1),(11,5,10,0,1)],
            3:[(3,1,2,1,1),(11,5,14,0,1)],
            4:[(11,6,10,1,0),(31,8,30,1,1)],
+           5:[(11,5,14,0,1),(31,23,38,1,1)],
            6:[(13,6,14,0,1),(113,12,98,1,0)]}
     found=[]
     for p in range(3,128,2):
@@ -112,13 +113,8 @@ def certificates(i,d,r,values):
             if rec:
                 found.append(rec)
     odd=next(row for row in found if row[2]%2)
-    if i in given:
-        u,v=given[i]
-        require(u in found and v in found,('printed reduction',i))
-    else:
-        choices=[x for x in found if x[2]%4==2 and any(x[3:])]
-        u=choices[0]
-        v=next(t for t in choices if t[3:]!=u[3:] and u[0]!=t[0])
+    u,v=given[i]
+    require(u in found and v in found,('printed reduction',i))
     require((u[3]*v[4]-u[4]*v[3])%2==1,('dependence',i))
     return u,v,odd
 

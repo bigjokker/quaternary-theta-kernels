@@ -11,3 +11,5 @@ __pycache__/
 /reference/paper-indexed.pdf
 /verify/*.csv
 /ranks-local.json
+/selmer-local.json
+/reductions-local.json

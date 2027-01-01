@@ -1,0 +1,455 @@
+{
+ "E1": {
+  "d": 5,
+  "r": 389,
+  "hL": 1,
+  "L_sig": [
+   6,
+   0
+  ],
+  "S_K": [
+   [
+    2,
+    1,
+    2
+   ],
+   [
+    "389",
+    1,
+    1
+   ],
+   [
+    "389",
+    1,
+    1
+   ]
+  ],
+  "dim_L_S_2": 11,
+  "dim_norm_kernel": 6,
+  "selmer_dim": 2,
+  "local": {
+   "(2, 2, '[2, 0]~')": {
+    "n_plain_samples": 57,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 0,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 8,
+    "n_samples_used": 57
+   },
+   "(389, 1, '[-85, 2]~')": {
+    "n_plain_samples": 58,
+    "n_near_root_samples": 0,
+    "p": "389",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 58
+   },
+   "(389, 1, '[87, 2]~')": {
+    "n_plain_samples": 340,
+    "n_near_root_samples": 0,
+    "p": "389",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 340
+   },
+   "real_neg": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   },
+   "real_pos": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   }
+  },
+  "points_independent_in_Sel": true,
+  "two_torsion_trivial": true
+ },
+ "E2": {
+  "d": 157,
+  "r": 19,
+  "hL": 1,
+  "L_sig": [
+   4,
+   1
+  ],
+  "S_K": [
+   [
+    2,
+    1,
+    2
+   ],
+   [
+    "19",
+    1,
+    1
+   ],
+   [
+    "19",
+    1,
+    1
+   ]
+  ],
+  "dim_L_S_2": 12,
+  "dim_norm_kernel": 7,
+  "selmer_dim": 2,
+  "local": {
+   "(2, 2, '[2, 0]~')": {
+    "n_plain_samples": 72,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 1,
+    "dim_im_expected": 3,
+    "rank_found": 3,
+    "tot": 10,
+    "n_samples_used": 72
+   },
+   "(19, 1, '[-9, 2]~')": {
+    "n_plain_samples": 301,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 301
+   },
+   "(19, 1, '[-8, 2]~')": {
+    "n_plain_samples": 310,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 3,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 6,
+    "n_samples_used": 310
+   },
+   "real_neg": {
+    "n_real_roots": 1,
+    "dim_im_expected": 0,
+    "rank_found": 0
+   },
+   "real_pos": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   }
+  },
+  "points_independent_in_Sel": true,
+  "two_torsion_trivial": true
+ },
+ "E3": {
+  "d": 157,
+  "r": 19,
+  "hL": 1,
+  "L_sig": [
+   4,
+   1
+  ],
+  "S_K": [
+   [
+    2,
+    1,
+    2
+   ],
+   [
+    "19",
+    1,
+    1
+   ],
+   [
+    "19",
+    1,
+    1
+   ]
+  ],
+  "dim_L_S_2": 12,
+  "dim_norm_kernel": 7,
+  "selmer_dim": 2,
+  "local": {
+   "(2, 2, '[2, 0]~')": {
+    "n_plain_samples": 77,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 1,
+    "dim_im_expected": 3,
+    "rank_found": 3,
+    "tot": 10,
+    "n_samples_used": 77
+   },
+   "(19, 1, '[-9, 2]~')": {
+    "n_plain_samples": 298,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 298
+   },
+   "(19, 1, '[-8, 2]~')": {
+    "n_plain_samples": 318,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 3,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 6,
+    "n_samples_used": 318
+   },
+   "real_neg": {
+    "n_real_roots": 1,
+    "dim_im_expected": 0,
+    "rank_found": 0
+   },
+   "real_pos": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   }
+  },
+  "points_independent_in_Sel": true,
+  "two_torsion_trivial": true
+ },
+ "E4": {
+  "d": 157,
+  "r": 19,
+  "hL": 1,
+  "L_sig": [
+   4,
+   1
+  ],
+  "S_K": [
+   [
+    2,
+    1,
+    2
+   ],
+   [
+    "19",
+    1,
+    1
+   ],
+   [
+    "19",
+    1,
+    1
+   ]
+  ],
+  "dim_L_S_2": 12,
+  "dim_norm_kernel": 7,
+  "selmer_dim": 2,
+  "local": {
+   "(2, 2, '[2, 0]~')": {
+    "n_plain_samples": 77,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 1,
+    "dim_im_expected": 3,
+    "rank_found": 3,
+    "tot": 10,
+    "n_samples_used": 77
+   },
+   "(19, 1, '[-9, 2]~')": {
+    "n_plain_samples": 48,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 48
+   },
+   "(19, 1, '[-8, 2]~')": {
+    "n_plain_samples": 319,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 3,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 6,
+    "n_samples_used": 319
+   },
+   "real_neg": {
+    "n_real_roots": 1,
+    "dim_im_expected": 0,
+    "rank_found": 0
+   },
+   "real_pos": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   }
+  },
+  "points_independent_in_Sel": true,
+  "two_torsion_trivial": true
+ },
+ "E5": {
+  "d": 157,
+  "r": 19,
+  "hL": 1,
+  "L_sig": [
+   4,
+   1
+  ],
+  "S_K": [
+   [
+    2,
+    1,
+    2
+   ],
+   [
+    "19",
+    1,
+    1
+   ],
+   [
+    "19",
+    1,
+    1
+   ]
+  ],
+  "dim_L_S_2": 12,
+  "dim_norm_kernel": 7,
+  "selmer_dim": 2,
+  "local": {
+   "(2, 2, '[2, 0]~')": {
+    "n_plain_samples": 77,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 1,
+    "dim_im_expected": 3,
+    "rank_found": 3,
+    "tot": 10,
+    "n_samples_used": 77
+   },
+   "(19, 1, '[-9, 2]~')": {
+    "n_plain_samples": 313,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 3,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 6,
+    "n_samples_used": 313
+   },
+   "(19, 1, '[-8, 2]~')": {
+    "n_plain_samples": 300,
+    "n_near_root_samples": 0,
+    "p": "19",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 300
+   },
+   "real_neg": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   },
+   "real_pos": {
+    "n_real_roots": 1,
+    "dim_im_expected": 0,
+    "rank_found": 0
+   }
+  },
+  "points_independent_in_Sel": true,
+  "two_torsion_trivial": true
+ },
+ "E6": {
+  "d": 257,
+  "r": 11,
+  "hL": 3,
+  "L_sig": [
+   4,
+   1
+  ],
+  "S_K": [
+   [
+    2,
+    1,
+    1
+   ],
+   [
+    2,
+    1,
+    1
+   ],
+   [
+    "11",
+    1,
+    1
+   ],
+   [
+    "11",
+    1,
+    1
+   ]
+  ],
+  "dim_L_S_2": 13,
+  "dim_norm_kernel": 7,
+  "selmer_dim": 2,
+  "local": {
+   "(2, 1, '[-1, 1]~')": {
+    "n_plain_samples": 13,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 1,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 7,
+    "n_samples_used": 13
+   },
+   "(2, 1, '[2, 1]~')": {
+    "n_plain_samples": 10,
+    "n_near_root_samples": 0,
+    "p": 2,
+    "n_roots": 1,
+    "dim_im_expected": 2,
+    "rank_found": 2,
+    "tot": 7,
+    "n_samples_used": 10
+   },
+   "(11, 1, '[-1, 2]~')": {
+    "n_plain_samples": 1219,
+    "n_near_root_samples": 43,
+    "p": "11",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 1262
+   },
+   "(11, 1, '[3, 2]~')": {
+    "n_plain_samples": 287,
+    "n_near_root_samples": 0,
+    "p": "11",
+    "n_roots": 1,
+    "dim_im_expected": 1,
+    "rank_found": 1,
+    "tot": 4,
+    "n_samples_used": 287
+   },
+   "real_neg": {
+    "n_real_roots": 1,
+    "dim_im_expected": 0,
+    "rank_found": 0
+   },
+   "real_pos": {
+    "n_real_roots": 3,
+    "dim_im_expected": 1,
+    "rank_found": 1
+   }
+  },
+  "points_independent_in_Sel": true,
+  "two_torsion_trivial": true
+ }
+}

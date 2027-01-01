@@ -25,7 +25,7 @@ The third command starts with all four Gram matrices and enumerates primitive de
 
 For 12, the conductor sum adds twice the count at 3. Removing the three index-two sublattices in the saturated determinant-three plane gives the last column. Over the full range there are 611 fundamental and 389 nonfundamental discriminants. Both comparisons should report zero mismatches.
 
-## All standard-library tests
+## Table runs and five example checks
 
 ```sh
 python -I -B verify/run.py --jobs 4
@@ -51,11 +51,40 @@ The second command runs five programs. They write CSV files directly in `verify/
 
 The 161 discrepancies in the quotient experiment and the 161 successful extra table checks concern different samples. The numerical experiment takes the L-values in [fit.json](verify/data/fit.json) as input. Small numerical values alone cannot establish exact vanishing.
 
+## Additional standard-library checks
+
+```sh
+python -I -B verify/check_additional.py
+```
+
+This command runs six more tests. Use the individual scripts below for detailed output. All use Python 3.10 or later. Give `reduce_curves.py` a new JSON output path. The other five take no arguments.
+
+| Script | Expected result |
+| --- | --- |
+| [check_orbit.py](verify/check_orbit.py) | 24,799 pairs (D,A) with D through 99 and A between 0 and 10D. There are 168 nonzero right sides. At D = 27 and A = 72 the uncorrected sum vanishes, while the conductor-corrected contribution equals −3/4. |
+| [check_composite.py](verify/check_composite.py) | For (d,r,n,D) = (21,5,11,3) and nA₁ = 60, the selection factor at A₁ is 0 and the one at nA₁ is 1. The right sum has absolute value 1/2. This test only enumerates the right side. |
+| [check_phases.py](verify/check_phases.py) | A level-23 calculation distinguishes the two comparison factors in Remark 7.165(3) via a character of order 22. |
+| [reduce_curves.py](verify/reduce_curves.py) | [Independent reduction calculations](verify/evidence/reductions.json) for all six printed models, including the conductor primes, trace data, evidence of independence, torsion bounds and the triple relation on E1. The input copy is checked against the TeX table. |
+| [check_ideals.py](verify/check_ideals.py) | Checks the integral ideal property, index, norm character, fixed Gram matrix up to isometry, and assigned lattice class for each of 440 representatives. |
+| [eigenlines.py](verify/eigenlines.py) | Reconstructs 356 classes at (157,19) and 316 at (257,11). For each of five eigenvalue lists, reduction modulo 1009 bounds the joint nullity above by one. An exact nonzero integer solution checked at 2, 3, 5 and 7 gives the opposite bound. |
+
+In the toric data, each `power_basis` array gives four generators as rows of rational coefficients on the powers 0 through 3 of θ = √d + √(−m). Here m is 1 or 5. The field discriminants d and −4m are coprime, so the products of the two quadratic integral bases form an integral basis. The Python check converts to that basis, tests closure under the two ring generators, constructs the quaternion ideal and takes the fixed sublattice using integer row operations. The choices of ray representatives and completeness of the ray class lists are checked in the SageMath run.
+
 ## Additional arithmetic with SageMath
+
+A single command runs the twist check, both descents and all ten input regenerations. It compares the two Selmer dimensions and verifies that each pair of points provides the lower bound.
+
+```sh
+sage -python -B verify/check_additional.py --sage
+```
+
+To inspect the inputs and outputs separately, run the following commands.
 
 ```sh
 sage -python -B verify/sage_inputs.py
 sage -python -B verify/check_ranks.py ranks-local.json
+sage -python -B verify/selmer_own.py selmer-local.json
+sage -python -B verify/twist19.py
 ```
 
 The first command regenerates the seven Brandt files and three ray class files in temporary directories. It compares parsed JSON, including bases, ordering and class maps. Use `--only brandt` or `--only toric` for one family. The period sums for the four rows, at moduli 1 and 5 respectively, are (4, −8), (0, −64), (8, 0) and (16, −16). A change of basis or ordering in another SageMath version may require mathematical comparison even if the sums agree.
@@ -63,6 +92,8 @@ The first command regenerates the seven Brandt files and three ray class files i
 The second command runs with proof flags enabled. It requires SageMath with PARI, eclib and the elliptic-curve data for 19a1. The output path must be new. Omit the path to rerun without writing JSON. See the [saved results](verify/evidence/ranks.json). The script checks conductors, certifies number-field data, computes the local conditions in explicit 2-descents and checks that the two displayed images span dimension two. The 2-Selmer dimension is two and torsion is trivial in all six examples. Together these give rank two. It also checks the rational twist of 19a1 by 157 with mwrank.
 
 The height determinants round to 1.894769, 3.629917, 1.187708, 0.346579, 10.576550 and 0.504954. These are numerical comparisons. The rank argument does not depend on rounding. For E1 the first point is three times another point, so the two independent points do not generate the full group. No general saturation assertion is made.
+
+The third command provides a [separate 2-Selmer computation](verify/evidence/selmer.json). It constructs the norm kernel from certified S-unit groups, checks local square classes and verifies that the two listed points are independent in the Selmer group. Each local sample must span the required dimension. Both descents use SageMath and PARI. The fourth command checks the rational twist using mwrank and PARI and compares traces at good odd primes below 200.
 
 ## Rebuilding the PDFs
 

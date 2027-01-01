@@ -85,7 +85,22 @@ Across the $27$ rows of Tables~\ref{tab:types} and~\ref{tab:lawcheck} the progra
 
 The script \file{check_605.py} gives a second enumeration for the example. A primitive decomposable integral bivector up to sign specifies a saturated plane. In lexicographic coordinates $(a,b,c,d',e,f')$ on the exterior square, decomposability is the equation $af'-be+cd'=0$. The norm for the matrix of second minors is the Gram determinant. A saturated plane has $\sum_{j\mid m}j$ sublattices of index $m$, by Hermite normal form, and each multiplies the determinant by $m^2$.
 
-The scripts \file{check_631.py} and \file{check_quotients.py} separate the exact class-number test from the numerical fit of Computation~\ref{comp:plaincounts}. The latter reuses the recorded numerical central values. The scripts \file{check_curves.py} and \file{check_periods.py} cover the stated finite checks in Section~\ref{sec:examples}. For the rank upper bounds, \file{check_ranks.py} invokes Sage and PARI in a separate calculation. We describe its inputs to make clear where certification enters. The file \file{VERIFY.md} gives the commands and limits.
+The scripts \file{check_631.py} and \file{check_quotients.py} separate the exact class-number test from the numerical fit of Computation~\ref{comp:plaincounts}. The latter reuses the recorded numerical central values.
+\par\medskip
+\noindent\textbf{Two checks on individual orbits.}
+For the four lattices, \file{check_orbit.py} compares the two sides of Theorem~\ref{thm:alldorbit} at $24{,}799$ pairs $(D,A)$ with $D\le99$ and $0\le A\le 10D$. For example, choose the sign with $\beta=(4,4,-6,-6)$. At $D=27$ and $A=72$, the uncorrected sum is zero. Since $\chiq{5}(3)=-1$, the term of conductor $3$ gives
+\[
+ \Lambda_{27}(72)=\ell_{27}(72)+3\ell_3(8)
+      =0+3(-1/4)=-3/4=R_{27}(-126).
+\]
+
+To see why the index matters in Remark~\ref{rem:lawproved}(4), take $(d,r,n,D)=(21,5,11,3)$ and $nA_1=60$. The pairs of symbols at $3$ and $7$ are $(-1,1)$ for $A_1$ and $(1,1)$ for $nA_1$. Thus $\sigma(A_1)=0$ and $\sigma(nA_1)=1$. The factor $\lambda_5(A_1)$ is $1$. The calculation in \file{check_composite.py} gives $|R^{(11)}(1146/11)|=1/2$, so the choice affects a nonzero term. This checks the right sum only. The separate calculation \file{check_phases.py} illustrates the comparison at level $23$ in Remark~\ref{rem:lawproved}(3).
+
+\medskip
+\noindent\textbf{Curves and periods.}
+For Table~\ref{tab:curves}, \file{check_curves.py} requires the two specified reductions for each curve. A separate calculation in \file{reduce_curves.py} checks the local data and bounds torsion. The program \file{eigenlines.py} constructs the four neighbour operators at both $(157,19)$ and $(257,11)$. For each of the five specified lists of eigenvalues, elimination modulo $1009$ bounds the joint nullity over $\Q$ by one. Lifting a suitable multiple of the modular solution and testing the integer vector against all four operators gives the reverse bound.
+
+For Proposition~\ref{prop:toriczerolines}, \file{check_ideals.py} starts from the four basis elements supplied for each of $440$ ideals. It checks the norm and ideal property, reconstructs the quaternion ideal and the fixed lattice, and verifies the assigned class by isometry. The ray classes and their representatives still use PARI. The program \file{check_periods.py} evaluates the eight period sums. \par For the rank upper bounds, \file{check_ranks.py} invokes Sage and PARI in a separate calculation. We describe its inputs to make clear where certification enters. The file \file{VERIFY.md} gives the commands and limits.
 
 \medskip
 \noindent\textbf{The six descents.}
@@ -94,7 +109,7 @@ For the Weierstrass equation of Table~\ref{tab:curves} put
  X=4x,\qquad Y=4(2y+a_1x+a_3),\qquad
  h(T)=T^3+b_2 T^2+8b_4T+16b_6 .
 \]
-Here $b_2=a_1^2+4a_2$, $b_4=2a_4+a_1a_3$ and $b_6=a_3^2+4a_6$. Then $Y^2=h(X)$. The program checks irreducibility and uses the map $X-T$ in the cubic extension $\Kf[T]/(h)$, taken modulo squares. It certifies the class groups in the base and descent fields with PARI. It computes the norm kernel on square classes with even valuations outside the primes above $2\,\mathrm{disc}(h)$ and imposes the local conditions there and at the real places. It checks the dimension of the resulting space and the independence of the images of both points. Each dimension is two. This gives the rank upper bound independently of the numerical height determinants. The checks do not assert that the displayed points generate the full group.
+Here $b_2=a_1^2+4a_2$, $b_4=2a_4+a_1a_3$ and $b_6=a_3^2+4a_6$. Then $Y^2=h(X)$. The program checks irreducibility and uses the map $X-T$ in the cubic extension $\Kf[T]/(h)$, taken modulo squares. It certifies the class groups in the base and descent fields with PARI. It computes the norm kernel on square classes with even valuations outside the primes above $2\,\mathrm{disc}(h)$ and imposes the local conditions there and at the real places. It checks the dimension of the resulting space and the independence of the images of both points. Each dimension is two. This gives the rank upper bound independently of the numerical height determinants. A second program, \file{selmer_own.py}, computes the norm kernel using $S$-units and checks the local images by explicit square tests. Both computations find a $2$-Selmer group of dimension two on each of the six curves. The checks do not assert that the displayed points generate the full group.
 
 \subsection{Sources of the larger ranges}\label{sec:sources}
 
